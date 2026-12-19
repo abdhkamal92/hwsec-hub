@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bot, Check, ChevronDown, ChevronLeft, ChevronRight, Code2, FlaskConical, ImageIcon, Lightbulb, ListTree, Maximize, Minimize, Type } from 'lucide-react'
+import { Bot, Check, ChevronDown, ChevronLeft, ChevronRight, Code2, FlaskConical, ImageIcon, Highlighter, Lightbulb, ListTree, Maximize, Minimize, Trash2, Type } from 'lucide-react'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Modal } from '../components/Modal'
@@ -7,7 +7,10 @@ import { Segmented } from '../components/ui'
 import { type Block, CHAPTER_ART, chapter } from '../content/book'
 import { KIND_LABEL, LABS, labsForChapter, labsForSection } from '../labs'
 import { getBookPos, getPrefs, type ReadPrefs, savePrefs, setBookPos } from '../lib/readingPos'
-import { nowIso, useCollection } from '../lib/store'
+import { nowIso, uid, useCollection } from '../lib/store'
+import { askAssistant } from '../lib/ask'
+import { clearScope, paintHighlights } from '../lib/highlight'
+import { type Picked, SelectionMenu } from '../components/SelectionMenu'
 import { useBackClose } from '../lib/back'
 
 const BOX_STYLE: Record<string, { color: string; icon: string }> = {
@@ -151,7 +154,20 @@ export default function ChapterPage() {
   const [levelFilter, setLevelFilter] = useState<'all' | '1' | '2' | '3'>('all')
   const [prefs, setPrefsState] = useState<ReadPrefs>(getPrefs)
   const setPrefs = (p: ReadPrefs) => { setPrefsState(p); savePrefs(p) }
-  const [sheet, setSheet] = useState<null | 'toc' | 'type'>(null)
+  const [sheet, setSheet] = useState<null | 'toc' | 'type' | 'notes'>(null)
+  const highlights = useCollection('highlights')
+  const mine = useMemo(() => highlights.items.filter((h) => h.kind === 'book' && h.chapter === n).sort((a, b) => (a.section ?? '').localeCompare(b.section ?? '', undefined, { numeric: true })), [highlights.items, n])
+  const articleRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (tab !== 'read') return
+    const t = setTimeout(() => paintHighlights('book', articleRef.current, mine), 120)
+    return () => clearTimeout(t)
+  }, [mine, tab, prefs, n])
+  useEffect(() => () => clearScope('book'), [])
+  const saveHighlight = (p: Picked, color: string, note: string) => {
+    const sec = (p.anchor instanceof Element ? p.anchor : p.anchor.parentElement)?.closest('section[id^="s-"]')?.id.slice(2)
+    void highlights.upsert({ id: uid(), kind: 'book', chapter: n, section: sec, text: p.text, note, color, createdAt: nowIso(), updatedAt: nowIso() })
+  }
   const [focus, setFocus] = useState(false)
   useBackClose(sheet !== null, () => setSheet(null))
   useBackClose(focus, () => setFocus(false))
@@ -242,7 +258,7 @@ export default function ChapterPage() {
               ))}
             </div>
           </nav>
-          <article className={`prose-book min-w-0 max-w-3xl ${prefs.serif ? 'font-serif-read' : ''}`} style={{ ['--rf' as string]: `${prefs.size}px`, ['--rlh' as string]: String(prefs.spacing) }}>
+          <article ref={articleRef} className={`prose-book min-w-0 max-w-3xl ${prefs.serif ? 'font-serif-read' : ''}`} style={{ ['--rf' as string]: `${prefs.size}px`, ['--rlh' as string]: String(prefs.spacing) }}>
             {c.sections.map((s) => {
               const sLabs = labsForSection(s.num).filter((l) => l.chapter === n)
               return (
@@ -279,14 +295,32 @@ export default function ChapterPage() {
           </article>
           <div className="safe-bottom fixed bottom-[calc(env(safe-area-inset-bottom)+136px)] right-4 z-30 flex flex-col gap-2 md:bottom-24 md:right-6 reader-tools">
             <button className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg lg:hidden" onClick={() => setSheet('toc')} aria-label="Contents"><ListTree size={18} /></button>
+            <button className="relative grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg" onClick={() => setSheet('notes')} aria-label="Highlights and notes"><Highlighter size={18} />{mine.length > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-black">{mine.length}</span>}</button>
             <button className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg" onClick={() => setSheet('type')} aria-label="Text size and spacing"><Type size={18} /></button>
             <button className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg" onClick={() => setFocus(!focus)} aria-label={focus ? 'Exit reading mode' : 'Reading mode'}>{focus ? <Minimize size={18} /> : <Maximize size={18} />}</button>
           </div>
+          <SelectionMenu root={articleRef} source={`Book chapter ${c.num}: ${c.title}`} onSave={saveHighlight} />
           <AnimatePresence>
             {sheet && (
               <motion.div className="fixed inset-0 z-50 bg-black/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSheet(null)}>
                 <motion.div className="safe-bottom absolute inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto rounded-t-2xl border-t border-white/10 bg-ink-900 p-4 md:inset-x-auto md:bottom-6 md:right-6 md:w-96 md:rounded-2xl md:border" initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }} onClick={(e) => e.stopPropagation()}>
-                  {sheet === 'toc' ? (<>
+                  {sheet === 'notes' ? (<>
+                    <div className="mb-2 font-display font-bold">Highlights · Chapter {c.num}</div>
+                    {mine.length === 0 && <p className="text-sm text-ink-400">Select text in the chapter, then tap a highlighter or the note button.</p>}
+                    {mine.map((h) => (
+                      <div key={h.id} className="mb-2 rounded-xl border border-white/[.07] p-2.5">
+                        <button className="block w-full text-left" onClick={() => { setSheet(null); setTimeout(() => document.getElementById(`s-${h.section}`)?.scrollIntoView({ behavior: 'smooth' }), 50) }}>
+                          <div className="font-mono text-[10px] text-ink-500">§{h.section}</div>
+                          <div className="line-clamp-3 border-l-2 pl-2 text-sm text-ink-200" style={{ borderColor: h.color }}>{h.text}</div>
+                          {h.note && <div className="mt-1 text-xs text-amber-100">📝 {h.note}</div>}
+                        </button>
+                        <div className="mt-1 flex justify-end gap-1">
+                          <button className="btn-ghost px-2 py-0.5 text-xs" onClick={() => askAssistant({ question: 'Explain this passage precisely.', passage: h.text, source: `Book §${h.section}` })}><Bot size={12} /> Ask</button>
+                          <button className="btn-ghost px-2 py-0.5 text-xs hover:text-rose-300" onClick={() => highlights.remove(h.id)} aria-label="Delete highlight"><Trash2 size={12} /></button>
+                        </div>
+                      </div>
+                    ))}
+                  </>) : sheet === 'toc' ? (<>
                     <div className="mb-2 font-display font-bold">Contents · Chapter {c.num}</div>
                     {c.sections.map((s) => (
                       <button key={s.num} onClick={() => { setSheet(null); setTimeout(() => document.getElementById(`s-${s.num}`)?.scrollIntoView({ behavior: 'smooth' }), 50) }} className="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left text-sm text-ink-200 hover:bg-white/[.05]">

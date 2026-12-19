@@ -1,10 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Bot, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Settings, Sun, Target, X } from 'lucide-react'
+import { BookOpen, Bot, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useBackendKind, useBackendSync } from './lib/store'
 import { useWidgetSync } from './lib/widget'
 import { installBackButton, useBackClose } from './lib/back'
+import { installShareIntake } from './lib/share'
+import { GlobalSearch } from './components/GlobalSearch'
 
 const HomePage = lazy(() => import('./pages/Home'))
 const BookPage = lazy(() => import('./pages/Book'))
@@ -76,10 +78,14 @@ function Shell() {
   const kind = useBackendKind()
   const [theme, setTheme] = useTheme()
   const [drawer, setDrawer] = useState(false)
+  const [search, setSearch] = useState(false)
+  useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(true) } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [])
   const tabs = useTabs()
   useBackClose(drawer, () => setDrawer(false))
   useEffect(installBackButton, [])
   const loc = useLocation()
+  const navigate = useNavigate()
+  useEffect(() => installShareIntake(() => navigate('/library?intake=share')), []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setDrawer(false); window.scrollTo({ top: 0 }) }, [loc.pathname])
   useEffect(preloadRoutes, [])
   const link = (n: (typeof NAV)[number]) => (
@@ -94,7 +100,8 @@ function Shell() {
     <div className="min-h-full md:pl-64">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/[.06] bg-ink-950 p-4 md:flex">
         <Brand />
-        <nav className="mt-8 flex-1 space-y-1">{NAV.map(link)}</nav>
+        <button className="mt-5 flex items-center gap-2 rounded-xl border border-white/[.08] bg-ink-900 px-3 py-2 text-sm text-ink-400 hover:text-ink-200" onClick={() => setSearch(true)}><Search size={15} /> Search everything <kbd className="ml-auto font-mono text-[10px]">Ctrl K</kbd></button>
+        <nav className="mt-4 flex-1 space-y-1">{NAV.map(link)}</nav>
         <div className="space-y-2 border-t border-white/[.06] pt-3 text-xs text-ink-400">
           <button className="btn-ghost w-full justify-start" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />} {theme === 'dark' ? 'Light' : 'Dark'} theme</button>
           <div className="flex items-center gap-2 px-1"><span className={`h-2 w-2 rounded-full ${kind === 'supabase' ? 'bg-emerald-400' : 'bg-amber-400'}`} />{kind === 'supabase' ? 'Cloud sync (Supabase)' : 'Local on this device'}</div>
@@ -103,8 +110,12 @@ function Shell() {
 
       <header className="safe-top sticky top-0 z-30 flex items-center justify-between border-b border-white/[.06] bg-ink-950 px-4 py-3 md:hidden">
         <Brand />
-        <button className="btn-ghost px-2" onClick={() => setDrawer(true)} aria-label="Menu"><Menu size={18} /></button>
+        <div className="flex gap-1.5">
+          <button className="btn-ghost px-2" onClick={() => setSearch(true)} aria-label="Search everything"><Search size={18} /></button>
+          <button className="btn-ghost px-2" onClick={() => setDrawer(true)} aria-label="Menu"><Menu size={18} /></button>
+        </div>
       </header>
+      <GlobalSearch open={search} onClose={() => setSearch(false)} />
       <AnimatePresence>
         {drawer && (
           <motion.div className="fixed inset-0 z-40 bg-black/60 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)}>

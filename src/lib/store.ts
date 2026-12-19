@@ -6,7 +6,7 @@
  */
 import { createStore, del, get, keys, set } from 'idb-keyval'
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import type { CollectionMap, CollectionName } from './types'
+import { COLLECTION_NAMES, type CollectionMap, type CollectionName } from './types'
 import { getSupabase, useSession } from './supabase'
 
 export interface DataBackend {
@@ -69,6 +69,8 @@ const TABLE: Record<CollectionName, string> = {
   quizAttempts: 'quiz_attempts',
   reading: 'reading_marks',
   bookmarks: 'news_bookmarks',
+  collections: 'doc_collections',
+  highlights: 'highlights',
 }
 const BUCKET = 'library'
 
@@ -189,13 +191,13 @@ export const nowIso = () => new Date().toISOString()
 
 /** Export everything (local or cloud) to a JSON file for backup / migration. */
 export async function exportAll() {
-  const names: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks']
+  const names = COLLECTION_NAMES
   const out: Record<string, unknown> = { exportedAt: nowIso(), backend: current.kind }
   for (const n of names) out[n] = await current.list(n)
   return out
 }
 export async function importAll(data: Record<string, unknown>) {
-  const names: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks']
+  const names = COLLECTION_NAMES
   for (const n of names) {
     const arr = (data[n] as CollectionMap[typeof n][]) ?? []
     for (const it of arr) await current.upsert(n, it as never)
@@ -205,7 +207,7 @@ export async function importAll(data: Record<string, unknown>) {
 /** Copy local (device) data and PDFs into the signed-in cloud account. */
 export async function migrateLocalToCloud() {
   if (current.kind !== 'supabase') throw new Error('Sign in first')
-  const names: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks']
+  const names = COLLECTION_NAMES
   let n = 0
   for (const name of names) {
     for (const it of await localBackend.list(name)) {

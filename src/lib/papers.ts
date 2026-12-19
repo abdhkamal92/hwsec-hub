@@ -1,0 +1,163 @@
+/**
+ * Paper intake: recognise identifiers in pasted/shared text, fetch metadata and an open-access PDF,
+ * and detect duplicates. Sources (all free, no key): Crossref, DataCite, OpenAlex, arXiv, and the
+ * citation_* meta tags that most publishers, IACR ePrint and arXiv put in their HTML pages.
+ * On Android requests go through CapacitorHttp (no CORS); in a browser some PDF hosts refuse, and the
+ * link is kept instead.
+ */
+import { Capacitor, CapacitorHttp } from '@capacitor/core'
+import type { LibraryDoc } from './types'
+
+export const native = Capacitor.isNativePlatform()
+
+export interface PaperRef { doi?: string; arxivId?: string; eprint?: string; url?: string }
+
+export const normDoi = (s?: string) => s?.trim().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').replace(/[.,;)\]]+$/, '').toLowerCase() || undefined
+
+/** Find the first DOI, arXiv id, ePrint id or URL in free text (a shared link, an email body, a citation). */
+export function parseRef(text: string): PaperRef | null {
+  const t = text.trim()
+  const arx = t.match(/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5})/i) ?? t.match(/\barxiv:\s*(\d{4}\.\d{4,5})/i) ?? t.match(/^(\d{4}\.\d{4,5})(v\d+)?$/)
+  if (arx) return { arxivId: arx[1] }
+  const doi = t.match(/\b(10\.\d{4,9}\/[^\s"<>]+)/i)
+  if (doi) {
+    const d = normDoi(doi[1])!
+    const a = d.match(/^10\.48550\/arxiv\.(\d{4}\.\d{4,5})/)
+    return a ? { arxivId: a[1], doi: d } : { doi: d }
+  }
+  const ep = t.match(/eprint\.iacr\.org\/(\d{4}\/\d{3,5})/i)
+  if (ep) return { eprint: ep[1], url: `https://eprint.iacr.org/${ep[1]}` }
+  const url = t.match(/https?:\/\/[^\s"<>]+/)
+  return url ? { url: url[0].replace(/[.,;)\]]+$/, '') } : null
+}
+
+async function getText(url: string, accept = 'application/json'): Promise<{ status: number; text: string }> {
+  if (native) {
+    const r = await CapacitorHttp.get({ url, headers: { accept, 'user-agent': 'Mozilla/5.0 (Android) HardwareSecurityHub' }, responseType: 'text' })
+    return { status: r.status, text: typeof r.data === 'string' ? r.data : JSON.stringify(r.data) }
+  }
+  const r = await fetch(url, { headers: { accept } })
+  return { status: r.status, text: await r.text() }
+}
+const getJson = async (url: string) => { const r = await getText(url); if (r.status >= 400) throw new Error(`${r.status}`); return JSON.parse(r.text) }
+
+/** Download a PDF. Returns null when the host refuses or answers with HTML (paywall/landing page). */
+export async function downloadPdf(url: string): Promise<Blob | null> {
+  try {
+    if (native) {
+      const r = await CapacitorHttp.get({ url, responseType: 'blob', headers: { accept: 'application/pdf', 'user-agent': 'Mozilla/5.0 (Android) HardwareSecurityHub' } })
+      if (r.status >= 400 || typeof r.data !== 'string') return null
+      const bin = atob(r.data)
+      const bytes = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+      return isPdf(bytes) ? new Blob([bytes], { type: 'application/pdf' }) : null
+    }
+    const r = await fetch(url)
+    if (!r.ok) return null
+    const b = new Uint8Array(await r.arrayBuffer())
+    return isPdf(b) ? new Blob([b], { type: 'application/pdf' }) : null
+  } catch { return null }
+}
+const isPdf = (b: Uint8Array) => b.length > 4 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46 // %PDF
+
+export type Meta = Partial<LibraryDoc> & { pdfUrl?: string; sources: string[] }
+
+const invertAbstract = (inv?: Record<string, number[]>) => {
+  if (!inv) return undefined
+  const words: string[] = []
+  for (const [w, pos] of Object.entries(inv)) for (const p of pos) words[p] = w
+  return words.join(' ')
+}
+
+async function crossref(doi: string): Promise<Meta | null> {
+  try {
+    const m = (await getJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`)).message
+    return {
+      title: m.title?.[0], authors: (m.author ?? []).map((a: { given?: string; family?: string; name?: string }) => a.name ?? `${a.given ?? ''} ${a.family ?? ''}`.trim()).join(', '),
+      year: m.issued?.['date-parts']?.[0]?.[0], venue: m['container-title']?.[0] ?? m.publisher, doi,
+      abstract: m.abstract?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+      category: m.type === 'dissertation' ? 'thesis' : m.type === 'standard' ? 'standard' : m.type?.includes('book') ? 'book' : 'paper',
+      sources: ['Crossref'],
+    }
+  } catch { return null }
+}
+async function datacite(doi: string): Promise<Meta | null> {
+  try {
+    const a = (await getJson(`https://api.datacite.org/dois/${encodeURIComponent(doi)}`)).data.attributes
+    return { title: a.titles?.[0]?.title, authors: (a.creators ?? []).map((c: { name: string }) => c.name).join('; '), year: a.publicationYear, venue: a.publisher, doi, abstract: a.descriptions?.[0]?.description, category: 'paper', sources: ['DataCite'] }
+  } catch { return null }
+}
+async function openalex(doi: string): Promise<Meta | null> {
+  try {
+    const w = await getJson(`https://api.openalex.org/works/doi:${encodeURIComponent(doi)}`)
+    return {
+      title: w.title, year: w.publication_year, venue: w.primary_location?.source?.display_name,
+      authors: (w.authorships ?? []).map((a: { author: { display_name: string } }) => a.author.display_name).join(', '),
+      abstract: invertAbstract(w.abstract_inverted_index), pdfUrl: w.best_oa_location?.pdf_url ?? w.open_access?.oa_url ?? undefined,
+      url: w.open_access?.oa_url ?? undefined, sources: ['OpenAlex'],
+    }
+  } catch { return null }
+}
+/** citation_* meta tags (Google Scholar convention) from a landing page. */
+async function pageMeta(url: string): Promise<Meta | null> {
+  try {
+    const r = await getText(url, 'text/html')
+    if (r.status >= 400) return null
+    const doc = new DOMParser().parseFromString(r.text, 'text/html')
+    const all = (n: string) => [...doc.querySelectorAll(`meta[name="${n}"]`)].map((m) => m.getAttribute('content') ?? '').filter(Boolean)
+    const one = (n: string) => all(n)[0]
+    const title = one('citation_title') ?? one('dc.title') ?? doc.querySelector('title')?.textContent?.trim()
+    if (!title) return null
+    const date = one('citation_publication_date') ?? one('citation_date') ?? ''
+    return {
+      title, authors: all('citation_author').join(', '), year: Number(date.slice(0, 4)) || undefined,
+      venue: one('citation_journal_title') ?? one('citation_conference_title') ?? one('citation_publisher'),
+      doi: normDoi(one('citation_doi')), abstract: one('citation_abstract') ?? one('description'), pdfUrl: one('citation_pdf_url'), url, sources: ['page metadata'],
+    }
+  } catch { return null }
+}
+
+const merge = (...ms: (Meta | null)[]): Meta => {
+  const out: Meta = { sources: [] }
+  for (const m of ms) {
+    if (!m) continue
+    for (const [k, v] of Object.entries(m)) {
+      if (k === 'sources') out.sources.push(...(v as string[]))
+      else if (v !== undefined && v !== '' && (out as Record<string, unknown>)[k] === undefined) (out as Record<string, unknown>)[k] = v
+    }
+  }
+  return out
+}
+
+/** Everything we can learn about a reference. Throws only when nothing at all is found. */
+export async function lookup(ref: PaperRef): Promise<Meta> {
+  let m: Meta
+  if (ref.arxivId) {
+    const doi = `10.48550/arxiv.${ref.arxivId}`
+    m = merge(await datacite(doi), await openalex(doi), native ? await pageMeta(`https://arxiv.org/abs/${ref.arxivId}`) : null)
+    m = { ...m, arxivId: ref.arxivId, doi: m.doi && !m.doi.startsWith('10.48550') ? m.doi : doi, url: `https://arxiv.org/abs/${ref.arxivId}`, pdfUrl: `https://arxiv.org/pdf/${ref.arxivId}`, venue: m.venue ?? 'arXiv', category: 'paper' }
+  } else if (ref.doi) {
+    m = merge(await crossref(ref.doi), await openalex(ref.doi))
+    if (!m.title) m = merge(m, await datacite(ref.doi))
+    m = { ...m, doi: ref.doi, url: m.url ?? `https://doi.org/${ref.doi}` }
+  } else if (ref.eprint) {
+    m = merge(await pageMeta(ref.url!))
+    m = { ...m, url: ref.url, pdfUrl: m.pdfUrl ?? `${ref.url}.pdf`, venue: m.venue ?? 'IACR ePrint', category: 'paper' }
+  } else if (ref.url) {
+    m = merge(await pageMeta(ref.url))
+    if (m.doi) m = merge(m, await openalex(m.doi))
+    m = { ...m, url: ref.url }
+  } else throw new Error('Nothing to look up')
+  if (!m.title) throw new Error('No metadata found for this identifier')
+  return m
+}
+
+const normTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+/** An existing library item for the same paper: same DOI, same arXiv id, or the same normalised title. */
+export function findDuplicate(docs: LibraryDoc[], m: { doi?: string; arxivId?: string; title?: string }, exceptId?: string) {
+  const t = m.title ? normTitle(m.title) : ''
+  return docs.find((d) => d.id !== exceptId && (
+    (m.doi && normDoi(d.doi) === normDoi(m.doi)) ||
+    (m.arxivId && d.arxivId === m.arxivId) ||
+    (t.length > 20 && normTitle(d.title) === t)))
+}

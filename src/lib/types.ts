@@ -19,6 +19,40 @@ export interface LibraryDoc {
   status: ReadStatus
   rating?: number
   chapterLinks: number[] // which book chapters it relates to
+  doi?: string // normalised, lower case, no https://doi.org/
+  arxivId?: string // e.g. 2401.01234 (no version)
+  abstract?: string
+  collectionIds?: string[]
+  structured?: PaperNotes
+  zoteroKey?: string
+  zoteroVersion?: number
+  createdAt: string
+  updatedAt: string
+}
+
+/** Structured reading notes for a paper (free notes stay in LibraryDoc.notes). */
+export interface PaperNotes { problem: string; method: string; results: string; limitations: string; idea: string }
+export const PAPER_NOTE_FIELDS: { key: keyof PaperNotes; label: string; hint: string }[] = [
+  { key: 'problem', label: 'Problem', hint: 'What gap or threat does it address?' },
+  { key: 'method', label: 'Method', hint: 'Design, threat model, experimental setup' },
+  { key: 'results', label: 'Results', hint: 'Key numbers and what they show' },
+  { key: 'limitations', label: 'Limitations', hint: 'Assumptions, weak evaluation, what is missing' },
+  { key: 'idea', label: 'My idea', hint: 'How it connects to my PhD, what to try' },
+]
+
+export interface DocCollection { id: string; name: string; color: string; createdAt: string; updatedAt: string }
+
+/** A highlighted passage with an optional note, in the book or in a library PDF. */
+export interface Highlight {
+  id: string
+  kind: 'book' | 'doc'
+  chapter?: number
+  section?: string
+  docId?: string
+  page?: number
+  text: string
+  note: string
+  color: string
   createdAt: string
   updatedAt: string
 }
@@ -84,5 +118,8 @@ export interface CollectionMap {
   quizAttempts: QuizAttempt
   reading: ReadingMark
   bookmarks: Bookmark
+  collections: DocCollection
+  highlights: Highlight
 }
 export type CollectionName = keyof CollectionMap
+export const COLLECTION_NAMES: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks', 'collections', 'highlights']
