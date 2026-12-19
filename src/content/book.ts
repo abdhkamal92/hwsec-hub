@@ -18,11 +18,7 @@ export interface Chapter {
 export const BOOK = raw as unknown as { title: string; edition: string; chapters: Chapter[] }
 export const chapter = (n: number) => BOOK.chapters.find((c) => c.num === n)
 
-export const CHAPTER_ART: Record<number, { hue: string; icon: string }> = {
-  1: { hue: '#6366f1', icon: '🧰' }, 2: { hue: '#ef4444', icon: '⚡' }, 3: { hue: '#22c55e', icon: '🛡️' },
-  4: { hue: '#14b8a6', icon: '🕶️' }, 5: { hue: '#a855f7', icon: '🧬' }, 6: { hue: '#3b82f6', icon: '🔗' },
-  7: { hue: '#f59e0b', icon: '🔬' }, 8: { hue: '#ec4899', icon: '⚛️' }, 9: { hue: '#eab308', icon: '🔩' },
-}
+export { CHAPTER_ART } from './meta'
 
 export function sectionText(s: Section) {
   return s.blocks.map((b) => ('text' in b ? b.text : b.t === 'labels' ? b.items.join(' ') : b.t === 'lab' ? b.title : '')).join('\n')

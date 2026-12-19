@@ -27,7 +27,7 @@
         <receiver
             android:name=".HubWidgetProvider"
             android:exported="false"
-            android:label="HWSec Hub">
+            android:label="Hardware Security Hub">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

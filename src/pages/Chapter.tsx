@@ -96,11 +96,18 @@ function BlockView({ b }: { b: Block }) {
       )
     }
     case 'figure': return b.img ? <Figure img={b.img} w={b.w} h={b.h} num={b.num} text={b.text} /> : <div className="my-3 flex gap-2 rounded-lg bg-indigo-500/[.06] px-3 py-2 text-sm text-ink-300"><ImageIcon size={16} className="mt-0.5 shrink-0 text-indigo-300" /><div><b className="text-indigo-200">{b.num}.</b> <Rich text={b.text} /></div></div>
-    case 'labels': return (
-      <button onClick={() => setOpen(!open)} className="my-1 block w-full text-left text-xs text-ink-500 hover:text-ink-300">
-        {open ? <span className="font-mono">{b.items.join(' · ')}</span> : <span>· figure text ({b.items.length} labels) ·</span>}
-      </button>
-    )
+    case 'labels': {
+      // leftovers of diagrams the PDF split into words: axis ticks and lone symbols say nothing
+      // without the picture, so only text-like ones (tables, worked examples) are shown
+      const avg = b.items.reduce((a, x) => a + x.length, 0) / b.items.length
+      const numeric = b.items.filter((x) => /^[\d\s.,−\-–]+$/.test(x)).length / b.items.length
+      if (avg < 14 || numeric > 0.3) return null
+      return (
+        <div className="my-3 rounded-xl border border-white/[.07] bg-ink-850/60 px-4 py-3 text-sm leading-relaxed text-ink-300">
+          {b.items.map((x, k) => <div key={k}>{x}</div>)}
+        </div>
+      )
+    }
     case 'lab': return (
       <div className="my-4 overflow-hidden rounded-xl border border-emerald-400/20">
         <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between bg-emerald-500/[.07] px-4 py-2.5 text-left text-sm font-semibold text-emerald-200">

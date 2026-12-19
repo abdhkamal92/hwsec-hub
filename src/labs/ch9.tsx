@@ -120,7 +120,7 @@ export function PdnFilter() {
         <div className="lab-stage space-y-3">
           <div>
             <div className="label">One trace (grey) and the mean of 200 (teal) — 6 clock cycles, target in cycle 3</div>
-            <Chart height={130} series={[{ data: res.example, color: '#7480a8', width: 1 }, { data: res.mean, color: '#14b8a6', width: 2 }]} markers={[{ x: 24, color: '#fbbf24', label: 'target cycle' }]} />
+            <Chart height={130} series={[{ data: res.example, color: '#a89078', width: 1 }, { data: res.mean, color: '#14b8a6', width: 2 }]} markers={[{ x: 24, color: '#fbbf24', label: 'target cycle' }]} />
           </div>
           <div>
             <div className="label">|ρ| per sample for the correct key</div>
@@ -180,7 +180,7 @@ export function TimingCanary() {
           <Slider label="Canary mismatch σ" value={mis} min={0} max={8} step={0.5} onChange={setMis} fmt={(v) => `${v}%`} />
         </div>
         <div className="lab-stage space-y-3">
-          {[['Clock period (glitched)', glitch, '#ef4444'], ['Critical path', dCrit, '#60a5fa'], ['Canary path', dCan, '#22c55e'], ['Nominal period', T, '#7480a8']].map(([l, v, c]) => (
+          {[['Clock period (glitched)', glitch, '#ef4444'], ['Critical path', dCrit, '#60a5fa'], ['Canary path', dCan, '#22c55e'], ['Nominal period', T, '#a89078']].map(([l, v, c]) => (
             <div key={l as string}>
               <div className="mb-1 flex justify-between text-xs text-ink-400"><span>{l as string}</span><span className="font-mono">{(v as number).toFixed(2)} ns</span></div>
               <div className="h-4 rounded-full bg-white/[.04]"><motion.div layout className="h-full rounded-full" style={{ width: sc(v as number), background: c as string }} /></div>

@@ -281,7 +281,7 @@ export function Avalanche() {
           <div className="mt-3"><Slider label="Bit to flip" value={bit} min={0} max={Math.max(0, msg.length * 8 - 1)} onChange={setBit} fmt={(v) => `byte ${Math.floor(v / 8)}, bit ${v % 8} → “${flipped}”`} /></div>
           <div className="mt-4 grid grid-cols-32 gap-[2px]" style={{ gridTemplateColumns: 'repeat(32, minmax(0, 1fr))' }}>
             {b1.map((v, i) => (
-              <motion.div key={i} layout animate={{ backgroundColor: v !== b2[i] ? '#ef4444' : v ? '#6366f1' : '#1c2546' }} className="aspect-square rounded-[2px]" />
+              <motion.div key={i} layout animate={{ backgroundColor: v !== b2[i] ? '#ef4444' : v ? '#d6954d' : '#33261c' }} className="aspect-square rounded-[2px]" />
             ))}
           </div>
           <div className="mt-3 break-all font-mono text-[11px] text-ink-400">H(m) = {h1}<br />H(m′) = {h2}</div>

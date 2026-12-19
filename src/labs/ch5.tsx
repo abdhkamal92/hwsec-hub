@@ -211,7 +211,7 @@ export function PufModeling() {
           <div className="label">Prediction accuracy on 2000 unseen challenges vs training CRPs</div>
           {result ? (
             <>
-              <Chart height={220} yMin={0.4} yMax={1} series={[{ data: result.acc, color: k === 1 ? '#ef4444' : '#f59e0b', width: 2.5 }]} hLines={[{ y: 0.5, color: '#7480a8', label: 'random guessing' }]} xLabel={`CRPs: ${result.sizes.join(', ')}`} />
+              <Chart height={220} yMin={0.4} yMax={1} series={[{ data: result.acc, color: k === 1 ? '#ef4444' : '#f59e0b', width: 2.5 }]} hLines={[{ y: 0.5, color: '#a89078', label: 'random guessing' }]} xLabel={`CRPs: ${result.sizes.join(', ')}`} />
               <div className="mt-2 flex flex-wrap gap-2">{result.sizes.map((s, i) => <span key={s} className="chip">{s}: {(result.acc[i] * 100).toFixed(1)}%</span>)}</div>
             </>
           ) : <div className="grid h-48 place-items-center rounded-xl border border-dashed border-white/10 text-sm text-ink-400">Run the attack to see the learning curve.</div>}

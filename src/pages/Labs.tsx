@@ -28,7 +28,7 @@ export default function LabsPage() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((l) => (
           <Link key={l.id} to={`/labs/${l.id}`} className="card card-hover group relative overflow-hidden p-4">
-            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-40 blur-2xl transition group-hover:opacity-80" style={{ background: CHAPTER_ART[l.chapter].hue }} />
+            <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-70 transition group-hover:opacity-100" style={{ background: `radial-gradient(circle, ${CHAPTER_ART[l.chapter].hue}50, transparent 70%)` }} />
             <div className="relative">
               <div className="flex items-center justify-between font-mono text-[11px] text-ink-400"><span>Ch {l.chapter} · §{l.section}</span>{l.anim && <span className="chip text-[10px]">{l.anim}</span>}</div>
               <div className="mt-2 flex items-start gap-2 font-semibold leading-snug"><FlaskConical size={16} className="mt-0.5 shrink-0 text-emerald-300" />{l.title}</div>

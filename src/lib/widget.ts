@@ -1,6 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { useEffect } from 'react'
-import { BOOK } from '../content/book'
+import { META as BOOK } from '../content/meta'
 import { nextPhdItem } from '../pages/phdUtil'
 import type { NewsItem, PhdItem } from './types'
 import { useCollection } from './store'

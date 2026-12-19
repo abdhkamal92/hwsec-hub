@@ -1,12 +1,12 @@
-import { Bookmark, BookmarkCheck, Bot, ExternalLink, Plus, RefreshCw, Search } from 'lucide-react'
+import { Bookmark, BookmarkCheck, Bot, ExternalLink, Play, Plus, RefreshCw, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Empty, Segmented } from '../components/ui'
 import { aiReady, chat } from '../lib/ai'
 import { backend, nowIso, uid, useCollection } from '../lib/store'
 import type { NewsItem } from '../lib/types'
 
-const KIND_LABEL: Record<NewsItem['sourceKind'], string> = { arxiv: 'arXiv', eprint: 'IACR ePrint', cve: 'CVE / NVD', blog: 'Blogs', conference: 'Conferences' }
-const KIND_COLOR: Record<NewsItem['sourceKind'], string> = { arxiv: '#ef4444', eprint: '#3b82f6', cve: '#f59e0b', blog: '#22c55e', conference: '#a855f7' }
+const KIND_LABEL: Record<NewsItem['sourceKind'], string> = { arxiv: 'arXiv', eprint: 'IACR ePrint', cve: 'CVE / NVD', blog: 'Blogs', video: 'YouTube', conference: 'Conferences' }
+const KIND_COLOR: Record<NewsItem['sourceKind'], string> = { arxiv: '#ef4444', eprint: '#3b82f6', cve: '#f59e0b', blog: '#22c55e', video: '#ff4d4d', conference: '#a855f7' }
 // Venues to watch. Dates change yearly, so the app links to each venue rather than hard-coding deadlines.
 const VENUES = [
   { name: 'CHES / TCHES', url: 'https://ches.iacr.org/', note: 'Cryptographic Hardware and Embedded Systems' },
@@ -63,12 +63,12 @@ export default function NewsPage() {
         <div>
           <div className="eyebrow">News feed</div>
           <h1 className="h1 mt-1">What’s new in hardware security</h1>
-          <p className="mt-1 text-sm text-ink-400">arXiv cs.CR/cs.AR, IACR ePrint, NVD CVEs and security blogs, refreshed daily by a GitHub Action.{updated && ` Last update ${new Date(updated).toLocaleString()}.`}</p>
+          <p className="mt-1 text-sm text-ink-400">arXiv cs.CR/cs.AR, IACR ePrint, NVD CVEs, security blogs and YouTube talks, refreshed daily by a GitHub Action.{updated && ` Last update ${new Date(updated).toLocaleString()}.`}</p>
         </div>
         <button className="btn-ghost" onClick={load}><RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Reload</button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-ink-950/60 px-3"><Search size={16} className="text-ink-400" /><input className="w-full bg-transparent py-2 text-sm outline-none" placeholder="Search the feed…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="flex min-w-0 flex-1 basis-full items-center gap-2 sm:basis-auto rounded-xl border border-white/10 bg-ink-950/60 px-3"><Search size={16} className="text-ink-400" /><input className="w-full bg-transparent py-2 text-sm outline-none" placeholder="Search the feed…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         <Segmented value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, ...(Object.keys(KIND_LABEL) as NewsItem['sourceKind'][]).filter((k) => k !== 'conference').map((k) => ({ value: k, label: KIND_LABEL[k] })), { value: 'saved', label: `Saved (${bookmarks.items.length})` }]} />
       </div>
       <details className="card p-3 text-sm">
@@ -76,25 +76,35 @@ export default function NewsPage() {
         <input className="input mt-2" value={custom} onChange={(e) => { setCustom(e.target.value); localStorage.setItem('hwsec.news.keywords', e.target.value) }} />
         <p className="mt-1 text-xs text-ink-400">Items matching more keywords float to the top. The fetch keywords live in <code>scripts/fetch-news.mjs</code>.</p>
       </details>
-      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
-        <div className="space-y-3">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="min-w-0 space-y-3">
           {!loading && list.length === 0 && <Empty icon={<RefreshCw size={30} />} title={kind === 'saved' ? 'No saved items' : 'Feed not generated yet'}>{kind === 'saved' ? 'Bookmark items to keep them here.' : 'The daily GitHub Action writes public/data/news.json. Run the “News feed” workflow once from the Actions tab, or locally: npm run news.'}</Empty>}
           {list.slice(0, 150).map((n) => (
-            <article key={n.id} className="card p-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="chip" style={{ color: KIND_COLOR[n.sourceKind], borderColor: KIND_COLOR[n.sourceKind] + '66' }}>{n.source}</span>
-                {n.severity && <span className="chip text-amber-300">{n.severity}</span>}
-                <span className="text-ink-400">{n.published.slice(0, 10)}</span>
-                {relevance(n) > 0 && <span className="chip text-emerald-300">relevance {relevance(n)}</span>}
+            <article key={n.id} className="card min-w-0 overflow-hidden p-4">
+              <div className={n.thumb ? 'flex flex-col gap-3 sm:flex-row' : ''}>
+                {n.thumb && (
+                  <a href={n.url} target="_blank" rel="noreferrer" className="relative block shrink-0 overflow-hidden rounded-xl sm:w-48">
+                    <img src={n.thumb} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                    <span className="absolute inset-0 grid place-items-center bg-black/25"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#ff3b30] text-[#fff]"><Play size={18} fill="currentColor" /></span></span>
+                  </a>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="chip max-w-full truncate" style={{ color: KIND_COLOR[n.sourceKind], borderColor: KIND_COLOR[n.sourceKind] + '66' }}>{n.source}</span>
+                    {n.severity && <span className="chip text-amber-300">{n.severity}</span>}
+                    <span className="text-ink-400">{n.published.slice(0, 10)}</span>
+                    {relevance(n) > 0 && <span className="chip text-emerald-300">relevance {relevance(n)}</span>}
+                  </div>
+                  <a href={n.url} target="_blank" rel="noreferrer" className="mt-2 line-clamp-3 block break-words font-semibold leading-snug hover:text-indigo-300">{n.title}</a>
+                  {n.authors && <div className="mt-0.5 truncate text-xs text-ink-400">{n.authors}</div>}
+                  <p className="mt-2 line-clamp-3 break-words text-sm text-ink-300">{n.summary}</p>
+                </div>
               </div>
-              <a href={n.url} target="_blank" rel="noreferrer" className="mt-2 block font-semibold leading-snug hover:text-indigo-300">{n.title}</a>
-              {n.authors && <div className="mt-0.5 truncate text-xs text-ink-400">{n.authors}</div>}
-              <p className="mt-2 line-clamp-3 text-sm text-ink-300">{n.summary}</p>
-              {summary[n.id] && <div className="mt-2 whitespace-pre-wrap rounded-lg bg-indigo-500/[.07] p-3 text-sm">{summary[n.id]}</div>}
+              {summary[n.id] && <div className="mt-2 whitespace-pre-wrap break-words rounded-lg bg-indigo-500/[.07] p-3 text-sm">{summary[n.id]}</div>}
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <a className="btn-ghost px-2.5 py-1.5 text-xs" href={n.url} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Open</a>
+                <a className="btn-primary px-2.5 py-1.5 text-xs" href={n.url} target="_blank" rel="noreferrer">{n.thumb ? <Play size={14} /> : <ExternalLink size={14} />} {n.thumb ? 'Watch' : 'Open'}</a>
                 <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toggleSave(n)}>{saved.has(n.id) ? <BookmarkCheck size={14} className="text-amber-300" /> : <Bookmark size={14} />} {saved.has(n.id) ? 'Saved' : 'Save'}</button>
-                <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toLibrary(n)}><Plus size={14} /> Library</button>
+                {!n.thumb && <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toLibrary(n)}><Plus size={14} /> Library</button>}
                 <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => summarize(n)} disabled={!aiReady()} title={aiReady() ? '' : 'Configure an AI key in Settings'}><Bot size={14} /> AI summary</button>
               </div>
             </article>

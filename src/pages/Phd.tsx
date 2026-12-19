@@ -10,7 +10,7 @@ import { addDays, daysBetween, nextPhdItem, today } from './phdUtil'
 const STATUS: Record<PhdStatus, { label: string; color: string }> = {
   todo: { label: 'To do', color: '#94a3b8' }, 'in-progress': { label: 'In progress', color: '#f59e0b' }, done: { label: 'Done', color: '#22c55e' }, blocked: { label: 'Blocked', color: '#ef4444' },
 }
-const PHASE_COLORS = ['#6366f1', '#14b8a6', '#a855f7', '#f59e0b', '#ec4899', '#3b82f6', '#22c55e', '#ef4444']
+const PHASE_COLORS = ['#d6954d', '#c6aa55', '#c4683c', '#f59e0b', '#ec4899', '#3b82f6', '#22c55e', '#ef4444']
 
 /** Editable starter plan with dates relative to today. It is a template, not your real schedule. */
 function template(): PhdItem[] {
@@ -90,7 +90,7 @@ function Gantt({ items, onEdit }: { items: PhdItem[]; onEdit: (i: PhdItem) => vo
           {sorted.flatMap((i) => i.dependsOn.filter((d) => idx.has(d)).map((d) => {
             const from = sorted[idx.get(d)!], y1 = 40 + idx.get(d)! * ROW + ROW / 2, y2 = 40 + idx.get(i.id)! * ROW + ROW / 2
             const x1 = x(from.due), x2 = x(i.start)
-            return <path key={d + i.id} d={`M${x1} ${y1} C ${x1 + 20} ${y1}, ${x2 - 20} ${y2}, ${x2} ${y2}`} fill="none" stroke="#818cf8" strokeOpacity={0.45} strokeDasharray="3 3" />
+            return <path key={d + i.id} d={`M${x1} ${y1} C ${x1 + 20} ${y1}, ${x2 - 20} ${y2}, ${x2} ${y2}`} fill="none" stroke="#e6b273" strokeOpacity={0.45} strokeDasharray="3 3" />
           }))}
           {sorted.map((i, k) => {
             const y = 40 + k * ROW, col = PHASE_COLORS[phases.indexOf(i.phase) % PHASE_COLORS.length]
