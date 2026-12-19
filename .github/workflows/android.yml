@@ -1,6 +1,7 @@
 name: Android APK
 # Builds an installable debug APK on every push to main, on demand, and attaches it to a
-# GitHub Release when you push a tag such as v0.1.0.
+# GitHub Release when you push a tag such as v0.1.0. Every main build also refreshes the
+# rolling "apk-latest" pre-release, so there is one stable download link.
 # android/ is committed (it holds the home-screen widget); `cap sync` copies the web build in.
 on:
   push:
@@ -49,3 +50,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: hwsec-hub-debug.apk
+      # Rolling pre-release with a stable link to the newest APK built from main:
+      # https://github.com/<owner>/<repo>/releases/download/apk-latest/hwsec-hub-debug.apk
+      - name: Publish rolling "apk-latest" release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest hwsec-hub-debug.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Latest APK (main @ ${GITHUB_SHA::7})" \
+            --notes "Debug APK built automatically from the latest commit on main. Install on Android: download, open, allow installs from this source."
