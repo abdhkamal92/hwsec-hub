@@ -1,0 +1,198 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import { Bot, Check, ChevronDown, ChevronLeft, ChevronRight, Code2, FlaskConical, ImageIcon, Lightbulb } from 'lucide-react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Segmented } from '../components/ui'
+import { type Block, CHAPTER_ART, chapter } from '../content/book'
+import { KIND_LABEL, labsForChapter, labsForSection } from '../labs'
+import { nowIso, useCollection } from '../lib/store'
+
+const BOX_STYLE: Record<string, { color: string; icon: string }> = {
+  What: { color: '#60a5fa', icon: '❓' }, Why: { color: '#f87171', icon: '⚠️' }, How: { color: '#34d399', icon: '⚙️' },
+  'Mental Model': { color: '#c084fc', icon: '🧠' }, 'Hardware Lens': { color: '#fbbf24', icon: '🔌' }, 'Common Mistake': { color: '#fb7185', icon: '✋' },
+  'Link To Your Research': { color: '#2dd4bf', icon: '🎓' }, 'TREND 2022–2026': { color: '#f472b6', icon: '📈' },
+}
+function boxStyle(kind: string) {
+  const k = Object.keys(BOX_STYLE).find((x) => kind.toLowerCase().startsWith(x.toLowerCase()))
+  return k ? { ...BOX_STYLE[k], label: k === 'TREND 2022–2026' ? 'Trend 2022–2026' : k } : { color: '#a3acd0', icon: '📌', label: kind }
+}
+
+function BlockView({ b }: { b: Block }) {
+  const [open, setOpen] = useState(false)
+  switch (b.t) {
+    case 'p': return <p>{b.text}</p>
+    case 'li': return <li className="ml-5 list-disc">{b.text}</li>
+    case 'h3': return <h3 className="mb-2 mt-7 text-lg font-bold tracking-tight"><span className="mr-2 font-mono text-sm text-indigo-300">{b.num}</span>{b.text}</h3>
+    case 'box': {
+      const s = boxStyle(b.kind)
+      return (
+        <div className="my-4 rounded-xl border-l-4 bg-white/[.03] p-4" style={{ borderColor: s.color }}>
+          <div className="mb-1 font-mono text-[11px] font-bold uppercase tracking-[.15em]" style={{ color: s.color }}>{s.icon} {s.label}</div>
+          <div className="leading-relaxed text-ink-200">{b.text}</div>
+        </div>
+      )
+    }
+    case 'figure': return <div className="my-3 flex gap-2 rounded-lg bg-indigo-500/[.06] px-3 py-2 text-sm text-ink-300"><ImageIcon size={16} className="mt-0.5 shrink-0 text-indigo-300" /><div><b className="text-indigo-200">{b.num}.</b> {b.text}</div></div>
+    case 'labels': return (
+      <button onClick={() => setOpen(!open)} className="my-1 block w-full text-left text-xs text-ink-500 hover:text-ink-300">
+        {open ? <span className="font-mono">{b.items.join(' · ')}</span> : <span>· figure text ({b.items.length} labels) ·</span>}
+      </button>
+    )
+    case 'lab': return (
+      <div className="my-4 overflow-hidden rounded-xl border border-emerald-400/20">
+        <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between bg-emerald-500/[.07] px-4 py-2.5 text-left text-sm font-semibold text-emerald-200">
+          <span className="flex items-center gap-2"><Code2 size={16} /> Book lab {b.title}</span><ChevronDown size={16} className={open ? 'rotate-180' : ''} />
+        </button>
+        {open && <pre className="max-h-[480px] overflow-auto bg-ink-950/80 p-4 font-mono text-[12px] leading-relaxed text-ink-300">{b.code}<div className="mt-3 text-ink-500"># Indentation was lost in PDF extraction; see the printed book for the exact listing.</div></pre>}
+      </div>
+    )
+    default: return null
+  }
+}
+
+export default function ChapterPage() {
+  const { num } = useParams()
+  const n = Number(num)
+  const c = chapter(n)
+  const nav = useNavigate()
+  const loc = useLocation()
+  const [tab, setTab] = useState<'read' | 'labs' | 'check' | 'problems' | 'refs'>('read')
+  const reading = useCollection('reading')
+  const [openLab, setOpenLab] = useState<string | null>(null)
+  const [reveal, setReveal] = useState<Record<string, boolean>>({})
+  const [levelFilter, setLevelFilter] = useState<'all' | '1' | '2' | '3'>('all')
+  useEffect(() => {
+    const id = loc.hash.slice(1)
+    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200)
+  }, [loc.hash, n])
+  const labs = useMemo(() => labsForChapter(n), [n])
+  if (!c) return <div className="card p-8">Chapter not found.</div>
+  const art = CHAPTER_ART[n]
+  const isRead = (s: string) => reading.items.some((r) => r.id === `${n}:${s}`)
+  const toggleRead = (s: string) => (isRead(s) ? reading.remove(`${n}:${s}`) : reading.upsert({ id: `${n}:${s}`, chapter: n, section: s, doneAt: nowIso() }))
+  const readCount = c.sections.filter((s) => isRead(s.num)).length
+
+  return (
+    <div className="space-y-6">
+      <div className="relative overflow-hidden rounded-3xl border border-white/[.06] p-6 md:p-8" style={{ background: `radial-gradient(600px 240px at 90% 0%, ${art.hue}33, transparent), linear-gradient(180deg, rgb(var(--ink-900)), rgb(var(--ink-950)))` }}>
+        <div className="flex items-center justify-between text-sm">
+          <Link to="/book" className="text-ink-400 hover:text-ink-100">← All chapters</Link>
+          <div className="flex gap-2">
+            {n > 1 && <button className="btn-ghost px-2" onClick={() => nav(`/book/${n - 1}`)} aria-label="Previous chapter"><ChevronLeft size={16} /></button>}
+            {n < 9 && <button className="btn-ghost px-2" onClick={() => nav(`/book/${n + 1}`)} aria-label="Next chapter"><ChevronRight size={16} /></button>}
+          </div>
+        </div>
+        <div className="mt-4 flex items-start gap-4">
+          <motion.div initial={{ rotate: -12, scale: 0.8 }} animate={{ rotate: 0, scale: 1 }} className="hidden h-16 w-16 shrink-0 place-items-center rounded-2xl text-3xl sm:grid" style={{ background: art.hue + '26' }}>{art.icon}</motion.div>
+          <div>
+            <div className="eyebrow" style={{ color: art.hue }}>Chapter {c.num} · Part {c.part === 1 ? 'I' : 'II'}</div>
+            <h1 className="h1 mt-1">{c.title}</h1>
+            <p className="mt-2 text-ink-300">{c.subtitle}</p>
+          </div>
+        </div>
+        {c.objectives.length > 0 && (
+          <div className="mt-5 grid gap-2 md:grid-cols-2">
+            {c.objectives.map((o, i) => <div key={i} className="flex gap-2 text-sm text-ink-300"><Check size={16} className="mt-0.5 shrink-0" style={{ color: art.hue }} />{o}</div>)}
+          </div>
+        )}
+        {c.route && <div className="mt-4 rounded-xl bg-white/[.04] px-3 py-2 text-sm text-ink-300"><b>Route:</b> {c.route}</div>}
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Segmented value={tab} onChange={setTab} options={[
+            { value: 'read', label: `Read (${readCount}/${c.sections.length})` }, { value: 'labs', label: `Labs (${labs.length})` },
+            { value: 'check', label: `Self-check (${c.cyu.length})` }, { value: 'problems', label: `Problems (${c.problems.length})` }, { value: 'refs', label: 'References' },
+          ]} />
+          <Link to={`/quiz/${n}`} className="btn-ghost">Take the quiz</Link>
+          <Link to={`/assistant?chapter=${n}`} className="btn-ghost"><Bot size={16} /> Ask AI about this chapter</Link>
+        </div>
+      </div>
+
+      {tab === 'read' && (
+        <div className="grid gap-6 lg:grid-cols-[230px_1fr]">
+          <nav className="hidden lg:block">
+            <div className="sticky top-6 max-h-[calc(100vh-3rem)] space-y-0.5 overflow-auto pr-2">
+              {c.sections.map((s) => (
+                <a key={s.num} href={`#s-${s.num}`} onClick={(e) => { e.preventDefault(); document.getElementById(`s-${s.num}`)?.scrollIntoView({ behavior: 'smooth' }) }} className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-[13px] text-ink-300 hover:bg-white/[.04]">
+                  <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${isRead(s.num) ? 'bg-emerald-400' : 'bg-ink-600'}`} />
+                  <span><span className="font-mono text-ink-500">{s.num}</span> {s.title}{labsForSection(s.num).filter((l) => l.chapter === n).length > 0 && <FlaskConical size={11} className="ml-1 inline text-emerald-300" />}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+          <article className="prose-book min-w-0 max-w-3xl">
+            {c.sections.map((s) => {
+              const sLabs = labsForSection(s.num).filter((l) => l.chapter === n)
+              return (
+                <section key={s.num} id={`s-${s.num}`} className="scroll-mt-24 border-b border-white/[.05] pb-8 pt-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h2 className="text-2xl font-bold tracking-tight"><span className="mr-2 font-mono text-lg" style={{ color: art.hue }}>{s.num}</span>{s.title}</h2>
+                    <button onClick={() => toggleRead(s.num)} className={`chip shrink-0 ${isRead(s.num) ? 'border-emerald-400/50 text-emerald-300' : ''}`}>{isRead(s.num) ? <><Check size={12} /> Read</> : 'Mark read'}</button>
+                  </div>
+                  {s.blocks.map((b, i) => <BlockView key={i} b={b} />)}
+                  {sLabs.length > 0 && (
+                    <div className="mt-6 space-y-3">
+                      {sLabs.map((l) => (
+                        <div key={l.id}>
+                          {openLab === l.id ? (
+                            <Suspense fallback={<div className="card h-64 animate-pulse" />}><l.component /></Suspense>
+                          ) : (
+                            <button onClick={() => setOpenLab(l.id)} className="card card-hover flex w-full items-center gap-4 p-4 text-left">
+                              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500/30 to-indigo-500/30"><FlaskConical className="text-emerald-200" /></div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Interactive{l.anim ? ` · Animation ${l.anim}` : ''}</div>
+                                <div className="font-semibold">{l.title}</div>
+                                <div className="mt-1 flex flex-wrap gap-1">{l.kind.map((k) => <span key={k} className="chip text-[10px]">{KIND_LABEL[k]}</span>)}</div>
+                              </div>
+                              <span className="btn-primary">Open</span>
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )
+            })}
+          </article>
+        </div>
+      )}
+
+      {tab === 'labs' && (
+        <div className="space-y-6">
+          {labs.map((l) => <Suspense key={l.id} fallback={<div className="card h-64 animate-pulse" />}><l.component /></Suspense>)}
+        </div>
+      )}
+
+      {tab === 'check' && (
+        <div className="grid gap-3">
+          {c.cyu.length === 0 && <div className="card p-6 text-ink-400">This chapter has no “Check your understanding” boxes; use the problems and the quiz.</div>}
+          {c.cyu.map((q) => (
+            <div key={q.id} className="card p-4">
+              <div className="flex gap-3"><span className="font-mono text-sm text-indigo-300">{q.id}</span><div className="flex-1">{q.text}</div></div>
+              <button className="mt-3 text-sm font-semibold text-indigo-300" onClick={() => setReveal({ ...reveal, [q.id]: !reveal[q.id] })}><Lightbulb size={14} className="mr-1 inline" />{reveal[q.id] ? 'Hide answer' : 'Think first, then reveal'}</button>
+              <AnimatePresence>{reveal[q.id] && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden"><div className="mt-2 rounded-lg bg-emerald-500/[.07] p-3 text-sm text-emerald-100">{q.answer || 'Answer not found in the extracted text.'}</div></motion.div>}</AnimatePresence>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'problems' && (
+        <div className="space-y-3">
+          <Segmented value={levelFilter} onChange={setLevelFilter} options={[{ value: 'all', label: 'All' }, { value: '1', label: '★ routine' }, { value: '2', label: '★★ thought' }, { value: '3', label: '★★★ research' }]} />
+          {c.problems.filter((p) => levelFilter === 'all' || String(p.level) === levelFilter).map((p) => (
+            <div key={p.id} className="card p-4">
+              <div className="flex gap-3"><span className="shrink-0 font-mono text-sm text-amber-300">{p.id} {'★'.repeat(p.level)}</span><div className="flex-1">{p.text}</div></div>
+              {p.solution && <button className="mt-3 text-sm font-semibold text-indigo-300" onClick={() => setReveal({ ...reveal, [p.id]: !reveal[p.id] })}>{reveal[p.id] ? 'Hide worked solution' : 'Show worked solution (Appendix A)'}</button>}
+              {reveal[p.id] && <div className="mt-2 rounded-lg bg-indigo-500/[.07] p-3 text-sm text-ink-200">{p.solution}<div className="mt-2 text-xs text-ink-500">Superscripts and fractions were flattened by PDF extraction; check the printed appendix for exact typesetting.</div></div>}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'refs' && (
+        <div className="card p-5">
+          <ol className="space-y-1.5 text-sm text-ink-300">{c.references.map((r, i) => <li key={i} className={r.startsWith('[') ? 'mt-2' : 'pl-6 text-ink-400'}>{r.replace(/(https?:\/\/\S+)/g, '$1 ')}</li>)}</ol>
+        </div>
+      )}
+    </div>
+  )
+}

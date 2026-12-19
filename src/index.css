@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark;
+  --ink-950: 5 7 15; --ink-900: 10 15 30; --ink-850: 14 20 40; --ink-800: 19 26 51; --ink-700: 28 37 70; --ink-600: 42 53 96;
+  --ink-500: 70 80 122; --ink-400: 116 128 168; --ink-300: 163 172 208; --ink-200: 207 213 238; --ink-100: 238 240 250; --fg: 255 255 255; }
+:root.light { color-scheme: light;
+  --ink-950: 246 248 252; --ink-900: 255 255 255; --ink-850: 241 244 250; --ink-800: 233 237 246; --ink-700: 220 226 240; --ink-600: 200 208 228;
+  --ink-500: 140 150 182; --ink-400: 88 100 134; --ink-300: 58 70 104; --ink-200: 35 45 75; --ink-100: 15 22 45; --fg: 15 22 45; }
+:root.light body::before { opacity: .5; }
+html, body, #root { height: 100%; }
+body { @apply bg-ink-950 text-ink-100 font-sans antialiased; -webkit-tap-highlight-color: transparent; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.18), transparent 60%),
+              radial-gradient(900px 500px at 110% 10%, rgba(20,184,166,.12), transparent 60%),
+              radial-gradient(700px 500px at 50% 120%, rgba(168,85,247,.12), transparent 60%); }
+::selection { background: rgba(99,102,241,.45); }
+* { scrollbar-width: thin; scrollbar-color: #2a3560 transparent; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/[.07] bg-ink-900/70 backdrop-blur-md; }
+  .card-hover { @apply transition hover:border-indigo-400/40 hover:shadow-glow; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-[.97] disabled:opacity-40 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-indigo-500 text-[#fff] hover:bg-indigo-400; }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[.03] text-ink-200 hover:bg-white/[.08]; }
+  .btn-danger { @apply btn bg-rose-500/90 text-[#fff] hover:bg-rose-400; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-ink-950/60 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500 outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wider text-ink-400; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[.04] px-2.5 py-0.5 text-xs font-medium text-ink-300; }
+  .eyebrow { @apply font-mono text-[11px] font-semibold uppercase tracking-[.18em] text-indigo-300; }
+  .h1 { @apply text-3xl font-bold tracking-tight md:text-4xl; }
+  .h2 { @apply text-xl font-bold tracking-tight; }
+  .muted { @apply text-ink-400; }
+  .kbd { @apply rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-xs; }
+  input[type=range] { @apply accent-indigo-400; }
+}
+.prose-book p { @apply my-3 leading-[1.75] text-ink-200; }
+.prose-book li { @apply my-1.5 leading-relaxed text-ink-200; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
