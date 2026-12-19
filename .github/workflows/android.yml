@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
+    paths: ['.github/workflows/android.yml', 'capacitor.config.ts', 'package.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,7 +24,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # ubuntu-latest ships the Android SDK (ANDROID_HOME); android-actions/setup-android@v3
+      # fails there because sdkmanager no longer has the legacy 'tools' package.
       - run: npm ci
       - name: Build web bundle
         run: npm run build
