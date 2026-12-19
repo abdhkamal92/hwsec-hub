@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Bot, Cpu, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Settings, Sun, Target, X } from 'lucide-react'
+import { BookOpen, Bot, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useBackendKind, useBackendSync } from './lib/store'
@@ -43,7 +43,7 @@ export function useTheme() {
 function Brand() {
   return (
     <div className="flex items-center gap-3">
-      <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-teal-500 shadow-glow"><Cpu size={22} className="text-[#fff]" /></div>
+      <img src="./favicon.svg" alt="" className="h-10 w-10 rounded-xl shadow-glow" />
       <div className="leading-tight">
         <div className="font-bold tracking-tight">HWSec Hub</div>
         <div className="font-mono text-[10px] uppercase tracking-[.2em] text-ink-400">zero → hero · PhD lab</div>

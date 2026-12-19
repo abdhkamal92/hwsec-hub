@@ -10,8 +10,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "news": "node scripts/fetch-news.mjs",
-    "parse-book": "python3 -I scripts/parse_book.py content/book-source.txt src/content/book.json",
-    "android:sync": "npm run build && npx cap sync android"
+    "parse-book": "python3 -I scripts/parse_book.py content/book-source.txt src/content/book.json && python3 -I scripts/attach_figures.py public/figures/index.json src/content/book.json",
+    "android:sync": "npm run build && npx cap sync android",
+    "figures": "python3 -I scripts/extract_figures.py Hardware_Security_Zero_to_Hero_Ed2.1.pdf public/figures && npm run parse-book",
+    "icons": "python3 -I scripts/icon/make_icon.py scripts/icon/out"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

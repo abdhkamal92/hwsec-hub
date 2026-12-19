@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Bot, Check, ChevronDown, ChevronLeft, ChevronRight, Code2, FlaskConical, ImageIcon, Lightbulb } from 'lucide-react'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Modal } from '../components/Modal'
 import { Segmented } from '../components/ui'
 import { type Block, CHAPTER_ART, chapter } from '../content/book'
 import { KIND_LABEL, LABS, labsForChapter, labsForSection } from '../labs'
@@ -46,6 +47,28 @@ function Rich({ text }: { text: string }) {
   return <>{out}</>
 }
 
+/* A figure cropped from the book PDF (scripts/extract_figures.py). Tap to enlarge. */
+function Figure({ img, w, h, num, text }: { img: string; w?: number; h?: number; num: string; text: string }) {
+  const [zoom, setZoom] = useState(false)
+  const realWorld = text.startsWith('REAL WORLD')
+  const caption = realWorld ? text.replace(/^REAL WORLD\s*/, '') : text
+  return (
+    <figure className="my-5">
+      <button onClick={() => setZoom(true)} className="group block w-full overflow-hidden rounded-xl border border-white/[.08] bg-white p-2 transition hover:shadow-glow" aria-label={`Enlarge ${num}`}>
+        <img src={`./figures/${img}`} width={w} height={h} loading="lazy" decoding="async" alt={caption.slice(0, 160)} className="mx-auto h-auto max-h-[560px] w-auto max-w-full" />
+      </button>
+      <figcaption className="mt-2 flex gap-2 text-sm text-ink-300">
+        <ImageIcon size={15} className="mt-0.5 shrink-0 text-indigo-300" />
+        <div>{realWorld && <span className="mr-1.5 rounded bg-amber-400/15 px-1.5 py-px font-mono text-[10px] font-bold text-amber-300">REAL WORLD</span>}<b className="text-indigo-200">{num}.</b> <Rich text={caption} /></div>
+      </figcaption>
+      <Modal open={zoom} onClose={() => setZoom(false)} title={num} wide>
+        <div className="overflow-auto rounded-lg bg-white p-2"><img src={`./figures/${img}`} alt={caption.slice(0, 160)} className="mx-auto h-auto w-full min-w-[640px] max-w-none sm:min-w-0" /></div>
+        <p className="mt-3 text-sm text-ink-300"><Rich text={caption} /></p>
+      </Modal>
+    </figure>
+  )
+}
+
 function BlockView({ b }: { b: Block }) {
   const [open, setOpen] = useState(false)
   switch (b.t) {
@@ -72,7 +95,7 @@ function BlockView({ b }: { b: Block }) {
         </div>
       )
     }
-    case 'figure': return <div className="my-3 flex gap-2 rounded-lg bg-indigo-500/[.06] px-3 py-2 text-sm text-ink-300"><ImageIcon size={16} className="mt-0.5 shrink-0 text-indigo-300" /><div><b className="text-indigo-200">{b.num}.</b> <Rich text={b.text} /></div></div>
+    case 'figure': return b.img ? <Figure img={b.img} w={b.w} h={b.h} num={b.num} text={b.text} /> : <div className="my-3 flex gap-2 rounded-lg bg-indigo-500/[.06] px-3 py-2 text-sm text-ink-300"><ImageIcon size={16} className="mt-0.5 shrink-0 text-indigo-300" /><div><b className="text-indigo-200">{b.num}.</b> <Rich text={b.text} /></div></div>
     case 'labels': return (
       <button onClick={() => setOpen(!open)} className="my-1 block w-full text-left text-xs text-ink-500 hover:text-ink-300">
         {open ? <span className="font-mono">{b.items.join(' · ')}</span> : <span>· figure text ({b.items.length} labels) ·</span>}
@@ -83,6 +106,7 @@ function BlockView({ b }: { b: Block }) {
         <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between bg-emerald-500/[.07] px-4 py-2.5 text-left text-sm font-semibold text-emerald-200">
           <span className="flex items-center gap-2"><Code2 size={16} /> Book lab {b.title}</span><ChevronDown size={16} className={open ? 'rotate-180' : ''} />
         </button>
+        {b.figs?.map((f) => <div key={f.img} className="px-3"><Figure {...f} /></div>)}
         {open && <pre className="max-h-[480px] overflow-auto bg-ink-950/80 p-4 font-mono text-[12px] leading-relaxed text-ink-300">{b.code}<div className="mt-3 text-ink-500"># Indentation was lost in PDF extraction; see the printed book for the exact listing.</div></pre>}
       </div>
     )
