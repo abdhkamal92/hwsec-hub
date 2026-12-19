@@ -97,3 +97,24 @@ describe('book content', () => {
     expect(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(JSON.stringify(BOOK))).toBe(false)
   })
 })
+
+describe('Android widget summary', async () => {
+  const { widgetSummary } = await import('../lib/widget')
+  it('picks next item, next open milestone, latest news and section totals', () => {
+    const base = { description: '', phase: '', start: '2027-01-01', progress: 0, createdAt: '', updatedAt: '' }
+    const phd = [
+      { ...base, id: 'm1', title: 'Qualifier', kind: 'milestone', status: 'todo', due: '2027-05-01', dependsOn: ['t1'] },
+      { ...base, id: 't1', title: 'Survey', kind: 'task', status: 'in-progress', due: '2027-02-01', dependsOn: [] },
+    ] as unknown as PhdItem[]
+    const news = [
+      { id: 'a', source: 'arXiv', sourceKind: 'arxiv', title: 'old', url: '', summary: '', published: '2026-12-01', tags: [] },
+      { id: 'b', source: 'ePrint', sourceKind: 'eprint', title: 'new', url: '', summary: '', published: '2026-12-18', tags: [] },
+    ] as never
+    const w = widgetSummary(phd, 5, news)
+    expect(w.next?.title).toBe('Survey')
+    expect(w.milestone?.title).toBe('Qualifier')
+    expect(w.news?.title).toBe('new')
+    expect(w.read).toBe(5)
+    expect(w.total).toBe(BOOK.chapters.reduce((a, c) => a + c.sections.length, 0))
+  })
+})

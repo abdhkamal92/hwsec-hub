@@ -3,6 +3,7 @@ import { BookOpen, Bot, Cpu, FlaskConical, GraduationCap, Home, Library, Menu, M
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useBackendKind, useBackendSync } from './lib/store'
+import { useWidgetSync } from './lib/widget'
 
 const HomePage = lazy(() => import('./pages/Home'))
 const BookPage = lazy(() => import('./pages/Book'))
@@ -53,6 +54,7 @@ function Brand() {
 
 function Shell() {
   useBackendSync()
+  useWidgetSync()
   const kind = useBackendKind()
   const [theme, setTheme] = useTheme()
   const [drawer, setDrawer] = useState(false)

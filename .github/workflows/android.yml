@@ -1,13 +1,13 @@
 name: Android APK
 # Builds an installable debug APK on every push to main, on demand, and attaches it to a
-# GitHub Release when you push a tag such as v0.1.0. The native project is generated fresh
-# by Capacitor each run; commit the android/ folder later if you need native customisation.
+# GitHub Release when you push a tag such as v0.1.0.
+# android/ is committed (it holds the home-screen widget); `cap sync` copies the web build in.
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
-    paths: ['.github/workflows/android.yml', 'capacitor.config.ts', 'package.json']
+    paths: ['.github/workflows/android.yml', 'capacitor.config.ts', 'package.json', 'android/**', 'src/lib/widget.ts']
   workflow_dispatch:
 permissions:
   contents: write

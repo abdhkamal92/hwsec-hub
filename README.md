@@ -37,6 +37,8 @@ Node 24 is needed for the Capacitor CLI; the web build also works on Node 22.
 
 The **Android APK** workflow builds a debug APK on every push to `main` (Actions → latest run → artifact `hwsec-hub-apk`). Pushing a tag such as `v0.1.0` attaches the APK to a GitHub Release. To install it, open the APK on the phone and allow "install unknown apps". A signed Play Store build needs a keystore; that is not set up yet.
 
+**Home-screen widget.** Long-press the home screen → Widgets → HWSec Hub. It shows the next actionable PhD item and the next milestone (with days left), book reading progress, and the latest news headline, and opens the app on tap. The app pushes fresh data to it whenever your tracker or reading progress changes (`src/lib/widget.ts` → `android/app/src/main/java/.../WidgetBridgePlugin.java` → `HubWidgetProvider.java`). Open the app once after installing so the widget has data.
+
 ## Supabase (optional, for sync and multi-user)
 
 1. Create a free project at supabase.com.
