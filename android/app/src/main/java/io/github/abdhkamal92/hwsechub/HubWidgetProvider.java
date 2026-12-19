@@ -56,7 +56,7 @@ public class HubWidgetProvider extends AppWidgetProvider {
 
         String raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null);
         if (raw == null) {
-            v.setTextViewText(R.id.next_title, "Open HWSec Hub once to sync");
+            v.setTextViewText(R.id.next_title, "Open Hardware Security Hub once to sync");
             v.setTextViewText(R.id.next_due, "");
             v.setViewVisibility(R.id.milestone_row, View.GONE);
             v.setViewVisibility(R.id.news_title, View.GONE);
@@ -94,7 +94,7 @@ public class HubWidgetProvider extends AppWidgetProvider {
                 v.setViewVisibility(R.id.news_title, View.GONE);
             }
         } catch (Exception e) {
-            v.setTextViewText(R.id.next_title, "Open HWSec Hub to refresh");
+            v.setTextViewText(R.id.next_title, "Open Hardware Security Hub to refresh");
         }
         return v;
     }

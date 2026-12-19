@@ -2,9 +2,9 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'io.github.abdhkamal92.hwsechub',
-  appName: 'HWSec Hub',
+  appName: 'Hardware Security Hub',
   webDir: 'dist',
-  backgroundColor: '#05070d',
+  backgroundColor: '#0b0806',
   android: { allowMixedContent: false },
 }
 

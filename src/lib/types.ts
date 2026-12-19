@@ -60,7 +60,7 @@ export interface ReadingMark {
 export interface NewsItem {
   id: string
   source: string
-  sourceKind: 'arxiv' | 'eprint' | 'cve' | 'blog' | 'conference'
+  sourceKind: 'arxiv' | 'eprint' | 'cve' | 'blog' | 'conference' | 'video'
   title: string
   url: string
   summary: string
@@ -68,6 +68,7 @@ export interface NewsItem {
   published: string
   tags: string[]
   severity?: string // for CVEs
+  thumb?: string // video thumbnail
 }
 
 export interface Bookmark {

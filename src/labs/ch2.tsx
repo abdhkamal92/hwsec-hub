@@ -82,7 +82,7 @@ export function TimingAttack() {
           {state.last.length > 0 && (
             <div className="mt-3">
               <div className="label">Mean time per candidate for digit {state.known.length}</div>
-              <Chart height={150} series={[]} bars={{ data: state.last.map((v) => v - Math.min(...state.last) + 0.2), color: (i) => (HEX[i] === state.known.at(-1) ? '#ef4444' : '#46507a') }} />
+              <Chart height={150} series={[]} bars={{ data: state.last.map((v) => v - Math.min(...state.last) + 0.2), color: (i) => (HEX[i] === state.known.at(-1) ? '#ef4444' : '#6b5642') }} />
               <div className="flex justify-between px-10 font-mono text-[10px] text-ink-500">{HEX.split('').map((c) => <span key={c}>{c}</span>)}</div>
             </div>
           )}
@@ -177,11 +177,11 @@ export function PowerCPA({ defaultModel = 'hw' }: { defaultModel?: 'hw' | 'hd' }
           </div>
           <div>
             <div className="label">Correlation for each of the 256 key guesses</div>
-            <Chart height={160} series={[]} bars={{ data: corr.map(Math.abs), color: (i) => (i === key ? '#ef4444' : i === best ? '#fbbf24' : '#46507a') }} xLabel="key guess 0x00 … 0xFF" />
+            <Chart height={160} series={[]} bars={{ data: corr.map(Math.abs), color: (i) => (i === key ? '#ef4444' : i === best ? '#fbbf24' : '#6b5642') }} xLabel="key guess 0x00 … 0xFF" />
           </div>
           <div>
             <div className="label">|ρ| vs number of traces — true key (red) vs best wrong guess (grey)</div>
-            <Chart height={150} series={[{ data: evo.good, color: '#ef4444', width: 2.2 }, { data: evo.bad, color: '#7480a8', dash: '4 3' }]} xLabel={`traces: ${evo.steps[0]} … ${evo.steps.at(-1)} (log-spaced)`} />
+            <Chart height={150} series={[{ data: evo.good, color: '#ef4444', width: 2.2 }, { data: evo.bad, color: '#a89078', dash: '4 3' }]} xLabel={`traces: ${evo.steps[0]} … ${evo.steps.at(-1)} (log-spaced)`} />
           </div>
         </div>
       </div>
@@ -243,7 +243,7 @@ export function ClockGlitch() {
                 <g key={i}>
                   <path d={`M${x0} 60 V20 H${x0 + w / 2} V60 H${x0 + (i === offset ? w : T)}`} fill="none" stroke={i === offset ? '#ef4444' : '#60a5fa'} strokeWidth="2" />
                   {i === offset && <text x={x0 + 4} y={14} fontSize="10" fill="#ef4444">glitch</text>}
-                  <text x={x0 + T / 2} y={80} fontSize="9" textAnchor="middle" fill="#7480a8">cycle {i}</text>
+                  <text x={x0 + T / 2} y={80} fontSize="9" textAnchor="middle" fill="#a89078">cycle {i}</text>
                 </g>
               )
             })}
@@ -260,7 +260,7 @@ export function ClockGlitch() {
             <div className="mt-4">
               <div className="label">Parameter scan: success rate per (cycle, glitch width)</div>
               <div className="grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(20, minmax(0,1fr))' }}>
-                {scan.flatMap((row, o) => row.map((v, w) => <div key={o + '-' + w} title={`cycle ${o}, width ${(0.2 + w * 0.04).toFixed(2)}T: ${v * 100}%`} className="aspect-[2/1] rounded-[2px]" style={{ background: v ? `rgba(239,68,68,${0.25 + v * 0.75})` : '#1c2546' }} />))}
+                {scan.flatMap((row, o) => row.map((v, w) => <div key={o + '-' + w} title={`cycle ${o}, width ${(0.2 + w * 0.04).toFixed(2)}T: ${v * 100}%`} className="aspect-[2/1] rounded-[2px]" style={{ background: v ? `rgba(239,68,68,${0.25 + v * 0.75})` : '#33261c' }} />))}
               </div>
               <div className="mt-1 flex justify-between text-[10px] text-ink-500"><span>width 0.2T</span><span>rows = cycles 0…5</span><span>1.0T</span></div>
             </div>
@@ -321,13 +321,13 @@ export function Spectre() {
           <div className="grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(32, minmax(0,1fr))' }}>
             {Array.from({ length: 256 }, (_, i) => {
               const cached = (step === 3 || step === 4) && i === secret && !fence
-              return <motion.div key={i} animate={{ backgroundColor: cached ? '#fbbf24' : step >= 1 ? '#1c2546' : '#2a3560' }} className="aspect-square rounded-[2px]" title={`line ${i}`} />
+              return <motion.div key={i} animate={{ backgroundColor: cached ? '#fbbf24' : step >= 1 ? '#33261c' : '#4a3829' }} className="aspect-square rounded-[2px]" title={`line ${i}`} />
             })}
           </div>
           {step >= 4 && (
             <div className="mt-4">
               <div className="label">Reload time per line (cycles)</div>
-              <Chart height={150} series={[]} bars={{ data: times, color: (i) => (times[i] < 100 ? '#fbbf24' : '#46507a') }} hLines={[{ y: 100, color: '#22c55e', label: 'hit threshold' }]} />
+              <Chart height={150} series={[]} bars={{ data: times, color: (i) => (times[i] < 100 ? '#fbbf24' : '#6b5642') }} hLines={[{ y: 100, color: '#22c55e', label: 'hit threshold' }]} />
             </div>
           )}
           <div className={`mt-3 rounded-xl border p-3 text-sm ${leaked ? 'border-rose-400/30 bg-rose-500/10' : 'border-white/10'}`}>

@@ -98,7 +98,7 @@ export default function SettingsPage() {
         <p className="mt-2 text-xs text-ink-400">Exports library metadata, PhD items, quiz history, reading marks and bookmarks (PDF files are not included).</p>
       </Section>
 
-      <div className="text-center text-xs text-ink-500">HWSec Hub · built on “Hardware Security: Zero to Hero” · open source code, book content © its author</div>
+      <div className="text-center text-xs text-ink-500">Hardware Security Hub · built on “Hardware Security: Zero to Hero” · open source code, book content © its author</div>
     </div>
   )
 }

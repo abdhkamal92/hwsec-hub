@@ -300,7 +300,7 @@ export function RoTrng() {
           <div>
             <div className="label">First 512 output bits</div>
             <div className="grid gap-[1px]" style={{ gridTemplateColumns: 'repeat(64, minmax(0,1fr))' }}>
-              {bits.slice(0, 512).map((b, i) => <div key={i} className="aspect-square" style={{ background: b ? '#a5b4fc' : '#131a33' }} />)}
+              {bits.slice(0, 512).map((b, i) => <div key={i} className="aspect-square" style={{ background: b ? '#f1cf9f' : '#241b14' }} />)}
             </div>
           </div>
           <div>

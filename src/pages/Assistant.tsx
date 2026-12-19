@@ -60,7 +60,7 @@ export default function AssistantPage() {
         <div className="flex items-center gap-2 text-xs text-ink-400"><span className={`h-2 w-2 rounded-full ${aiReady() ? 'bg-emerald-400' : 'bg-rose-400'}`} />{aiReady() ? `${s.provider === 'gemini' ? s.geminiModel : s.provider === 'claude' ? s.claudeModel : 'proxy'}` : 'not configured'}<Link to="/settings" className="btn-ghost px-2 py-1"><Settings size={14} /></Link></div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <select className="input w-auto" value={chapterN ?? ''} onChange={(e) => setChapterN(e.target.value ? Number(e.target.value) : null)} aria-label="Chapter context">
+        <select className="input w-auto max-w-full" value={chapterN ?? ''} onChange={(e) => setChapterN(e.target.value ? Number(e.target.value) : null)} aria-label="Chapter context">
           <option value="">No chapter context</option>
           {BOOK.chapters.map((c) => <option key={c.num} value={c.num}>Context: Ch {c.num} {c.title.slice(0, 36)}</option>)}
         </select>

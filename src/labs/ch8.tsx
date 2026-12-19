@@ -60,7 +60,7 @@ export function NttButterfly() {
             )))}
             {stages.slice(0, stage + 1).map((st, s) => st.vals.map((v, i) => (
               <g key={s + 'n' + i}>
-                <circle cx={colX(s)} cy={rowY(i)} r={11} fill="#131a33" stroke={s === stage ? '#fbbf24' : '#46507a'} />
+                <circle cx={colX(s)} cy={rowY(i)} r={11} fill="#241b14" stroke={s === stage ? '#fbbf24' : '#6b5642'} />
                 <text x={colX(s)} y={rowY(i) + 4} fontSize="10" textAnchor="middle" fill="#eef0fa" fontFamily="monospace">{v}</text>
               </g>
             )))}

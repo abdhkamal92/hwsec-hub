@@ -42,12 +42,12 @@ export function Glift() {
           <Wire d="M90 214 H200" x={M} />
           <path d="M200 180 h20 a18 18 0 0 1 0 36 h-20 z" fill="#ffffff08" stroke="#a3acd0" /><text x={204} y={202} fontSize="9" fill="#a3acd0">AND</text>
           <Wire d="M238 198 H420" x={masked} /><Lbl x={300} y={192} s="status" w={status} />
-          <text x={250} y={36} fontSize="10" fill="#7480a8">bus=0 →</text><Wire d="M300 40 H330" x={BUS} />
+          <text x={250} y={36} fontSize="10" fill="#a89078">bus=0 →</text><Wire d="M300 40 H330" x={BUS} />
           <path d="M330 30 L370 45 L370 95 L330 110 Z" fill="#ffffff08" stroke="#a3acd0" /><text x={336} y={74} fontSize="9" fill="#a3acd0">MUX</text>
           <Wire d="M370 70 H440" x={out} />
           <rect x={440} y={50} width={110} height={40} rx={8} fill={out.t ? '#ef444422' : '#22c55e15'} stroke={out.t ? '#ef4444' : '#22c55e'} />
           <text x={450} y={74} fontSize="11" fill={out.t ? '#fca5a5' : '#86efac'}>debug port {out.t ? 'LEAK' : 'clean'}</text>
-          <rect x={420} y={180} width={130} height={36} rx={8} fill={status.t ? '#f59e0b22' : '#ffffff05'} stroke={status.t ? '#f59e0b' : '#46507a'} />
+          <rect x={420} y={180} width={130} height={36} rx={8} fill={status.t ? '#f59e0b22' : '#ffffff05'} stroke={status.t ? '#f59e0b' : '#6b5642'} />
           <text x={428} y={202} fontSize="11" fill={status.t ? '#fcd34d' : '#a3acd0'}>status reg {status.t ? 'tainted' : 'clean'}</text>
         </svg>
         <div className="space-y-2">

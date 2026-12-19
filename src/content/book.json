@@ -126,198 +126,6 @@
 "text": "Confidentiality is not privacy"
 },
 {
-"t": "labels",
-"items": [
-"Confidentiality",
-"Who can read it?",
-"IF IT FAILS",
-"Eve learns the reading, or",
-"worse, the key that protects"
-]
-},
-{
-"t": "p",
-"text": "every reading."
-},
-{
-"t": "labels",
-"items": [
-"MECHANISM",
-"Encryption (§1.5); keeping",
-"keys inside a protected"
-]
-},
-{
-"t": "p",
-"text": "boundary."
-},
-{
-"t": "p",
-"text": "HARDWARE EXAMPLE"
-},
-{
-"t": "p",
-"text": "Bus and memory encryption; key stored in a secure element rather than in flash."
-},
-{
-"t": "labels",
-"items": [
-"Integrity",
-"Has it been changed?",
-"IF IT FAILS",
-"Mallory turns 24.5 into 99.9",
-"and the controller opens a"
-]
-},
-{
-"t": "p",
-"text": "valve."
-},
-{
-"t": "p",
-"text": "MECHANISM"
-},
-{
-"t": "p",
-"text": "Hash, MAC, signature (§1.6); error detection against an adversary, not against noise."
-},
-{
-"t": "labels",
-"items": [
-"HARDWARE EXAMPLE",
-"Signed firmware; memory",
-"integrity trees; a CRC does"
-]
-},
-{
-"t": "p",
-"text": "not give integrity."
-},
-{
-"t": "labels",
-"items": [
-"Availability",
-"Does it work",
-"when needed?",
-"IF IT FAILS"
-]
-},
-{
-"t": "p",
-"text": "The node is jammed, drained, bricked, or kept busy."
-},
-{
-"t": "p",
-"text": "MECHANISM"
-},
-{
-"t": "p",
-"text": "Redundancy, rate limiting, watchdogs, graceful degradation. Cryptography does not help here."
-},
-{
-"t": "labels",
-"items": [
-"HARDWARE EXAMPLE",
-"Battery-exhaustion attack",
-"on a sleeping node; anti-rollback counter that can be"
-]
-},
-{
-"t": "p",
-"text": "exhausted."
-},
-{
-"t": "labels",
-"items": [
-"Authenticity",
-"Who really sent it?",
-"IF IT FAILS",
-"A clone or a laptop pretends"
-]
-},
-{
-"t": "p",
-"text": "to be Alice."
-},
-{
-"t": "p",
-"text": "MECHANISM Proving knowledge of a"
-},
-{
-"t": "p",
-"text": "secret: MAC, signature, challenge–response (§1.10)."
-},
-{
-"t": "labels",
-"items": [
-"HARDWARE EXAMPLE",
-"Device identity key; PUF",
-"response; counterfeit-chip"
-]
-},
-{
-"t": "p",
-"text": "detection."
-},
-{
-"t": "labels",
-"items": [
-"Non-repudiation",
-"Can the sender",
-"deny it later?",
-"IF IT FAILS",
-"Alice’s owner claims the"
-]
-},
-{
-"t": "p",
-"text": "gateway invented the reading."
-},
-{
-"t": "labels",
-"items": [
-"MECHANISM",
-"Digital signature with a",
-"private key that only the",
-"sender holds. A MAC cannot"
-]
-},
-{
-"t": "p",
-"text": "do it."
-},
-{
-"t": "p",
-"text": "HARDWARE EXAMPLE"
-},
-{
-"t": "p",
-"text": "Signed measurement logs; ledger entries; attestation reports."
-},
-{
-"t": "labels",
-"items": [
-"Privacy",
-"What does it reveal",
-"about a person?",
-"IF IT FAILS",
-"Encrypted readings still",
-"show when the house is"
-]
-},
-{
-"t": "p",
-"text": "empty."
-},
-{
-"t": "p",
-"text": "MECHANISM"
-},
-{
-"t": "p",
-"text": "Data minimisation, unlinkability, anonymity; privacyenhancing technologies (Chapter 4)."
-},
-{
 "t": "figure",
 "num": "Figure 1.4",
 "text": "The seven properties on one page. The colours are used for these properties throughout the book. STANDARD",
@@ -508,26 +316,6 @@
 "text": "The attack surface is every point where an attacker can put something in or take something out."
 },
 {
-"t": "labels",
-"items": [
-"MCU / FPGA",
-"Flash Radio",
-"JTAG / UART Sensor",
-"Power, clock 1",
-"Read or rewrite the firmware image in",
-"external flash",
-"Glitch supply or clock; measure current",
-"(Chapter 2)",
-"3 Sniff, replay or inject radio packets",
-"4 Feed the sensor false physical input",
-"Open debug port: read memory, halt the",
-"core",
-"6 Malicious or downgraded firmware update",
-"Supply chain: cloned, re-marked or modified parts",
-"5 4"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.8",
 "text": "Entry points on a typical IoT node. Every numbered point is a trust boundary. ILLUSTRATIVE",
@@ -695,16 +483,6 @@
 "text": "Confid. Integrity Authent. Non-repud."
 },
 {
-"t": "labels",
-"items": [
-"Cipher (AES-CTR, ChaCha20) one shared key",
-"Hash (SHA-256, SHA-3) no key *",
-"MAC (HMAC, CMAC) one shared key",
-"AEAD (AES-GCM, Ascon) one shared key",
-"Signature (ECDSA, ML-DSA) private + public key"
-]
-},
-{
 "t": "p",
 "text": "Key agreement (ECDH, ML-KEM) creates the shared key that the tools above need * A hash detects change only if the reference digest reaches the verifier by a path the attacker cannot alter. Underneath everything: a random-number generator. If keys and nonces are predictable, every row fails (§1.8)."
 },
@@ -798,32 +576,6 @@
 {
 "t": "p",
 "text": "The Advanced Encryption Standard (FIPS 197, 2001) has a 128-bit block and a 128-, 192- or 256-bit key, with 10, 12 or 14 rounds. The 16 bytes of the block form a 4×4 state. Every round applies four steps."
-},
-{
-"t": "labels",
-"items": [
-"state in",
-"SubBytes",
-"each byte through",
-"the S-box",
-"non-linear",
-"ShiftRows",
-"row r rotated",
-"by r bytes",
-"spreads columns",
-"MixColumns",
-"each column ×",
-"fixed matrix in GF(2",
-")",
-"spreads bytes",
-"AddRoundKey",
-"XOR with the",
-"round key",
-"injects the secret",
-"repeat 10 / 12 / 14 rounds (no MixColumns in the last)",
-"state",
-"out"
-]
 },
 {
 "t": "figure",
@@ -1366,19 +1118,6 @@
 "text": "legacy:"
 },
 {
-"t": "labels",
-"items": [
-"withdrawn",
-"minimum",
-"still accepted",
-"today’s",
-"standard target",
-"high",
-"maximum in",
-"common use"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.25",
 "text": "The scale of security strengths. Each step to the right doubles the work; 2 128 ≈ 3.4 × 1038 .",
@@ -1476,27 +1215,6 @@
 {
 "t": "p",
 "text": "CHECKED against NIST’s project page [R8, R9]. Expected completion dates for FIPS 206 and HQC (commonly quoted as 2027) come from secondary sources and are not NIST commitments. A KEM (key encapsulation mechanism) replaces Diffie–Hellman: Bob publishes a public key; Alice uses it to produce a ciphertext and a shared secret; Bob decapsulates the ciphertext to obtain the same secret."
-},
-{
-"t": "labels",
-"items": [
-"The price: size",
-"102 103 104",
-"X25519",
-"ML-KEM-768",
-"ECDSA P-256",
-"RSA-2048",
-"FN-DSA-512",
-"ML-DSA-65",
-"SLH-DSA-128s",
-"1184",
-"1952",
-"1088",
-"3309",
-"7856",
-"bytes (log scale)",
-"public key ciphertext (KEM) or signature"
-]
 },
 {
 "t": "figure",
@@ -2205,14 +1923,6 @@
 "text": "Lab 1.4 counted the iterations of an early-exit comparison. That is the simplest case. Three more mechanisms cover most real timing leaks."
 },
 {
-"t": "p",
-"text": "Secret-dependent branch"
-},
-{
-"t": "p",
-"text": "if (key_bit) multiply(); The square-and-multiply loop of RSA does extra work for each 1 bit."
-},
-{
 "t": "figure",
 "num": "Figure 2.2",
 "text": "The three sources of timing leakage, and the constant-time rule that removes each. STANDARD",
@@ -2344,17 +2054,6 @@
 {
 "t": "p",
 "text": "When the operation sequence is fixed, the secret still changes the amplitude of the trace a little. Differential power analysis (DPA; Kocher, Jaffe and Jun, 1999) and its now-standard form, correlation"
-},
-{
-"t": "labels",
-"items": [
-"1 1 1 0 1 0 1",
-"S = square",
-"M = multiply",
-"S M S M S M S S M S S M",
-"time",
-"supply current"
-]
 },
 {
 "t": "figure",
@@ -2533,41 +2232,6 @@
 "text": "One chosen bit changes. Needs laser precision; enables the strongest attacks."
 },
 {
-"t": "labels",
-"items": [
-"CLOCK GLITCH",
-"one short cycle",
-"The register samples before the slowest path",
-"has settled: a wrong value is latched. Needs an"
-]
-},
-{
-"t": "p",
-"text": "external clock input."
-},
-{
-"t": "labels",
-"items": [
-"VOLTAGE GLITCH",
-"VDD",
-"tens of ns dip",
-"Lower supply slows every gate. A dip timed to one",
-"instruction lengthens paths just enough to corrupt"
-]
-},
-{
-"t": "p",
-"text": "it. Needs access to the supply rail."
-},
-{
-"t": "labels",
-"items": [
-"Electromagnetic pulse",
-"A coil over the package",
-"induces a local voltage"
-]
-},
-{
 "t": "figure",
 "num": "Figure 2.10",
 "text": "Six ways to inject a fault. Every one of them breaks the timing or charge assumptions under which the logic was verified. STANDARD",
@@ -2706,22 +2370,6 @@
 "text": "A modern core predicts the outcome of a branch and executes ahead along the predicted path. If the prediction was wrong, it discards the results. It does not discard the side effects in the cache, the predictors and other shared structures. Those side effects are the channel."
 },
 {
-"t": "labels",
-"items": [
-"THE VICTIM CODE (Spectre v1)",
-"if (x < array1_size) {",
-"s = array1[x]; // x too big: reads a SECRET",
-"y = array2[s * 64];// touches line s",
-"}",
-"The bounds check is correct. The bug is not in",
-"the program; it is in what the core does before"
-]
-},
-{
-"t": "p",
-"text": "the check resolves."
-},
-{
 "t": "figure",
 "num": "Figure 2.14",
 "text": "Spectre variant 1 (bounds-check bypass; Kocher et al., 2018) in five steps. The secret travels through speculation into the cache and out through timing. STANDARD",
@@ -2791,20 +2439,6 @@
 "t": "box",
 "kind": "Trend 2022–2026",
 "text": "2025: three interposer attacks on server TEEs. WireTap passively recorded DDR4 traffic with a soldered riser and a logic analyser and extracted an SGX attestation key from a fully trusted machine. Battering RAM, built for under 50 dollars, actively redirected memory on DDR4 systems running Intel SGX or AMD SEV-SNP. TEE.fail (Georgia Tech, Purdue, Synkhronix) did the same on DDR5 with equipment under 1000 dollars and reported extracting keys from Intel TDX and from AMD SEV-SNP with Ciphertext Hiding, including attestation keys. All"
-},
-{
-"t": "labels",
-"items": [
-"CPU with memory",
-"encryption engine",
-"DRAM",
-"module",
-"interposer",
-"(riser between",
-"CPU and DIMM)",
-"E(addr, data)",
-"logic analyser records every transfer"
-]
 },
 {
 "t": "p",
@@ -2910,22 +2544,6 @@
 "img": "rw-2-19.webp",
 "w": 1309,
 "h": 523
-},
-{
-"t": "p",
-"text": "Recycled"
-},
-{
-"t": "p",
-"text": "Pulled from scrap boards, cleaned, sold as new. Aged; may fail early."
-},
-{
-"t": "p",
-"text": "Remarked"
-},
-{
-"t": "p",
-"text": "Re-labelled to a higher grade, speed or temperature range."
 },
 {
 "t": "figure",
@@ -3377,19 +2995,6 @@
 "h": 408
 },
 {
-"t": "labels",
-"items": [
-"n=1000 n=10000 n=100000",
-"0.5",
-"0.943 0.942 0.943",
-"0.07",
-"0.024 0.01",
-"0.29 0.318 0.312",
-"peak |ρ| of the correct key",
-"unmasked 1st-order CPA masked"
-]
-},
-{
 "t": "figure",
 "num": "Figure 3.3",
 "text": "Lab 3.1. Against the masked device the first-order correlation of the correct key shrinks like 1/√n, which is what noise does: there is no first-order signal. The second-order combination recovers the key at every trace count tried. SOFTWARE-TESTED , simulated HOW Why masking costs so much in hardware.",
@@ -3432,14 +3037,6 @@
 "t": "h3",
 "num": "3.3.1",
 "text": "Detect, duplicate, verify"
-},
-{
-"t": "p",
-"text": "Sensors"
-},
-{
-"t": "p",
-"text": "Clock-glitch detectors, voltage monitors, light sensors, temperature sensors; an active metal shield over the die whose break is detected. detects the attack in progress Spatial redundancy Compute twice in parallel hardware; compare. Dual-rail or error-detecting codes on the datapath."
 },
 {
 "t": "figure",
@@ -3560,25 +3157,6 @@
 "num": "3.6",
 "title": "Secure boot and measured boot",
 "blocks": [
-{
-"t": "labels",
-"items": [
-"Boot ROM",
-"immutable",
-"Bootloader",
-"in flash",
-"OS / RTOS",
-"in flash",
-"Application",
-"verify",
-"then jump",
-"verify",
-"then jump",
-"verify",
-"then jump",
-"OTP: hash of the"
-]
-},
 {
 "t": "p",
 "text": "vendor public key; minimum version measurement log (PCR extend, §3.7) Secure (verified) boot refuses to run a stage whose signature does not verify. Measured boot runs it anyway but records its hash, so a verifier can decide later. Most platforms do both. Anti-rollback compares each image’s version with a monotonic value in fuses, so that old, signed, vulnerable firmware is refused."
@@ -3863,15 +3441,6 @@
 {
 "t": "p",
 "text": "(1 − 2cj ), where w holds the stage delay differences of one chip. A linear classifier learns w from observed challenge–response pairs (CRPs). Rührmair et al. (CCS 2010) reached 95 % prediction from 640 CRPs for 64 stages [R20]."
-},
-{
-"t": "labels",
-"items": [
-"102 103",
-"your Basys 3 lab data",
-"training CRPs observed by the attacker",
-"unseen responses predicted (%)"
-]
 },
 {
 "t": "figure",
@@ -5194,18 +4763,6 @@
 "text": "Apply (5.3) n times. A term created at stage i is multiplied by every later sj : ∆n = Xn i=1"
 },
 {
-"t": "labels",
-"items": [
-"αi",
-"Y",
-"j>i",
-"sj + βi",
-"Y",
-"j≥i",
-"sj"
-]
-},
-{
 "t": "p",
 "text": "."
 },
@@ -5351,14 +4908,6 @@
 "text": "Reading the result. With k = 1 both models work (97.5 % and 98.6 %). From k = 2 the linear model is a coin (52–55 %), and anybody who stopped there would call the PUF secure. The product model reaches 97–99 % at k = 2 and k = 3 given a few thousand to twenty thousand CRPs. Meanwhile the intra-chip error grows from 1.4 % to 4.2–4.5 %: roughly k-fold, as the formula predicts. These are simulated devices; real attacks on k ≥ 5 need millions of CRPs, which is exactly the regime the next attacks address."
 },
 {
-"t": "labels",
-"items": [
-"k=1, 2000 k=2, 2000 k=2, 8000 k=3, 8000 k=3, 20000",
-"prediction accuracy (%)",
-"linear model product-of-k model"
-]
-},
-{
 "t": "figure",
 "num": "Figure 5.5",
 "text": "Lab 5.3 as a chart (dashed line: 50 %, a coin). Security claims based on a model that is too weak are worthless. SOFTWARE-TESTED (simulated devices) 5.3.3 Reliability is a side channel A challenge is unreliable when |w · Φ| is small: the race is close, noise decides. So simply measuring how often a response repeats tells the attacker |w · Φ| approximately, without looking at the response value at all.",
@@ -5466,15 +5015,6 @@
 {
 "t": "p",
 "text": "pairs, but the responses are not independent: if A > B and B > C then A > C. All the information is in the ranking of the N frequencies, and there are only N! rankings."
-},
-{
-"t": "labels",
-"items": [
-"2 23 24 25 26 27 28",
-"number of oscillators N",
-"bits",
-"all pairs N"
-]
 },
 {
 "t": "figure",
@@ -6192,24 +5732,6 @@
 "text": "1. A → B : {NA, A}pk(B) 2. B → A : {NA, NB}pk(A) 3. A → B : {NB}pk(B) It looks airtight: only B can read message 1, only A can read message 2, and each side gets its own nonce back. In 1995 Gavin Lowe showed it is not [R3]."
 },
 {
-"t": "labels",
-"items": [
-"Alice Intruder (Ivan) Bob",
-"1. {NA, A}pk(I)",
-"A really wants to talk to Ivan",
-"′",
-". {NA, A}pk(B)",
-"Ivan re-encrypts it for Bob, posing as A",
-"2. {NA, NB}pk(A)",
-"Bob answers “A”; Ivan forwards it untouched",
-"3. {NB}pk(I)",
-"A believes NB came from Ivan and returns it",
-"′",
-". {NB}pk(B)",
-"Ivan now knows NB and completes Bob’s run"
-]
-},
-{
 "t": "p",
 "text": "Result. Bob believes he shares NA, NB with Alice; Alice never spoke to Bob; Ivan knows both nonces. If Bob’s bank derives a key from NA, NB, Ivan can now act as Alice."
 },
@@ -6522,17 +6044,6 @@
 "text": "Device records drop into a funnel, pair up and hash upward into a single golden root, which is welded into a chain of blocks. An auditor later picks one record and climbs the red path of sibling hashes to the root. A villain edits one record: the path no longer reaches the root and the weld glows red. Last scene: a short value is “hidden” by a hash and a brute-force counter finds it in under a second. File: A18_ledger_anchoring.mp4."
 },
 {
-"t": "labels",
-"items": [
-"Manufacture",
-"inject a key, or",
-"enrol a PUF; issue",
-"a device certificate",
-"Commission",
-"owner proves physical"
-]
-},
-{
 "t": "p",
 "text": "possession (passcode, QR) and installs operational credentials Operate attest firmware state; AKE with transcript binding; end-to-end message protection Update signed firmware, anti-rollback counter, measured boot Log anchor attestations and updates; keep data off-chain Retire revoke credentials; zeroise keys; for PUFs, delete enrolment data"
 },
@@ -6763,18 +6274,6 @@
 {
 "t": "p",
 "text": "localparam [5:0] S_LOCKED = 6'b000111, S_AUTH = 6'b011010, S_OPEN = 6'b101100, S_ALARM = 6'b110001; always @(posedge clk or negedge rst_n)"
-},
-{
-"t": "p",
-"text": "Sticky lock bits Set-only until reset: lock <= lock | wr. Protect every"
-},
-{
-"t": "p",
-"text": "security-relevant control with a lock that is itself locked."
-},
-{
-"t": "p",
-"text": "Safe reset values Every security register has an explicit reset value, chosen"
 },
 {
 "t": "figure",
@@ -7260,25 +6759,6 @@
 "t": "box",
 "kind": "DEEP DIVE | Where the noise budget goes optional on a first reading",
 "text": "Expand v − s ⊤u = t⊤r + e2 + ⌈q/2⌋m − s⊤A⊤r − s⊤e1. Since t⊤r = s⊤A⊤r + e⊤r, the large terms cancel and the noise is e ⊤r − s⊤e1 + e2. Each coefficient of a product of two polynomials of 256 small coefficients is a sum of 256 products. For ML-KEM-768 (k = 3, secret and error coefficients from a centred binomial distribution of variance 1) the noise coefficient is a sum of about 2 · 3 · 256 = 1536 unit-variance products plus e2: roughly Gaussian with standard deviation √ 1537 ≈ 39. Compressing v to 4 bits adds a rounding error of up to about q/32 ≈ 104, and compressing u adds a smaller term; the total stays far below q/4 ≈ 832. The parameters make the probability that any coefficient crosses q/4 about 2 −139 , 2 −165 and 2−175 for ML-KEM512, -768 and -1024 [R1]. Two design lessons follow: a fault that enlarges one noise term can cause a decryption failure, and decryption failures leak information about s, which is why the KEM wraps K-PKE in a transform that re-encrypts and checks (§8.6)."
-},
-{
-"t": "labels",
-"items": [
-"ML-KEM-512 ML-KEM-768 ML-KEM-1024",
-"1,000",
-"2,000",
-"3,000",
-"4,000",
-"1,184",
-"1,568",
-"1,088",
-"1,568",
-"1,632",
-"2,400",
-"3,168",
-"bytes",
-"encapsulation key ciphertext decapsulation key"
-]
 },
 {
 "t": "figure",
