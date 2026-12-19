@@ -179,6 +179,11 @@ def main(src, dst):
     HY = r"(?i)\b(anti|non|pre|post|side|co|self|cross|multi|sub|semi|real|zero|end|well|third|open|high|low|key|run|time|fault|post|quasi)\x02"
     txt = re.sub(HY, r"\1-", txt)
     txt = txt.replace("\x02", "")
+    # The PDF's fonts map some ASCII punctuation into the private-use area.
+    PUA = {"\uee4e": "(", "\uee4f": ")", "\uee55": "-", "\uee47": ":", "\uee52": "[", "\uee53": "]",
+           "\uee50": "{", "\uee51": "}", "\uee6a": "+", "\uee68": "*"}
+    for k, v in PUA.items():
+        txt = txt.replace(k, v)
     txt = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", txt)
     raw = txt.split("\n")
     toc = toc_titles(raw)

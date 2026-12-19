@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Segmented } from '../components/ui'
 import { type Block, CHAPTER_ART, chapter } from '../content/book'
-import { KIND_LABEL, labsForChapter, labsForSection } from '../labs'
+import { KIND_LABEL, LABS, labsForChapter, labsForSection } from '../labs'
 import { nowIso, useCollection } from '../lib/store'
 
 const BOX_STYLE: Record<string, { color: string; icon: string }> = {
@@ -17,22 +17,62 @@ function boxStyle(kind: string) {
   return k ? { ...BOX_STYLE[k], label: k === 'TREND 2022–2026' ? 'Trend 2022–2026' : k } : { color: '#a3acd0', icon: '📌', label: kind }
 }
 
+/* The book tags statements with how far they can be trusted. Render those tags as chips. */
+const TRUST: Record<string, { color: string; tip: string }> = {
+  CHECKED: { color: '#34d399', tip: 'Verified for this edition against the cited source' },
+  STANDARD: { color: '#94a3b8', tip: 'Long-established textbook or standards content' },
+  'SOFTWARE-TESTED': { color: '#60a5fa', tip: 'Code that was executed; the printed output is real' },
+  'RTL-SIMULATED': { color: '#a78bfa', tip: 'Verilog simulated with Icarus Verilog / proved with Yosys' },
+  'NOT YET VERIFIED': { color: '#fbbf24', tip: 'Written but not run in the book’s toolchain' },
+  ILLUSTRATIVE: { color: '#f472b6', tip: 'Simplified picture or toy numbers. Never evidence' },
+}
+const TRUST_RE = /(SOFTWARE-?TESTED|RTL-?SIMULATED|NOT YET VERIFIED|CHECKED|STANDARD|ILLUSTRATIVE)((?: for)? ?(?:\[R[\d]+\](?:, ?)?)+)?/g
+function Rich({ text }: { text: string }) {
+  const out: React.ReactNode[] = []
+  let last = 0
+  for (const m of text.matchAll(TRUST_RE)) {
+    const i = m.index ?? 0
+    if (i > last) out.push(text.slice(last, i))
+    const key = m[1].replace('SOFTWARETESTED', 'SOFTWARE-TESTED').replace('RTLSIMULATED', 'RTL-SIMULATED')
+    const t = TRUST[key] ?? TRUST.STANDARD
+    out.push(
+      <span key={i} title={t.tip} className="mx-0.5 inline-block rounded border px-1 py-px align-middle font-mono text-[9.5px] font-bold tracking-wider" style={{ color: t.color, borderColor: t.color + '55' }}>
+        {key}{m[2] ? ' ' + m[2].replace(/^ ?for ?/, '').trim() : ''}
+      </span>,
+    )
+    last = i + m[0].length
+  }
+  if (last < text.length) out.push(text.slice(last))
+  return <>{out}</>
+}
+
 function BlockView({ b }: { b: Block }) {
   const [open, setOpen] = useState(false)
   switch (b.t) {
-    case 'p': return <p>{b.text}</p>
-    case 'li': return <li className="ml-5 list-disc">{b.text}</li>
+    case 'p': {
+      const anim = b.text.match(/^▶ ANIMATION (A\d+)\s*(.*)$/)
+      if (anim) {
+        const lab = LABS.find((l) => l.anim === anim[1])
+        return (
+          <Link to={lab ? `/labs/${lab.id}` : '/labs'} className="my-3 flex items-center gap-2 rounded-xl border border-teal-400/25 bg-teal-400/[.06] px-3 py-2 text-sm text-teal-100 hover:bg-teal-400/10">
+            <FlaskConical size={16} className="shrink-0 text-teal-300" /><span><b>Animation {anim[1]}</b> · {anim[2] || lab?.title} — open the interactive version</span><ChevronRight size={16} className="ml-auto" />
+          </Link>
+        )
+      }
+      return <p><Rich text={b.text} /></p>
+    }
+    case 'li': return <li className="ml-5 list-disc"><Rich text={b.text} /></li>
     case 'h3': return <h3 className="mb-2 mt-7 text-lg font-bold tracking-tight"><span className="mr-2 font-mono text-sm text-indigo-300">{b.num}</span>{b.text}</h3>
     case 'box': {
       const s = boxStyle(b.kind)
       return (
         <div className="my-4 rounded-xl border-l-4 bg-white/[.03] p-4" style={{ borderColor: s.color }}>
           <div className="mb-1 font-mono text-[11px] font-bold uppercase tracking-[.15em]" style={{ color: s.color }}>{s.icon} {s.label}</div>
-          <div className="leading-relaxed text-ink-200">{b.text}</div>
+          <div className="leading-relaxed text-ink-200"><Rich text={b.text} /></div>
         </div>
       )
     }
-    case 'figure': return <div className="my-3 flex gap-2 rounded-lg bg-indigo-500/[.06] px-3 py-2 text-sm text-ink-300"><ImageIcon size={16} className="mt-0.5 shrink-0 text-indigo-300" /><div><b className="text-indigo-200">{b.num}.</b> {b.text}</div></div>
+    case 'figure': return <div className="my-3 flex gap-2 rounded-lg bg-indigo-500/[.06] px-3 py-2 text-sm text-ink-300"><ImageIcon size={16} className="mt-0.5 shrink-0 text-indigo-300" /><div><b className="text-indigo-200">{b.num}.</b> <Rich text={b.text} /></div></div>
     case 'labels': return (
       <button onClick={() => setOpen(!open)} className="my-1 block w-full text-left text-xs text-ink-500 hover:text-ink-300">
         {open ? <span className="font-mono">{b.items.join(' · ')}</span> : <span>· figure text ({b.items.length} labels) ·</span>}

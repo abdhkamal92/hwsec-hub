@@ -33,50 +33,56 @@ export function PropertiesWire() {
   const covered = (Object.keys(THREATS) as Threat[]).filter((k) => mech[THREATS[k].needs] || (THREATS[k].needs === 'mac' && mech.sig)).length
   const payload = `${mech.fresh ? '#4711 ' : ''}${mech.enc ? '9f3a…c1' : 'temp=24.5C'}${mech.mac ? ' ‖tag' : ''}${mech.sig ? ' ‖σ' : ''}`
   return (
-    <LabShell title="One message, six threats: the security properties on a single wire" tag="Animation A1" book="§1.2"
-      intro={<>Alice (sensor) sends one reading to Bob (gateway). Pick an attack, then add mechanisms until every attack fails. Each property needs <b>its own</b> mechanism — “we encrypt it, so it is secure” is the classic mistake.</>}
+    <LabShell title="One message, seven threats: the security properties on a single wire" tag="Animation A1" book="§1.2"
+      intro={<>Alice (sensor) sends one reading to Bob (gateway). Pick an attack (step 1), then switch on mechanisms (step 2) until every attack fails. The book’s animation has six threats; availability (jamming) is added here as the seventh. The wire and the verdict stay in view while you change things. Each property needs <b>its own</b> mechanism — “we encrypt it, so it is secure” is the classic mistake.</>}
       takeaway={<>Encryption buys confidentiality and nothing else. A MAC adds integrity and authenticity, a counter adds freshness, only a signature gives non-repudiation, and availability needs engineering, not cryptography.</>}>
       <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
-        <div>
-          <div className="relative flex items-center justify-between rounded-2xl border border-white/[.06] bg-ink-950/60 px-4 py-8">
+        <div className="lab-stage lg:col-span-2">
+          <div className="relative flex items-center justify-between rounded-2xl border border-white/[.06] bg-ink-950/60 px-3 pb-14 pt-5 sm:px-4">
             <Actor id="alice" active={run > 0} />
-            <div className="relative mx-3 h-24 flex-1">
+            <div className="relative mx-2 h-16 flex-1 sm:mx-3">
               <div className="absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2 bg-gradient-to-r from-conf/60 via-white/20 to-integ/60" />
               <AnimatePresence mode="wait">
-                <motion.div key={run + payload} initial={{ left: '0%', opacity: 0 }} animate={{ left: t && !blocked && (threat === 'jam') ? '45%' : '78%', opacity: 1 }} transition={{ duration: 1.6, ease: 'easeInOut' }}
-                  className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-white/20 bg-ink-800 px-2 py-1 font-mono text-[11px] shadow-glow">
+                <motion.div key={run + payload} initial={{ left: '0%', opacity: 0 }} animate={{ left: t && !blocked && threat === 'jam' ? '35%' : '50%', opacity: 1 }} transition={{ duration: 1.4, ease: 'easeInOut' }}
+                  className="absolute top-1/2 max-w-full -translate-x-1/2 -translate-y-1/2 truncate whitespace-nowrap rounded-lg border border-white/20 bg-ink-800 px-2 py-1 font-mono text-[10px] shadow-glow sm:text-[11px]">
                   {threat === 'modify' && !blocked && run > 0 ? payload.replace('24.5', '99.9') : payload}
                 </motion.div>
               </AnimatePresence>
               {t && (
-                <motion.div key={'att' + run} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="absolute -bottom-16 left-1/2 -translate-x-1/2">
-                  <Actor id={t.who} size={44} active />
+                <motion.div key={'att' + run} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="absolute -bottom-14 left-1/2 -translate-x-1/2">
+                  <Actor id={t.who} size={36} active />
                 </motion.div>
               )}
             </div>
             <Actor id="bob" active={run > 0} />
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {(Object.keys(THREATS) as Threat[]).map((k) => (
-              <button key={k} onClick={() => { setThreat(k); setRun((r) => r + 1) }}
-                className={`rounded-xl border px-2.5 py-2 text-left text-xs transition ${threat === k ? 'border-white/30 bg-white/10' : 'border-white/[.07] hover:bg-white/[.05]'}`}>
-                <div className="font-semibold" style={{ color: THREATS[k].color }}>{THREATS[k].prop}</div>
-                <div className="text-ink-300">{THREATS[k].label}</div>
-              </button>
-            ))}
-          </div>
           <AnimatePresence mode="wait">
-            {t && (
-              <motion.div key={threat + String(blocked) + run} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                className={`mt-4 rounded-xl border p-3 text-sm ${blocked ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-100' : 'border-rose-400/30 bg-rose-500/10 text-rose-100'}`}>
-                <b>{blocked ? '✓ Attack blocked. ' : '✗ Attack succeeds. '}</b>{blocked ? t.lose : t.win}
-                {!blocked && <div className="mt-1 text-xs opacity-80">Missing mechanism: <b>{MECHS[t.needs].label}</b></div>}
-              </motion.div>
-            )}
+            <motion.div key={(threat ?? 'none') + String(blocked) + run + covered} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              className={`mt-2 rounded-xl border p-2.5 text-sm ${!t ? 'border-white/10 bg-white/[.03] text-ink-300' : blocked ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-100' : 'border-rose-400/30 bg-rose-500/10 text-rose-100'}`}>
+              {!t ? <>Pick an attack below. Mechanisms on: <b>{(Object.keys(MECHS) as Mech[]).filter((m) => mech[m]).length}</b> · threats covered <b>{covered} / 7</b></> : <>
+                <b style={{ color: t.color }}>{t.prop}: </b><b>{blocked ? '✓ blocked. ' : '✗ succeeds. '}</b>{blocked ? t.lose : t.win}
+                {!blocked && <span className="mt-0.5 block text-xs opacity-80">Missing: <b>{MECHS[t.needs].label}</b> · covered {covered} / 7</span>}
+              </>}
+            </motion.div>
           </AnimatePresence>
         </div>
+        <div>
+          <div className="label">Step 1 · choose the attack</div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {(Object.keys(THREATS) as Threat[]).map((k) => {
+              const ok = mech[THREATS[k].needs] || (THREATS[k].needs === 'mac' && mech.sig)
+              return (
+                <button key={k} onClick={() => { setThreat(k); setRun((r) => r + 1) }}
+                  className={`rounded-xl border px-2.5 py-2 text-left text-xs transition ${threat === k ? 'border-white/30 bg-white/10' : 'border-white/[.07] hover:bg-white/[.05]'}`}>
+                  <div className="flex items-center justify-between font-semibold" style={{ color: THREATS[k].color }}>{THREATS[k].prop}<span className={ok ? 'text-emerald-300' : 'text-rose-300'}>{ok ? '✓' : '✗'}</span></div>
+                  <div className="text-ink-300">{THREATS[k].label}</div>
+                </button>
+              )
+            })}
+          </div>
+        </div>
         <div className="space-y-2">
-          <div className="label">Mechanisms on the wire</div>
+          <div className="label">Step 2 · mechanisms on the wire</div>
           {(Object.keys(MECHS) as Mech[]).map((m) => (
             <Toggle key={m} label={MECHS[m].label} hint={MECHS[m].hint} color={MECHS[m].color} checked={mech[m]} onChange={(v) => { setMech({ ...mech, [m]: v }); if (threat) setRun((r) => r + 1) }} />
           ))}
@@ -132,7 +138,7 @@ export function DiffieHellman() {
           <Toggle label="Mallory in the middle" hint="unauthenticated exchange" checked={mitm} onChange={setMitm} color="#ef4444" />
           {mitm && <Slider label="Mallory secret m" value={m} min={2} max={Math.min(p - 2, 5000)} onChange={setM} />}
         </div>
-        <div className="md:col-span-2">
+        <div className="lab-stage md:col-span-2">
           <div className="grid grid-cols-3 items-start gap-2 rounded-2xl border border-white/[.06] bg-ink-950/60 p-4">
             <div className="space-y-2 text-center">
               <Actor id="alice" />
@@ -269,7 +275,7 @@ export function Avalanche() {
       intro={<>Flip a single input bit and SHA-256 flips about half of its 256 output bits — that is what makes a hash useful for integrity. Below, each square is one output bit; red ones changed.</>}
       takeaway={<>A hash is keyless: anyone can recompute it, so it detects accidents, not Mallory. Integrity against an adversary needs a key: HMAC-SHA-256 (or a GCM tag). Never use H(key‖message) with SHA-256 — length extension lets Mallory append data (P1.8).</>}>
       <div className="grid gap-4 md:grid-cols-[1fr_260px]">
-        <div>
+        <div className="lab-stage">
           <label className="label">Message</label>
           <input className="input font-mono" value={msg} onChange={(e) => setMsg(e.target.value)} />
           <div className="mt-3"><Slider label="Bit to flip" value={bit} min={0} max={Math.max(0, msg.length * 8 - 1)} onChange={setBit} fmt={(v) => `byte ${Math.floor(v / 8)}, bit ${v % 8} → “${flipped}”`} /></div>
@@ -393,7 +399,7 @@ export function Mosca() {
           <Slider label="z: years until CRQC (assumption)" value={z} min={3} max={40} onChange={setZ} />
           <Slider label="Chip field lifetime (years)" value={life} min={0} max={25} onChange={setLife} />
         </div>
-        <div className="space-y-3">
+        <div className="lab-stage space-y-3">
           {[
             { label: 'y: migrate', from: 0, len: y, color: '#f59e0b' },
             { label: 'x: secrecy needed', from: y, len: x, color: '#3b82f6' },

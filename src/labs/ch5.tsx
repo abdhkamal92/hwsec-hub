@@ -50,7 +50,7 @@ export function ArbiterRace() {
     <LabShell title="The arbiter PUF: a race decided by manufacturing variation" tag="Animation A9 · Lab 5.1" book="§3.9 · §5.2"
       intro={<>Two edges race through {n} switch stages. Each challenge bit sets a stage straight (0) or crossed (1). Tiny random delay differences (σ ≈ 1 ps on 100 ps) decide which edge reaches the arbiter first. Click the stages to flip challenge bits, or fabricate a new chip.</>}
       takeaway={<>The race reduces exactly to a linear function: Δ = w·Φ(c), with only n+1 hidden weights. That is why a plain arbiter PUF has 2ⁿ challenges but only ~n bits of “secret”, and why machine learning models it from a few hundred CRPs (next lab). The book’s first lab version had α and β swapped and agreed on only 50 % of signs — the check below is how you catch that.</>}>
-      <svg viewBox={`0 0 ${W} 170`} className="w-full">
+      <svg viewBox={`0 0 ${W} 170`} className="lab-stage w-full">
         {Array.from({ length: n }, (_, i) => (
           <g key={i} onClick={() => setChal(chal.map((c, j) => (j === i ? 1 - c : c)))} className="cursor-pointer">
             <rect x={X(i) + 4} y={30} width={X(1) - X(0) - 8} height={90} rx={8} fill={chal[i] ? '#a855f722' : '#3b82f622'} stroke={chal[i] ? '#a855f7' : '#3b82f6'} />
@@ -126,7 +126,7 @@ export function PufMetrics() {
           <Slider label="Repeated reads per chip" value={evals} min={2} max={50} onChange={setEvals} />
           <Slider label="XOR of k chains" value={xor} min={1} max={8} onChange={setXor} />
         </div>
-        <div className="space-y-3">
+        <div className="lab-stage space-y-3">
           <div className="grid grid-cols-3 gap-2">
             <Stat label="Uniformity" value={`${((res.ones / res.bits) * 100).toFixed(1)} %`} sub={`95% CI ${(ul * 100).toFixed(1)}–${(uh * 100).toFixed(1)} %`} tone={Math.abs(res.ones / res.bits - 0.5) < 0.05 ? 'good' : 'warn'} />
             <Stat label="Uniqueness (inter-HD)" value={`${(uq * 100).toFixed(1)} %`} sub={`${res.inter.length} pairs, ideal 50 %`} tone={Math.abs(uq - 0.5) < 0.05 ? 'good' : 'warn'} />
@@ -207,7 +207,7 @@ export function PufModeling() {
           <button className="btn-primary w-full" onClick={run} disabled={busy}>{busy ? 'Training…' : 'Collect CRPs and train'}</button>
           {result && <Stat label="Accuracy at 3200 CRPs" value={`${(result.acc.at(-1)! * 100).toFixed(1)} %`} tone={result.acc.at(-1)! > 0.9 ? 'bad' : 'good'} sub={result.acc.at(-1)! > 0.9 ? 'PUF is modelled (broken)' : 'linear model fails'} />}
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="label">Prediction accuracy on 2000 unseen challenges vs training CRPs</div>
           {result ? (
             <>
@@ -257,7 +257,7 @@ export function FuzzyExtractor() {
           <Slider label="PUF bit bias P(1)" value={bias} min={0.5} max={0.8} step={0.01} onChange={setBias} />
           <button className="btn-ghost w-full" onClick={() => setSeed(seed + 1)}>New noisy read</button>
         </div>
-        <div className="space-y-3">
+        <div className="lab-stage space-y-3">
           <div className="overflow-x-auto">
             <table className="font-mono text-[11px]">
               <tbody>
@@ -319,7 +319,7 @@ export function MinEntropy() {
             <Stat label="Independent disjoint-pair bits" value={Math.floor(nEl / 2)} sub="safe to use without correlation" />
           </>)}
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="label">Entropy of a biased bit vs P(1) = 0.5 … 1 — Shannon (indigo) vs min-entropy (amber)</div>
           <Chart height={220} yMin={0} yMax={1} series={[{ data: xs.map(sh), color: '#818cf8', width: 2.4 }, { data: xs.map(mn), color: '#fbbf24', width: 2.4 }]} markers={mode === 'bit' ? [{ x: Math.round((p - 0.5) * 100), color: '#ef4444', label: `P=${p}` }] : []} />
           <p className="mt-2 text-sm text-ink-400">Reading the curve: at <Mono>P(1)=0.9</Mono> Shannon still claims 0.47 bit, but an attacker guessing “1” is right 90 % of the time: H∞ = 0.15 bit.</p>

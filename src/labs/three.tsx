@@ -141,7 +141,7 @@ export function Rowhammer3D() {
       intro={<>Repeatedly activating “aggressor” DRAM rows disturbs the cells of neighbouring “victim” rows; if enough activations happen between two refreshes, charge leaks past the sense threshold and bits flip — from unprivileged code. Click rows to choose aggressors (red), then hammer.</>}
       takeaway={<>Double-sided hammering (aggressors on both sides of a victim) is far more effective. Target Row Refresh (TRR) tracks a few hot rows; many-sided patterns that overflow its tracker bypass it (TRRespass, 2020). Robust fixes are in-DRAM: per-row activation counters (PRAC in DDR5), ECC as a last line, and refresh-management commands. ILLUSTRATIVE thresholds; real HC_first values vary per chip generation.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <div className="h-[380px] overflow-hidden rounded-2xl border border-white/[.06] bg-gradient-to-b from-ink-900 to-ink-950">
+        <div className="lab-stage h-[300px] md:h-[380px] overflow-hidden rounded-2xl border border-white/[.06] bg-gradient-to-b from-ink-900 to-ink-950">
           <Canvas camera={{ position: [0, 6.5, 6.5], fov: 45 }} dpr={[1, 2]}>
             <ambientLight intensity={0.6} />
             <directionalLight position={[4, 10, 3]} intensity={1.1} />
@@ -217,7 +217,7 @@ export function ActiveShield3D() {
       intro={<>A mesh of top-metal lines covers the sensitive logic; each line carries a signal that is checked at the far end. Click the die to aim a laser or FIB at the key register. A spot wider than the line pitch must cut a line, which the shield detects.</>}
       takeaway={<>Static shields are bypassed with a FIB bridge; dynamic shields drive random sequences and compare them, so a bridge must reconnect exactly the right line. Pitch below the attacker’s spot size, plus light/laser sensors and backside protection (backside power delivery changes this picture, §9.6), are what certified secure elements use.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <div ref={wrap} className="relative h-[380px] overflow-hidden rounded-2xl border border-white/[.06] bg-gradient-to-b from-ink-900 to-ink-950">
+        <div ref={wrap} className="lab-stage relative h-[300px] md:h-[380px] overflow-hidden rounded-2xl border border-white/[.06] bg-gradient-to-b from-ink-900 to-ink-950">
           <LabelRoot.Provider value={wrap}>
           <Canvas camera={{ position: [3.2, 4.2, 4.2], fov: 42 }} dpr={[1, 2]}>
             <ambientLight intensity={0.6} /><directionalLight position={[3, 8, 4]} intensity={1.2} />

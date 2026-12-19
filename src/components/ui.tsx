@@ -4,7 +4,7 @@ import { type ReactNode, useId } from 'react'
 
 export function LabShell(props: { title: string; tag?: string; book?: string; intro: ReactNode; children: ReactNode; takeaway?: ReactNode }) {
   return (
-    <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card overflow-hidden">
+    <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card overflow-clip">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[.06] bg-gradient-to-r from-indigo-500/10 via-transparent to-teal-500/10 px-5 py-4">
         <div>
           <div className="eyebrow flex items-center gap-2"><FlaskConical size={13} /> {props.tag ?? 'Interactive lab'}{props.book && <span className="text-ink-400">· {props.book}</span>}</div>

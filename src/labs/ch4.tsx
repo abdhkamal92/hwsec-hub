@@ -36,7 +36,7 @@ export function Paillier() {
           <Slider label="scalar k" value={k} min={0} max={20} onChange={setK} />
           <button className="btn-ghost w-full" onClick={() => setNonce(nonce + 1)}>Re-encrypt with fresh randomness</button>
         </div>
-        <div className="space-y-2 font-mono text-sm">
+        <div className="lab-stage space-y-2 font-mono text-sm">
           <div className="text-ink-400">n = p·q = {n.toString()}, g = n+1</div>
           <motion.div key={'c1' + c1} initial={{ opacity: 0.3 }} animate={{ opacity: 1 }}>E(m₁) = <span className="text-conf">{short(c1)}</span></motion.div>
           <motion.div key={'c2' + c2} initial={{ opacity: 0.3 }} animate={{ opacity: 1 }}>E(m₂) = <span className="text-conf">{short(c2)}</span></motion.div>
@@ -107,7 +107,7 @@ export function SchnorrZk() {
           <button className="btn-primary w-full" onClick={go}>Run protocol</button>
           <Stat label="Cheater success probability" value={`(1/${C})^${rounds} = ${(C ** -rounds).toExponential(2)}`} />
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="flex items-center justify-around rounded-2xl border border-white/[.06] bg-ink-950/60 py-4">
             <Actor id={cheat ? 'mallory' : 'alice'} label={cheat ? 'claims to be Alice' : 'prover'} />
             <div className="text-center font-mono text-xs text-ink-400">t →<br />← c<br />s →</div>
@@ -153,7 +153,7 @@ export function SecretSharingMpc() {
           <button className="btn-ghost w-full" onClick={() => setSeed(seed + 1)}>Fresh random shares</button>
           <Slider label="Colluding parties" value={collude} min={1} max={3} onChange={setCollude} />
         </div>
-        <div>
+        <div className="lab-stage">
           <table className="w-full text-center font-mono text-xs">
             <thead className="text-ink-400"><tr><th className="p-2 text-left">value owner \ share held by</th>{names.map((n, j) => <th key={n} className={j < collude ? 'text-rose-300' : ''}>{n}</th>)}</tr></thead>
             <tbody>
@@ -215,7 +215,7 @@ export function DiffPrivacy() {
             <Slider label="Queries sharing the budget" value={queries} min={1} max={10} onChange={setQueries} />
           </>)}
         </div>
-        <div>
+        <div className="lab-stage">
           {mode === 'raw' ? (
             <div className="space-y-2 font-mono text-sm">
               <div>count(all {N} households) = {others + alice}</div>

@@ -62,7 +62,7 @@ export function TimingAttack() {
             <button className="btn-ghost" onClick={reset}><RotateCcw size={16} /></button>
           </div>
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="flex gap-2">
             {secret.split('').map((c, i) => {
               const k = state.known[i]
@@ -170,7 +170,7 @@ export function PowerCPA({ defaultModel = 'hw' }: { defaultModel?: 'hw' | 'hd' }
             <Stat label="Traces predicted" value={isFinite(need) ? Math.ceil(need).toLocaleString() : '∞'} sub="n ≈ 3 + 8(z/ln((1+ρ)/(1−ρ)))², α=10⁻⁴" />
           </div>
         </div>
-        <div className="space-y-4">
+        <div className="lab-stage space-y-4">
           <div>
             <div className="label">Example traces (first 6)</div>
             <Chart height={140} series={data.tr.slice(0, 6).map((t, i) => ({ data: Array.from(t), color: ['#60a5fa', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#22d3ee'][i], width: 1, opacity: 0.8 }))} markers={[{ x: LEAK_AT, color: '#ef4444', label: 'leaky sample' }]} xLabel="sample" />
@@ -234,7 +234,7 @@ export function ClockGlitch() {
       intro={<>The attacker shortens one clock cycle. If that cycle is shorter than the critical path of the instruction executing in it, the result is not latched in time and the instruction is effectively skipped. Hit the <Mono>BNE deny</Mono> and the CPU falls through to <Mono>grant_access</Mono>.</>}
       takeaway={<>Attackers do exactly the parameter scan on the right with a ChipWhisperer. Countermeasures: duplicate and complement critical checks (fault needs to hit twice), glitch/timing canaries (§9.5) that detect a shortened cycle, and secure-by-default flow (deny unless every check passed).</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
-        <div>
+        <div className="lab-stage">
           <svg viewBox={`0 0 ${PROG.length * T + 20} 90`} className="w-full">
             {PROG.map((_, i) => {
               const w = i === offset ? width * T : T
@@ -316,7 +316,7 @@ export function Spectre() {
           <Slider label="Secret byte in victim memory" value={secret} min={32} max={126} onChange={setSecret} fmt={(v) => `${v} ‘${String.fromCharCode(v)}’`} />
           <Toggle label="Speculation barrier (lfence)" checked={fence} onChange={setFence} color="#22c55e" />
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="label">Probe array: 256 cache lines (one per possible byte value)</div>
           <div className="grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(32, minmax(0,1fr))' }}>
             {Array.from({ length: 256 }, (_, i) => {
@@ -362,7 +362,7 @@ export function TrojanTrigger() {
           <Stat label="P(trigger per vector)" value={fmtSci(pTrig)} />
           <Stat label="P(detected by testing)" value={pDetect < 1e-4 ? fmtSci(pDetect) : `${(pDetect * 100).toFixed(2)} %`} tone={pDetect > 0.5 ? 'good' : 'bad'} />
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="label">Probability of activating the Trojan vs number of random test vectors (10^0 … 10^14.5)</div>
           <Chart height={200} yMin={0} yMax={1} series={[{ data: curve, color: '#ef4444', width: 2.2 }]} markers={[{ x: logT * 2, color: '#fbbf24', label: 'your test budget' }]} xLabel="log₁₀(vectors) × 2" />
           <svg viewBox="0 0 420 120" className="mt-3 w-full">

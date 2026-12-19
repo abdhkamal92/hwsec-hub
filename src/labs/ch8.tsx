@@ -47,7 +47,7 @@ export function NttButterfly() {
           <button className="btn-ghost w-full" onClick={runBig}>Full-size check: n = 256, q = 7681</button>
           {big && <div className="text-xs text-ink-300">{big.ok ? '✓ all 256 coefficients agree' : '✗ mismatch'} · NTT {big.msNtt.toFixed(1)} ms vs schoolbook {big.msSb.toFixed(1)} ms</div>}
         </div>
-        <div>
+        <div className="lab-stage">
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-2xl border border-white/[.06] bg-ink-950/60">
             {stages.slice(1, stage + 1).map((st, s) => st.pairs.map(([i, j, tw], k) => (
               <g key={s + '-' + k}>
@@ -109,7 +109,7 @@ export function BarrettMontgomery() {
           <button className="btn-primary w-full" onClick={runTest}>Test on all {(q * q).toLocaleString()} inputs</button>
           {test && <div className="text-sm text-emerald-300">{test}</div>}
         </div>
-        <div className="space-y-1.5 font-mono text-sm">
+        <div className="lab-stage space-y-1.5 font-mono text-sm">
           {mode === 'barrett' ? (<>
             <div className="text-ink-400">q = 3329, k = {k}, m = ⌊2^{k}/q⌋ = {m}</div>
             <div>t = ⌊a·m / 2^{k}⌋ = ⌊{a}·{m} / {2 ** k}⌋ = <span className="text-indigo-300">{B.t}</span></div>
@@ -172,7 +172,7 @@ export function LweToy() {
           <Segmented value={String(bit) as '0' | '1'} onChange={(v) => setBit(Number(v))} options={[{ value: '0', label: 'encrypt 0' }, { value: '1', label: 'encrypt 1' }]} />
           <Stat label="Decryption failures" value={`${sim.fails} / 1000`} tone={sim.fails === 0 ? 'good' : sim.fails < 20 ? 'warn' : 'bad'} />
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="font-mono text-xs text-ink-400">n = {n}, q = {q} · ciphertext v = {sim.one.v}, u = [{sim.one.u.slice(0, 6).join(', ')}, …]</div>
           <div className="relative mt-3 h-10 rounded-full bg-gradient-to-r from-indigo-500/30 via-rose-500/30 to-indigo-500/30">
             <div className="absolute inset-y-0 left-1/4 w-px bg-white/30" /><div className="absolute inset-y-0 left-3/4 w-px bg-white/30" />
