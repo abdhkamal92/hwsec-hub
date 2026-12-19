@@ -38,8 +38,13 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   .kbd { @apply rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-xs; }
   input[type=range] { @apply accent-indigo-400; }
 }
-.prose-book p { @apply my-3 leading-[1.75] text-ink-200; }
-.prose-book li { @apply my-1.5 leading-relaxed text-ink-200; }
+.prose-book p { @apply my-3 text-ink-200; font-size: var(--rf, 17px); line-height: var(--rlh, 1.75); }
+.prose-book li { @apply my-1.5 text-ink-200; font-size: var(--rf, 17px); line-height: calc(var(--rlh, 1.75) - .1); }
+.font-serif-read p, .font-serif-read li { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif; }
+/* reading mode: hide the app chrome, keep only the text and the reader tools */
+body.reading-mode header, body.reading-mode aside.fixed, body.reading-mode nav.fixed, body.reading-mode .dock-fab { display: none !important; }
+body.reading-mode .md\:pl-64 { padding-left: 0 !important; }
+body.reading-mode main { padding-top: calc(env(safe-area-inset-top) + 12px) !important; }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .safe-top { padding-top: env(safe-area-inset-top); }
 
@@ -70,3 +75,14 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @keyframes am-ping { 0% { r: 4; opacity: 1; } 100% { r: 40; opacity: 0; } }
 .am-ping { animation: am-ping 1.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .am-flow, .am-pulse, .am-ping { animation: none; } }
+
+/* pdf.js text layer (subset of pdfjs-dist/web/pdf_viewer.css): invisible, selectable text over each page */
+.textLayer { position: absolute; text-align: initial; inset: 0; overflow: clip; opacity: 1; line-height: 1; letter-spacing: normal; word-spacing: normal;
+  -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 0;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.textLayer span, .textLayer br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; -webkit-user-select: text; user-select: text; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: rgba(214, 149, 77, .35); }
+.textLayer .hit { background: rgba(255, 196, 0, .45); border-radius: 2px; }

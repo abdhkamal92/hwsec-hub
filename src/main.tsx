@@ -1,11 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
+import { initAi } from './lib/ai'
 import '@fontsource-variable/space-grotesk'
 import './index.css'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+// Ask the browser/WebView not to evict IndexedDB (library PDFs, progress) under storage pressure.
+navigator.storage?.persist?.().catch(() => {})
+
+initAi().finally(() =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  ),
 )

@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bot, Check, ChevronDown, ChevronLeft, ChevronRight, Code2, FlaskConical, ImageIcon, Lightbulb } from 'lucide-react'
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Bot, Check, ChevronDown, ChevronLeft, ChevronRight, Code2, FlaskConical, ImageIcon, Lightbulb, ListTree, Maximize, Minimize, Type } from 'lucide-react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Modal } from '../components/Modal'
 import { Segmented } from '../components/ui'
 import { type Block, CHAPTER_ART, chapter } from '../content/book'
 import { KIND_LABEL, LABS, labsForChapter, labsForSection } from '../labs'
+import { getBookPos, getPrefs, type ReadPrefs, savePrefs, setBookPos } from '../lib/readingPos'
 import { nowIso, useCollection } from '../lib/store'
+import { useBackClose } from '../lib/back'
 
 const BOX_STYLE: Record<string, { color: string; icon: string }> = {
   What: { color: '#60a5fa', icon: '❓' }, Why: { color: '#f87171', icon: '⚠️' }, How: { color: '#34d399', icon: '⚙️' },
@@ -28,12 +30,27 @@ const TRUST: Record<string, { color: string; tip: string }> = {
   ILLUSTRATIVE: { color: '#f472b6', tip: 'Simplified picture or toy numbers. Never evidence' },
 }
 const TRUST_RE = /(SOFTWARE-?TESTED|RTL-?SIMULATED|NOT YET VERIFIED|CHECKED|STANDARD|ILLUSTRATIVE)((?: for)? ?(?:\[R[\d]+\](?:, ?)?)+)?/g
+/* ^{..} / _{..} markers written by scripts/fix_math.py from the PDF's raised/lowered text */
+const SCRIPT_RE = /([\^_])\{([^}]*)\}/g
+function Scripts({ text }: { text: string }) {
+  if (!text.includes('{')) return <>{text}</>
+  const out: React.ReactNode[] = []
+  let last = 0
+  for (const m of text.matchAll(SCRIPT_RE)) {
+    const i = m.index ?? 0
+    if (i > last) out.push(text.slice(last, i))
+    out.push(m[1] === '^' ? <sup key={i}>{m[2]}</sup> : <sub key={i}>{m[2]}</sub>)
+    last = i + m[0].length
+  }
+  if (last < text.length) out.push(text.slice(last))
+  return <>{out}</>
+}
 function Rich({ text }: { text: string }) {
   const out: React.ReactNode[] = []
   let last = 0
   for (const m of text.matchAll(TRUST_RE)) {
     const i = m.index ?? 0
-    if (i > last) out.push(text.slice(last, i))
+    if (i > last) out.push(<Scripts key={'s' + i} text={text.slice(last, i)} />)
     const key = m[1].replace('SOFTWARETESTED', 'SOFTWARE-TESTED').replace('RTLSIMULATED', 'RTL-SIMULATED')
     const t = TRUST[key] ?? TRUST.STANDARD
     out.push(
@@ -43,7 +60,7 @@ function Rich({ text }: { text: string }) {
     )
     last = i + m[0].length
   }
-  if (last < text.length) out.push(text.slice(last))
+  if (last < text.length) out.push(<Scripts key="end" text={text.slice(last)} />)
   return <>{out}</>
 }
 
@@ -104,7 +121,7 @@ function BlockView({ b }: { b: Block }) {
       if (avg < 14 || numeric > 0.3) return null
       return (
         <div className="my-3 rounded-xl border border-white/[.07] bg-ink-850/60 px-4 py-3 text-sm leading-relaxed text-ink-300">
-          {b.items.map((x, k) => <div key={k}>{x}</div>)}
+          {b.items.map((x, k) => <div key={k}><Scripts text={x} /></div>)}
         </div>
       )
     }
@@ -114,7 +131,7 @@ function BlockView({ b }: { b: Block }) {
           <span className="flex items-center gap-2"><Code2 size={16} /> Book lab {b.title}</span><ChevronDown size={16} className={open ? 'rotate-180' : ''} />
         </button>
         {b.figs?.map((f) => <div key={f.img} className="px-3"><Figure {...f} /></div>)}
-        {open && <pre className="max-h-[480px] overflow-auto bg-ink-950/80 p-4 font-mono text-[12px] leading-relaxed text-ink-300">{b.code}<div className="mt-3 text-ink-500"># Indentation was lost in PDF extraction; see the printed book for the exact listing.</div></pre>}
+        {open && <pre className="max-h-[480px] overflow-auto bg-ink-950/80 p-4 font-mono text-[12px] leading-relaxed text-ink-300">{b.code}</pre>}
       </div>
     )
     default: return null
@@ -132,10 +149,46 @@ export default function ChapterPage() {
   const [openLab, setOpenLab] = useState<string | null>(null)
   const [reveal, setReveal] = useState<Record<string, boolean>>({})
   const [levelFilter, setLevelFilter] = useState<'all' | '1' | '2' | '3'>('all')
+  const [prefs, setPrefsState] = useState<ReadPrefs>(getPrefs)
+  const setPrefs = (p: ReadPrefs) => { setPrefsState(p); savePrefs(p) }
+  const [sheet, setSheet] = useState<null | 'toc' | 'type'>(null)
+  const [focus, setFocus] = useState(false)
+  useBackClose(sheet !== null, () => setSheet(null))
+  useBackClose(focus, () => setFocus(false))
+  useEffect(() => { document.body.classList.toggle('reading-mode', focus); return () => document.body.classList.remove('reading-mode') }, [focus])
+  const restored = useRef(false)
+  // jump to a #section link, otherwise resume where the reader stopped in this chapter
   useEffect(() => {
+    restored.current = false
     const id = loc.hash.slice(1)
-    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200)
+    const t = setTimeout(() => {
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      else {
+        const p = getBookPos(n), el = p && document.getElementById(`s-${p.section}`)
+        if (p && el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + p.offset })
+      }
+      restored.current = true
+    }, 250)
+    return () => clearTimeout(t)
   }, [loc.hash, n])
+  // remember the section on screen and the offset inside it
+  useEffect(() => {
+    if (!c || tab !== 'read') return
+    let timer = 0
+    const onScroll = () => {
+      if (!restored.current) return
+      clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        const secs = c.sections.map((s) => [s, document.getElementById(`s-${s.num}`)] as const).filter(([, el]) => el)
+        const cur = [...secs].reverse().find(([, el]) => el!.getBoundingClientRect().top <= 120) ?? secs[0]
+        if (!cur) return
+        const [s, el] = cur
+        setBookPos({ chapter: n, section: s.num, title: s.title, offset: Math.round(-el!.getBoundingClientRect().top), at: new Date().toISOString() })
+      }, 400)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); clearTimeout(timer) }
+  }, [c, n, tab])
   const labs = useMemo(() => labsForChapter(n), [n])
   if (!c) return <div className="card p-8">Chapter not found.</div>
   const art = CHAPTER_ART[n]
@@ -189,7 +242,7 @@ export default function ChapterPage() {
               ))}
             </div>
           </nav>
-          <article className="prose-book min-w-0 max-w-3xl">
+          <article className={`prose-book min-w-0 max-w-3xl ${prefs.serif ? 'font-serif-read' : ''}`} style={{ ['--rf' as string]: `${prefs.size}px`, ['--rlh' as string]: String(prefs.spacing) }}>
             {c.sections.map((s) => {
               const sLabs = labsForSection(s.num).filter((l) => l.chapter === n)
               return (
@@ -224,6 +277,35 @@ export default function ChapterPage() {
               )
             })}
           </article>
+          <div className="safe-bottom fixed bottom-[calc(env(safe-area-inset-bottom)+136px)] right-4 z-30 flex flex-col gap-2 md:bottom-24 md:right-6 reader-tools">
+            <button className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg lg:hidden" onClick={() => setSheet('toc')} aria-label="Contents"><ListTree size={18} /></button>
+            <button className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg" onClick={() => setSheet('type')} aria-label="Text size and spacing"><Type size={18} /></button>
+            <button className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-850 text-ink-100 shadow-lg" onClick={() => setFocus(!focus)} aria-label={focus ? 'Exit reading mode' : 'Reading mode'}>{focus ? <Minimize size={18} /> : <Maximize size={18} />}</button>
+          </div>
+          <AnimatePresence>
+            {sheet && (
+              <motion.div className="fixed inset-0 z-50 bg-black/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSheet(null)}>
+                <motion.div className="safe-bottom absolute inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto rounded-t-2xl border-t border-white/10 bg-ink-900 p-4 md:inset-x-auto md:bottom-6 md:right-6 md:w-96 md:rounded-2xl md:border" initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }} onClick={(e) => e.stopPropagation()}>
+                  {sheet === 'toc' ? (<>
+                    <div className="mb-2 font-display font-bold">Contents · Chapter {c.num}</div>
+                    {c.sections.map((s) => (
+                      <button key={s.num} onClick={() => { setSheet(null); setTimeout(() => document.getElementById(`s-${s.num}`)?.scrollIntoView({ behavior: 'smooth' }), 50) }} className="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left text-sm text-ink-200 hover:bg-white/[.05]">
+                        <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${isRead(s.num) ? 'bg-emerald-400' : 'bg-ink-600'}`} /><span><span className="font-mono text-ink-500">{s.num}</span> {s.title}</span>
+                      </button>
+                    ))}
+                  </>) : (<>
+                    <div className="mb-3 font-display font-bold">Reading comfort</div>
+                    <label className="label">Text size · {prefs.size}px</label>
+                    <input type="range" min={14} max={24} value={prefs.size} onChange={(e) => setPrefs({ ...prefs, size: Number(e.target.value) })} className="w-full accent-indigo-400" />
+                    <label className="label mt-3">Line spacing · {prefs.spacing.toFixed(2)}</label>
+                    <input type="range" min={1.4} max={2.2} step={0.05} value={prefs.spacing} onChange={(e) => setPrefs({ ...prefs, spacing: Number(e.target.value) })} className="w-full accent-indigo-400" />
+                    <div className="mt-3"><Segmented value={prefs.serif ? 'serif' : 'sans'} onChange={(v) => setPrefs({ ...prefs, serif: v === 'serif' })} options={[{ value: 'sans', label: 'Sans' }, { value: 'serif', label: 'Serif' }]} /></div>
+                    <p className="mt-3 text-xs text-ink-400" style={{ fontSize: prefs.size, lineHeight: prefs.spacing }}>Preview: a PUF turns manufacturing variation into a device fingerprint.</p>
+                  </>)}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
 

@@ -1,13 +1,13 @@
-import { BookMarked, Bot, ExternalLink, FileText, Link2, Pencil, Plus, Search, Trash2, Upload } from 'lucide-react'
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { BookMarked, BookOpen, Bot, ExternalLink, FileText, Link2, Pencil, Plus, Search, Trash2, Upload } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Modal } from '../components/Modal'
 import { Empty, Segmented } from '../components/ui'
 import { BOOK } from '../content/book'
 import { backend, nowIso, uid, useCollection } from '../lib/store'
+import { getDocPos } from '../lib/readingPos'
 import type { DocCategory, LibraryDoc, ReadStatus } from '../lib/types'
 
-const PdfViewer = lazy(() => import('../components/PdfViewer'))
 export const CATEGORIES: { value: DocCategory; label: string; icon: string }[] = [
   { value: 'paper', label: 'Papers', icon: '📄' }, { value: 'magazine', label: 'Magazines', icon: '📰' }, { value: 'article', label: 'Articles', icon: '📝' },
   { value: 'thesis', label: 'Theses', icon: '🎓' }, { value: 'standard', label: 'Standards', icon: '📏' }, { value: 'book', label: 'Books', icon: '📚' },
@@ -97,7 +97,26 @@ export default function LibraryPage() {
   const [status, setStatus] = useState<'all' | ReadStatus>('all')
   const [q, setQ] = useState('')
   const [editing, setEditing] = useState<LibraryDoc | null>(null)
-  const [viewing, setViewing] = useState<{ doc: LibraryDoc; blob: Blob | null } | null>(null)
+  const [bulk, setBulk] = useState<{ cat: DocCategory; done: number; total: number } | null>(null)
+  const bookInput = useRef<HTMLInputElement>(null)
+  const paperInput = useRef<HTMLInputElement>(null)
+  /** Several PDFs at once (from the phone's storage or Google Drive via the system picker). Title comes from the file name. */
+  const addFiles = async (files: FileList | null, category: DocCategory) => {
+    const pdfs = Array.from(files ?? []).filter((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'))
+    if (!pdfs.length) return
+    setBulk({ cat: category, done: 0, total: pdfs.length })
+    for (const [i, f] of pdfs.entries()) {
+      const d = blank()
+      const title = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim()
+      const key = `doc-${d.id}.pdf`
+      await backend().putFile(key, f)
+      await docs.upsert({ ...d, title, category, filePath: key, fileName: f.name, fileSize: f.size })
+      setBulk({ cat: category, done: i + 1, total: pdfs.length })
+    }
+    setBulk(null)
+    if (category === 'book') setCat('book')
+  }
+  const recent = useMemo(() => docs.items.map((d) => ({ d, pos: d.filePath ? getDocPos(d.id) : null })).filter((x) => x.pos).sort((a, b) => b.pos!.at.localeCompare(a.pos!.at)).slice(0, 3), [docs.items])
   const list = useMemo(() => docs.items
     .filter((d) => (cat === 'all' || d.category === cat) && (status === 'all' || d.status === status))
     .filter((d) => !q || [d.title, d.authors, d.venue, d.notes, ...d.tags].join(' ').toLowerCase().includes(q.toLowerCase()))
@@ -111,7 +130,7 @@ export default function LibraryPage() {
     await docs.upsert(d)
     setEditing(null)
   }
-  const open = async (d: LibraryDoc) => setViewing({ doc: d, blob: d.filePath ? await backend().getFileBlob(d.filePath) : null })
+  const open = (d: LibraryDoc) => d.filePath ? nav(`/read/${d.id}`) : d.url ? window.open(d.url, '_blank', 'noreferrer') : setEditing(d)
   const del = async (d: LibraryDoc) => {
     if (!confirm(`Delete “${d.title}”?`)) return
     if (d.filePath) await backend().deleteFile(d.filePath)
@@ -121,9 +140,31 @@ export default function LibraryPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><div className="eyebrow">Research library</div><h1 className="h1 mt-1">Your open-access papers</h1></div>
-        <button className="btn-primary" onClick={() => setEditing(blank())}><Plus size={16} /> Add document</button>
+        <div><div className="eyebrow">Research library</div><h1 className="h1 mt-1">Papers, books and articles</h1></div>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-ghost" onClick={() => bookInput.current?.click()} disabled={!!bulk}><BookOpen size={16} /> Add books</button>
+          <button className="btn-ghost" onClick={() => paperInput.current?.click()} disabled={!!bulk}><Upload size={16} /> Upload PDFs</button>
+          <button className="btn-primary" onClick={() => setEditing(blank())}><Plus size={16} /> Add by DOI</button>
+        </div>
+        <input ref={bookInput} type="file" accept="application/pdf,.pdf" multiple className="hidden" onChange={(e) => { void addFiles(e.target.files, 'book'); e.target.value = '' }} />
+        <input ref={paperInput} type="file" accept="application/pdf,.pdf" multiple className="hidden" onChange={(e) => { void addFiles(e.target.files, 'paper'); e.target.value = '' }} />
       </div>
+      <p className="-mt-2 text-xs text-ink-400">Pick several PDFs at once. On Android the picker also shows Google Drive: tap ☰ in the picker, then Drive. Files are kept on this device and included in the full backup.</p>
+      {bulk && <div className="card p-3 text-sm">Adding {bulk.cat === 'book' ? 'books' : 'PDFs'}… {bulk.done}/{bulk.total}<div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-indigo-400 transition-all" style={{ width: `${(bulk.done / bulk.total) * 100}%` }} /></div></div>}
+      {recent.length > 0 && (
+        <div>
+          <div className="label">Continue reading</div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {recent.map(({ d, pos }) => (
+              <button key={d.id} onClick={() => nav(`/read/${d.id}`)} className="card card-hover p-3 text-left">
+                <div className="line-clamp-2 text-sm font-semibold">{d.title}</div>
+                <div className="mt-1 text-[11px] text-ink-400">Page {pos!.page} of {pos!.pages}</div>
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-indigo-400" style={{ width: `${(pos!.page / pos!.pages) * 100}%` }} /></div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
         {CATEGORIES.map((c) => (
           <button key={c.value} onClick={() => setCat(cat === c.value ? 'all' : c.value)} className={`card card-hover p-3 text-center ${cat === c.value ? 'border-indigo-400/50' : ''}`}>
@@ -155,7 +196,7 @@ export default function LibraryPage() {
                 {d.notes && <p className="mt-2 line-clamp-2 text-sm text-ink-300">{d.notes}</p>}
                 <div className="mt-3 flex flex-wrap gap-1">{d.tags.map((t) => <span key={t} className="chip text-[10px]">#{t}</span>)}{d.chapterLinks.map((c) => <span key={c} className="chip text-[10px] text-indigo-300">Ch {c}</span>)}</div>
                 <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-                  {d.filePath && <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => open(d)}><FileText size={14} /> PDF</button>}
+                  {d.filePath && <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => open(d)}><FileText size={14} /> Read</button>}
                   {d.url && <a className="btn-ghost px-2.5 py-1.5 text-xs" href={d.url} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Source</a>}
                   <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => nav(`/assistant?doc=${d.id}`)}><Bot size={14} /> Ask AI</button>
                   <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => setEditing(d)}><Pencil size={14} /></button>
@@ -168,19 +209,6 @@ export default function LibraryPage() {
       )}
       <Modal open={!!editing} onClose={() => setEditing(null)} title={editing && docs.items.some((x) => x.id === editing.id) ? 'Edit document' : 'Add document'}>
         {editing && <DocForm initial={editing} onSave={save} onCancel={() => setEditing(null)} />}
-      </Modal>
-      <Modal open={!!viewing} onClose={() => setViewing(null)} title={viewing?.doc.title ?? ''} wide>
-        {viewing && (
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              <button className="btn-ghost" onClick={() => nav(`/assistant?doc=${viewing.doc.id}`)}><Bot size={15} /> Chat with this paper</button>
-              <a className="btn-ghost" href="https://notebooklm.google.com/" target="_blank" rel="noreferrer"><ExternalLink size={15} /> Open NotebookLM</a>
-              {viewing.doc.url && <a className="btn-ghost" href={viewing.doc.url} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Source</a>}
-            </div>
-            <p className="text-xs text-ink-400">NotebookLM has no public consumer API yet, so this opens it in a new tab; upload the PDF there manually.</p>
-            {viewing.blob ? <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-white/[.03]" />}><PdfViewer blob={viewing.blob} /></Suspense> : <div className="rounded-xl border border-white/10 p-6 text-sm text-ink-400">No PDF uploaded for this item.{viewing.doc.notes && <p className="mt-3 whitespace-pre-wrap text-ink-200">{viewing.doc.notes}</p>}</div>}
-          </div>
-        )}
       </Modal>
     </div>
   )

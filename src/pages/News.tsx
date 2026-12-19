@@ -1,5 +1,6 @@
 import { Bookmark, BookmarkCheck, Bot, ExternalLink, Play, Plus, RefreshCw, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { canRefreshOnDevice, markRead, markVisited, refreshNews, useNews } from '../lib/news'
 import { Empty, Segmented } from '../components/ui'
 import { aiReady, chat } from '../lib/ai'
 import { backend, nowIso, uid, useCollection } from '../lib/store'
@@ -20,27 +21,24 @@ const VENUES = [
 ]
 
 export default function NewsPage() {
-  const [items, setItems] = useState<NewsItem[]>([])
-  const [updated, setUpdated] = useState<string | null>(null)
-  const [kind, setKind] = useState<'all' | NewsItem['sourceKind'] | 'saved'>('all')
+  const news = useNews()
+  const { items, updatedAt: updated, refreshing: loading } = news
+  const [kind, setKind] = useState<'all' | NewsItem['sourceKind']>('all')
+  const [view, setView] = useState<'all' | 'new' | 'unread' | 'saved'>('all')
   const [q, setQ] = useState('')
-  const [loading, setLoading] = useState(true)
   const [summary, setSummary] = useState<Record<string, string>>({})
   const [custom, setCustom] = useState<string>(() => localStorage.getItem('hwsec.news.keywords') ?? 'PUF, side-channel, fault injection, hardware Trojan, Rowhammer, post-quantum hardware, TEE, IoT authentication')
   const bookmarks = useCollection('bookmarks')
-  const load = () => {
-    setLoading(true)
-    fetch(`./data/news.json?t=${Date.now()}`).then((r) => r.json()).then((j) => { setItems(j.items ?? []); setUpdated(j.updatedAt ?? null) }).catch(() => setItems([])).finally(() => setLoading(false))
-  }
-  useEffect(load, [])
+  useEffect(() => markVisited, [])
+  const load = () => { if (canRefreshOnDevice) refreshNews(); else location.reload() }
   const kws = custom.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
   const relevance = (n: NewsItem) => kws.reduce((a, k) => a + ((n.title + ' ' + n.summary).toLowerCase().includes(k) ? 1 : 0), 0)
   const saved = new Set(bookmarks.items.map((b) => b.newsId))
   const list = useMemo(() => {
-    const src = kind === 'saved' ? bookmarks.items.map((b) => b.item) : items
-    return src.filter((n) => (kind === 'all' || kind === 'saved' || n.sourceKind === kind) && (!q || (n.title + n.summary + n.authors).toLowerCase().includes(q.toLowerCase())))
+    const src = view === 'saved' ? bookmarks.items.map((b) => b.item) : items
+    return src.filter((n) => (kind === 'all' || n.sourceKind === kind) && (view !== 'new' || news.isNew(n)) && (view !== 'unread' || !news.isRead(n)) && (!q || (n.title + n.summary + n.authors).toLowerCase().includes(q.toLowerCase())))
       .sort((a, b) => relevance(b) - relevance(a) || b.published.localeCompare(a.published))
-  }, [items, kind, q, bookmarks.items, custom])
+  }, [items, kind, view, q, bookmarks.items, custom, news.read, news.lastVisit])
   const toggleSave = async (n: NewsItem) => {
     const b = bookmarks.items.find((x) => x.newsId === n.id)
     if (b) await bookmarks.remove(b.id)
@@ -63,13 +61,18 @@ export default function NewsPage() {
         <div>
           <div className="eyebrow">News feed</div>
           <h1 className="h1 mt-1">What’s new in hardware security</h1>
-          <p className="mt-1 text-sm text-ink-400">arXiv cs.CR/cs.AR, IACR ePrint, NVD CVEs, security blogs and YouTube talks, refreshed daily by a GitHub Action.{updated && ` Last update ${new Date(updated).toLocaleString()}.`}</p>
+          <p className="mt-1 text-sm text-ink-400">arXiv, IACR ePrint, NVD CVEs, security blogs and YouTube talks. {canRefreshOnDevice ? 'The app refreshes them itself every 6 hours and keeps a copy for offline reading.' : 'This web build shows the copy refreshed daily on GitHub.'}{updated && ` Updated ${new Date(updated).toLocaleString()}.`}</p>
+          {news.error && <p className="mt-1 text-xs text-rose-300">Refresh failed: {news.error} (showing the saved copy)</p>}
         </div>
-        <button className="btn-ghost" onClick={load}><RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Reload</button>
+        <button className="btn-ghost" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> {loading ? 'Updating…' : 'Refresh'}</button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex min-w-0 flex-1 basis-full items-center gap-2 sm:basis-auto rounded-xl border border-white/10 bg-ink-950/60 px-3"><Search size={16} className="text-ink-400" /><input className="w-full bg-transparent py-2 text-sm outline-none" placeholder="Search the feed…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-        <Segmented value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, ...(Object.keys(KIND_LABEL) as NewsItem['sourceKind'][]).filter((k) => k !== 'conference').map((k) => ({ value: k, label: KIND_LABEL[k] })), { value: 'saved', label: `Saved (${bookmarks.items.length})` }]} />
+        <Segmented value={view} onChange={setView} options={[{ value: 'all', label: `All (${items.length})` }, { value: 'new', label: `New (${items.filter(news.isNew).length})` }, { value: 'unread', label: 'Unread' }, { value: 'saved', label: `Saved (${bookmarks.items.length})` }]} />
+        <select className="input w-auto max-w-full" value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} aria-label="Source">
+          <option value="all">All sources</option>
+          {(Object.keys(KIND_LABEL) as NewsItem['sourceKind'][]).filter((k) => k !== 'conference').map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+        </select>
       </div>
       <details className="card p-3 text-sm">
         <summary className="cursor-pointer font-semibold">Relevance keywords (ranking)</summary>
@@ -78,12 +81,12 @@ export default function NewsPage() {
       </details>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0 space-y-3">
-          {!loading && list.length === 0 && <Empty icon={<RefreshCw size={30} />} title={kind === 'saved' ? 'No saved items' : 'Feed not generated yet'}>{kind === 'saved' ? 'Bookmark items to keep them here.' : 'The daily GitHub Action writes public/data/news.json. Run the “News feed” workflow once from the Actions tab, or locally: npm run news.'}</Empty>}
+          {!loading && list.length === 0 && <Empty icon={<RefreshCw size={30} />} title={view === 'saved' ? 'No saved items' : view === 'all' ? 'Feed not loaded yet' : 'Nothing here'}>{view === 'saved' ? 'Bookmark items to keep them here.' : 'The daily GitHub Action writes public/data/news.json. Run the “News feed” workflow once from the Actions tab, or locally: npm run news.'}</Empty>}
           {list.slice(0, 150).map((n) => (
-            <article key={n.id} className="card min-w-0 overflow-hidden p-4">
+            <article key={n.id} className={`card min-w-0 overflow-hidden p-4 ${news.isRead(n) ? 'opacity-75' : ''}`}>
               <div className={n.thumb ? 'flex flex-col gap-3 sm:flex-row' : ''}>
                 {n.thumb && (
-                  <a href={n.url} target="_blank" rel="noreferrer" className="relative block shrink-0 overflow-hidden rounded-xl sm:w-48">
+                  <a href={n.url} target="_blank" rel="noreferrer" onClick={() => markRead(n.id)} className="relative block shrink-0 overflow-hidden rounded-xl sm:w-48">
                     <img src={n.thumb} alt="" loading="lazy" className="aspect-video w-full object-cover" />
                     <span className="absolute inset-0 grid place-items-center bg-black/25"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#ff3b30] text-[#fff]"><Play size={18} fill="currentColor" /></span></span>
                   </a>
@@ -94,15 +97,16 @@ export default function NewsPage() {
                     {n.severity && <span className="chip text-amber-300">{n.severity}</span>}
                     <span className="text-ink-400">{n.published.slice(0, 10)}</span>
                     {relevance(n) > 0 && <span className="chip text-emerald-300">relevance {relevance(n)}</span>}
+                    {news.isNew(n) && <span className="chip border-indigo-400/50 text-indigo-200">new</span>}
                   </div>
-                  <a href={n.url} target="_blank" rel="noreferrer" className="mt-2 line-clamp-3 block break-words font-semibold leading-snug hover:text-indigo-300">{n.title}</a>
+                  <a href={n.url} target="_blank" rel="noreferrer" onClick={() => markRead(n.id)} className="mt-2 line-clamp-3 block break-words font-semibold leading-snug hover:text-indigo-300">{n.title}</a>
                   {n.authors && <div className="mt-0.5 truncate text-xs text-ink-400">{n.authors}</div>}
                   <p className="mt-2 line-clamp-3 break-words text-sm text-ink-300">{n.summary}</p>
                 </div>
               </div>
               {summary[n.id] && <div className="mt-2 whitespace-pre-wrap break-words rounded-lg bg-indigo-500/[.07] p-3 text-sm">{summary[n.id]}</div>}
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <a className="btn-primary px-2.5 py-1.5 text-xs" href={n.url} target="_blank" rel="noreferrer">{n.thumb ? <Play size={14} /> : <ExternalLink size={14} />} {n.thumb ? 'Watch' : 'Open'}</a>
+                <a className="btn-primary px-2.5 py-1.5 text-xs" href={n.url} target="_blank" rel="noreferrer" onClick={() => markRead(n.id)}>{n.thumb ? <Play size={14} /> : <ExternalLink size={14} />} {n.thumb ? 'Watch' : 'Open'}</a>
                 <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toggleSave(n)}>{saved.has(n.id) ? <BookmarkCheck size={14} className="text-amber-300" /> : <Bookmark size={14} />} {saved.has(n.id) ? 'Saved' : 'Save'}</button>
                 {!n.thumb && <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toLibrary(n)}><Plus size={14} /> Library</button>}
                 <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => summarize(n)} disabled={!aiReady()} title={aiReady() ? '' : 'Configure an AI key in Settings'}><Bot size={14} /> AI summary</button>

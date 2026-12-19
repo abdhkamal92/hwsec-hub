@@ -1,6 +1,9 @@
-import { Cloud, Download, KeyRound, LogOut, Upload } from 'lucide-react'
+import { Cloud, Download, Info, KeyRound, LayoutGrid, LogOut, ShieldCheck, Upload } from 'lucide-react'
 import { useState } from 'react'
-import { useTheme } from '../App'
+import { DEFAULT_TABS, getTabs, NAV, TABS_KEY, useTheme } from '../App'
+import changelog from '../../CHANGELOG.md?raw'
+import { exportFull, importFull, saveOrShare } from '../lib/backup'
+import { secretsAreSecure } from '../lib/secure'
 import { Segmented } from '../components/ui'
 import { type AiSettings, listGeminiModels, loadAi, type ProviderId, saveAi } from '../lib/ai'
 import { exportAll, importAll, migrateLocalToCloud, useBackendKind } from '../lib/store'
@@ -28,11 +31,24 @@ export default function SettingsPage() {
       : mode === 'signup' ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password })
     setMsg(r.error ? r.error.message : mode === 'magic' ? 'Check your email for the sign-in link.' : mode === 'signup' ? 'Account created. Confirm your email if required.' : 'Signed in.')
   }
-  const doExport = async () => {
-    const blob = new Blob([JSON.stringify(await exportAll(), null, 2)], { type: 'application/json' })
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `hwsec-hub-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click()
+    const doImport = async (f: File) => { await importAll(JSON.parse(await f.text())); setMsg('Imported.') }
+  const [busy, setBusy] = useState<string | null>(null)
+  const fullExport = async () => {
+    try { const z = await exportFull(setBusy); setBusy('Opening the share sheet…'); await saveOrShare(z, `hardware-security-hub-backup-${new Date().toISOString().slice(0, 10)}.zip`); setMsg(`Backup ready (${(z.size / 1e6).toFixed(1)} MB). Save it to Google Drive or Files.`) }
+    catch (e) { setMsg(`Backup failed: ${(e as Error).message}`) } finally { setBusy(null) }
   }
-  const doImport = async (f: File) => { await importAll(JSON.parse(await f.text())); setMsg('Imported.') }
+  const fullImport = async (f: File) => {
+    if (!confirm('Restore this backup? Items with the same id are overwritten; nothing is deleted.')) return
+    try { const r = await importFull(f, setBusy); setMsg(`Restored, including ${r.files} files. Reopen pages to see everything.`) }
+    catch (e) { setMsg(`Restore failed: ${(e as Error).message}`) } finally { setBusy(null) }
+  }
+  const [tabs, setTabsState] = useState<string[]>(getTabs)
+  const toggleTab = (to: string) => {
+    let t = tabs.includes(to) ? tabs.filter((x) => x !== to) : [...tabs, to]
+    if (t.length > 4) t = t.slice(t.length - 4)
+    setTabsState(t)
+    if (t.length === 4) { localStorage.setItem(TABS_KEY, JSON.stringify(t)); window.dispatchEvent(new Event('hwsec-tabs')) }
+  }
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div><div className="eyebrow">Settings</div><h1 className="h1 mt-1">Preferences, AI and sync</h1></div>
@@ -42,7 +58,19 @@ export default function SettingsPage() {
         <Segmented value={theme} onChange={setTheme} options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]} />
       </Section>
 
+      <Section title="Bottom tabs (phone)" icon={<LayoutGrid size={18} />}>
+        <p className="mb-3 text-sm text-ink-400">Pick exactly four. Everything else stays under “More”.</p>
+        <div className="flex flex-wrap gap-2">
+          {NAV.filter((n) => n.to !== '/settings').map((n) => (
+            <button key={n.to} onClick={() => toggleTab(n.to)} className={`chip px-3 py-1.5 text-sm ${tabs.includes(n.to) ? 'border-indigo-400 bg-indigo-500/20 text-white' : ''}`}><n.icon size={14} /> {n.label}{tabs.includes(n.to) && <span className="font-mono text-[10px] text-indigo-200">{tabs.indexOf(n.to) + 1}</span>}</button>
+          ))}
+        </div>
+        {tabs.length !== 4 && <p className="mt-2 text-xs text-amber-300">Select {4 - tabs.length} more.</p>}
+        <button className="mt-3 text-xs text-ink-400 underline" onClick={() => { localStorage.setItem(TABS_KEY, JSON.stringify(DEFAULT_TABS)); setTabsState(DEFAULT_TABS); window.dispatchEvent(new Event('hwsec-tabs')) }}>Reset to Home · Book · Library · News</button>
+      </Section>
+
       <Section title="AI provider" icon={<KeyRound size={18} />}>
+        <p className="mb-3 flex items-center gap-2 text-xs text-ink-400"><ShieldCheck size={14} className={secretsAreSecure ? 'text-emerald-400' : 'text-amber-400'} />{secretsAreSecure ? 'Keys are encrypted with the Android Keystore on this phone.' : 'In the browser, keys are kept in this browser’s local storage.'}</p>
         <Segmented value={ai.provider} onChange={(v: ProviderId) => upd({ provider: v })} options={[{ value: 'gemini', label: 'Gemini (free tier)' }, { value: 'claude', label: 'Claude API' }, { value: 'proxy', label: 'Supabase proxy' }]} />
         <div className="mt-4 space-y-3">
           {ai.provider === 'gemini' && (<>
@@ -92,10 +120,23 @@ export default function SettingsPage() {
 
       <Section title="Backup" icon={<Download size={18} />}>
         <div className="flex flex-wrap gap-2">
-          <button className="btn-ghost" onClick={doExport}><Download size={15} /> Export JSON</button>
-          <label className="btn-ghost cursor-pointer"><Upload size={15} /> Import JSON<input type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} /></label>
+          <button className="btn-primary" onClick={fullExport} disabled={!!busy}><Download size={15} /> Full backup (.zip with PDFs)</button>
+          <label className="btn-ghost cursor-pointer"><Upload size={15} /> Restore .zip<input type="file" accept=".zip,application/zip" className="hidden" onChange={(e) => e.target.files?.[0] && fullImport(e.target.files[0])} /></label>
         </div>
-        <p className="mt-2 text-xs text-ink-400">Exports library metadata, PhD items, quiz history, reading marks and bookmarks (PDF files are not included).</p>
+        {busy && <p className="mt-2 text-sm text-indigo-200">{busy}</p>}
+        <p className="mt-2 text-xs text-ink-400">Includes the library with every PDF and book, PhD items, quiz history, reading progress and positions, saved news and reader settings. On the phone it opens the share sheet so you can keep it in Google Drive. API keys are not included.</p>
+        <details className="mt-3 text-xs text-ink-400"><summary className="cursor-pointer">Metadata only (JSON)</summary>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button className="btn-ghost" onClick={async () => saveOrShare(new Blob([JSON.stringify(await exportAll(), null, 2)], { type: 'application/json' }), `hwsec-hub-metadata-${new Date().toISOString().slice(0, 10)}.json`)}><Download size={15} /> Export JSON</button>
+            <label className="btn-ghost cursor-pointer"><Upload size={15} /> Import JSON<input type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} /></label>
+          </div>
+        </details>
+      </Section>
+
+      <Section title={`About · version ${__APP_VERSION__}`} icon={<Info size={18} />}>
+        <div className="max-h-80 space-y-1 overflow-y-auto text-sm text-ink-300">
+          {changelog.split('\n').filter((l) => l.trim() && !l.startsWith('# ')).map((l, i) => l.startsWith('## ') ? <div key={i} className="pt-2 font-display font-bold text-ink-100">{l.slice(3)}</div> : <div key={i} className="pl-3">{l.replace(/^- /, '• ')}</div>)}
+        </div>
       </Section>
 
       <div className="text-center text-xs text-ink-500">Hardware Security Hub · built on “Hardware Security: Zero to Hero” · open source code, book content © its author</div>

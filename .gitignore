@@ -31,4 +31,5 @@ android/app/build
 android/.gradle
 android/local.properties
 *.keystore
+!android/app/hwsec-debug.keystore
 *.jks

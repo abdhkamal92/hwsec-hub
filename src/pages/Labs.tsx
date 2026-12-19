@@ -1,6 +1,7 @@
 import { FlaskConical, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import AttackMap from '../components/AttackMap'
 import { Segmented } from '../components/ui'
 import { BOOK, CHAPTER_ART } from '../content/book'
 import { KIND_LABEL, LABS, type LabMeta } from '../labs'
@@ -17,6 +18,7 @@ export default function LabsPage() {
         <h1 className="h1 mt-1">{LABS.length} labs, all computed live</h1>
         <p className="mt-2 max-w-2xl text-ink-400">Real cryptography (WebCrypto AES, ECDSA, SHA-256, HMAC), exact big-integer maths, in-browser CPA and machine learning, and 3D scenes. Each lab links back to its book section.</p>
       </div>
+      <div className="mx-auto max-w-xl"><AttackMap /></div>
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-ink-950/60 px-3"><Search size={16} className="text-ink-400" /><input className="w-full bg-transparent py-2 text-sm outline-none" placeholder="Search labs…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         <select className="input w-auto" value={ch} onChange={(e) => setCh(e.target.value)} aria-label="Chapter">

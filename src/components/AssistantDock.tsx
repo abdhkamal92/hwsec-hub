@@ -3,6 +3,7 @@ import { Bot, Maximize2, Send, Settings, Sparkles, Trash2, X } from 'lucide-reac
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { aiReady, chat, type ChatMsg, SYSTEM_PROMPT } from '../lib/ai'
+import { useBackClose } from '../lib/back'
 
 /** What the user is looking at: the page title plus the visible text of <main>. */
 function pageContext() {
@@ -22,6 +23,7 @@ export default function AssistantDock() {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const end = useRef<HTMLDivElement>(null)
+  useBackClose(open, () => setOpen(false))
   useEffect(() => { localStorage.setItem('hwsec.dock', JSON.stringify(msgs.slice(-30))); end.current?.scrollIntoView({ block: 'end' }) }, [msgs, open])
   if (loc.pathname.startsWith('/assistant')) return null
   const ready = aiReady()
@@ -41,7 +43,7 @@ export default function AssistantDock() {
     <>
       {!open && (
         <button onClick={() => setOpen(true)} aria-label="Ask the AI assistant about this page"
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+76px)] right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-indigo-300 via-indigo-500 to-indigo-800 text-[#fff] shadow-glow md:bottom-6 md:right-6 md:h-14 md:w-14">
+          className="dock-fab fixed bottom-[calc(env(safe-area-inset-bottom)+76px)] right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-indigo-300 via-indigo-500 to-indigo-800 text-[#fff] shadow-glow md:bottom-6 md:right-6 md:h-14 md:w-14">
           <Sparkles size={22} />
         </button>
       )}

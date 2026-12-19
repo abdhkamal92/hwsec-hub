@@ -1,6 +1,7 @@
+import { getSecret, initSecrets, secretsAreSecure, setSecret } from './secure'
 /**
  * AI provider abstraction. Gemini (free tier) is the default; Claude can be swapped in.
- * Keys live only on this device (localStorage). For a multi-user deployment, move the call into the
+ * Keys live only on this device: Android Keystore on the phone (see lib/secure.ts), localStorage on the web. For a multi-user deployment, move the call into the
  * Supabase Edge Function in supabase/functions/ai-proxy so keys never reach the browser.
  */
 export type ProviderId = 'gemini' | 'claude' | 'proxy'
@@ -25,15 +26,26 @@ export const defaultAi: AiSettings = {
   proxyUrl: '',
 }
 
-export function loadAi(): AiSettings {
+function stored(): AiSettings {
   try {
     return { ...defaultAi, ...JSON.parse(localStorage.getItem(KEY) || '{}') }
   } catch {
     return defaultAi
   }
 }
+/** Call once at start-up: loads keys from secure storage and removes them from localStorage on the phone. */
+export async function initAi() {
+  const s = stored()
+  await initSecrets({ geminiKey: s.geminiKey, claudeKey: s.claudeKey })
+  if (secretsAreSecure && (s.geminiKey || s.claudeKey)) localStorage.setItem(KEY, JSON.stringify({ ...s, geminiKey: '', claudeKey: '' }))
+}
+export function loadAi(): AiSettings {
+  return { ...stored(), geminiKey: getSecret('geminiKey'), claudeKey: getSecret('claudeKey') }
+}
 export function saveAi(s: AiSettings) {
-  localStorage.setItem(KEY, JSON.stringify(s))
+  setSecret('geminiKey', s.geminiKey)
+  setSecret('claudeKey', s.claudeKey)
+  localStorage.setItem(KEY, JSON.stringify(secretsAreSecure ? { ...s, geminiKey: '', claudeKey: '' } : s))
 }
 export function aiReady(s = loadAi()) {
   return (s.provider === 'gemini' && !!s.geminiKey) || (s.provider === 'claude' && !!s.claudeKey) || (s.provider === 'proxy' && !!s.proxyUrl)

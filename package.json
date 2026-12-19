@@ -1,7 +1,7 @@
 {
   "name": "hwsec-hub",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,18 +10,22 @@
     "preview": "vite preview",
     "test": "vitest run",
     "news": "node scripts/fetch-news.mjs",
-    "parse-book": "python3 -I scripts/parse_book.py content/book-source.txt src/content/book.json && python3 -I scripts/attach_figures.py public/figures/index.json src/content/book.json",
+    "parse-book": "python3 -I scripts/parse_book.py content/book-source.txt src/content/book.json && python3 -I scripts/attach_figures.py public/figures/index.json src/content/book.json && python3 -I scripts/fix_math.py Hardware_Security_Zero_to_Hero_Ed2.1.pdf src/content/book.json",
     "android:sync": "npm run build && npx cap sync android",
     "figures": "python3 -I scripts/extract_figures.py Hardware_Security_Zero_to_Hero_Ed2.1.pdf public/figures && npm run parse-book",
     "icons": "python3 -I scripts/icon/make_icon.py scripts/icon/out"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.120.1",
+    "fflate": "^0.8.4",
     "framer-motion": "^15.0.3",
     "idb-keyval": "^6.3.0",
     "lucide-react": "^1.94.0",

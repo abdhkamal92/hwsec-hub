@@ -4,6 +4,7 @@ import { META as BOOK } from '../content/meta'
 import { nextPhdItem } from '../pages/phdUtil'
 import type { NewsItem, PhdItem } from './types'
 import { useCollection } from './store'
+import { useNews } from './news'
 
 /** Native bridge to the Android home-screen widget (android/.../WidgetBridgePlugin.java). */
 interface WidgetBridge {
@@ -38,19 +39,10 @@ export function widgetSummary(phd: PhdItem[], readCount: number, news: NewsItem[
 export function useWidgetSync() {
   const phd = useCollection('phd')
   const reading = useCollection('reading')
+  const news = useNews()
   useEffect(() => {
     if (!Capacitor.isNativePlatform() || phd.loading || reading.loading) return
-    let alive = true
-    fetch('./data/news.json')
-      .then((r) => (r.ok ? r.json() : { items: [] }))
-      .catch(() => ({ items: [] }))
-      .then((n: { items?: NewsItem[] }) => {
-        if (!alive) return
-        const data = widgetSummary(phd.items, reading.items.length, n.items ?? [])
-        Bridge.update({ data: JSON.stringify(data) }).catch(() => {})
-      })
-    return () => {
-      alive = false
-    }
-  }, [phd.items, reading.items, phd.loading, reading.loading])
+    const data = widgetSummary(phd.items, reading.items.length, news.items)
+    Bridge.update({ data: JSON.stringify(data) }).catch(() => {})
+  }, [phd.items, reading.items, phd.loading, reading.loading, news.items])
 }
