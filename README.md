@@ -1,2 +1,74 @@
-# hwsec-hub
-An app for hardware Security
+# HWSec Hub
+
+A PhD hub for hardware security: the book *Hardware Security: Zero to Hero (Ed. 2.1)* as an interactive lab, plus a research library, quizzes, a PhD tracker and a daily news feed. Web and Android come from one codebase.
+
+## What's inside
+
+| Module | What it does |
+|---|---|
+| **Book** | All 9 chapters, parsed from the book text. Each has Read, Labs, Self-check, Problems (with Appendix A solutions) and References tabs, full-text search, and reading progress. |
+| **Labs (45)** | All 23 book animations (A1–A23) plus extras. The labs run real computation in the browser: AES (ECB vs CTR, nonce reuse), ECDSA secure boot with PCRs and anti-rollback, Diffie–Hellman with a man in the middle, toy RSA, CPA on simulated AES traces (HW/HD, masking, traces-needed formula), timing and clock-glitch attacks, Spectre, Trojans, arbiter-PUF race and logistic-regression modelling, a fuzzy extractor, TRNG min-entropy, Paillier, Schnorr ZK (including nonce-reuse key extraction), MPC, differential privacy, Lowe's attack, SIGMA misbinding, Merkle anchoring, GLIFT, BMC, glitch-extended probing, NTT butterflies (checked against schoolbook at n=256), Barrett/Montgomery (exhaustively checked), LWE, PQC sizes, A2 Trojan, PDN filtering, timing canaries. 3D scenes: stack of trust, Rowhammer DRAM bank, active shield vs laser/FIB. |
+| **Quizzes** | Authored MCQs per chapter with explanations, flashcards built from the self-checks and starred problems, a mixed exam, and score history. |
+| **Library** | Import by DOI/arXiv id (Crossref, then DataCite), upload PDFs, categories (paper, magazine, article, thesis, standard, book, slides), tags, status, notes, an in-app PDF viewer, Ask AI about a PDF, and an "Open in NotebookLM" link. |
+| **PhD tracker** | Tasks and milestones with dependencies, shown as a Gantt chart (dependency arrows, today line), a timeline, milestones and a list. Shows the next actionable item. Comes with an editable relative-date template. |
+| **News** | Updated daily by a GitHub Action: arXiv cs.CR, IACR ePrint, NVD CVEs (hardware keywords), and the Project Zero, Trail of Bits, Schneier, bunnie and Cloudflare Research blogs. Supports relevance ranking, bookmarks, AI summary and add-to-library. |
+| **AI assistant** | Chat with a chapter as context, or attach a PDF. Gemini (free tier) or Claude, behind one provider interface. Calls can optionally go through a Supabase Edge Function so keys never reach the browser. |
+
+## Stack
+
+- React 19, TypeScript, Vite, Tailwind, Framer Motion, three.js / React Three Fiber, pdf.js.
+- Capacitor provides the Android shell.
+- **Data is local-first.** Without configuration everything is stored on the device in IndexedDB, and you can export/import JSON. Sign in with Supabase to sync to Postgres + Storage, with row-level security and per-user rows. A `shares` table gives a supervisor or friend read-only access.
+
+## Run locally
+
+```bash
+npm ci
+npm run dev          # http://localhost:5173
+npm test             # unit tests for the core maths and tracker logic
+npm run build        # production bundle in dist/
+npm run news         # refresh public/data/news.json now
+npm run parse-book   # regenerate src/content/book.json from content/book-source.txt
+```
+
+Node 24 is needed for the Capacitor CLI; the web build also works on Node 22.
+
+## Android APK
+
+The **Android APK** workflow builds a debug APK on every push to `main` (Actions → latest run → artifact `hwsec-hub-apk`). Pushing a tag such as `v0.1.0` attaches the APK to a GitHub Release. To install it, open the APK on the phone and allow "install unknown apps". A signed Play Store build needs a keystore; that is not set up yet.
+
+## Supabase (optional, for sync and multi-user)
+
+1. Create a free project at supabase.com.
+2. In the SQL editor, run `supabase/migrations/0001_init.sql`.
+3. Copy `.env.example` to `.env.local` and fill in the URL and anon key. For the APK, add the same two values as repository secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+4. Optional server-side AI:
+   - Run `supabase functions deploy ai-proxy`.
+   - Set the secrets: `supabase secrets set AI_PROVIDER=gemini GEMINI_API_KEY=...`.
+   - In Settings → AI, choose "Supabase proxy" and paste the function URL.
+5. Sharing with a supervisor: insert a row into `shares` (`owner` = your user id, `viewer` = theirs). They then get read-only access to your rows and PDFs.
+
+## Hosting (free)
+
+The app is a static site with a hash router, so any static host works. Import the repo on Vercel or Cloudflare Pages, set the build command to `npm run build` and the output directory to `dist`, and add the two `VITE_SUPABASE_*` variables if you use Supabase. You get a free `*.vercel.app` or `*.pages.dev` subdomain.
+
+## Costs (December 2026; check the providers' pages before relying on them)
+
+| Item | Cost |
+|---|---|
+| Hosting (Vercel / Cloudflare Pages) | Free tier |
+| Supabase | Free tier (small database and storage quota; inactive free projects pause) |
+| GitHub Actions (APK, news, CI) | Free minutes cover this for normal use |
+| Gemini API | Free tier with rate limits. Your Gemini app subscription does **not** include API usage |
+| Claude API | Pay per token, billed separately from a Claude.ai subscription |
+| Custom domain | Optional, about USD 10–15 per year |
+
+## Not done yet
+
+- **NotebookLM:** there is no public API, so the app only links out to it.
+- **Books in the news feed:** there's no reliable free feed for new books.
+- **Conference deadlines:** listed without dates.
+- **Play Store build:** a signed release build is not set up.
+- **AI chat over the whole library:** the assistant works on one PDF or one chapter at a time. Library-wide retrieval with citations is the next step.
+
+The book content is © its author and included here for the author's own use.

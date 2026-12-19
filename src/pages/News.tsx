@@ -1,0 +1,113 @@
+import { Bookmark, BookmarkCheck, Bot, ExternalLink, Plus, RefreshCw, Search } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Empty, Segmented } from '../components/ui'
+import { aiReady, chat } from '../lib/ai'
+import { backend, nowIso, uid, useCollection } from '../lib/store'
+import type { NewsItem } from '../lib/types'
+
+const KIND_LABEL: Record<NewsItem['sourceKind'], string> = { arxiv: 'arXiv', eprint: 'IACR ePrint', cve: 'CVE / NVD', blog: 'Blogs', conference: 'Conferences' }
+const KIND_COLOR: Record<NewsItem['sourceKind'], string> = { arxiv: '#ef4444', eprint: '#3b82f6', cve: '#f59e0b', blog: '#22c55e', conference: '#a855f7' }
+// Venues to watch. Dates change yearly, so the app links to each venue rather than hard-coding deadlines.
+const VENUES = [
+  { name: 'CHES / TCHES', url: 'https://ches.iacr.org/', note: 'Cryptographic Hardware and Embedded Systems' },
+  { name: 'IEEE HOST', url: 'https://www.hostsymposium.org/', note: 'Hardware-Oriented Security and Trust' },
+  { name: 'DAC', url: 'https://www.dac.com/', note: 'Design Automation Conference (security track)' },
+  { name: 'USENIX Security', url: 'https://www.usenix.org/conferences/byname/108', note: 'Systems & microarchitectural attacks' },
+  { name: 'IEEE S&P', url: 'https://www.ieee-security.org/TC/SP-Index.html', note: 'Oakland' },
+  { name: 'ACM CCS', url: 'https://www.sigsac.org/ccs.html', note: 'Computer and Communications Security' },
+  { name: 'DATE', url: 'https://www.date-conference.com/', note: 'Design, Automation & Test in Europe' },
+  { name: 'ICCAD', url: 'https://iccad.com/', note: 'Computer-Aided Design' },
+]
+
+export default function NewsPage() {
+  const [items, setItems] = useState<NewsItem[]>([])
+  const [updated, setUpdated] = useState<string | null>(null)
+  const [kind, setKind] = useState<'all' | NewsItem['sourceKind'] | 'saved'>('all')
+  const [q, setQ] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [summary, setSummary] = useState<Record<string, string>>({})
+  const [custom, setCustom] = useState<string>(() => localStorage.getItem('hwsec.news.keywords') ?? 'PUF, side-channel, fault injection, hardware Trojan, Rowhammer, post-quantum hardware, TEE, IoT authentication')
+  const bookmarks = useCollection('bookmarks')
+  const load = () => {
+    setLoading(true)
+    fetch(`./data/news.json?t=${Date.now()}`).then((r) => r.json()).then((j) => { setItems(j.items ?? []); setUpdated(j.updatedAt ?? null) }).catch(() => setItems([])).finally(() => setLoading(false))
+  }
+  useEffect(load, [])
+  const kws = custom.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+  const relevance = (n: NewsItem) => kws.reduce((a, k) => a + ((n.title + ' ' + n.summary).toLowerCase().includes(k) ? 1 : 0), 0)
+  const saved = new Set(bookmarks.items.map((b) => b.newsId))
+  const list = useMemo(() => {
+    const src = kind === 'saved' ? bookmarks.items.map((b) => b.item) : items
+    return src.filter((n) => (kind === 'all' || kind === 'saved' || n.sourceKind === kind) && (!q || (n.title + n.summary + n.authors).toLowerCase().includes(q.toLowerCase())))
+      .sort((a, b) => relevance(b) - relevance(a) || b.published.localeCompare(a.published))
+  }, [items, kind, q, bookmarks.items, custom])
+  const toggleSave = async (n: NewsItem) => {
+    const b = bookmarks.items.find((x) => x.newsId === n.id)
+    if (b) await bookmarks.remove(b.id)
+    else await bookmarks.upsert({ id: uid(), newsId: n.id, item: n, createdAt: nowIso() })
+  }
+  const summarize = async (n: NewsItem) => {
+    setSummary({ ...summary, [n.id]: '…' })
+    try {
+      const t = await chat([{ role: 'user', content: `Summarise for a hardware-security PhD researcher (PUFs, side channels, IoT authentication) in 3 bullet points, then one line "Relevance:" with why it matters or doesn't. Title: ${n.title}\n\nAbstract/summary: ${n.summary}` }])
+      setSummary((s) => ({ ...s, [n.id]: t }))
+    } catch (e) { setSummary((s) => ({ ...s, [n.id]: String((e as Error).message) })) }
+  }
+  const toLibrary = async (n: NewsItem) => {
+    await backend().upsert('docs', { id: uid(), title: n.title, authors: n.authors ?? '', category: n.sourceKind === 'blog' ? 'article' : 'paper', tags: n.tags, url: n.url, notes: n.summary.slice(0, 600), status: 'to-read', chapterLinks: [], createdAt: nowIso(), updatedAt: nowIso(), year: Number(n.published.slice(0, 4)) || undefined, venue: n.source })
+    alert('Added to your library')
+  }
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="eyebrow">News feed</div>
+          <h1 className="h1 mt-1">What’s new in hardware security</h1>
+          <p className="mt-1 text-sm text-ink-400">arXiv cs.CR/cs.AR, IACR ePrint, NVD CVEs and security blogs, refreshed daily by a GitHub Action.{updated && ` Last update ${new Date(updated).toLocaleString()}.`}</p>
+        </div>
+        <button className="btn-ghost" onClick={load}><RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Reload</button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-ink-950/60 px-3"><Search size={16} className="text-ink-400" /><input className="w-full bg-transparent py-2 text-sm outline-none" placeholder="Search the feed…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <Segmented value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, ...(Object.keys(KIND_LABEL) as NewsItem['sourceKind'][]).filter((k) => k !== 'conference').map((k) => ({ value: k, label: KIND_LABEL[k] })), { value: 'saved', label: `Saved (${bookmarks.items.length})` }]} />
+      </div>
+      <details className="card p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Relevance keywords (ranking)</summary>
+        <input className="input mt-2" value={custom} onChange={(e) => { setCustom(e.target.value); localStorage.setItem('hwsec.news.keywords', e.target.value) }} />
+        <p className="mt-1 text-xs text-ink-400">Items matching more keywords float to the top. The fetch keywords live in <code>scripts/fetch-news.mjs</code>.</p>
+      </details>
+      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
+        <div className="space-y-3">
+          {!loading && list.length === 0 && <Empty icon={<RefreshCw size={30} />} title={kind === 'saved' ? 'No saved items' : 'Feed not generated yet'}>{kind === 'saved' ? 'Bookmark items to keep them here.' : 'The daily GitHub Action writes public/data/news.json. Run the “News feed” workflow once from the Actions tab, or locally: npm run news.'}</Empty>}
+          {list.slice(0, 150).map((n) => (
+            <article key={n.id} className="card p-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="chip" style={{ color: KIND_COLOR[n.sourceKind], borderColor: KIND_COLOR[n.sourceKind] + '66' }}>{n.source}</span>
+                {n.severity && <span className="chip text-amber-300">{n.severity}</span>}
+                <span className="text-ink-400">{n.published.slice(0, 10)}</span>
+                {relevance(n) > 0 && <span className="chip text-emerald-300">relevance {relevance(n)}</span>}
+              </div>
+              <a href={n.url} target="_blank" rel="noreferrer" className="mt-2 block font-semibold leading-snug hover:text-indigo-300">{n.title}</a>
+              {n.authors && <div className="mt-0.5 truncate text-xs text-ink-400">{n.authors}</div>}
+              <p className="mt-2 line-clamp-3 text-sm text-ink-300">{n.summary}</p>
+              {summary[n.id] && <div className="mt-2 whitespace-pre-wrap rounded-lg bg-indigo-500/[.07] p-3 text-sm">{summary[n.id]}</div>}
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                <a className="btn-ghost px-2.5 py-1.5 text-xs" href={n.url} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Open</a>
+                <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toggleSave(n)}>{saved.has(n.id) ? <BookmarkCheck size={14} className="text-amber-300" /> : <Bookmark size={14} />} {saved.has(n.id) ? 'Saved' : 'Save'}</button>
+                <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => toLibrary(n)}><Plus size={14} /> Library</button>
+                <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => summarize(n)} disabled={!aiReady()} title={aiReady() ? '' : 'Configure an AI key in Settings'}><Bot size={14} /> AI summary</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <aside className="space-y-3">
+          <div className="card p-4">
+            <div className="font-semibold">Venues to watch</div>
+            <div className="mt-2 space-y-2">{VENUES.map((v) => <a key={v.name} href={v.url} target="_blank" rel="noreferrer" className="block rounded-lg p-2 text-sm hover:bg-white/[.04]"><div className="font-medium">{v.name} <ExternalLink size={11} className="inline" /></div><div className="text-xs text-ink-400">{v.note}</div></a>)}</div>
+            <p className="mt-2 text-xs text-ink-500">Deadlines change every year; check each site.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  )
+}
