@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useBackendKind, useBackendSync } from './lib/store'
 import { useWidgetSync } from './lib/widget'
+import { installBackButton, useBackClose } from './lib/back'
 
 const HomePage = lazy(() => import('./pages/Home'))
 const BookPage = lazy(() => import('./pages/Book'))
@@ -16,6 +17,7 @@ const PhdPage = lazy(() => import('./pages/Phd'))
 const NewsPage = lazy(() => import('./pages/News'))
 const AssistantPage = lazy(() => import('./pages/Assistant'))
 const SettingsPage = lazy(() => import('./pages/Settings'))
+const ReaderPage = lazy(() => import('./pages/Reader'))
 const AssistantDock = lazy(() => import('./components/AssistantDock'))
 
 // Warm the route chunks once the first screen is idle, so opening a page never waits on a fetch.
@@ -37,7 +39,17 @@ const NAV = [
   { to: '/assistant', label: 'AI assistant', icon: Bot },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
-const MOBILE = ['/', '/book', '/labs', '/phd']
+export { NAV }
+export const DEFAULT_TABS = ['/', '/book', '/library', '/news']
+export const TABS_KEY = 'hwsec.tabs'
+export function getTabs(): string[] {
+  try { const t = JSON.parse(localStorage.getItem(TABS_KEY) || 'null'); return Array.isArray(t) && t.length === 4 ? t : DEFAULT_TABS } catch { return DEFAULT_TABS }
+}
+function useTabs() {
+  const [tabs, setTabs] = useState(getTabs)
+  useEffect(() => { const f = () => setTabs(getTabs()); window.addEventListener('hwsec-tabs', f); return () => window.removeEventListener('hwsec-tabs', f) }, [])
+  return tabs
+}
 
 export function useTheme() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('hwsec.theme') as 'dark' | 'light') || 'dark')
@@ -64,6 +76,9 @@ function Shell() {
   const kind = useBackendKind()
   const [theme, setTheme] = useTheme()
   const [drawer, setDrawer] = useState(false)
+  const tabs = useTabs()
+  useBackClose(drawer, () => setDrawer(false))
+  useEffect(installBackButton, [])
   const loc = useLocation()
   useEffect(() => { setDrawer(false); window.scrollTo({ top: 0 }) }, [loc.pathname])
   useEffect(preloadRoutes, [])
@@ -114,6 +129,7 @@ function Shell() {
                 <Route path="/quiz" element={<QuizPage />} />
                 <Route path="/quiz/:num" element={<QuizPage />} />
                 <Route path="/library" element={<LibraryPage />} />
+                <Route path="/read/:id" element={<ReaderPage />} />
                 <Route path="/phd" element={<PhdPage />} />
                 <Route path="/news" element={<NewsPage />} />
                 <Route path="/assistant" element={<AssistantPage />} />
@@ -126,7 +142,7 @@ function Shell() {
       <Suspense fallback={null}><AssistantDock /></Suspense>
 
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-white/[.06] bg-ink-950 md:hidden" style={{ transform: 'translateZ(0)' }}>
-        {NAV.filter((n) => MOBILE.includes(n.to)).map((n) => (
+        {tabs.map((t) => NAV.find((n) => n.to === t)).filter((n): n is (typeof NAV)[number] => !!n).map((n) => (
           <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold ${isActive ? 'text-indigo-300' : 'text-ink-400'}`}>
             <n.icon size={20} />{n.label.split(' ')[0]}
           </NavLink>

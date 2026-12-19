@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { BOOK, chapterText } from '../content/book'
 import { aiReady, type Attachment, blobToBase64, chat, type ChatMsg, loadAi, SYSTEM_PROMPT } from '../lib/ai'
 import { backend, useCollection } from '../lib/store'
+import { getDocPos } from '../lib/readingPos'
 
 const SUGGEST = [
   'Explain the difference between confidentiality and privacy with a smart-meter example.',
@@ -44,7 +45,12 @@ export default function AssistantPage() {
         if (doc.filePath) {
           const blob = await backend().getFileBlob(doc.filePath)
           if (blob && blob.size < MAX_PDF_MB * 1e6) attachment = { mime: 'application/pdf', base64: await blobToBase64(blob), name: doc.fileName ?? 'paper.pdf' }
-          else if (blob) system += `\n(The PDF is ${(blob.size / 1e6).toFixed(0)} MB, too large to attach; answer from metadata and notes and say so.)`
+          else if (blob) {
+            // Large PDFs (books): send the text around where the user is reading, with page tags.
+            const { pdfWindowText } = await import('../lib/pdfText')
+            const w = await pdfWindowText(blob, getDocPos(doc.id)?.page ?? 1)
+            system += `\nThe PDF is ${(blob.size / 1e6).toFixed(0)} MB, too large to attach whole. Below is its text for pages ${w.from}–${w.to} of ${w.pages}, around where the user is reading. Cite page numbers; if the answer needs other pages, say so.\n<document>\n${w.text}\n</document>`
+          }
         }
       }
       const reply = await chat(next, { system, attachment })
@@ -91,7 +97,7 @@ export default function AssistantPage() {
         {err && <div className="rounded-lg bg-rose-500/10 p-3 text-sm text-rose-200">{err}</div>}
         <div ref={end} />
       </div>
-      {doc && <div className="flex items-center gap-2 text-xs text-ink-400"><FileText size={14} /> Attached: {doc.title}{doc.filePath ? ' (PDF sent with your first message)' : ' (metadata only)'}</div>}
+      {doc && <div className="flex items-center gap-2 text-xs text-ink-400"><FileText size={14} /> Attached: {doc.title}{doc.filePath ? ' (PDF, or the pages around where you are reading for big books)' : ' (metadata only)'}</div>}
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send() }}>
         <textarea className="input min-h-[46px] flex-1 resize-none" rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }} placeholder="Ask anything… (Shift+Enter for a new line)" disabled={!aiReady()} />
         <button className="btn-primary" disabled={busy || !input.trim() || !aiReady()} aria-label="Send"><Send size={16} /></button>
