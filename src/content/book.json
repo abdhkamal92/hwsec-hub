@@ -50,16 +50,18 @@
 {
 "t": "figure",
 "num": "Figure 1.1",
-"text": "REAL WORLD The chip of a 2014 payment card, about 2 mm across (scale mark in the photo), connected by fine bond wires to its contact plate. This sliver of silicon is a complete secure computer, with processor, memory, cryptographic engine and sensors: the kind of device that Chapters 2 and 3 attack and defend. STANDARD"
-},
-{
-"t": "p",
-"text": "Physics and circuits power analysis (1999), Rowhammer (2014), voltage glitching Logic and RTL hardware Trojans, leftover debug logic, weak random generators Micro-architecture Spectre and Meltdown (2018) and their successors Firmware and boot unsigned updates, boot-chain bypass Operating system, hypervisor privilege escalation Applications injection, logic errors each layer trusts everything below it EXAMPLE ATTACKS AT THAT LAYER"
+"text": "REAL WORLD The chip of a 2014 payment card, about 2 mm across (scale mark in the photo), connected by fine bond wires to its contact plate. This sliver of silicon is a complete secure computer, with processor, memory, cryptographic engine and sensors: the kind of device that Chapters 2 and 3 attack and defend. STANDARD",
+"img": "rw-1-1.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "figure",
 "num": "Figure 1.1",
-"text": "The stack of trust. A flaw low in the stack silently breaks the guarantees of every layer above it."
+"text": "The stack of trust. A flaw low in the stack silently breaks the guarantees of every layer above it.",
+"img": "fig-1-1.webp",
+"w": 1309,
+"h": 467
 },
 {
 "t": "p",
@@ -75,30 +77,12 @@
 "text": "The bank vault and the wall. Cryptography is a vault door that nobody can break. Hardware security is the question of whether the wall next to the door is made of plasterboard. Attackers do not attack the strongest part. Where the analogy breaks: a wall can be inspected; a chip’s leaks are invisible until someone measures them."
 },
 {
-"t": "labels",
-"items": [
-"What the proof assumes What the chip really is",
-"C = EK(P)",
-"input output"
-]
-},
-{
-"t": "p",
-"text": "The attacker sees inputs and outputs only."
-},
-{
-"t": "labels",
-"items": [
-"time",
-"power",
-"EM field",
-"faults in heat, sound"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.2",
-"text": "A secure algorithm is not a secure implementation. Side channels (dashed, outward) leak information; fault injection (dashed, inward) forces errors. ILLUSTRATIVE"
+"text": "A secure algorithm is not a secure implementation. Side channels (dashed, outward) leak information; fault injection (dashed, inward) forces errors. ILLUSTRATIVE",
+"img": "fig-1-2.webp",
+"w": 1309,
+"h": 352
 }
 ]
 },
@@ -111,21 +95,12 @@
 "text": "“Secure” is not a property. It is a bundle of separate properties, and a system can have some and lack others. Take the smallest realistic system: Alice, a sensor node, sends one reading to Bob, a gateway."
 },
 {
-"t": "labels",
-"items": [
-"Alice (sensor node) Bob (gateway)",
-"temp=24.5C",
-"Eve reads"
-]
-},
-{
-"t": "p",
-"text": "Mallory changes, replays, blocks"
-},
-{
 "t": "figure",
 "num": "Figure 1.3",
-"text": "The reference scene for the whole chapter."
+"text": "The reference scene for the whole chapter.",
+"img": "fig-1-3.webp",
+"w": 1309,
+"h": 305
 },
 {
 "t": "p",
@@ -343,67 +318,24 @@
 "text": "Data minimisation, unlinkability, anonymity; privacyenhancing technologies (Chapter 4)."
 },
 {
-"t": "labels",
-"items": [
-"HARDWARE EXAMPLE",
-"Fixed radio address that",
-"tracks a wearer; a unique"
-]
-},
-{
-"t": "p",
-"text": "device ID in every message."
-},
-{
-"t": "labels",
-"items": [
-"Freshness",
-"Is it new, or a recording?",
-"IF IT FAILS",
-"Yesterday’s valid “unlock” is"
-]
-},
-{
-"t": "p",
-"text": "replayed today."
-},
-{
-"t": "p",
-"text": "MECHANISM Nonce, counter or timestamp bound into the MAC"
-},
-{
-"t": "p",
-"text": "or signature."
-},
-{
-"t": "p",
-"text": "HARDWARE EXAMPLE"
-},
-{
-"t": "p",
-"text": "Rolling codes in car keys; monotonic counters; anti-rollback of firmware versions."
-},
-{
 "t": "figure",
 "num": "Figure 1.4",
-"text": "The seven properties on one page. The colours are used for these properties throughout the book. STANDARD"
+"text": "The seven properties on one page. The colours are used for these properties throughout the book. STANDARD",
+"img": "fig-1-4.webp",
+"w": 1309,
+"h": 1282
 },
 {
 "t": "p",
 "text": "Confidentiality is about data: this content is readable only by these parties. Privacy is about people: what can be learned about a person, by anyone, including the legitimate receiver. Perfect confidentiality can coexist with no privacy at all. CONFIDENTIALITY protects the content PRIVACY protects the person 8f 3a c1 77 0e b2 … 8f 3a c1 77 0e b2 … 8f 3a c1 77 0e b2 … 8f 3a c1 77 0e b2 … Eve cannot read any reading."
 },
 {
-"t": "p",
-"text": "time of day nobody home"
-},
-{
-"t": "p",
-"text": "Only message sizes and times are visible, and they are enough."
-},
-{
 "t": "figure",
 "num": "Figure 1.5",
-"text": "Encrypted smart-meter traffic: the content is confidential, the household’s routine is not."
+"text": "Encrypted smart-meter traffic: the content is confidential, the household’s routine is not.",
+"img": "fig-1-5.webp",
+"w": 1309,
+"h": 394
 },
 {
 "t": "p",
@@ -487,28 +419,12 @@
 "text": "The vocabulary"
 },
 {
-"t": "labels",
-"items": [
-"ASSET",
-"something of value",
-"THREAT",
-"a way to harm it",
-"RISK",
-"likelihood × impact",
-"COUNTERMEASURE VULNERABILITY",
-"a weakness",
-"ATTACKER",
-"goal, skill, access, budget",
-"targets",
-"carries out exploits exposes",
-"removes",
-"creates"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.6",
-"text": "How the basic terms relate. STANDARD"
+"text": "How the basic terms relate. STANDARD",
+"img": "fig-1-6.webp",
+"w": 1309,
+"h": 267
 },
 {
 "t": "p",
@@ -570,17 +486,12 @@
 "text": "Removes the package, die intact. Laser or EM fault injection, optical observation. decapsulation, laser station: tens of thousands USD INVASIVE Modifies the die. Micro-probing, focused-ion-beam edits, full reverse engineering."
 },
 {
-"t": "labels",
-"items": [
-"failure-analysis lab: hundreds",
-"of thousands USD and up",
-"access, cost, skill"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.7",
-"text": "The capability ladder. Cost figures are orders of magnitude for orientation, not quotations. A classical grading by Abraham et al. (IBM, 1991) speaks of clever outsiders, knowledgeable insiders and funded organisations. ILLUSTRATIVE"
+"text": "The capability ladder. Cost figures are orders of magnitude for orientation, not quotations. A classical grading by Abraham et al. (IBM, 1991) speaks of clever outsiders, knowledgeable insiders and funded organisations. ILLUSTRATIVE",
+"img": "fig-1-7.webp",
+"w": 1309,
+"h": 529
 },
 {
 "t": "box",
@@ -619,7 +530,10 @@
 {
 "t": "figure",
 "num": "Figure 1.8",
-"text": "Entry points on a typical IoT node. Every numbered point is a trust boundary. ILLUSTRATIVE"
+"text": "Entry points on a typical IoT node. Every numbered point is a trust boundary. ILLUSTRATIVE",
+"img": "fig-1-8.webp",
+"w": 1309,
+"h": 395
 },
 {
 "t": "h3",
@@ -631,37 +545,12 @@
 "text": "An attack tree (Schneier, 1999) puts the attacker’s goal at the root and breaks it into sub-goals. Children are alternatives (OR) unless marked AND. Annotate leaves with cost or required rung; the cheapest path to the root is the one to fix first."
 },
 {
-"t": "labels",
-"items": [
-"Obtain the device’s secret key",
-"Read it where",
-"it is stored",
-"Dump",
-"external flash",
-"rung 2, cheap",
-"Open debug port",
-"rung 2, cheap",
-"Observe it",
-"while it is used",
-"Power or",
-"EM analysis",
-"rung 2",
-"Sniff an",
-"internal bus",
-"rung 2–3",
-"Make the device",
-"give it up",
-"Fault a check",
-"rung 2–3",
-"Abuse a",
-"protocol flaw",
-"rung 0"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.9",
-"text": "An attack tree for key extraction. The remote leaf on the right is the cheapest, which is why protocol design comes before circuit hardening. ILLUSTRATIVE"
+"text": "An attack tree for key extraction. The remote leaf on the right is the cheapest, which is why protocol design comes before circuit hardening. ILLUSTRATIVE",
+"img": "fig-1-9.webp",
+"w": 1309,
+"h": 318
 },
 {
 "t": "h3",
@@ -822,7 +711,10 @@
 {
 "t": "figure",
 "num": "Figure 1.10",
-"text": "Which tool gives which property. Freshness never comes from a primitive; it comes from the protocol (§1.10). STANDARD"
+"text": "Which tool gives which property. Freshness never comes from a primitive; it comes from the protocol (§1.10). STANDARD",
+"img": "fig-1-10.webp",
+"w": 1309,
+"h": 526
 },
 {
 "t": "p",
@@ -857,7 +749,10 @@
 {
 "t": "figure",
 "num": "Figure 1.2",
-"text": "REAL WORLD An Enigma I rotor cipher machine. For most of the twentieth century the cipher was the hardware, and the key was the rotor choice and settings. Its wartime break is the oldest lesson of this chapter: a design whose security rests on the mechanism staying secret fails; modern ciphers publish the algorithm and protect only the key (Kerckhoffs’s principle). STANDARD"
+"text": "REAL WORLD An Enigma I rotor cipher machine. For most of the twentieth century the cipher was the hardware, and the key was the rotor choice and settings. Its wartime break is the oldest lesson of this chapter: a design whose security rests on the mechanism staying secret fails; modern ciphers publish the algorithm and protect only the key (Kerckhoffs’s principle). STANDARD",
+"img": "rw-1-2.webp",
+"w": 1309,
+"h": 462
 },
 {
 "t": "h3",
@@ -871,7 +766,10 @@
 {
 "t": "figure",
 "num": "Figure 1.11",
-"text": "The one-time pad."
+"text": "The one-time pad.",
+"img": "fig-1-11.webp",
+"w": 1309,
+"h": 166
 },
 {
 "t": "box",
@@ -930,7 +828,10 @@
 {
 "t": "figure",
 "num": "Figure 1.12",
-"text": "One AES round. SubBytes provides confusion (a complicated relation between key and ciphertext); ShiftRows and MixColumns provide diffusion (each input bit spreads to the whole block). After two rounds every state bit depends on every input bit. STANDARD"
+"text": "One AES round. SubBytes provides confusion (a complicated relation between key and ciphertext); ShiftRows and MixColumns provide diffusion (each input bit spreads to the whole block). After two rounds every state bit depends on every input bit. STANDARD",
+"img": "fig-1-12.webp",
+"w": 1309,
+"h": 333
 },
 {
 "t": "p",
@@ -963,70 +864,20 @@
 "text": "A block cipher encrypts exactly one block. A mode says how to use it for a long message. The mode decides whether the result is secure; the same AES is safe in one mode and broken in another. ECB electronic codebook: do not use P1 EK C1 P2 EK C2 P3 EK C3 Each block alone. Equal plaintext blocks give equal ciphertext blocks, so the structure of the data survives encryption (Lab 1.2)."
 },
 {
-"t": "labels",
-"items": [
-"CBC cipher block chaining: legacy",
-"IV",
-"P1",
-"EK",
-"C1",
-"P2",
-"EK",
-"C2",
-"P3",
-"EK",
-"C3"
-]
-},
-{
-"t": "p",
-"text": "Each ciphertext block feeds the next."
-},
-{
-"t": "labels",
-"items": [
-"Hides patterns, but encryption is",
-"strictly sequential, needs padding",
-"and an unpredictable IV, and gives"
-]
-},
-{
-"t": "p",
-"text": "no integrity."
-},
-{
-"t": "labels",
-"items": [
-"CTR counter mode: the modern workhorse",
-"nonce ∥ ctr+0",
-"EK",
-"P1",
-"C1",
-"nonce ∥ ctr+1",
-"EK",
-"P2",
-"C2",
-"nonce ∥ ctr+2",
-"EK",
-"P3",
-"C3",
-"The cipher encrypts a counter to",
-"make a key stream; the data is only"
-]
-},
-{
-"t": "p",
-"text": "XORed. Fully parallel, no padding, decryption uses EK again (no DK circuit). The (key, nonce) pair must never repeat."
-},
-{
 "t": "figure",
 "num": "Figure 1.13",
-"text": "Three modes. CTR turns a block cipher into a stream cipher, with the one-time pad’s rule attached: never reuse the key stream. STANDARD"
+"text": "Three modes. CTR turns a block cipher into a stream cipher, with the one-time pad’s rule attached: never reuse the key stream. STANDARD",
+"img": "fig-1-13.webp",
+"w": 1309,
+"h": 848
 },
 {
 "t": "figure",
 "num": "Figure 1.14",
-"text": "Output of Lab 1.2: the same picture and the same key under ECB and CTR. In ECB the 4096 blocks contain only 32 distinct values before and after encryption. SOFTWARE-TESTED ▶ ANIMATION A3 Why patterns leak: ECB against counter mode Blocks of a picture drop through an AES box one at a time. In ECB equal blocks come out equal and the outline reappears; in CTR a running counter makes every key-stream block different. Ends with what happens when a nonce is reused. File: A3_ecb_ctr.mp4."
+"text": "Output of Lab 1.2: the same picture and the same key under ECB and CTR. In ECB the 4096 blocks contain only 32 distinct values before and after encryption. SOFTWARE-TESTED ▶ ANIMATION A3 Why patterns leak: ECB against counter mode Blocks of a picture drop through an AES box one at a time. In ECB equal blocks come out equal and the outline reappears; in CTR a running counter makes every key-stream block different. Ends with what happens when a nonce is reused. File: A3_ecb_ctr.mp4.",
+"img": "fig-1-14.webp",
+"w": 1309,
+"h": 410
 },
 {
 "t": "p",
@@ -1045,25 +896,12 @@
 "text": "Authenticated encryption with associated data (AEAD) encrypts and computes an authentication tag in one pass. Decryption releases the plaintext only if the tag verifies. The associated data (a header, an address, a device ID) is authenticated but not encrypted."
 },
 {
-"t": "labels",
-"items": [
-"AEAD",
-"encrypt",
-"key K",
-"nonce N (unique per key)",
-"associated data A",
-"plaintext P",
-"ciphertext C",
-"tag T (e.g. 128 bits)",
-"send N, A, C, T",
-"receiver rejects if",
-"T does not verify"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.15",
-"text": "The AEAD interface. AES-GCM (NIST SP 800-38D) is CTR encryption plus a polynomial MAC called GHASH. STANDARD"
+"text": "The AEAD interface. AES-GCM (NIST SP 800-38D) is CTR encryption plus a polynomial MAC called GHASH. STANDARD",
+"img": "fig-1-15.webp",
+"w": 1309,
+"h": 210
 },
 {
 "t": "box",
@@ -1097,7 +935,10 @@
 {
 "t": "figure",
 "num": "Figure 1.16",
-"text": "The three security properties of an n-bit hash and the cost of the best generic attack. STANDARD"
+"text": "The three security properties of an n-bit hash and the cost of the best generic attack. STANDARD",
+"img": "fig-1-16.webp",
+"w": 1309,
+"h": 288
 },
 {
 "t": "labels",
@@ -1119,54 +960,12 @@
 "text": "How hashes are built"
 },
 {
-"t": "labels",
-"items": [
-"Merkle–Damgård (MD5, SHA-1, SHA-2)",
-"IV f",
-"block m1",
-"f",
-"block m2",
-"f",
-"block m3",
-"digest",
-"f = compression",
-"function. Last block",
-"holds padding and"
-]
-},
-{
-"t": "p",
-"text": "the message length."
-},
-{
-"t": "labels",
-"items": [
-"Sponge (SHA-3, SHAKE, Ascon)",
-"π π π π",
-"m1 m2 m3",
-"digest (squeeze)",
-"rate r",
-"capacity c",
-"absorb squeeze",
-"π = fixed permutation. The capacity"
-]
-},
-{
-"t": "p",
-"text": "part is never output:"
-},
-{
-"t": "p",
-"text": "it is the security"
-},
-{
-"t": "p",
-"text": "margin."
-},
-{
 "t": "figure",
 "num": "Figure 1.17",
-"text": "The two families. SHA-256 (FIPS 180-4) is Merkle–Damgård with a 256-bit chaining value; SHA-3 (FIPS 202, 2015) is a sponge on the 1600-bit Keccak permutation. STANDARD"
+"text": "The two families. SHA-256 (FIPS 180-4) is Merkle–Damgård with a 256-bit chaining value; SHA-3 (FIPS 202, 2015) is a sponge on the 1600-bit Keccak permutation. STANDARD",
+"img": "fig-1-17.webp",
+"w": 1309,
+"h": 532
 },
 {
 "t": "box",
@@ -1229,46 +1028,12 @@
 "text": "Key derivation and randomness conditioning: turning uneven secret material into uniform keys (§1.6.6)."
 },
 {
-"t": "labels",
-"items": [
-"record 1",
-"H(rec1)",
-"record 2",
-"H(rec2)",
-"record 3",
-"H(rec3)",
-"record 4",
-"H(rec4)",
-"H(h1∥h2) H(h3∥h4)",
-"Merkle root",
-"A Merkle tree commits to many records",
-"with one digest. To prove record 3"
-]
-},
-{
-"t": "p",
-"text": "is included, show h4 and H(h1∥h2):"
-},
-{
-"t": "p",
-"text": "two digests, not the whole set. With"
-},
-{
-"t": "p",
-"text": "N records the proof is log2 N digests."
-},
-{
-"t": "p",
-"text": "Blockchains, firmware transparency logs and hash-based signatures (SLH-DSA)"
-},
-{
-"t": "p",
-"text": "are all built on this."
-},
-{
 "t": "figure",
 "num": "Figure 1.18",
-"text": "A Merkle tree over four records. STANDARD"
+"text": "A Merkle tree over four records. STANDARD",
+"img": "fig-1-18.webp",
+"w": 1309,
+"h": 330
 },
 {
 "t": "h3",
@@ -1281,25 +1046,12 @@
 "text": "A message authentication code is a short tag computed from a message and a secret key. Only someone who knows the key can compute or check it. A valid tag proves the message is unchanged and came from a key holder."
 },
 {
-"t": "labels",
-"items": [
-"K ⊕ ipad message m H",
-"K ⊕ opad inner digest H tag T",
-"HMAC(K, m) = H"
-]
-},
-{
-"t": "p",
-"text": "(K ⊕ opad) ∥ H((K ⊕ ipad) ∥ m)"
-},
-{
-"t": "p",
-"text": "ipad*0x36…, opad*0x5c…"
-},
-{
 "t": "figure",
 "num": "Figure 1.19",
-"text": "HMAC (RFC 2104, FIPS 198-1): two nested hashes. The outer hash hides the inner state and removes length extension. STANDARD"
+"text": "HMAC (RFC 2104, FIPS 198-1): two nested hashes. The outer hash hides the inner state and removes length extension. STANDARD",
+"img": "fig-1-19.webp",
+"w": 1309,
+"h": 241
 },
 {
 "t": "p",
@@ -1391,28 +1143,12 @@
 "text": "The exchange of Figure 1.20 step by step, with the numbers computed on screen, Eve’s view of the wire, and then Mallory’s man-in-the-middle attack on the unauthenticated version. File: A2_diffie_hellman.mp4."
 },
 {
-"t": "labels",
-"items": [
-"Alice Bob",
-"public: p = 23, g = 5",
-"secret a = 6 secret b = 15",
-"A = g",
-"a mod p = 56 mod 23 = 8",
-"B = g",
-"b mod p = 515 mod 23 = 19",
-"Ba mod p = 196 mod 23 = 2 Ab mod p = 815 mod 23 = 2",
-"Eve sees p, g, A, B. To get the secret she",
-"must solve 5"
-]
-},
-{
-"t": "p",
-"text": "x ≡ 8 (mod 23). Trivial here; infeasible when p has 3000 bits."
-},
-{
 "t": "figure",
 "num": "Figure 1.20",
-"text": "Diffie–Hellman key agreement (1976) with toy numbers. SOFTWARE-TESTED (Lab 1.5); the parameters are ILLUSTRATIVE ."
+"text": "Diffie–Hellman key agreement (1976) with toy numbers. SOFTWARE-TESTED (Lab 1.5); the parameters are ILLUSTRATIVE .",
+"img": "fig-1-20.webp",
+"w": 1309,
+"h": 615
 },
 {
 "t": "box",
@@ -1451,39 +1187,12 @@
 "text": "An elliptic curve over a finite field is a set of points with an addition rule. Adding a base point G to itself k times gives Q = kG. Computing Q from k is fast (double-and-add); recovering k from Q is the hard problem. Because the best classical attacks are much weaker than those on RSA, keys are far shorter for the same strength: a 256-bit curve matches roughly a 3072-bit RSA modulus."
 },
 {
-"t": "labels",
-"items": [
-"P Q",
-"P + Q",
-"y",
-"2 = x3 − x + 1",
-"Point addition, geometrically (over the reals). Draw the"
-]
-},
-{
-"t": "p",
-"text": "line through P and Q; it meets the curve in a third point; reflect that point in the x-axis. The result is P + Q."
-},
-{
-"t": "p",
-"text": "Real curves live over a finite field, so the picture becomes a cloud of points, but the algebra is identical."
-},
-{
-"t": "labels",
-"items": [
-"Scalar multiplication kG is a chain of doublings and",
-"additions driven by the bits of k. If the chain’s timing or",
-"power depends on those bits, the private key leaks: the"
-]
-},
-{
-"t": "p",
-"text": "first side-channel target of Chapter 2."
-},
-{
 "t": "figure",
 "num": "Figure 1.21",
-"text": "The group law on an elliptic curve. Here P = (−1, 1), Q = (0, 1); the line meets the curve again at (1, 1), so P + Q = (1, −1). ILLUSTRATIVE"
+"text": "The group law on an elliptic curve. Here P = (−1, 1), Q = (0, 1); the line meets the curve again at (1, 1), so P + Q = (1, −1). ILLUSTRATIVE",
+"img": "fig-1-21.webp",
+"w": 1309,
+"h": 416
 },
 {
 "t": "h3",
@@ -1491,23 +1200,12 @@
 "text": "Digital signatures"
 },
 {
-"t": "labels",
-"items": [
-"SIGN (private key) VERIFY (public key)",
-"message H Sign",
-"signature",
-"private",
-"send message + signature",
-"message H Verify",
-"signature valid / invalid",
-"public",
-"anyone can check; nobody else can sign"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.22",
-"text": "Hash-then-sign. The signature binds the signer to the exact digest; changing one bit of the message invalidates it. STANDARD"
+"text": "Hash-then-sign. The signature binds the signer to the exact digest; changing one bit of the message invalidates it. STANDARD",
+"img": "fig-1-22.webp",
+"w": 1309,
+"h": 352
 },
 {
 "t": "p",
@@ -1582,7 +1280,10 @@
 {
 "t": "figure",
 "num": "Figure 1.23",
-"text": "A chain of trust. Verification walks right to left until it reaches a key the verifier already trusts."
+"text": "A chain of trust. Verification walks right to left until it reaches a key the verifier already trusts.",
+"img": "fig-1-23.webp",
+"w": 1309,
+"h": 160
 },
 {
 "t": "p",
@@ -1629,27 +1330,12 @@
 "text": "“It passes the statistical tests, so it is random.” Security needs unpredictability, not good statistics. A 64-bit LFSR passes many statistical tests, yet 128 consecutive output bits determine its entire future (Berlekamp–Massey). Statistical tests can prove a generator bad; they can never prove it good."
 },
 {
-"t": "labels",
-"items": [
-"entropy source",
-"physical noise",
-"health tests",
-"is it still alive?",
-"conditioning",
-"hash: remove bias",
-"DRBG",
-"deterministic, fast random bits",
-"seed"
-]
-},
-{
-"t": "p",
-"text": "TRNG: unpredictable but slow and imperfect stretches the seed"
-},
-{
 "t": "figure",
 "num": "Figure 1.24",
-"text": "The architecture of a modern random-number generator (NIST SP 800-90A/B/C). Chapter 3 opens the entropy-source box. STANDARD"
+"text": "The architecture of a modern random-number generator (NIST SP 800-90A/B/C). Chapter 3 opens the entropy-source box. STANDARD",
+"img": "fig-1-24.webp",
+"w": 1309,
+"h": 162
 },
 {
 "t": "box",
@@ -1695,7 +1381,10 @@
 {
 "t": "figure",
 "num": "Figure 1.25",
-"text": "The scale of security strengths. Each step to the right doubles the work; 2 128 ≈ 3.4 × 1038 ."
+"text": "The scale of security strengths. Each step to the right doubles the work; 2 128 ≈ 3.4 × 1038 .",
+"img": "fig-1-25.webp",
+"w": 1309,
+"h": 247
 },
 {
 "t": "p",
@@ -1727,17 +1416,12 @@
 "text": "AES-128, SHA-256, HMAC-SHA-256 Weakened in theory by Grover; still accepted. Prefer 256-bit keys for long-lived data."
 },
 {
-"t": "p",
-"text": "AES-256, SHA-384/512, SHA-3 Comfortable margin. No change needed."
-},
-{
-"t": "p",
-"text": "ML-KEM, ML-DSA, SLH-DSA Designed to resist quantum attack. The replacements."
-},
-{
 "t": "figure",
 "num": "Figure 1.26",
-"text": "The toolbox under a cryptographically relevant quantum computer (CRQC). Only the public-key row collapses. STANDARD"
+"text": "The toolbox under a cryptographically relevant quantum computer (CRQC). Only the public-key row collapses. STANDARD",
+"img": "fig-1-26.webp",
+"w": 1309,
+"h": 150
 },
 {
 "t": "p",
@@ -1752,17 +1436,12 @@
 "text": "Eve can record encrypted traffic today and decrypt it when a quantum computer exists. Whether that matters depends on three durations (Mosca’s inequality)."
 },
 {
-"t": "p",
-"text": "years from today"
-},
-{
-"t": "p",
-"text": "y: time to migrate your systems x: time the data must stay secret z: time until a CRQC exists (unknown) exposed If x + y > z, data encrypted today is already at risk."
-},
-{
 "t": "figure",
 "num": "Figure 1.27",
-"text": "Mosca’s inequality. For hardware, add the product lifetime: a chip designed now is in the field for ten to twenty years. ILLUSTRATIVE"
+"text": "Mosca’s inequality. For hardware, add the product lifetime: a chip designed now is in the field for ten to twenty years. ILLUSTRATIVE",
+"img": "fig-1-27.webp",
+"w": 1309,
+"h": 296
 },
 {
 "t": "h3",
@@ -1822,7 +1501,10 @@
 {
 "t": "figure",
 "num": "Figure 1.28",
-"text": "Public-key and ciphertext or signature sizes. For X25519 the second bar is the peer’s public value. FN-DSA signature size is the nominal average. Post-quantum objects are one to two orders of magnitude larger than elliptic-curve ones. ML-KEM-768 and ML-DSA-65 values CHECKED by measurement in Lab 4.5; other values STANDARD (confirm in the FIPS before citing)."
+"text": "Public-key and ciphertext or signature sizes. For X25519 the second bar is the peer’s public value. FN-DSA signature size is the nominal average. Post-quantum objects are one to two orders of magnitude larger than elliptic-curve ones. ML-KEM-768 and ML-DSA-65 values CHECKED by measurement in Lab 4.5; other values STANDARD (confirm in the FIPS before citing).",
+"img": "fig-1-28.webp",
+"w": 1309,
+"h": 772
 },
 {
 "t": "box",
@@ -1881,26 +1563,12 @@
 "text": "Nonce from the verifier good randomness at the verifier; an extra message; one-use bookkeepingpredictable or repeated nonces; nonce accepted twice Counter non-volatile, tamper-resistant storage on both sides counter reset at power loss; counter rollback Timestamp a trustworthy clock on the device no real-time clock; attacker sets the time"
 },
 {
-"t": "labels",
-"items": [
-"WITHOUT a nonce: replay works WITH a nonce: replay fails",
-"m, HMACK(m)",
-"accept",
-"records it",
-"m, HMACK(m)",
-"accept!",
-"nonce N (fresh, random)",
-"m, HMACK(N∥m)",
-"accept, consume N",
-"nonce N′",
-"old m, HMACK(N∥m)",
-"reject"
-]
-},
-{
 "t": "figure",
 "num": "Figure 1.29",
-"text": "Challenge–response. Binding the verifier’s fresh nonce into the MAC makes every valid answer single-use. Lab 1.3 runs this. SOFTWARE-TESTED HOW Rules for the MAC input."
+"text": "Challenge–response. Binding the verifier’s fresh nonce into the MAC makes every valid answer single-use. Lab 1.3 runs this. SOFTWARE-TESTED HOW Rules for the MAC input.",
+"img": "fig-1-29.webp",
+"w": 1309,
+"h": 480
 },
 {
 "t": "p",
@@ -2006,7 +1674,10 @@
 {
 "t": "figure",
 "num": "Figure 1.30",
-"text": "One SHA-256 round, drawn as a register transfer. Six registers simply shift; only a ′ and e′ are computed. ILLUSTRATIVE (wiring simplified; the equations below are exact.)"
+"text": "One SHA-256 round, drawn as a register transfer. Six registers simply shift; only a ′ and e′ are computed. ILLUSTRATIVE (wiring simplified; the equations below are exact.)",
+"img": "fig-1-30.webp",
+"w": 1309,
+"h": 414
 },
 {
 "t": "p",
@@ -2507,38 +2178,12 @@
 "text": "The bottom two rows of Figure 2.1 matter most commercially, because they need no physical access and work at Internet scale. The middle rows matter most for IoT, because there the"
 },
 {
-"t": "labels",
-"items": [
-"PASSIVE: observe ACTIVE: disturb or alter",
-"REMOTE",
-"LOCAL",
-"SOFTWARE",
-"NON-",
-"INVASIVE",
-"SEMI-",
-"INVASIVE",
-"INVASIVE",
-"remote timing",
-"(network replies)",
-"remote power",
-"via DVFS",
-"(Hertzbleed)",
-"cache timing",
-"(Flush+Reload)",
-"transient execution",
-"(Spectre family)",
-"power and EM",
-"analysis"
-]
-},
-{
-"t": "p",
-"text": "bus sniffing, memory interposers optical emission, backside imaging cold boot (remanence) micro-probing, delayering, full reverse engineering malicious inputs, protocol abuse malicious update, supply-chain implant Rowhammer (software-induced) undervolting (Plundervolt) clock and voltage glitching active interposer (Battering RAM) laser and EM fault injection body-bias injection focused-ion-beam circuit edit; Trojan insertion at design or fab"
-},
-{
 "t": "figure",
 "num": "Figure 2.1",
-"text": "The attack map used through this chapter. Rows are the rungs of Figure 1.7; columns are direction."
+"text": "The attack map used through this chapter. Rows are the rungs of Figure 1.7; columns are direction.",
+"img": "fig-2-1.webp",
+"w": 1309,
+"h": 574
 },
 {
 "t": "p",
@@ -2568,41 +2213,12 @@
 "text": "if (key_bit) multiply(); The square-and-multiply loop of RSA does extra work for each 1 bit."
 },
 {
-"t": "p",
-"text": "FIX Do the same operations for every bit value; select"
-},
-{
-"t": "p",
-"text": "results with masks, not branches."
-},
-{
-"t": "p",
-"text": "Secret-dependent memory address"
-},
-{
-"t": "p",
-"text": "y = Table[x ^ key]; The cache remembers which line was touched (§2.2.2)."
-},
-{
-"t": "p",
-"text": "FIX No secret-indexed loads or stores; bitsliced code"
-},
-{
-"t": "p",
-"text": "or a hardware core."
-},
-{
-"t": "p",
-"text": "Variable-time instruction"
-},
-{
-"t": "p",
-"text": "q = x / d; Division, some multipliers and floating point take datadependent time (KyberSlash, §2.11). FIX Use only instructions documented as constanttime; avoid division by secrets."
-},
-{
 "t": "figure",
 "num": "Figure 2.2",
-"text": "The three sources of timing leakage, and the constant-time rule that removes each. STANDARD"
+"text": "The three sources of timing leakage, and the constant-time rule that removes each. STANDARD",
+"img": "fig-2-2.webp",
+"w": 1309,
+"h": 426
 },
 {
 "t": "h3",
@@ -2645,7 +2261,10 @@
 {
 "t": "figure",
 "num": "Figure 2.3",
-"text": "The two cache attacks every hardware engineer should know (Yarom and Falkner 2014; Osvik, Shamir and Tromer 2006). Lab 2.4 runs the second against table-based AES. STANDARD"
+"text": "The two cache attacks every hardware engineer should know (Yarom and Falkner 2014; Osvik, Shamir and Tromer 2006). Lab 2.4 runs the second against table-based AES. STANDARD",
+"img": "fig-2-3.webp",
+"w": 1309,
+"h": 394
 },
 {
 "t": "box",
@@ -2657,17 +2276,12 @@
 "text": "line 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 table lookup index = p0 ⊕ k0 = 0x2B ⊕ 0x00 = 0x2B"
 },
 {
-"t": "p",
-"text": "The touched line number is the upper nibble of the index (0x2)."
-},
-{
-"t": "p",
-"text": "The attacker chose p0, so it learns the upper nibble of k0. Repeating with many plaintexts removes noise from other lookups."
-},
-{
 "t": "figure",
 "num": "Figure 2.4",
-"text": "Why a lookup table leaks: the index is p ⊕ k, and the cache records the line, not the byte."
+"text": "Why a lookup table leaks: the index is p ⊕ k, and the cache records the line, not the byte.",
+"img": "fig-2-4.webp",
+"w": 1309,
+"h": 249
 },
 {
 "t": "p",
@@ -2706,21 +2320,12 @@
 ]
 },
 {
-"t": "p",
-"text": "Summed over a 128-bit register, the supply current tracks how many bits switch. Two models approximate it:"
-},
-{
-"t": "p",
-"text": "Hamming weight HW(v): number of 1s in the value."
-},
-{
-"t": "p",
-"text": "Hamming distance HD(vold, vnew): number of bits that change; the better model for registers and buses."
-},
-{
 "t": "figure",
 "num": "Figure 2.5",
-"text": "The physical root of power analysis: CMOS draws supply current when a node charges, so the energy of each clock edge depends on the data. STANDARD"
+"text": "The physical root of power analysis: CMOS draws supply current when a node charges, so the energy of each clock edge depends on the data. STANDARD",
+"img": "fig-2-5.webp",
+"w": 1309,
+"h": 373
 },
 {
 "t": "h3",
@@ -2754,7 +2359,10 @@
 {
 "t": "figure",
 "num": "Figure 2.6",
-"text": "An SPA trace of square-and-multiply, drawn from the model rather than measured. A square followed by a multiply (S M) is a 1 bit; a square alone is a 0 bit. The exponent can be read off: 1 1 1 0 1 0 1."
+"text": "An SPA trace of square-and-multiply, drawn from the model rather than measured. A square followed by a multiply (S M) is a 1 bit; a square alone is a 0 bit. The exponent can be read off: 1 1 1 0 1 0 1.",
+"img": "fig-2-6.webp",
+"w": 1309,
+"h": 272
 },
 {
 "t": "p",
@@ -2804,7 +2412,10 @@
 {
 "t": "figure",
 "num": "Figure 2.7",
-"text": "Lab 2.1 output: 2000 simulated traces, noise σ = 2. Left: the correct guess stands out with |ρ| = 0.59 against 0.14 for the next best. Right: the correlation also tells when the S-box output was computed (sample 10). SOFTWARE-TESTED , simulated traces"
+"text": "Lab 2.1 output: 2000 simulated traces, noise σ = 2. Left: the correct guess stands out with |ρ| = 0.59 against 0.14 for the next best. Right: the correlation also tells when the S-box output was computed (sample 10). SOFTWARE-TESTED , simulated traces",
+"img": "fig-2-7.webp",
+"w": 1309,
+"h": 330
 },
 {
 "t": "labels",
@@ -2821,7 +2432,10 @@
 {
 "t": "figure",
 "num": "Figure 2.8",
-"text": "Doubling the noise roughly quadruples the traces needed: the number of traces grows as 1/ρ ."
+"text": "Doubling the noise roughly quadruples the traces needed: the number of traces grows as 1/ρ .",
+"img": "fig-2-8.webp",
+"w": 1309,
+"h": 343
 },
 {
 "t": "p",
@@ -2848,7 +2462,10 @@
 {
 "t": "figure",
 "num": "Figure 2.9",
-"text": "Lab 2.2 with 10 000 traces per set. Device A crosses the ±4.5 band at the one sample where it leaks; device B never does. TVLA detects leakage; it does not say how to exploit it, and passing it does not prove security. SOFTWARE-TESTED , simulated 2.3.6 Power analysis without a probe Power analysis used to need the device on the bench. Three lines of work removed that requirement: • Software-readable energy counters. PLATYPUS (2020) recovered keys from Intel’s RAPL energy interface, which unprivileged code could read."
+"text": "Lab 2.2 with 10 000 traces per set. Device A crosses the ±4.5 band at the one sample where it leaks; device B never does. TVLA detects leakage; it does not say how to exploit it, and passing it does not prove security. SOFTWARE-TESTED , simulated 2.3.6 Power analysis without a probe Power analysis used to need the device on the bench. Three lines of work removed that requirement: • Software-readable energy counters. PLATYPUS (2020) recovered keys from Intel’s RAPL energy interface, which unprivileged code could read.",
+"img": "fig-2-9.webp",
+"w": 1309,
+"h": 286
 },
 {
 "t": "li",
@@ -2951,60 +2568,12 @@
 ]
 },
 {
-"t": "p",
-"text": "spike. No contact needed; spatial resolution of millimetres."
-},
-{
-"t": "labels",
-"items": [
-"rung 2",
-"Laser",
-"Photons free charge in a",
-"transistor’s channel; one",
-"gate or one SRAM cell",
-"can be targeted from",
-"the backside. Needs"
-]
-},
-{
-"t": "p",
-"text": "decapsulation."
-},
-{
-"t": "labels",
-"items": [
-"rung 3",
-"Body-bias injection",
-"A needle on the thinned",
-"substrate injects a pulse",
-"into the well. Cheaper"
-]
-},
-{
-"t": "p",
-"text": "than a laser, finer than EM."
-},
-{
-"t": "labels",
-"items": [
-"rung 3",
-"Software-induced",
-"Undervolting through",
-"power-management"
-]
-},
-{
-"t": "p",
-"text": "registers (Plundervolt, 2019), frequency push (CLKSCREW, 2017), Rowhammer (§2.5)."
-},
-{
-"t": "p",
-"text": "rung 1"
-},
-{
 "t": "figure",
 "num": "Figure 2.10",
-"text": "Six ways to inject a fault. Every one of them breaks the timing or charge assumptions under which the logic was verified. STANDARD"
+"text": "Six ways to inject a fault. Every one of them breaks the timing or charge assumptions under which the logic was verified. STANDARD",
+"img": "fig-2-10.webp",
+"w": 1309,
+"h": 482
 },
 {
 "t": "box",
@@ -3086,24 +2655,18 @@
 {
 "t": "figure",
 "num": "Figure 2.11",
-"text": "REAL WORLD A DDR4 memory module. Each DRAM chip on it holds billions of capacitor cells packed so densely that repeatedly activating one row disturbs the charge in neighbouring rows: the physical root of Rowhammer. STANDARD"
-},
-{
-"t": "labels",
-"items": [
-"aggressor row (activated repeatedly)",
-"aggressor row",
-"victim row: charge leaks faster, bits flip (red)"
-]
-},
-{
-"t": "p",
-"text": "Each DRAM cell is a capacitor that holds its bit for milliseconds and is refreshed (typically every 32–64 ms). Opening a row many thousands of times within one refresh window disturbs the neighbouring rows: coupling and charge injection drain the victim cells before their refresh."
+"text": "REAL WORLD A DDR4 memory module. Each DRAM chip on it holds billions of capacitor cells packed so densely that repeatedly activating one row disturbs the charge in neighbouring rows: the physical root of Rowhammer. STANDARD",
+"img": "rw-2-11.webp",
+"w": 1309,
+"h": 390
 },
 {
 "t": "figure",
 "num": "Figure 2.12",
-"text": "Double-sided Rowhammer. Software that can read memory fast enough can flip bits it has no permission to write. STANDARD"
+"text": "Double-sided Rowhammer. Software that can read memory fast enough can flip bits it has no permission to write. STANDARD",
+"img": "fig-2-12.webp",
+"w": 1309,
+"h": 386
 },
 {
 "t": "p",
@@ -3115,57 +2678,12 @@
 "text": "DDR5 and GPUs are not immune. Phoenix (CVE-2025-6202; ETH Zürich and Google, 2025) reverse-engineered the Target Row Refresh logic of SK Hynix DDR5 modules, found that its sampling left gaps in the refresh schedule, and synchronised the hammering pattern to those gaps. The result was the first Rowhammer privilege escalation on a production desktop with DDR5, obtaining root in as little as 109 seconds; the authors also showed that on-die ECC does not stop it. GPUHammer (USENIX Security 2025) produced bit flips in GDDR6 on an NVIDIA A6000 and showed that a single flip in a model’s weights reduced the accuracy of image-classification networks by 56–80 %. CHECKED [R7, R8]"
 },
 {
-"t": "labels",
-"items": [
-"2014",
-"First measurement",
-"in DRAM chips",
-"2015",
-"Root exploit",
-"via page tables",
-"2020",
-"TRRespass defeats",
-"in-DRAM Target",
-"Row Refresh",
-"2021"
-]
-},
-{
-"t": "p",
-"text": "Half-Double:"
-},
-{
-"t": "labels",
-"items": [
-"distance-2 rows",
-"2023",
-"RowPress: keep",
-"a row open",
-"longer instead of",
-"opening it often",
-"2024",
-"ZenHammer: AMD"
-]
-},
-{
-"t": "p",
-"text": "Zen platforms; first flips on DDR5 2025 GPUHammer:"
-},
-{
-"t": "labels",
-"items": [
-"GDDR6 on an",
-"NVIDIA A6000",
-"2025",
-"Phoenix: root",
-"on DDR5",
-"desktop in 109 s"
-]
-},
-{
 "t": "figure",
 "num": "Figure 2.13",
-"text": "A decade of Rowhammer. Each new memory generation shipped a mitigation, and each mitigation was eventually bypassed. 2014–2024 entries STANDARD ; 2025 entries CHECKED [R7, R8]."
+"text": "A decade of Rowhammer. Each new memory generation shipped a mitigation, and each mitigation was eventually bypassed. 2014–2024 entries STANDARD ; 2025 entries CHECKED [R7, R8].",
+"img": "fig-2-13.webp",
+"w": 1309,
+"h": 346
 },
 {
 "t": "box",
@@ -3204,45 +2722,12 @@
 "text": "the check resolves."
 },
 {
-"t": "p",
-"text": "1 Train Call with valid x many times. The predictor learns"
-},
-{
-"t": "p",
-"text": "“taken”."
-},
-{
-"t": "p",
-"text": "2 Flush Evict array1_size and all of array2 from the cache."
-},
-{
-"t": "labels",
-"items": [
-"3 Attack",
-"Call with a malicious x. The size load misses; the core",
-"predicts “taken” and speculatively reads the secret"
-]
-},
-{
-"t": "p",
-"text": "byte s and then array2[s*64]."
-},
-{
-"t": "p",
-"text": "4 SquashThe check resolves false. Registers are rolled back; the cache line of array2[s*64] stays."
-},
-{
-"t": "p",
-"text": "5 Read Time loads of the 256 candidate lines (Flush+Reload)."
-},
-{
-"t": "p",
-"text": "The fast one reveals s."
-},
-{
 "t": "figure",
 "num": "Figure 2.14",
-"text": "Spectre variant 1 (bounds-check bypass; Kocher et al., 2018) in five steps. The secret travels through speculation into the cache and out through timing. STANDARD"
+"text": "Spectre variant 1 (bounds-check bypass; Kocher et al., 2018) in five steps. The secret travels through speculation into the cache and out through timing. STANDARD",
+"img": "fig-2-14.webp",
+"w": 1309,
+"h": 451
 },
 {
 "t": "box",
@@ -3263,17 +2748,12 @@
 "text": "Two broad families exist. Spectre-type attacks steer prediction into executing architecturally legal code on wrong paths. Meltdown-type attacks exploit a core that forwards data from an illegal access (kernel memory, another domain, a stale buffer) to dependent instructions before the fault is raised."
 },
 {
-"t": "p",
-"text": "2018 2019 2020 2021 2022 2023 2024 2025 2026"
-},
-{
-"t": "p",
-"text": "Spectre, Meltdown Foreshadow (SGX) MDS: RIDL, Fallout, ZombieLoad LVI, CacheOut Retbleed Hertzbleed (DVFS) Downfall (Intel), Zenbleed (AMD) Inception (AMD) GoFetch (Apple DMP) Branch Privilege Injection TSA (AMD); SLAP, FLOP (Apple) Branch Target Reuse"
-},
-{
 "t": "figure",
 "num": "Figure 2.15",
-"text": "Selected transient-execution and microarchitectural disclosures. Orange boxes leak through optimisations other than speculation. 2018–2023 STANDARD ; 2023–2026 entries CHECKED [R12–R15]."
+"text": "Selected transient-execution and microarchitectural disclosures. Orange boxes leak through optimisations other than speculation. 2018–2023 STANDARD ; 2023–2026 entries CHECKED [R12–R15].",
+"img": "fig-2-15.webp",
+"w": 1309,
+"h": 278
 },
 {
 "t": "box",
@@ -3333,7 +2813,10 @@
 {
 "t": "figure",
 "num": "Figure 2.16",
-"text": "Memory-bus interposition against confidential computing. STANDARD (mechanism) three need physical access; all three exploit deterministic memory encryption. CHECKED [R16, R17] LINK TO YOUR RESEARCH The pattern is the same one your Variant A exposes in PUFchain 2.0: a value that is protected in transit but can be recorded and replayed is not protected. Freshness has to be bound in"
+"text": "Memory-bus interposition against confidential computing. STANDARD (mechanism) three need physical access; all three exploit deterministic memory encryption. CHECKED [R16, R17] LINK TO YOUR RESEARCH The pattern is the same one your Variant A exposes in PUFchain 2.0: a value that is protected in transit but can be recorded and replayed is not protected. Freshness has to be bound in",
+"img": "fig-2-16.webp",
+"w": 1309,
+"h": 355
 },
 {
 "t": "p",
@@ -3354,32 +2837,12 @@
 "text": "A hardware Trojan is a deliberate, hidden modification of a circuit that stays dormant during normal operation and testing and, when triggered, does something its owner did not intend: leak a key, disable a function, or open a backdoor."
 },
 {
-"t": "labels",
-"items": [
-"ORIGINAL LOGIC",
-"register register",
-"datapath",
-"TRIGGER",
-"PAYLOAD",
-"taps rare signals",
-"fires",
-"Trigger: always-on, a rare",
-"value, a sequence, a counter",
-"reaching a time, or a physical"
-]
-},
-{
-"t": "p",
-"text": "condition (temperature, voltage)."
-},
-{
-"t": "p",
-"text": "Payload: change a function, leak through a side channel or a covert output, degrade reliability, or deny service."
-},
-{
 "t": "figure",
 "num": "Figure 2.17",
-"text": "Anatomy of a hardware Trojan (taxonomy after Tehranipoor and Koushanfar, 2010). The trigger is what makes it hard to find. STANDARD"
+"text": "Anatomy of a hardware Trojan (taxonomy after Tehranipoor and Koushanfar, 2010). The trigger is what makes it hard to find. STANDARD",
+"img": "fig-2-17.webp",
+"w": 1309,
+"h": 258
 },
 {
 "t": "h3",
@@ -3393,7 +2856,10 @@
 {
 "t": "figure",
 "num": "Figure 2.18",
-"text": "Insertion points along the IC life cycle. The 2016 “A2” work showed a foundry-level Trojan built from one capacitor and a few gates, triggered by a software-controlled toggling sequence (Yang et al., IEEE S&P 2016); dopant-level Trojans change only the doping of existing transistors and survive optical inspection (Becker et al., CHES 2013). STANDARD"
+"text": "Insertion points along the IC life cycle. The 2016 “A2” work showed a foundry-level Trojan built from one capacitor and a few gates, triggered by a software-controlled toggling sequence (Yang et al., IEEE S&P 2016); dopant-level Trojans change only the doping of existing transistors and survive optical inspection (Becker et al., CHES 2013). STANDARD",
+"img": "fig-2-18.webp",
+"w": 1309,
+"h": 208
 },
 {
 "t": "h3",
@@ -3440,7 +2906,10 @@
 {
 "t": "figure",
 "num": "Figure 2.19",
-"text": "REAL WORLD An authentic flash-memory IC and a counterfeit replica, with an X-ray image of each underneath. The package markings are nearly identical; the X-rays show a different die and lead frame inside. X-ray inspection is a standard first screen for counterfeit parts. STANDARD"
+"text": "REAL WORLD An authentic flash-memory IC and a counterfeit replica, with an X-ray image of each underneath. The package markings are nearly identical; the X-rays show a different die and lead frame inside. X-ray inspection is a standard first screen for counterfeit parts. STANDARD",
+"img": "rw-2-19.webp",
+"w": 1309,
+"h": 523
 },
 {
 "t": "p",
@@ -3459,77 +2928,28 @@
 "text": "Re-labelled to a higher grade, speed or temperature range."
 },
 {
-"t": "labels",
-"items": [
-"Overproduced",
-"Extra wafers run by the foundry",
-"or assembler and sold outside the"
-]
-},
-{
-"t": "p",
-"text": "contract."
-},
-{
-"t": "p",
-"text": "Out-of-spec"
-},
-{
-"t": "p",
-"text": "Test rejects sold as good parts."
-},
-{
-"t": "labels",
-"items": [
-"Cloned",
-"Copied design, often through",
-"reverse engineering or stolen"
-]
-},
-{
-"t": "p",
-"text": "GDSII."
-},
-{
-"t": "p",
-"text": "Tampered Modified to add a Trojan or a"
-},
-{
-"t": "p",
-"text": "backdoor."
-},
-{
 "t": "figure",
 "num": "Figure 2.20",
-"text": "Counterfeit types (after Guin et al., Proc. IEEE 2014). Device-unique identities (PUFs, Chapter 3) target the cloned and overproduced classes. STANDARD"
+"text": "Counterfeit types (after Guin et al., Proc. IEEE 2014). Device-unique identities (PUFs, Chapter 3) target the cloned and overproduced classes. STANDARD",
+"img": "fig-2-20.webp",
+"w": 1309,
+"h": 296
 },
 {
 "t": "figure",
 "num": "Figure 2.21",
-"text": "REAL WORLD High-resolution X-ray of a Raspberry Pi Pico board. Traces, vias, the package lead frame and its bond wires are all visible without opening anything. X-ray imaging is the first, non-destructive step of hardware reverse engineering and of Trojan and counterfeit screening. STANDARD"
-},
-{
-"t": "labels",
-"items": [
-"Decapsulate",
-"acid or laser",
-"opens the",
-"package",
-"Delayer",
-"polish or etch",
-"one metal",
-"layer at a time",
-"Image"
-]
-},
-{
-"t": "p",
-"text": "SEM or optical, thousands of tiles per layer Stitch and align tiles into a mosaic, layers into a stack Extract netlist recognise standard cells and wires Analyse simulate, find the key path, the ROM, the fuses"
+"text": "REAL WORLD High-resolution X-ray of a Raspberry Pi Pico board. Traces, vias, the package lead frame and its bond wires are all visible without opening anything. X-ray imaging is the first, non-destructive step of hardware reverse engineering and of Trojan and counterfeit screening. STANDARD",
+"img": "rw-2-21.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "figure",
 "num": "Figure 2.22",
-"text": "The reverse-engineering pipeline. Fully automated flows exist for older nodes; for advanced nodes it is slow and costly but remains within the means of well-funded labs. Kerckhoffs’s principle assumes this pipeline succeeds. STANDARD"
+"text": "The reverse-engineering pipeline. Fully automated flows exist for older nodes; for advanced nodes it is slow and costly but remains within the means of well-funded labs. Kerckhoffs’s principle assumes this pipeline succeeds. STANDARD",
+"img": "fig-2-22.webp",
+"w": 1309,
+"h": 160
 },
 {
 "t": "p",
@@ -3599,7 +3019,10 @@
 {
 "t": "figure",
 "num": "Figure 2.23",
-"text": "The two phases of a template attack. Profiling replaces the guessed leakage model by a measured one; deep-learning side-channel attacks (2016 onwards) replace the Gaussian template by a neural network trained in the same profiling phase. STANDARD"
+"text": "The two phases of a template attack. Profiling replaces the guessed leakage model by a measured one; deep-learning side-channel attacks (2016 onwards) replace the Gaussian template by a neural network trained in the same profiling phase. STANDARD",
+"img": "fig-2-23.webp",
+"w": 1309,
+"h": 288
 },
 {
 "t": "lab",
@@ -3888,28 +3311,12 @@
 "text": "Locks, alarms and safes. Constant-time code and masking remove the information (a lock with no keyhole to peer through). Sensors detect the attack in progress (an alarm). Isolation and roots of trust limit the damage (a safe inside the house). Where the analogy breaks: in hardware the burglar can buy the same house, take it apart at leisure, and only then come for yours."
 },
 {
-"t": "labels",
-"items": [
-"Timing, cache",
-"Power, EM",
-"Fault injection",
-"Rowhammer",
-"Transient execution",
-"Memory bus",
-"Trojans, supply chain",
-"Debug, bitstream",
-"Constant",
-"time Hiding Masking"
-]
-},
-{
-"t": "p",
-"text": "Sensors, shields Redundancy, verify Isolation, partitioning Memory integrity + freshness Lock, fuse, authenticate PUF identity, inspection primary defence helps not relevant"
-},
-{
 "t": "figure",
 "num": "Figure 3.1",
-"text": "Which defence addresses which attack class from Chapter 2. No column covers every row: real products stack several. STANDARD"
+"text": "Which defence addresses which attack class from Chapter 2. No column covers every row: real products stack several. STANDARD",
+"img": "fig-3-1.webp",
+"w": 1309,
+"h": 677
 }
 ]
 },
@@ -3929,7 +3336,10 @@
 {
 "t": "figure",
 "num": "Figure 2.2",
-"text": "gave the software rules. Hardware adds two obligations. First, the processor must document which instructions are data-independent in timing and must honour it; Arm’s DIT bit and Intel’s DOIT mode exist so that software can request this. Second, every optimisation that keys behaviour on data values (operand-dependent multipliers, data prefetchers that chase pointers, compressed caches) must be checked against that contract or be switchable off; GoFetch showed what happens otherwise. STANDARD"
+"text": "gave the software rules. Hardware adds two obligations. First, the processor must document which instructions are data-independent in timing and must honour it; Arm’s DIT bit and Intel’s DOIT mode exist so that software can request this. Second, every optimisation that keys behaviour on data values (operand-dependent multipliers, data prefetchers that chase pointers, compressed caches) must be checked against that contract or be switchable off; GoFetch showed what happens otherwise. STANDARD",
+"img": "fig-2-2.webp",
+"w": 1309,
+"h": 426
 },
 {
 "t": "h3",
@@ -3959,27 +3369,12 @@
 "text": "Masking splits every sensitive value x into d+1 random shares whose XOR is x, and computes on the shares so that no d of them together reveal anything about x. A first-order masked design (d = 1) holds x ⊕ m and m, with m fresh and uniformly random for every execution. UNMASKED FIRST-ORDER MASKED p k S-box s The register holding s = Sbox(p ⊕ k) switches HW(s) bits. Its power is a function of the key byte: first-order CPA works (Lab 2.1)."
 },
 {
-"t": "labels",
-"items": [
-"p",
-"k",
-"m",
-"masked",
-"S-box s ⊕ m′",
-"m′",
-"Each register holds a uniformly random value",
-"whatever the key. No single sample correlates",
-"with HW(s). The pair of samples still does: a"
-]
-},
-{
-"t": "p",
-"text": "second-order attack combines them (Lab 3.1)."
-},
-{
 "t": "figure",
 "num": "Figure 3.2",
-"text": "Boolean masking of one S-box. Linear steps (XOR, ShiftRows, MixColumns) are applied to each share separately; the non-linear S-box needs a dedicated masked circuit. STANDARD"
+"text": "Boolean masking of one S-box. Linear steps (XOR, ShiftRows, MixColumns) are applied to each share separately; the non-linear S-box needs a dedicated masked circuit. STANDARD",
+"img": "fig-3-2.webp",
+"w": 1309,
+"h": 408
 },
 {
 "t": "labels",
@@ -3997,7 +3392,10 @@
 {
 "t": "figure",
 "num": "Figure 3.3",
-"text": "Lab 3.1. Against the masked device the first-order correlation of the correct key shrinks like 1/√n, which is what noise does: there is no first-order signal. The second-order combination recovers the key at every trace count tried. SOFTWARE-TESTED , simulated HOW Why masking costs so much in hardware."
+"text": "Lab 3.1. Against the masked device the first-order correlation of the correct key shrinks like 1/√n, which is what noise does: there is no first-order signal. The second-order combination recovers the key at every trace count tried. SOFTWARE-TESTED , simulated HOW Why masking costs so much in hardware.",
+"img": "fig-3-3.webp",
+"w": 1309,
+"h": 340
 },
 {
 "t": "p",
@@ -4044,54 +3442,12 @@
 "text": "Clock-glitch detectors, voltage monitors, light sensors, temperature sensors; an active metal shield over the die whose break is detected. detects the attack in progress Spatial redundancy Compute twice in parallel hardware; compare. Dual-rail or error-detecting codes on the datapath."
 },
 {
-"t": "labels",
-"items": [
-"doubles area",
-"Temporal redundancy",
-"Compute twice in sequence (or encrypt then decrypt)"
-]
-},
-{
-"t": "p",
-"text": "and compare."
-},
-{
-"t": "labels",
-"items": [
-"doubles time; one fault per run must be assumed",
-"Verify the result",
-"RSA: check s",
-"e mod n = m before releasing s (stops"
-]
-},
-{
-"t": "p",
-"text": "Bellcore, Lab 2.3). Signatures and MACs: recompute."
-},
-{
-"t": "labels",
-"items": [
-"cheap for RSA with small e",
-"Infective computation",
-"On a detected fault, return a randomised output instead"
-]
-},
-{
-"t": "p",
-"text": "of a faulty one, so DFA learns nothing."
-},
-{
-"t": "p",
-"text": "no early-exit branch to skip Double-check in code"
-},
-{
-"t": "p",
-"text": "Branch on a security decision twice, with complementary encodings (0x5A3C / 0xA5C3, not 0 / 1), with random delays between. targets instruction skips"
-},
-{
 "t": "figure",
 "num": "Figure 3.4",
-"text": "Six fault countermeasures. Secure microcontrollers and smart cards combine all of them."
+"text": "Six fault countermeasures. Secure microcontrollers and smart cards combine all of them.",
+"img": "fig-3-4.webp",
+"w": 1309,
+"h": 470
 },
 {
 "t": "p",
@@ -4187,13 +3543,12 @@
 "text": "Where keys live"
 },
 {
-"t": "p",
-"text": "External flash cheap, large read by anyone with a probe or a desoldering station: rung 2 On-chip flash or EEPROM reprogrammable survives power-off; readable by invasive probing and some laser attacks OTP / eFuses / antifuses one-time, permanent eFuses are visible under a microscope after programming; antifuses much less so Battery-backed SRAM with tamper response erased on intrusion the HSM approach: secrets vanish when the mesh is cut PUF-derived key not stored at all regenerated at power-up from silicon variation; only helper data is stored, and it must not leak (§3.9) harder to extract"
-},
-{
 "t": "figure",
 "num": "Figure 3.5",
-"text": "Key storage options, from weakest to strongest against physical attack. STANDARD"
+"text": "Key storage options, from weakest to strongest against physical attack. STANDARD",
+"img": "fig-3-5.webp",
+"w": 1309,
+"h": 413
 },
 {
 "t": "p",
@@ -4231,7 +3586,10 @@
 {
 "t": "figure",
 "num": "Figure 3.6",
-"text": "A chain of trust, the same idea as the certificate chain of Figure 1.23 with firmware stages in place of certificates. The ROM is the root: if it can be glitched (Chapter 2), the chain is broken at its first link."
+"text": "A chain of trust, the same idea as the certificate chain of Figure 1.23 with firmware stages in place of certificates. The ROM is the root: if it can be glitched (Chapter 2), the chain is broken at its first link.",
+"img": "fig-3-6.webp",
+"w": 1309,
+"h": 386
 },
 {
 "t": "p",
@@ -4280,22 +3638,12 @@
 "text": "PCRnew = H(PCRold ∥ H(component)). A component that has run cannot be removed from the value, and order matters. Software can extend a PCR but cannot set it."
 },
 {
-"t": "labels",
-"items": [
-"device",
-"(root of trust) verifier",
-"fresh nonce N",
-"quote = SignAK(N ∥ PCR), measurement log"
-]
-},
-{
-"t": "p",
-"text": "verify signature with the AK certificate; replay the log; compare PCR with the approved value"
-},
-{
 "t": "figure",
 "num": "Figure 3.7",
-"text": "Measured boot and remote attestation. The attestation key (AK) is certified by the manufacturer’s CA, which is how the verifier knows it belongs to a genuine root of trust. STANDARD"
+"text": "Measured boot and remote attestation. The attestation key (AK) is certified by the manufacturer’s CA, which is how the verifier knows it belongs to a genuine root of trust. STANDARD",
+"img": "fig-3-7.webp",
+"w": 1309,
+"h": 362
 },
 {
 "t": "lab",
@@ -4321,17 +3669,12 @@
 "text": "DICE gives a standard vocabulary for what a PUF-based IoT design does informally. A design in which the key never leaves the FPGA is, in DICE terms, a UDS confined to the root of trust. Measuring the bitstream into the CDI would make the identity depend on the configured circuit, which is exactly the behaviour your two-build finding observed physically: a different bitstream gives a different PUF."
 },
 {
-"t": "p",
-"text": "UDS"
-},
-{
-"t": "p",
-"text": "fuses or PUF; locked after use layer 0 code HMAC / KDF CDI0 device identity key pair (derived from CDI) H(layer 0) CDI0 = HMAC(UDS, H(layer 0)). Change one bit of layer 0 and every derived key changes, so the identity itself attests to the code. Each layer derives the next layer’s CDI the same way and then erases its own."
-},
-{
 "t": "figure",
 "num": "Figure 3.8",
-"text": "DICE layering. A PUF is a natural UDS: it is device-unique and not stored. STANDARD"
+"text": "DICE layering. A PUF is a natural UDS: it is device-unique and not stored. STANDARD",
+"img": "fig-3-8.webp",
+"w": 1309,
+"h": 321
 },
 {
 "t": "p",
@@ -4344,30 +3687,12 @@
 "title": "A tour of security devices",
 "blocks": [
 {
-"t": "labels",
-"items": [
-"TPM 2.0",
-"boundary",
-"separate chip, or",
-"firmware in a CPU",
-"security processor",
-"keys",
-"internal NV; keys never",
-"exported in clear",
-"resists / weak against",
-"discrete: bus sniffing; firmware: faults",
-"(faulTPM)",
-"used for"
-]
-},
-{
-"t": "p",
-"text": "PC and server platforms; measured boot, disk keys Secure element boundary tamper-resistant chip; smart-card heritage keys internal, with sensors and shields resists / weak against designed and certified against rungs 2–3 used for payment, SIM, eSIM, IoT identity HSM boundary appliance or PCIe card with tamper mesh keys battery-backed, erased on intrusion resists / weak against FIPS 140-3 levels 3–4 used for CA keys, payment keys, code signing TEE boundary a protected mode of the main processor keys keys from on-chip fuses or the security processor resists / weak against shares the core: side channels, faults, bus attacks used for apps and VMs that do not trust the OS or hypervisor SoC security subsystem boundary dedicated core inside the SoC (Apple SEP, Pluton, Titan, Caliptra, OpenTitan) keys own ROM, fuses, crypto engines resists / weak against depends on the isolation inside the die used for phones, servers, accelerators"
-},
-{
 "t": "figure",
 "num": "Figure 3.9",
-"text": "Five kinds of security device. The decisive column is the boundary: what is inside it is trusted, and everything outside it is not. STANDARD"
+"text": "Five kinds of security device. The decisive column is the boundary: what is inside it is trusted, and everything outside it is not. STANDARD",
+"img": "fig-3-9.webp",
+"w": 1309,
+"h": 646
 },
 {
 "t": "h3",
@@ -4389,12 +3714,18 @@
 {
 "t": "figure",
 "num": "Figure 3.10",
-"text": "REAL WORLD An nCipher nShield F3 hardware security module, a PCIe card. Modules of this class keep keys inside a tamper-resistant boundary certified under FIPS 140: the third row of Figure 3.9, in the hand. STANDARD"
+"text": "REAL WORLD An nCipher nShield F3 hardware security module, a PCIe card. Modules of this class keep keys inside a tamper-resistant boundary certified under FIPS 140: the third row of Figure 3.9, in the hand. STANDARD",
+"img": "rw-3-10.webp",
+"w": 1309,
+"h": 553
 },
 {
 "t": "figure",
 "num": "Figure 3.11",
-"text": "REAL WORLD A discrete TPM module plugged into the motherboard header labelled TPM (bottom left). It talks to the CPU over an exposed board-level bus, which is why bus sniffing appears among the weaknesses of a discrete TPM in Figure 3.9. STANDARD"
+"text": "REAL WORLD A discrete TPM module plugged into the motherboard header labelled TPM (bottom left). It talks to the CPU over an exposed board-level bus, which is why bus sniffing appears among the weaknesses of a discrete TPM in Figure 3.9. STANDARD",
+"img": "rw-3-11.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "li",
@@ -4403,7 +3734,10 @@
 {
 "t": "figure",
 "num": "Figure 3.12",
-"text": "REAL WORLD A YubiKey 5C NFC security key on a keychain: a secure element in a USB-C and NFC token. Its FIDO2 and PIV credentials are generated and used inside the chip and never leave it: the boundary idea of a TPM, carried in a pocket. STANDARD"
+"text": "REAL WORLD A YubiKey 5C NFC security key on a keychain: a secure element in a USB-C and NFC token. Its FIDO2 and PIV credentials are generated and used inside the chip and never leave it: the boundary idea of a TPM, carried in a pocket. STANDARD",
+"img": "rw-3-12.webp",
+"w": 1309,
+"h": 463
 },
 {
 "t": "h3",
@@ -4484,44 +3818,12 @@
 "text": "Main threat helper-data leakage, physical readoutmachine-learning modelling from observed pairs Responses ever leave the chip? should not by design, yes ARBITER PUF (delay race) c1 c2 c3 c4 arbiter (latch) Two edges race through n switch stages set by the challenge bits. Which edge wins sets the response bit."
 },
 {
-"t": "labels",
-"items": [
-"RING-OSCILLATOR PUF",
-"counter",
-"counter",
-"compare",
-"fA > fB?"
-]
-},
-{
-"t": "p",
-"text": "Two nominally identical oscillators run at slightly different frequencies. Counting both and comparing gives one bit."
-},
-{
-"t": "p",
-"text": "SRAM PUF (power-up state) A cross-coupled SRAM cell settles to 0 or 1 at power-up"
-},
-{
-"t": "p",
-"text": "according to the mismatch of its two inverters. Thousands of cells give a fingerprint with no extra circuit; stability is cell-dependent."
-},
-{
-"t": "labels",
-"items": [
-"OTHER FAMILIES",
-"Butterfly and latch PUFs (FPGA flip-flop pairs), glitch",
-"PUFs, coating PUFs on the package, optical PUFs; and",
-"analog ideas built from comparator offsets or calibration"
-]
-},
-{
-"t": "p",
-"text": "states."
-},
-{
 "t": "figure",
 "num": "Figure 3.13",
-"text": "Four PUF families. The first two are the ones on your Basys 3 and Arty boards. STANDARD"
+"text": "Four PUF families. The first two are the ones on your Basys 3 and Arty boards. STANDARD",
+"img": "fig-3-13.webp",
+"w": 1309,
+"h": 522
 },
 {
 "t": "p",
@@ -4574,7 +3876,10 @@
 {
 "t": "figure",
 "num": "Figure 3.14",
-"text": "Lab 3.4: logistic regression against a simulated 64-stage arbiter PUF (red), and the modelling result from your own Basys 3 lab (blue square, 97.92 % with 2000 CRPs [R25]). A random guess scores 50 %."
+"text": "Lab 3.4: logistic regression against a simulated 64-stage arbiter PUF (red), and the modelling result from your own Basys 3 lab (blue square, 97.92 % with 2000 CRPs [R25]). A random guess scores 50 %.",
+"img": "fig-3-14.webp",
+"w": 1309,
+"h": 367
 },
 {
 "t": "p",
@@ -4617,7 +3922,10 @@
 {
 "t": "figure",
 "num": "Figure 3.15",
-"text": "The fuzzy extractor. The key is never stored; the helper data is stored openly. STANDARD"
+"text": "The fuzzy extractor. The key is never stored; the helper data is stored openly. STANDARD",
+"img": "fig-3-15.webp",
+"w": 1309,
+"h": 356
 },
 {
 "t": "lab",
@@ -4653,7 +3961,10 @@
 {
 "t": "figure",
 "num": "Figure 3.16",
-"text": "The ring-oscillator TRNG, the most common entropy source on FPGAs. STANDARD"
+"text": "The ring-oscillator TRNG, the most common entropy source on FPGAs. STANDARD",
+"img": "fig-3-16.webp",
+"w": 1309,
+"h": 336
 },
 {
 "t": "box",
@@ -4744,22 +4055,12 @@
 "text": "Build the ring-oscillator TRNG of Figure 3.16 (3–5 inverter stages, sampled by the 100 MHz clock divided down), stream 106raw bits to the Pi over the existing UART link and run"
 },
 {
-"t": "labels",
-"items": [
-"Who is the attacker?",
-"(rung of Figure 1.7)",
-"Remote only",
-"authenticated, fresh"
-]
-},
-{
-"t": "p",
-"text": "protocol; signed updates; constant-time crypto Holds the device + per-device keys; locked debug; key in SE or PUF, not flash; glitch-hardened boot Lab-equipped + certified secure element (AVA_VAN.5); masking; sensors and shield In every case: a threat model that states the rung; one device-unique secret; keys derived per purpose; secrets never in logs or ledgers; freshness in every protocol message; a TRNG with health tests; a plan for updates and for revoking a cloned or compromised device."
-},
-{
 "t": "figure",
 "num": "Figure 3.17",
-"text": "A first-cut decision guide. The cost rises from left to right; so does the class of attacker defeated."
+"text": "A first-cut decision guide. The cost rises from left to right; so does the class of attacker defeated.",
+"img": "fig-3-17.webp",
+"w": 1309,
+"h": 384
 },
 {
 "t": "p",
@@ -4992,25 +4293,12 @@
 "text": "Data has three states. Chapter 1’s tools protect two of them well: data at rest (encrypted storage) and data in transit (TLS, AEAD on the link). The third, data in use, must normally be decrypted to be computed on, and whoever controls the computer at that moment (the OS, the hypervisor, the cloud operator, the owner of a stolen device) can see it."
 },
 {
-"t": "labels",
-"items": [
-"AT REST",
-"disk, flash, backup",
-"storage encryption; solved",
-"IN TRANSIT",
-"network, bus, radio",
-"TLS, AEAD; solved",
-"IN USE"
-]
-},
-{
-"t": "p",
-"text": "registers, caches, DRAM, accelerators the open problem"
-},
-{
 "t": "figure",
 "num": "Figure 4.1",
-"text": "The three states of data. Everything in this chapter’s first half is a way to protect the third."
+"text": "The three states of data. Everything in this chapter’s first half is a way to protect the third.",
+"img": "fig-4-1.webp",
+"w": 1309,
+"h": 210
 },
 {
 "t": "p",
@@ -5025,57 +4313,12 @@
 "text": "answers decrypt only inside a protected boundary (a TEE), so only that boundary’s manufacturer and design need to be trusted, at a small cost in performance."
 },
 {
-"t": "labels",
-"items": [
-"Homomorphic",
-"encryption",
-"idea",
-"compute on ciphertexts",
-"must trust",
-"the key holder; nobody else",
-"pays with",
-"103–106× slower; noise management",
-"Multiparty",
-"computation",
-"idea",
-"parties compute a joint",
-"function of private inputs",
-"must trust",
-"that not all parties collude",
-"pays with",
-"communication rounds; bandwidth",
-"Zero-knowledge",
-"proofs",
-"idea",
-"prove a statement without",
-"revealing why it is true",
-"must trust",
-"nobody (soundness), the",
-"setup for some schemes",
-"pays with",
-"prover time; proof size",
-"Differential privacy",
-"idea",
-"publish statistics, hide individuals",
-"must trust",
-"the curator, unless local DP",
-"pays with",
-"accuracy loss, a privacy budget",
-"Trusted execution",
-"idea",
-"decrypt only inside a hardware boundary",
-"must trust",
-"the chip vendor and its",
-"design",
-"pays with",
-"small overhead; physical and",
-"side-channel attacks"
-]
-},
-{
 "t": "figure",
 "num": "Figure 4.2",
-"text": "The privacy-enhancing technologies (PETs) of this chapter side by side. They combine: a TEE can run an MPC party; a ZK proof can attest that a DP computation was done honestly. Cost ranges are orders of magnitude, workload-dependent. STANDARD"
+"text": "The privacy-enhancing technologies (PETs) of this chapter side by side. They combine: a TEE can run an MPC party; a ZK proof can attest that a DP computation was done honestly. Cost ranges are orders of magnitude, workload-dependent. STANDARD",
+"img": "fig-4-2.webp",
+"w": 1309,
+"h": 556
 }
 ]
 },
@@ -5100,7 +4343,16 @@
 {
 "t": "lab",
 "title": "4.1 Paillier: an encrypted sum of meter readings",
-"code": "\"\"\"Lab 4.1 - Adding numbers you cannot see: Paillier encryption (1999), additively homomorphic.\nE(a) * E(b) mod n^2 = E(a + b). Ten smart meters encrypt their readings; the aggregator multiplies the\nciphertexts and the utility decrypts only the total. Real 2048-bit modulus.\"\"\"\nimport math, secrets, time\nfrom cryptography.hazmat.primitives.asymmetric import rsa\nk = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_numbers()\np, q = k.p, k.q\nn, n2, g = p * q, (p * q) ** 2, p * q + 1\nlam = math.lcm(p - 1, q - 1)\nmu = pow((pow(g, lam, n2) - 1) // n, -1, n)\n\n412 Wh E(412)\n377 Wh E(377)\n1290 Wh E(1290)\n655 Wh E(655)\n10 meters\n(4 shown)\naggregator\nmultiplies ciphertexts\nsees no reading\nE(6290) utility\nholds the key\ndecrypts: 6290\nFigure 4.3 Lab 4.1 as a picture: the aggregator computes the total without seeing any household. The utility\nlearns only the total. SOFTWARE-TESTED\ndef enc(m):\nwhile True:\nr = secrets.randbelow(n)\nif r and math.gcd(r, n) == 1: break\nreturn (pow(g, m, n2) * pow(r, n, n2)) % n2\ndef dec(c): return ((pow(c, lam, n2) - 1) // n * mu) % n\nreadings = [412, 377, 1290, 655, 0, 980, 233, 721, 518, 1104] # watt-hours, one per household\nt0 = time.perf_counter(); C = [enc(m) for m in readings]; te = (time.perf_counter() - t0) / len(C)\nt0 = time.perf_counter(); agg = 1\nfor c in C: agg = agg * c % n2 # the aggregator sees only\nciphertexts\nta = time.perf_counter() - t0\nt0 = time.perf_counter(); total = dec(agg); td = time.perf_counter() - t0\nprint(\"plaintext readings :\", readings, \"sum\", sum(readings))\nprint(\"decrypted aggregate :\", total, \"->\", \"correct\" if total == sum(readings) else \"WRONG\")\nprint(\"same reading twice :\", \"ciphertexts differ\" if enc(412) != enc(412) else \"IDENTICAL (bad)\")\nprint(\"scalar multiply E(m)^3 :\", dec(pow(C[0], 3, n2)), \"= 3 x\", readings[0])\nprint(f\"ciphertext size : {n2.bit_length()} bits to carry an 11-bit reading\")\nprint(f\"time per encryption : {te*1e3:.1f} ms, aggregation of 10: {ta*1e3:.2f} ms, decryption: {td\n*1e3:.1f} ms\")\nt0 = time.perf_counter(); s = 0\nfor m in readings: s += m\nprint(f\"time for the same sum in the clear: {(time.perf_counter()-t0)*1e6:.1f} microseconds\")\nplaintext readings : [412, 377, 1290, 655, 0, 980, 233, 721, 518, 1104] sum 6290\ndecrypted aggregate : 6290 -> correct\nsame reading twice : ciphertexts differ\nscalar multiply E(m)^3 : 1236 = 3 x 412\nciphertext size : 4096 bits to carry an 11-bit reading\ntime per encryption : 91.2 ms, aggregation of 10: 0.36 ms, decryption: 87.7 ms\ntime for the same sum in the clear: 6.4 microseconds"
+"code": "\"\"\"Lab 4.1 - Adding numbers you cannot see: Paillier encryption (1999), additively homomorphic.\nE(a) * E(b) mod n^2 = E(a + b). Ten smart meters encrypt their readings; the aggregator multiplies the\nciphertexts and the utility decrypts only the total. Real 2048-bit modulus.\"\"\"\nimport math, secrets, time\nfrom cryptography.hazmat.primitives.asymmetric import rsa\nk = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_numbers()\np, q = k.p, k.q\nn, n2, g = p * q, (p * q) ** 2, p * q + 1\nlam = math.lcm(p - 1, q - 1)\nmu = pow((pow(g, lam, n2) - 1) // n, -1, n)\n\n412 Wh E(412)\n377 Wh E(377)\n1290 Wh E(1290)\n655 Wh E(655)\n10 meters\n(4 shown)\naggregator\nmultiplies ciphertexts\nsees no reading\nE(6290) utility\nholds the key\ndecrypts: 6290\nFigure 4.3 Lab 4.1 as a picture: the aggregator computes the total without seeing any household. The utility\nlearns only the total. SOFTWARE-TESTED\ndef enc(m):\nwhile True:\nr = secrets.randbelow(n)\nif r and math.gcd(r, n) == 1: break\nreturn (pow(g, m, n2) * pow(r, n, n2)) % n2\ndef dec(c): return ((pow(c, lam, n2) - 1) // n * mu) % n\nreadings = [412, 377, 1290, 655, 0, 980, 233, 721, 518, 1104] # watt-hours, one per household\nt0 = time.perf_counter(); C = [enc(m) for m in readings]; te = (time.perf_counter() - t0) / len(C)\nt0 = time.perf_counter(); agg = 1\nfor c in C: agg = agg * c % n2 # the aggregator sees only\nciphertexts\nta = time.perf_counter() - t0\nt0 = time.perf_counter(); total = dec(agg); td = time.perf_counter() - t0\nprint(\"plaintext readings :\", readings, \"sum\", sum(readings))\nprint(\"decrypted aggregate :\", total, \"->\", \"correct\" if total == sum(readings) else \"WRONG\")\nprint(\"same reading twice :\", \"ciphertexts differ\" if enc(412) != enc(412) else \"IDENTICAL (bad)\")\nprint(\"scalar multiply E(m)^3 :\", dec(pow(C[0], 3, n2)), \"= 3 x\", readings[0])\nprint(f\"ciphertext size : {n2.bit_length()} bits to carry an 11-bit reading\")\nprint(f\"time per encryption : {te*1e3:.1f} ms, aggregation of 10: {ta*1e3:.2f} ms, decryption: {td\n*1e3:.1f} ms\")\nt0 = time.perf_counter(); s = 0\nfor m in readings: s += m\nprint(f\"time for the same sum in the clear: {(time.perf_counter()-t0)*1e6:.1f} microseconds\")\nplaintext readings : [412, 377, 1290, 655, 0, 980, 233, 721, 518, 1104] sum 6290\ndecrypted aggregate : 6290 -> correct\nsame reading twice : ciphertexts differ\nscalar multiply E(m)^3 : 1236 = 3 x 412\nciphertext size : 4096 bits to carry an 11-bit reading\ntime per encryption : 91.2 ms, aggregation of 10: 0.36 ms, decryption: 87.7 ms\ntime for the same sum in the clear: 6.4 microseconds",
+"figs": [
+{
+"num": "Figure 4.3",
+"img": "fig-4-3.webp",
+"w": 1309,
+"h": 395,
+"text": "Lab 4.1 as a picture: the aggregator computes the total without seeing any household. The utility"
+}
+]
 },
 {
 "t": "p",
@@ -5120,19 +4372,12 @@
 "text": "multiplications multiply it. When the noise grows past a threshold, decryption fails. Gentry’s 2009 breakthrough was bootstrapping: evaluating the decryption circuit homomorphically to produce a fresh ciphertext with small noise, which allows unlimited computation."
 },
 {
-"t": "labels",
-"items": [
-"decryption fails above this line",
-"bootstrap bootstrap",
-"each multiplication grows the noise",
-"operations on one ciphertext",
-"noise level"
-]
-},
-{
 "t": "figure",
 "num": "Figure 4.4",
-"text": "Noise growth and bootstrapping in FHE. Lab 4.5’s toy LWE shows the same threshold: with too much noise, bits decrypt wrongly. ILLUSTRATIVE"
+"text": "Noise growth and bootstrapping in FHE. Lab 4.5’s toy LWE shows the same threshold: with too much noise, bits decrypt wrongly. ILLUSTRATIVE",
+"img": "fig-4-4.webp",
+"w": 1309,
+"h": 332
 },
 {
 "t": "p",
@@ -5164,39 +4409,12 @@
 "text": "In secure multiparty computation (MPC) several parties compute a function of their private inputs and learn only the output. In the simplest form, every input is split into random shares, one per party; no single party (or, depending on the scheme, no minority) learns anything about any input."
 },
 {
-"t": "labels",
-"items": [
-"salary x = 9100",
-"share1",
-"share2",
-"share3",
-"server 1",
-"server 2",
-"server 3",
-"x = share1 + share2 + share3 (mod 2"
-]
-},
-{
-"t": "p",
-"text": "32)."
-},
-{
-"t": "labels",
-"items": [
-"Each server adds its shares of all inputs",
-"locally; adding the three partial sums",
-"reveals only the total. Multiplication needs",
-"a pre-computed random triple and one"
-]
-},
-{
-"t": "p",
-"text": "exchange of masked values (Lab 4.2)."
-},
-{
 "t": "figure",
 "num": "Figure 4.5",
-"text": "Additive secret sharing, the simplest MPC. Any two shares are uniformly random and independent of x. SOFTWARE-TESTED LAB | 4.2 Secret sharing and a secure multiplication STUDY NOW • SOFTWARE-TESTED \"\"\"Lab 4.2 - Secure multiparty computation with additive secret sharing (modulo 2^32)."
+"text": "Additive secret sharing, the simplest MPC. Any two shares are uniformly random and independent of x. SOFTWARE-TESTED LAB | 4.2 Secret sharing and a secure multiplication STUDY NOW • SOFTWARE-TESTED \"\"\"Lab 4.2 - Secure multiparty computation with additive secret sharing (modulo 2^32).",
+"img": "fig-4-5.webp",
+"w": 1309,
+"h": 273
 },
 {
 "t": "p",
@@ -5246,13 +4464,12 @@
 ]
 },
 {
-"t": "p",
-"text": "the way a one-time pad hides a message."
-},
-{
 "t": "figure",
 "num": "Figure 4.6",
-"text": "The Schnorr protocol (1989). A cheater who does not know x can answer at most one challenge for a given commitment, so she survives only by guessing c in advance. STANDARD"
+"text": "The Schnorr protocol (1989). A cheater who does not know x can answer at most one challenge for a given commitment, so she survives only by guessing c in advance. STANDARD",
+"img": "fig-4-6.webp",
+"w": 1309,
+"h": 267
 },
 {
 "t": "lab",
@@ -5325,29 +4542,12 @@
 "text": "Confidential computing protects data in use by running the workload inside a hardware TEE whose memory is encrypted and isolated from the host’s software, and by letting the data owner verify by attestation what is running before sending any data."
 },
 {
-"t": "labels",
-"items": [
-"CLOUD HOST: hypervisor, host OS, operators (untrusted)",
-"CONFIDENTIAL VM (SEV-SNP, TDX, CCA)",
-"model + data",
-"GPU driver",
-"memory encrypted",
-"by the CPU",
-"GPU IN CC MODE",
-"protected video memory",
-"on-GPU security processor",
-"(signs attestation)",
-"encrypted PCIe / NVLink",
-"TDISP + IDE + SPDM",
-"data owner’s verifier (outside the",
-"cloud): checks CPU and GPU",
-"attestation, then releases keys"
-]
-},
-{
 "t": "figure",
 "num": "Figure 4.7",
-"text": "Confidential computing with an accelerator. The hypervisor schedules the VM and the GPU but cannot read either. Trust is extended to the GPU only after its own attestation is checked. STANDARD"
+"text": "Confidential computing with an accelerator. The hypervisor schedules the VM and the GPU but cannot read either. Trust is extended to the GPU only after its own attestation is checked. STANDARD",
+"img": "fig-4-7.webp",
+"w": 1309,
+"h": 478
 },
 {
 "t": "box",
@@ -5391,33 +4591,12 @@
 "text": "Reading the result. The measured sizes match the standards: ML-KEM-768 public key 1184 bytes and ciphertext 1088 bytes; ML-DSA-65 public key 1952 bytes and signature 3309 bytes (Figure 1.28 is therefore confirmed for these two). On a laptop core the lattice KEM is as fast as X25519; the cost of post-quantum is bandwidth and memory, not time. The toy LWE shows the other half of the story: decryption tolerates noise up to a threshold and then fails, the same constraint that makes FHE need bootstrapping."
 },
 {
-"t": "p",
-"text": "1 Inventory Find every place a quantum-vulnerable algorithm is used: boot ROM, firmware signing, device certificates, TLS, key wrapping, secure channels to accelerators."
-},
-{
-"t": "p",
-"text": "2 Prioritise by lifetime Mosca (Figure 1.27): data and devices that must stay secure past the 2030s first. Boot ROMs and long-life IoT are at the top."
-},
-{
-"t": "p",
-"text": "3 Go hybrid Combine a classical and a post-quantum algorithm so that breaking one is not enough; widely deployed for TLS key exchange since 2024 (X25519 + ML-KEM-768)."
-},
-{
-"t": "p",
-"text": "4 Build agility in Algorithm identifiers in every format; room in ROM, OTP and packet sizes; field-updatable crypto; enough RAM for kilobyte keys."
-},
-{
-"t": "p",
-"text": "Re-do side-channel work"
-},
-{
-"t": "p",
-"text": "Masking and constant-time implementations for NTT, sampling and decoding; evaluate with TVLA on hardware."
-},
-{
 "t": "figure",
 "num": "Figure 4.8",
-"text": "A five-step PQC migration plan for a hardware product. The deadlines that drive it are those of Chapter 1 (§1.9). STANDARD"
+"text": "A five-step PQC migration plan for a hardware product. The deadlines that drive it are those of Chapter 1 (§1.9). STANDARD",
+"img": "fig-4-8.webp",
+"w": 1309,
+"h": 1676
 },
 {
 "t": "p",
@@ -5453,7 +4632,10 @@
 {
 "t": "figure",
 "num": "Figure 4.9",
-"text": "The CHERI capability. Memory safety becomes a property of the instruction set, so recompiled C code inherits it. STANDARD"
+"text": "The CHERI capability. Memory safety becomes a property of the instruction set, so recompiled C code inherits it. STANDARD",
+"img": "fig-4-9.webp",
+"w": 1309,
+"h": 201
 },
 {
 "t": "box",
@@ -5495,7 +4677,10 @@
 {
 "t": "figure",
 "num": "Figure 4.10",
-"text": "REAL WORLD The AMD Fiji GPU package: a large GPU die flanked by four stacks of high-bandwidth memory, all on a silicon interposer. The wires between the dies never leave the package, so neither a board-level probe nor a board-level defence can reach them: one reason chiplet systems need their own roots of trust and authenticated die-to-die links. STANDARD"
+"text": "REAL WORLD The AMD Fiji GPU package: a large GPU die flanked by four stacks of high-bandwidth memory, all on a silicon interposer. The wires between the dies never leave the package, so neither a board-level probe nor a board-level defence can reach them: one reason chiplet systems need their own roots of trust and authenticated die-to-die links. STANDARD",
+"img": "rw-4-10.webp",
+"w": 1309,
+"h": 555
 },
 {
 "t": "p",
@@ -5507,21 +4692,12 @@
 "text": "Root of trust moves into the package. A 2026 perspective from Texas A&M and NYU argues"
 },
 {
-"t": "p",
-"text": "interposer / package substrate (possibly from another supplier) CPU chiplet vendor A, node N memory / HBM vendor B accelerator vendor C I/O die vendor D RoT chiplet?"
-},
-{
-"t": "p",
-"text": "1 2 3 4"
-},
-{
-"t": "p",
-"text": "1 Links between dies run at very high rates over short, exposed traces; they need authentication and, for sensitive traffic, encryption. 2 Each chiplet must be authenticated before it is trusted (identity at the chiplet level, PUFs being one candidate). 3 The interposer may carry Trojans or probes. 4 With several RoTs, one must be designated and the others attested to it."
-},
-{
 "t": "figure",
 "num": "Figure 4.11",
-"text": "The security questions a multi-vendor chiplet package raises. STANDARD"
+"text": "The security questions a multi-vendor chiplet package raises. STANDARD",
+"img": "fig-4-11.webp",
+"w": 1309,
+"h": 342
 },
 {
 "t": "p",
@@ -5543,52 +4719,12 @@
 "text": "AI accelerators hold valuable models and sensitive inputs, run for long periods at high utilisation, and are increasingly shared in the cloud. Three threats are now demonstrated:"
 },
 {
-"t": "labels",
-"items": [
-"Model extraction through side",
-"channels",
-"EM traces from an Edge TPU",
-"revealed the full layer configuration"
-]
-},
-{
-"t": "p",
-"text": "of unknown models (TPUXtract, 99.91 % accuracy)."
-},
-{
-"t": "labels",
-"items": [
-"§2.11",
-"Integrity attacks on weights",
-"One Rowhammer flip in GDDR6 cut",
-"image-classifier accuracy by 56–"
-]
-},
-{
-"t": "p",
-"text": "80 % (GPUHammer)."
-},
-{
-"t": "labels",
-"items": [
-"§2.5",
-"Data in use on shared accelerators",
-"Prompts, embeddings and weights",
-"sit in device memory; confidential"
-]
-},
-{
-"t": "p",
-"text": "GPU modes and composite attestation are the response."
-},
-{
-"t": "p",
-"text": "§4.6"
-},
-{
 "t": "figure",
 "num": "Figure 4.12",
-"text": "Three demonstrated threats to AI hardware, each traced to the section where its mechanism is explained. CHECKED (see the cited sections) A fourth trend runs the other way: machine learning, including large language models, is being applied to hardware design and verification, from writing RTL to finding security bugs in it. A 2026 survey of chiplet and LLM-era hardware security treats LLM-driven EDA pipelines themselves as a new attack surface (poisoned training data, malicious suggestions that insert Trojans) as well as a"
+"text": "Three demonstrated threats to AI hardware, each traced to the section where its mechanism is explained. CHECKED (see the cited sections) A fourth trend runs the other way: machine learning, including large language models, is being applied to hardware design and verification, from writing RTL to finding security bugs in it. A 2026 survey of chiplet and LLM-era hardware security treats LLM-driven EDA pipelines themselves as a new attack surface (poisoned training data, malicious suggestions that insert Trojans) as well as a",
+"img": "fig-4-12.webp",
+"w": 1309,
+"h": 239
 },
 {
 "t": "p",
@@ -5632,27 +4768,12 @@
 "title": "Regulation and standards",
 "blocks": [
 {
-"t": "labels",
-"items": [
-"2024 2025 2026 2027 2028",
-"10 Dec 2024",
-"CRA enters into force",
-"11 Jun 2026",
-"rules for conformity",
-"assessment bodies apply",
-"11 Sep 2026",
-"mandatory reporting of actively",
-"exploited vulnerabilities and",
-"severe incidents (Art. 14)",
-"11 Dec 2027",
-"full application: essential",
-"requirements, CE marking"
-]
-},
-{
 "t": "figure",
 "num": "Figure 4.13",
-"text": "The EU Cyber Resilience Act (Regulation (EU) 2024/2847) timeline. Reporting obligations apply to products already on the market; design obligations apply to products placed on the market from December 2027. CHECKED [R22, R23] TREND 2022–2026 Security became a condition of market access in the EU. The CRA makes cybersecurity a condition for selling products with digital elements in the EU. Its reporting obligations have"
+"text": "The EU Cyber Resilience Act (Regulation (EU) 2024/2847) timeline. Reporting obligations apply to products already on the market; design obligations apply to products placed on the market from December 2027. CHECKED [R22, R23] TREND 2022–2026 Security became a condition of market access in the EU. The CRA makes cybersecurity a condition for selling products with digital elements in the EU. Its reporting obligations have",
+"img": "fig-4-13.webp",
+"w": 1309,
+"h": 322
 },
 {
 "t": "p",
@@ -5669,21 +4790,12 @@
 "title": "The trend map, 2022–2026",
 "blocks": [
 {
-"t": "labels",
-"items": [
-"HARDWARE SECURITY 2022–2026: EIGHT TRENDS",
-"Attacks keep scaling",
-"Rowhammer on DDR5"
-]
-},
-{
-"t": "p",
-"text": "and GPUs; new transientexecution leaks yearly; bus interposers Constant time under pressure data-dependent prefetchers; variable-time instructions in PQC code Confidential computing CPU and GPU TEEs, trusted I/O, composite attestation Computing on encrypted data FHE accelerators; ZK provers; MPC key custody Post-quantum in silicon PQC accelerators in RoTs; hash-based secure boot; new side channels Open and memory-safe silicon OpenTitan and Caliptra in production; CHERI, MTE, Apple MIE Packages and AI chiplet RoTs and interposer PUFs; model extraction and weight faults Regulation EU CRA reporting live since Sep 2026; full application Dec 2027"
-},
-{
 "t": "figure",
 "num": "Figure 4.14",
-"text": "Eight trends of 2022–2026 in one picture; every node is developed, with sources, in Chapters 2–4. CHECKED (via the sections where each appears)"
+"text": "Eight trends of 2022–2026 in one picture; every node is developed, with sources, in Chapters 2–4. CHECKED (via the sections where each appears)",
+"img": "fig-4-14.webp",
+"w": 1309,
+"h": 511
 }
 ]
 },
@@ -5697,17 +4809,12 @@
 "text": "A single line ties the four chapters of Part I to a PUF-based IoT design: the secret must be device-unique, must never leave the protected boundary, and every message that depends on it must be authenticated and fresh. Chapter 1 gave the properties and tools for the last clause; Chapter 2 showed every way the first two fail in practice; Chapter 3 gave the devices and primitives that uphold them; this chapter showed how the same rule extends to privacy, to accelerators, to packages and to law."
 },
 {
-"t": "p",
-"text": "scale of the system → depth in the stack (physics at the bottom)"
-},
-{
-"t": "p",
-"text": "one device device + gateway many devices + ledger fleets, clouds physics circuits, PUF protocol system, ledger Your thesis PUF identity + authenticated, fresh protocol + ledger; reproducing a published scheme’s credential exposure PUF entropy and bias on FPGAs; routing skew modelling resistance of strong PUFs privacy of device identity on public ledgers (ZK, unlinkability) side-channel and fault resistance of the device’s MAC core attestation of many small devices (DICE, PQC-ready)"
-},
-{
 "t": "figure",
 "num": "Figure 4.15",
-"text": "Open problems adjacent to your thesis. Dashed lines are questions your work touches; each is a possible later paper, not a scope extension. ILLUSTRATIVE"
+"text": "Open problems adjacent to your thesis. Dashed lines are questions your work touches; each is a possible later paper, not a scope extension. ILLUSTRATIVE",
+"img": "fig-4-15.webp",
+"w": 1309,
+"h": 614
 }
 ]
 },
@@ -5972,7 +5079,10 @@
 {
 "t": "figure",
 "num": "Figure 5.1",
-"text": "Shannon entropy flatters a biased source. At a ones fraction of 58.6 % the Shannon figure loses only 2 % of a bit, the min-entropy loses 23 %. A key generator must budget with the red curve. CHECKED"
+"text": "Shannon entropy flatters a biased source. At a ones fraction of 58.6 % the Shannon figure loses only 2 % of a bit, the min-entropy loses 23 %. A key generator must budget with the red curve. CHECKED",
+"img": "fig-5-1.webp",
+"w": 1309,
+"h": 409
 },
 {
 "t": "p",
@@ -6039,13 +5149,12 @@
 ]
 },
 {
-"t": "p",
-"text": "Both rails start together. Each stage either passes the two edges straight (ci = 0) or swaps them (ci = 1). Because the four wires of a stage have slightly different delays, the edges arrive at the arbiter a few picoseconds apart; the sign of that gap is the response."
-},
-{
 "t": "figure",
 "num": "Figure 5.2",
-"text": "A four-stage arbiter PUF evaluating the challenge c = (0, 1, 1, 0). Blue and green mark which physical wire each edge travels through; after a crossed stage they have swapped rails. STANDARD"
+"text": "A four-stage arbiter PUF evaluating the challenge c = (0, 1, 1, 0). Blue and green mark which physical wire each edge travels through; after a crossed stage they have swapped rails. STANDARD",
+"img": "fig-5-2.webp",
+"w": 1309,
+"h": 266
 },
 {
 "t": "li",
@@ -6117,35 +5226,12 @@
 ]
 },
 {
-"t": "p",
-"text": "(αi−1 + βi)Φi + αnΦn+1 = w · Φ(c), w1 = β1, wi = αi−1 + βi (2 ≤ i ≤ n), wn+1 = αn."
-},
-{
-"t": "p",
-"text": "An n-stage arbiter has 4n delays but only n+ 1 numbers matter. Everything the challenge does is captured by the ±1 vector Φ(c), a fixed, public, non-linear transform of c; after it, the PUF is linear."
-},
-{
-"t": "labels",
-"items": [
-"challenge",
-"c = (1, 0)",
-"parity transform",
-"Φ = (−1, +1, +1)",
-"dot product",
-"∆ = w · Φ = −2",
-"sign",
-"∆ < 0 ⇒ r = 1",
-"Worked example, n = 2. Stage 1: d"
-]
-},
-{
-"t": "p",
-"text": "0 = +2, d1 = −1 ps, so α1 = 0.5, β1 = 1.5. Stage 2: d0 = −1, d1 = +3, so α2 = 1, β2 = −2. Weights w = (1.5, −1.5, 1). Check by tracing the edges: stage 1 crossed gives ∆1 = −0 + (−1) = −1; stage 2 straight gives ∆2 = −1 + (−1) = −2. Same answer."
-},
-{
 "t": "figure",
 "num": "Figure 5.3",
-"text": "The arbiter PUF as a linear classifier after a public feature map. The worked example can be checked by hand both ways. CHECKED (hand calculation, and Lab 5.1) Sign convention. In this book r = 1 means the top edge reached the arbiter first, i.e. ∆n < 0."
+"text": "The arbiter PUF as a linear classifier after a public feature map. The worked example can be checked by hand both ways. CHECKED (hand calculation, and Lab 5.1) Sign convention. In this book r = 1 means the top edge reached the arbiter first, i.e. ∆n < 0.",
+"img": "fig-5-3.webp",
+"w": 1309,
+"h": 849
 },
 {
 "t": "p",
@@ -6197,7 +5283,10 @@
 {
 "t": "figure",
 "num": "Figure 5.4",
-"text": "REAL WORLD A Xilinx Artix-7 XC7A100T FPGA on a circuit board, the same family as the XC7A35T on your Basys 3. Its programmable routing fabric is where the placement and routing asymmetries of this section arise. STANDARD"
+"text": "REAL WORLD A Xilinx Artix-7 XC7A100T FPGA on a circuit board, the same family as the XC7A35T on your Basys 3. Its programmable routing fabric is where the placement and routing asymmetries of this section arise. STANDARD",
+"img": "rw-5-4.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "p",
@@ -6272,25 +5361,18 @@
 {
 "t": "figure",
 "num": "Figure 5.5",
-"text": "Lab 5.3 as a chart (dashed line: 50 %, a coin). Security claims based on a model that is too weak are worthless. SOFTWARE-TESTED (simulated devices) 5.3.3 Reliability is a side channel A challenge is unreliable when |w · Φ| is small: the race is close, noise decides. So simply measuring how often a response repeats tells the attacker |w · Φ| approximately, without looking at the response value at all."
-},
-{
-"t": "labels",
-"items": [
-"−4 −3 −2 −1 0 1 2 3 4",
-"noisy",
-"stable r = 1",
-"(top wins) stable r = 0"
-]
-},
-{
-"t": "p",
-"text": "delay difference ∆ = w · Φ(c) for one chain (units of its spread) share of challenges"
+"text": "Lab 5.3 as a chart (dashed line: 50 %, a coin). Security claims based on a model that is too weak are worthless. SOFTWARE-TESTED (simulated devices) 5.3.3 Reliability is a side channel A challenge is unreliable when |w · Φ| is small: the race is close, noise decides. So simply measuring how often a response repeats tells the attacker |w · Φ| approximately, without looking at the response value at all.",
+"img": "fig-5-5.webp",
+"w": 1309,
+"h": 397
 },
 {
 "t": "figure",
 "num": "Figure 5.6",
-"text": "The noisy challenges lie near the decision boundary w · Φ = 0 of one chain. In an XOR PUF, each unreliable challenge is unreliable because of one particular chain, so reliability data can be fitted chain by chain: the attack cost grows roughly linearly in k instead of exponentially [R5]. STANDARD"
+"text": "The noisy challenges lie near the decision boundary w · Φ = 0 of one chain. In an XOR PUF, each unreliable challenge is unreliable because of one particular chain, so reliability data can be fitted chain by chain: the attack cost grows roughly linearly in k instead of exponentially [R5]. STANDARD",
+"img": "fig-5-6.webp",
+"w": 1309,
+"h": 345
 },
 {
 "t": "p",
@@ -6306,39 +5388,12 @@
 "text": "A decade of designs and breaks"
 },
 {
-"t": "labels",
-"items": [
-"2002",
-"arbiter PUF",
-"proposed [R1]",
-"2004",
-"feed-forward",
-"variants [R2]",
-"2007",
-"XOR arbiter",
-"PUF [R3]",
-"2010",
-"ML models",
-"APUF, XOR [R4]",
-"2015",
-"reliability",
-"attack [R5]",
-"2019",
-"Interpose",
-"PUF [R6]",
-"2020",
-"splitting",
-"attack [R7]",
-"2021",
-"(1,10)-iPUF",
-"< 107 CRPs [R8]",
-"design break"
-]
-},
-{
 "t": "figure",
 "num": "Figure 5.7",
-"text": "Strong-PUF designs built from arbiter chains, and the attacks that modelled them. The pattern has repeated for two decades: each design is secure against the attacks of its day. CHECKED for [R7], [R8]; others STANDARD"
+"text": "Strong-PUF designs built from arbiter chains, and the attacks that modelled them. The pattern has repeated for two decades: each design is secure against the attacks of its day. CHECKED for [R7], [R8]; others STANDARD",
+"img": "fig-5-7.webp",
+"w": 1309,
+"h": 326
 },
 {
 "t": "p",
@@ -6368,32 +5423,12 @@
 "text": "A ring of an odd number of inverters oscillates at a frequency set by its gate delays, and those vary from ring to ring. Count the rising edges of two rings over the same window; the response is which count is larger. Nothing races at the picosecond level, so the RO-PUF is far easier to build reliably on an FPGA than the arbiter: the counters integrate the difference over thousands of periods."
 },
 {
-"t": "labels",
-"items": [
-"NAND en",
-"NAND en",
-"ring A",
-"ring B",
-"counter A",
-"counter B",
-"A > B? r",
-"window timer",
-"(system clock)",
-"Response = sign of the difference of two frequencies, each"
-]
-},
-{
-"t": "p",
-"text": "integrated over the window."
-},
-{
-"t": "p",
-"text": "Challenge = which pair."
-},
-{
 "t": "figure",
 "num": "Figure 5.8",
-"text": "An RO-PUF. A NAND gate both closes the ring and gates it, so all rings oscillate only during the counting window (saving power and limiting coupling between rings). STANDARD"
+"text": "An RO-PUF. A NAND gate both closes the ring and gates it, so all rings oscillate only during the counting window (saving power and limiting coupling between rings). STANDARD",
+"img": "fig-5-8.webp",
+"w": 1309,
+"h": 437
 },
 {
 "t": "p",
@@ -6442,17 +5477,12 @@
 ]
 },
 {
-"t": "labels",
-"items": [
-"(not independent)",
-"ranking log2 N! (upper bound)",
-"disjoint pairs N/2 (independent)"
-]
-},
-{
 "t": "figure",
 "num": "Figure 5.9",
-"text": "Responses from pairs of rings. Reading every pair overstates the entropy enormously: 128 rings give 8128 pair responses but at most log2128! ≈ 716 bits. Using only disjoint pairs gives independent bits but wastes rings. Real designs sit between, and neighbouring rings must be compared to cancel systematic gradients across the die. CHECKED (computed) HARDWARE LENS Frequencies drift with temperature and supply; a pair whose frequencies are close will flip."
+"text": "Responses from pairs of rings. Reading every pair overstates the entropy enormously: 128 rings give 8128 pair responses but at most log2128! ≈ 716 bits. Using only disjoint pairs gives independent bits but wastes rings. Real designs sit between, and neighbouring rings must be compared to cancel systematic gradients across the die. CHECKED (computed) HARDWARE LENS Frequencies drift with temperature and supply; a pair whose frequencies are close will flip.",
+"img": "fig-5-9.webp",
+"w": 1309,
+"h": 364
 },
 {
 "t": "p",
@@ -6470,7 +5500,10 @@
 {
 "t": "figure",
 "num": "Figure 5.10",
-"text": "REAL WORLD Die photograph of a Motorola 68HC05 microcontroller with its circuitry revealed."
+"text": "REAL WORLD Die photograph of a Motorola 68HC05 microcontroller with its circuitry revealed.",
+"img": "rw-5-10.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "p",
@@ -6479,7 +5512,10 @@
 {
 "t": "figure",
 "num": "Figure 5.11",
-"text": "The SRAM PUF. The power-up state is a sample of the sign of each cell’s mismatch. STANDARD"
+"text": "The SRAM PUF. The power-up state is a sample of the sign of each cell’s mismatch. STANDARD",
+"img": "fig-5-11.webp",
+"w": 1309,
+"h": 312
 },
 {
 "t": "p",
@@ -6512,55 +5548,12 @@
 "text": "On most FPGAs the configuration process initialises block RAM, so its power-up state carries no fingerprint. The butterfly PUF builds the cross-coupled pair out of two latches whose clear and preset inputs force an unstable state; released, the pair settles by mismatch, like an SRAM cell [R12]. It suffers from the same routing asymmetry as the arbiter (§5.2): symmetric placement is again the hard part."
 },
 {
-"t": "labels",
-"items": [
-"Arbiter",
-"type",
-"strong (2",
-"n)",
-"mechanism",
-"a few ps race; skewsensitive",
-"reliability",
-"fair on ASIC, hard on",
-"FPGA",
-"area",
-"small",
-"watch for",
-"modelled by ML; avoid",
-"as strong PUF",
-"Ring oscillator",
-"type",
-"weak (pairs)",
-"mechanism",
-"integrates over 103+",
-"periods",
-"reliability",
-"good with masking",
-"area",
-"large (many rings)",
-"watch for",
-"ranking limits bits; EM",
-"can lock rings",
-"SRAM",
-"type",
-"weak (one per cell)",
-"mechanism",
-"power-up race",
-"reliability",
-"several % noisy cells",
-"area",
-"free (existing SRAM)",
-"watch for"
-]
-},
-{
-"t": "p",
-"text": "start-up read-out; imaging attacks Butterfly type weak mechanism latch race after release reliability fair; placement-critical area small watch for FPGA routing asymmetry"
-},
-{
 "t": "figure",
 "num": "Figure 5.12",
-"text": "Four silicon PUF families at a glance. Qualitative comparison; numbers vary by orders of magnitude between technologies and papers. STANDARD"
+"text": "Four silicon PUF families at a glance. Qualitative comparison; numbers vary by orders of magnitude between technologies and papers. STANDARD",
+"img": "fig-5-12.webp",
+"w": 1309,
+"h": 352
 }
 ]
 },
@@ -6607,22 +5600,12 @@
 "text": "Bit-aliasing catches a position that is 1 on most chips: it looks unique from any one chip but is predictable from the population, i.e. it is layout, not variation."
 },
 {
-"t": "labels",
-"items": [
-"0 0.1 0.2 0.3 0.4 0.5 0.6 0.7",
-"intra-chip",
-"(one chip)",
-"inter-chip",
-"(different devices)",
-"decision threshold",
-"the gap",
-"fractional Hamming distance"
-]
-},
-{
 "t": "figure",
 "num": "Figure 5.13",
-"text": "Identification works when the two histograms are far apart. Both are estimated from samples, so both edges carry uncertainty, and the tails, not the means, decide the false-accept and false-reject rates."
+"text": "Identification works when the two histograms are far apart. Both are estimated from samples, so both edges carry uncertainty, and the tails, not the means, decide the false-accept and false-reject rates.",
+"img": "fig-5-13.webp",
+"w": 1309,
+"h": 340
 },
 {
 "t": "p",
@@ -6686,29 +5669,12 @@
 "text": "A PUF response is noisy and not uniform; a key must be exact and uniform. A fuzzy extractor bridges the two in two steps [R14]: a secure sketch removes the noise using public helper data, and a randomness extractor (in practice a hash) turns what is left into a uniform key."
 },
 {
-"t": "labels",
-"items": [
-"ENROLMENT (Gen), once, in a trusted place",
-"PUF → R",
-"random m",
-"encode C(m)",
-"helper h = R ⊕ C(m) hash K",
-"public: may be stored anywhere",
-"RECONSTRUCTION (Rep), every power-up, in the field",
-"PUF → R′",
-"h",
-"decode",
-"C(m)⊕e → m"
-]
-},
-{
-"t": "p",
-"text": "re-encode, ⊕ h → R hash K R′ ⊕ h = C(m) ⊕ (R ⊕ R′): a codeword plus the PUF’s own noise"
-},
-{
 "t": "figure",
 "num": "Figure 5.14",
-"text": "The code-offset fuzzy extractor. The helper data hides R behind a random codeword, like a one-time pad whose pad has structure. That structure is exactly what leaks: see the deep dive. STANDARD"
+"text": "The code-offset fuzzy extractor. The helper data hides R behind a random codeword, like a one-time pad whose pad has structure. That structure is exactly what leaks: see the deep dive. STANDARD",
+"img": "fig-5-14.webp",
+"w": 1309,
+"h": 502
 },
 {
 "t": "box",
@@ -6727,7 +5693,16 @@
 {
 "t": "lab",
 "title": "5.6 A real fuzzy extractor: repetition + RM(1,6)",
-"code": "\"\"\"Lab 5.6 - A real fuzzy extractor: repetition code + first-order Reed-Muller RM(1,6), decoded with\nthe\nfast Hadamard transform. Analytic failure bound vs Monte Carlo, PUF bits consumed, and the entropy\nbudget.\nRM(1,6): n = 64, k = 7 bits per block, minimum distance 32, guaranteed to correct 15 errors.\"\"\"\nimport numpy as np, math\nrng = np.random.default_rng(6)\nM, NB, KB = 6, 64, 7\n\nv0\nv1\nv2\nv3\nv4\nv5\nv6\nv7\ncˆ0\ncˆ1\ncˆ2\ncˆ3\ncˆ4\ncˆ5\ncˆ6\ncˆ7\nEach stage forms sums (green) and\ndifferences (red) of pairs at distance\n1, 2, 4. After log2n stages, output j is\nthe correlation of the received ±1 word\nwith codeword j. The decoder picks\nthe largest |cˆj |; its sign gives the first\nmessage bit. Cost: n log2n additions\ninstead of n\n.\nFigure 5.15 Fast Hadamard transform for n = 8 (RM(1,3)); RM(1,6) uses six such stages on 64 values. The\nsame butterfly shape returns in Chapter 8 as the NTT. STANDARD\nG = np.array([[1] * NB] + [[(j >> i) & 1 for j in range(NB)] for i in range(M)], dtype=int) # 7 x 64\ngenerator\ndef rm_encode(msg7): return (msg7 @ G) % 2\ndef rm_decode(word):\n\"\"\"maximum-likelihood decoding by fast Hadamard transform\"\"\"\nv = 1 - 2 * word.astype(int) # 0 -> +1, 1 -> -1\nh = v.copy(); step = 1\nwhile step < NB:\nfor i in range(0, NB, 2 * step):\na, b = h[i:i + step].copy(), h[i + step:i + 2 * step].copy()\nh[i:i + step], h[i + step:i + 2 * step] = a + b, a - b\nstep *= 2\nj = int(np.argmax(np.abs(h))); first = 0 if h[j] > 0 else 1\nreturn np.r_[first, [(j >> i) & 1 for i in range(M)]]\nBLOCKS = math.ceil(128 / KB) # 19 blocks carry >= 128 key bits\ndef binom_tail(n, t, p): return sum(math.comb(n, i) * p**i * (1 - p)**(n - i) for i in range(t + 1, n\n+ 1))\ndef analytic(ber, R):\npr = binom_tail(R, R // 2, ber) if R > 1 else ber # repetition majority wrong\npb = binom_tail(NB, 15, pr) # RM block beyond guaranteed radius\nreturn 1 - (1 - pb) ** BLOCKS\ndef mc(ber, R, trials):\nfails = 0\nfor _ in range(trials):\nok = True\nfor b in range(BLOCKS):\nmsg = rng.integers(0, 2, KB); cw = rm_encode(msg)\ntx = np.repeat(cw, R); rx = tx ^ (rng.random(len(tx)) < ber)\nmaj = (rx.reshape(NB, R).sum(1) > R // 2).astype(int)\nif not np.array_equal(rm_decode(maj), msg): ok = False; break\nfails += not ok\nreturn fails / trials\nprint(\" BER | R | PUF bits | analytic bound | Monte Carlo (2000 keys) [bound = union bound, per\nkey]\")\nfor ber in (0.05, 0.10, 0.15, 0.20):\nfor R in (1, 3, 5):\nprint(f\" {ber:4.2f} | {R:2d} | {BLOCKS*NB*R:8d} | {(f'{analytic(ber, R):10.2e}' if analytic(\nber, R) > 1e-15 else ' < 1e-15')} | {mc(ber, R, 2000):8.4f}\")\nprint(\"Entropy budget per RM block (code-offset leaks n - k = 57 bits):\")\nfor p1 in (0.50, 0.55, 0.5857, 0.65):\nhmin = -math.log2(max(p1, 1 - p1)) * NB\nprint(f\" ones fraction {p1:.4f}: min-entropy of 64 response bits {hmin:5.1f} -> left after\nhelper data {max(0, hmin - 57):5.1f} bits (of 7)\")\n\nBER | R | PUF bits | analytic bound | Monte Carlo (2000 keys) [bound = union bound, per key]\n0.05 | 1 | 1216 | 1.42e-06 | 0.0000\n0.05 | 3 | 3648 | < 1e-15 | 0.0000\n0.05 | 5 | 6080 | < 1e-15 | 0.0000\n0.10 | 1 | 1216 | 8.45e-03 | 0.0000\n0.10 | 3 | 3648 | 3.69e-10 | 0.0000\n0.10 | 5 | 6080 | < 1e-15 | 0.0000\n0.15 | 1 | 1216 | 3.79e-01 | 0.0035\n0.15 | 3 | 3648 | 1.92e-05 | 0.0000\n0.15 | 5 | 6080 | 1.74e-10 | 0.0000\n0.20 | 1 | 1216 | 9.84e-01 | 0.1105\n0.20 | 3 | 3648 | 1.30e-02 | 0.0000\n0.20 | 5 | 6080 | 1.02e-05 | 0.0000\nEntropy budget per RM block (code-offset leaks n - k = 57 bits):\nones fraction 0.5000: min-entropy of 64 response bits 64.0 -> left after helper data 7.0 bits\n(of 7)\nones fraction 0.5500: min-entropy of 64 response bits 55.2 -> left after helper data 0.0 bits\n(of 7)\nones fraction 0.5857: min-entropy of 64 response bits 49.4 -> left after helper data 0.0 bits\n(of 7)\nones fraction 0.6500: min-entropy of 64 response bits 39.8 -> left after helper data 0.0 bits\n(of 7)"
+"code": "\"\"\"Lab 5.6 - A real fuzzy extractor: repetition code + first-order Reed-Muller RM(1,6), decoded with\nthe\nfast Hadamard transform. Analytic failure bound vs Monte Carlo, PUF bits consumed, and the entropy\nbudget.\nRM(1,6): n = 64, k = 7 bits per block, minimum distance 32, guaranteed to correct 15 errors.\"\"\"\nimport numpy as np, math\nrng = np.random.default_rng(6)\nM, NB, KB = 6, 64, 7\n\nv0\nv1\nv2\nv3\nv4\nv5\nv6\nv7\ncˆ0\ncˆ1\ncˆ2\ncˆ3\ncˆ4\ncˆ5\ncˆ6\ncˆ7\nEach stage forms sums (green) and\ndifferences (red) of pairs at distance\n1, 2, 4. After log2n stages, output j is\nthe correlation of the received ±1 word\nwith codeword j. The decoder picks\nthe largest |cˆj |; its sign gives the first\nmessage bit. Cost: n log2n additions\ninstead of n\n.\nFigure 5.15 Fast Hadamard transform for n = 8 (RM(1,3)); RM(1,6) uses six such stages on 64 values. The\nsame butterfly shape returns in Chapter 8 as the NTT. STANDARD\nG = np.array([[1] * NB] + [[(j >> i) & 1 for j in range(NB)] for i in range(M)], dtype=int) # 7 x 64\ngenerator\ndef rm_encode(msg7): return (msg7 @ G) % 2\ndef rm_decode(word):\n\"\"\"maximum-likelihood decoding by fast Hadamard transform\"\"\"\nv = 1 - 2 * word.astype(int) # 0 -> +1, 1 -> -1\nh = v.copy(); step = 1\nwhile step < NB:\nfor i in range(0, NB, 2 * step):\na, b = h[i:i + step].copy(), h[i + step:i + 2 * step].copy()\nh[i:i + step], h[i + step:i + 2 * step] = a + b, a - b\nstep *= 2\nj = int(np.argmax(np.abs(h))); first = 0 if h[j] > 0 else 1\nreturn np.r_[first, [(j >> i) & 1 for i in range(M)]]\nBLOCKS = math.ceil(128 / KB) # 19 blocks carry >= 128 key bits\ndef binom_tail(n, t, p): return sum(math.comb(n, i) * p**i * (1 - p)**(n - i) for i in range(t + 1, n\n+ 1))\ndef analytic(ber, R):\npr = binom_tail(R, R // 2, ber) if R > 1 else ber # repetition majority wrong\npb = binom_tail(NB, 15, pr) # RM block beyond guaranteed radius\nreturn 1 - (1 - pb) ** BLOCKS\ndef mc(ber, R, trials):\nfails = 0\nfor _ in range(trials):\nok = True\nfor b in range(BLOCKS):\nmsg = rng.integers(0, 2, KB); cw = rm_encode(msg)\ntx = np.repeat(cw, R); rx = tx ^ (rng.random(len(tx)) < ber)\nmaj = (rx.reshape(NB, R).sum(1) > R // 2).astype(int)\nif not np.array_equal(rm_decode(maj), msg): ok = False; break\nfails += not ok\nreturn fails / trials\nprint(\" BER | R | PUF bits | analytic bound | Monte Carlo (2000 keys) [bound = union bound, per\nkey]\")\nfor ber in (0.05, 0.10, 0.15, 0.20):\nfor R in (1, 3, 5):\nprint(f\" {ber:4.2f} | {R:2d} | {BLOCKS*NB*R:8d} | {(f'{analytic(ber, R):10.2e}' if analytic(\nber, R) > 1e-15 else ' < 1e-15')} | {mc(ber, R, 2000):8.4f}\")\nprint(\"Entropy budget per RM block (code-offset leaks n - k = 57 bits):\")\nfor p1 in (0.50, 0.55, 0.5857, 0.65):\nhmin = -math.log2(max(p1, 1 - p1)) * NB\nprint(f\" ones fraction {p1:.4f}: min-entropy of 64 response bits {hmin:5.1f} -> left after\nhelper data {max(0, hmin - 57):5.1f} bits (of 7)\")\n\nBER | R | PUF bits | analytic bound | Monte Carlo (2000 keys) [bound = union bound, per key]\n0.05 | 1 | 1216 | 1.42e-06 | 0.0000\n0.05 | 3 | 3648 | < 1e-15 | 0.0000\n0.05 | 5 | 6080 | < 1e-15 | 0.0000\n0.10 | 1 | 1216 | 8.45e-03 | 0.0000\n0.10 | 3 | 3648 | 3.69e-10 | 0.0000\n0.10 | 5 | 6080 | < 1e-15 | 0.0000\n0.15 | 1 | 1216 | 3.79e-01 | 0.0035\n0.15 | 3 | 3648 | 1.92e-05 | 0.0000\n0.15 | 5 | 6080 | 1.74e-10 | 0.0000\n0.20 | 1 | 1216 | 9.84e-01 | 0.1105\n0.20 | 3 | 3648 | 1.30e-02 | 0.0000\n0.20 | 5 | 6080 | 1.02e-05 | 0.0000\nEntropy budget per RM block (code-offset leaks n - k = 57 bits):\nones fraction 0.5000: min-entropy of 64 response bits 64.0 -> left after helper data 7.0 bits\n(of 7)\nones fraction 0.5500: min-entropy of 64 response bits 55.2 -> left after helper data 0.0 bits\n(of 7)\nones fraction 0.5857: min-entropy of 64 response bits 49.4 -> left after helper data 0.0 bits\n(of 7)\nones fraction 0.6500: min-entropy of 64 response bits 39.8 -> left after helper data 0.0 bits\n(of 7)",
+"figs": [
+{
+"num": "Figure 5.15",
+"img": "fig-5-15.webp",
+"w": 1309,
+"h": 349,
+"text": "Fast Hadamard transform for n = 8 (RM(1,3)); RM(1,6)uses six such stages on 64 values. The"
+}
+]
 },
 {
 "t": "p",
@@ -6762,17 +5737,12 @@
 "title": "True random number generators",
 "blocks": [
 {
-"t": "p",
-"text": "noise source"
-},
-{
-"t": "p",
-"text": "jitter, metastability, thermal noise digitiser sample a fast signal with a slow clock health tests repetition count, adaptive proportion conditioning hash or block cipher MAC DRBG CTR_DRBG, Hash_DRBG; reseeded entropy source: SP 800-90B; AIS 31 PTG classes SP 800-90A/C; AIS 20 DRG classes raw bits: biased, correlated output: full entropy"
-},
-{
 "t": "figure",
 "num": "Figure 5.16",
-"text": "The architecture of a certifiable TRNG. The noise source is the only part that is physically random, and the only part that cannot be tested for correctness from its output; it must be modelled. STANDARD"
+"text": "The architecture of a certifiable TRNG. The noise source is the only part that is physically random, and the only part that cannot be tested for correctness from its output; it must be modelled. STANDARD",
+"img": "fig-5-16.webp",
+"w": 1309,
+"h": 247
 },
 {
 "t": "h3",
@@ -6840,7 +5810,10 @@
 {
 "t": "figure",
 "num": "Figure 5.17",
-"text": "Bias falls like a Gaussian in σ: doubling the accumulated jitter from 0.3 to 0.6 periods lowers the bias by three orders of magnitude. SOFTWARE-TESTED HARDWARE LENS The √M rule assumes white (thermal) jitter. Real oscillators also have flicker (1/f) noise, whose jitter grows faster than √M; it makes the phase look more random, but it is correlated over time and partly driven by the supply, so a careful stochastic model counts only the thermal"
+"text": "Bias falls like a Gaussian in σ: doubling the accumulated jitter from 0.3 to 0.6 periods lowers the bias by three orders of magnitude. SOFTWARE-TESTED HARDWARE LENS The √M rule assumes white (thermal) jitter. Real oscillators also have flicker (1/f) noise, whose jitter grows faster than √M; it makes the phase look more random, but it is correlated over time and partly driven by the supply, so a careful stochastic model counts only the thermal",
+"img": "fig-5-17.webp",
+"w": 1309,
+"h": 350
 },
 {
 "t": "p",
@@ -6870,13 +5843,12 @@
 "text": "Attacks on PUFs and TRNGs"
 },
 {
-"t": "p",
-"text": "Modelling strong PUFs fit a model to observed CRPs or to their reliability (§5.3) [R4, R5] Helper-data manipulation fuzzy extractors modify h, watch reconstruction succeed or fail [R18] Side channels decoders, ROs power or EM of the error-correction decoder reveals error positions; RO frequencies are visible in EM Invasive and semi-invasive SRAM, butterfly photonic emission or laser stimulation reads start-up values; FIB editing has been used to clone an SRAM PUF Frequency injection RO TRNGs an injected signal on the supply locks the oscillators and removes their jitter [R21] Electromagnetic injection RO TRNGs a contactless EM field couples to the rings and biases or locks them [R21]"
-},
-{
 "t": "figure",
 "num": "Figure 5.18",
-"text": "The main attack classes against PUFs and TRNGs. Health tests catch locked oscillators only if they are sensitive enough; a frequency-injection attack that reduces entropy without stopping the output can pass weak tests. STANDARD"
+"text": "The main attack classes against PUFs and TRNGs. Health tests catch locked oscillators only if they are sensitive enough; a frequency-injection attack that reduces entropy without stopping the output can pass weak tests. STANDARD",
+"img": "fig-5-18.webp",
+"w": 1309,
+"h": 453
 }
 ]
 },
@@ -6902,17 +5874,12 @@
 "text": "4. What does the protocol prove that a replayed message would not? Freshness needs a nonce or counter the attacker cannot predict."
 },
 {
-"t": "p",
-"text": "CRP database how"
-},
-{
-"t": "p",
-"text": "verifier stores many CRPs; uses each once gains no crypto on the device breaks if database theft clones the device; CRPs run out; the PUF must be unlearnable Weak PUF + key + standard crypto how device derives K with a fuzzy extractor; then HMAC or a signature gains security reduces to a standard primitive; PUF never exposed breaks if needs a fuzzy extractor and crypto on the device; helperdata integrity Reverse fuzzy extractor how device sends fresh helper data; server (with R) reconstructs [R16] gains device does only the cheap Gen step breaks if each new helper data leaks more about R if noise is not controlled"
-},
-{
 "t": "figure",
 "num": "Figure 5.19",
-"text": "Three ways to use a PUF in authentication. The middle row is the conservative default; the others need an argument that the specific weakness in the right column cannot occur. STANDARD"
+"text": "Three ways to use a PUF in authentication. The middle row is the conservative default; the others need an argument that the specific weakness in the right column cannot occur. STANDARD",
+"img": "fig-5-19.webp",
+"w": 1309,
+"h": 430
 },
 {
 "t": "box",
@@ -7161,33 +6128,12 @@
 "text": "Mutual authentication with agreement on the key and on both identities. The last part is not obvious and is exactly what identity misbinding breaks (§6.5)."
 },
 {
-"t": "p",
-"text": "Aliveness When B completes a run apparently with A, A has run the protocol at some time (maybe with someone else)."
-},
-{
-"t": "p",
-"text": "Weak agreement …and A was running the protocol with B."
-},
-{
-"t": "p",
-"text": "Non-injective agreement"
-},
-{
-"t": "p",
-"text": "…and A and B agree on the roles and on the data items (nonces, keys) of that run."
-},
-{
-"t": "p",
-"text": "Injective agreement …and each completed run of B corresponds to a distinct run of A: no replay can make B complete twice."
-},
-{
-"t": "p",
-"text": "stronger"
-},
-{
 "t": "figure",
 "num": "Figure 6.1",
-"text": "Lowe’s hierarchy of authentication goals [R4]. “B authenticates A” is meaningless until you say which rung. Key exchange needs at least non-injective agreement on the session key; payment and command protocols need injective agreement. STANDARD"
+"text": "Lowe’s hierarchy of authentication goals [R4]. “B authenticates A” is meaningless until you say which rung. Key exchange needs at least non-injective agreement on the session key; payment and command protocols need injective agreement. STANDARD",
+"img": "fig-6-1.webp",
+"w": 1309,
+"h": 341
 },
 {
 "t": "li",
@@ -7216,29 +6162,12 @@
 "text": "In 1983 Dolev and Yao proposed the model that still underlies most protocol analysis [R2]: the attacker is the network."
 },
 {
-"t": "p",
-"text": "Alice Bob Dolev–Yao intruder"
-},
-{
-"t": "p",
-"text": "can: read, delete, delay, reorder, replay and redirect every message; send anything it can build; act as a legitimate user with its own keys; split and pair messages; encrypt with any key it knows; decrypt what is encrypted to keys it holds."
-},
-{
-"t": "p",
-"text": "cannot: break the cryptography (no decryption without the"
-},
-{
-"t": "p",
-"text": "key, no forging signatures, no inverting hashes, no guessing fresh nonces)."
-},
-{
-"t": "p",
-"text": "every message passes through the intruder"
-},
-{
 "t": "figure",
 "num": "Figure 6.2",
-"text": "The Dolev–Yao model. “Perfect cryptography” is a deliberate simplification: it separates logical protocol flaws, which this model finds, from cryptographic and implementation weaknesses, which it does not (side channels, weak randomness, length leaks; Chapters 2 and 5). STANDARD"
+"text": "The Dolev–Yao model. “Perfect cryptography” is a deliberate simplification: it separates logical protocol flaws, which this model finds, from cryptographic and implementation weaknesses, which it does not (side channels, weak randomness, length leaks; Chapters 2 and 5). STANDARD",
+"img": "fig-6-2.webp",
+"w": 1309,
+"h": 429
 },
 {
 "t": "p",
@@ -7287,7 +6216,10 @@
 {
 "t": "figure",
 "num": "Figure 6.3",
-"text": "Lowe’s man-in-the-middle attack on Needham–Schroeder. No cryptography is broken. The flaw is that message 2 does not say who sent it, so Alice cannot tell that it belongs to Bob’s run and not Ivan’s [R3]."
+"text": "Lowe’s man-in-the-middle attack on Needham–Schroeder. No cryptography is broken. The flaw is that message 2 does not say who sent it, so Alice cannot tell that it belongs to Bob’s run and not Ivan’s [R3].",
+"img": "fig-6-3.webp",
+"w": 1309,
+"h": 565
 },
 {
 "t": "p",
@@ -7326,32 +6258,12 @@
 "title": "Tools that search for you",
 "blocks": [
 {
-"t": "labels",
-"items": [
-"ProVerif",
-"how",
-"Horn-clause abstraction; unbounded sessions; very fast",
-"limits",
-"may report false attacks; may",
-"not terminate; equivalence",
-"properties limited",
-"typical use",
-"secrecy and authentication of",
-"most AKEs; Matter PASE and",
-"CASE (2025)",
-"Tamarin",
-"how",
-"multiset rewriting; Diffie–Hellman"
-]
-},
-{
-"t": "p",
-"text": "and other equational theories; interactive proofs limits needs human guidance (lemmas) for big models typical use TLS 1.3, 5G AKA, EMV DeepSec, SAPIC+ how trace equivalence for privacy; SAPIC+ compiles one model to several tools limits bounded sessions (DeepSec) typical use unlinkability; EDHOC analysed with all three Model checkers (FDR, Lab 6.1) how explicit search of a bounded scenario limits proves nothing beyond the bound typical use finding attacks fast; teaching"
-},
-{
 "t": "figure",
 "num": "Figure 6.4",
-"text": "Symbolic protocol verifiers. They prove properties in the Dolev–Yao model; computational proofs (CryptoVerif, game-based proofs) are a separate, harder discipline. STANDARD ; the EDHOC and Matter rows CHECKED [R12, R15] A ProVerif model of NSL looks like this. It is given to show the shape of a real model; it has not been run here, because ProVerif is not installed in the environment that built this book."
+"text": "Symbolic protocol verifiers. They prove properties in the Dolev–Yao model; computational proofs (CryptoVerif, game-based proofs) are a separate, harder discipline. STANDARD ; the EDHOC and Matter rows CHECKED [R12, R15] A ProVerif model of NSL looks like this. It is given to show the shape of a real model; it has not been run here, because ProVerif is not installed in the environment that built this book.",
+"img": "fig-6-4.webp",
+"w": 1309,
+"h": 506
 },
 {
 "t": "p",
@@ -7448,7 +6360,10 @@
 {
 "t": "figure",
 "num": "Figure 6.5",
-"text": "Identity misbinding (an unknown key-share attack) on naive signed Diffie–Hellman. Key secrecy holds; agreement on identities fails. STANDARD [R6, R7] Krawczyk’s SIGMA (“SIGn-and-MAc”) design fixes this [R7]: each party signs the shares and sends a MAC of its own identity under a key derived from g xy. Eve can still sign, but she cannot compute the MAC because she does not know g"
+"text": "Identity misbinding (an unknown key-share attack) on naive signed Diffie–Hellman. Key secrecy holds; agreement on identities fails. STANDARD [R6, R7] Krawczyk’s SIGMA (“SIGn-and-MAc”) design fixes this [R7]: each party signs the shares and sends a MAC of its own identity under a key derived from g xy. Eve can still sign, but she cannot compute the MAC because she does not know g",
+"img": "fig-6-5.webp",
+"w": 1309,
+"h": 477
 },
 {
 "t": "p",
@@ -7481,65 +6396,30 @@
 {
 "t": "figure",
 "num": "Figure 6.6",
-"text": "REAL WORLD A Raspberry Pi 4 Model B, a typical IoT gateway or edge node (your test bench uses its successor, the Pi 5). A gateway of this kind terminates the constrained devices’ sessions and runs the ledger client in the anchoring architecture of §6.7. STANDARD"
+"text": "REAL WORLD A Raspberry Pi 4 Model B, a typical IoT gateway or edge node (your test bench uses its successor, the Pi 5). A gateway of this kind terminates the constrained devices’ sessions and runs the ledger client in the anchoring architecture of §6.7. STANDARD",
+"img": "rw-6-6.webp",
+"w": 1309,
+"h": 499
 },
 {
 "t": "p",
 "text": "A battery sensor on a low-power radio pays for every byte: radio time dominates its energy budget, and frames on some links carry only tens of bytes. The IETF has produced three generations of answers."
 },
 {
-"t": "labels",
-"items": [
-"DTLS 1.3",
-"RFC 9147 (2022)",
-"what it does"
-]
-},
-{
-"t": "p",
-"text": "TLS 1.3 adapted to datagrams; secures the transport hop by hop note familiar, general; handshake is large for constrained radios OSCORE RFC 8613 (2019) what it does protects CoAP messages end to end with COSE; survives proxies note needs a pre-shared security context: who sets it up?"
-},
-{
-"t": "labels",
-"items": [
-"EDHOC",
-"RFC 9528 (Mar. 2024)",
-"what it does",
-"3-message SIGMA-style key exchange in CBOR/-",
-"COSE; outputs an OSCORE context",
-"note",
-"small: 101–242 bytes in total for the examples of",
-"Table 1 of the RFC",
-"Matter",
-"CSA, 2022 onward",
-"what it does"
-]
-},
-{
-"t": "p",
-"text": "PASE (SPAKE2+, setup passcode) for commissioning; CASE (SIGMA-I, certificates) for operation note smart-home ecosystem; 2025 analysis found weaknesses, since patched"
-},
-{
 "t": "figure",
 "num": "Figure 6.7",
-"text": "Security protocols for constrained IoT. EDHOC + OSCORE is the IETF’s lightweight end-to-end combination. CHECKED (RFC numbers and dates; EDHOC sizes from RFC 9528 Table 1; Matter analysis [R15])"
-},
-{
-"t": "labels",
-"items": [
-"Initiator Responder",
-"message_1: METHOD, SUITES_I, GX, C_I, EAD_1",
-"in clear: ephemeral share and offered cipher suites"
-]
-},
-{
-"t": "p",
-"text": "message_2: GY , CIPHERTEXT_2 = {C_R, ID_CRED_R, Signature_or_MAC_2, EAD_2} responder’s identity encrypted under a key from GXY ; authenticated over the transcript message_3: AEAD{ID_CRED_I, Signature_or_MAC_3, EAD_3} initiator’s identity protected against active attackers; then derive the OSCORE context 4 methods: each side authenticates with a signature key or a static DH key"
+"text": "Security protocols for constrained IoT. EDHOC + OSCORE is the IETF’s lightweight end-to-end combination. CHECKED (RFC numbers and dates; EDHOC sizes from RFC 9528 Table 1; Matter analysis [R15])",
+"img": "fig-6-7.webp",
+"w": 1309,
+"h": 421
 },
 {
 "t": "figure",
 "num": "Figure 6.8",
-"text": "EDHOC message flow (RFC 9528). “Signature_or_MAC” is the SIGMA pattern: a MAC over identity and transcript under a GXY -derived key, signed when the method uses a signature key. With static DH keys (method 3) no signature algorithm is needed at all. CHECKED [R11] 6.6.1 EDHOC in one page HARDWARE LENS Method 3 (static DH keys on both sides) has a hardware attraction: the device’s long-term"
+"text": "EDHOC message flow (RFC 9528). “Signature_or_MAC” is the SIGMA pattern: a MAC over identity and transcript under a GXY -derived key, signed when the method uses a signature key. With static DH keys (method 3) no signature algorithm is needed at all. CHECKED [R11] 6.6.1 EDHOC in one page HARDWARE LENS Method 3 (static DH keys on both sides) has a hardware attraction: the device’s long-term",
+"img": "fig-6-8.webp",
+"w": 1309,
+"h": 402
 },
 {
 "t": "p",
@@ -7577,45 +6457,12 @@
 "text": "Programmable rules (smart contracts) that every node executes identically."
 },
 {
-"t": "p",
-"text": "Not confidential Every node stores every record, forever. Anything written"
-},
-{
-"t": "p",
-"text": "is public to every present and future participant."
-},
-{
-"t": "labels",
-"items": [
-"Not truthful",
-"The ledger proves a record was written, not that it was",
-"true: the oracle problem. A compromised sensor writes"
-]
-},
-{
-"t": "p",
-"text": "immutable lies."
-},
-{
-"t": "p",
-"text": "Not erasable Personal data on an immutable log conflicts with rights"
-},
-{
-"t": "p",
-"text": "to erasure; keep data off-chain and anchor only commitments."
-},
-{
-"t": "p",
-"text": "Not cheap for devices A constrained device cannot run a full node; it must trust"
-},
-{
-"t": "p",
-"text": "a gateway or verify compact proofs."
-},
-{
 "t": "figure",
 "num": "Figure 6.9",
-"text": "Four things a ledger does not provide. Each is a common source of error in blockchain-IoT papers. STANDARD"
+"text": "Four things a ledger does not provide. Each is a common source of error in blockchain-IoT papers. STANDARD",
+"img": "fig-6-9.webp",
+"w": 1309,
+"h": 254
 },
 {
 "t": "h3",
@@ -7625,7 +6472,10 @@
 {
 "t": "figure",
 "num": "Figure 6.10",
-"text": "REAL WORLD A hash board of an Antminer Bitcoin miner with its BM1387B SHA-256 ASICs under rows of heat sinks. Proof-of-work security is measured in hardware like this: rewriting history needs a comparable share of the network’s hashing chips. STANDARD"
+"text": "REAL WORLD A hash board of an Antminer Bitcoin miner with its BM1387B SHA-256 ASICs under rows of heat sinks. Proof-of-work security is measured in hardware like this: rewriting history needs a comparable share of the network’s hashing chips. STANDARD",
+"img": "rw-6-10.webp",
+"w": 1309,
+"h": 552
 },
 {
 "t": "p",
@@ -7643,7 +6493,16 @@
 {
 "t": "lab",
 "title": "6.3 Anchoring, and what a hash does not hide",
-"code": "\"\"\"Lab 6.3 - Anchoring device records on a ledger with a Merkle tree, and what a hash does NOT hide.\n(1) Batch N records into one Merkle root: one 32-byte on-chain write per batch; each device keeps a\n\nd0 d1 d2 d3 d4 d5 d6 d7\nh h h h\nh h\nroot\ngateway batches records\nof N devices\nblock block block block\none 32-byte root per batch\nRed path: the inclusion proof for d3 is its sibling\nhashes up to the root, log2 N of them. Anyone\nholding d3 and the proof can check it against the\non-chain root; changing d3 changes the root.\nFigure 6.11 Merkle anchoring. On-chain cost is constant per batch; proof size grows logarithmically. Leaves\nand inner nodes are hashed with different prefixes (domain separation) so that a leaf cannot be passed off as\nan inner node. SOFTWARE-TESTED (Lab 6.3)\nlog2(N)-hash inclusion proof. Verify a proof; tamper with one record and watch verification fail.\n(2) A public hash of a low-entropy field is reversible by enumeration. A salted commitment is not.\"\"\"\nimport hashlib, os, math, time\nH = lambda b: hashlib.sha256(b).digest()\ndef tree(leaves):\nlv = [H(b\"\\x00\" + l) for l in leaves] # domain-separated leaf hash\nlevels = [lv]\nwhile len(lv) > 1:\nif len(lv) % 2: lv = lv + [lv[-1]]\nlv = [H(b\"\\x01\" + lv[i] + lv[i + 1]) for i in range(0, len(lv), 2)]\nlevels.append(lv)\nreturn levels\ndef proof(levels, i):\np = []\nfor lv in levels[:-1]:\nif len(lv) % 2: lv = lv + [lv[-1]]\np.append((lv[i ^ 1], i & 1)); i //= 2\nreturn p\ndef verify(leaf, p, root):\nh = H(b\"\\x00\" + leaf)\nfor sib, right in p: h = H(b\"\\x01\" + (sib + h if right else h + sib))\nreturn h == root\nprint(\"(1) Merkle anchoring\")\nfor n in (8, 1024, 16384):\nrecs = [f\"device-{i:06d}|fw=2.3.1|attest=ok|t=1763300000\".encode() for i in range(n)]\nlv = tree(recs); root = lv[-1][0]; p = proof(lv, n // 3)\nok = verify(recs[n // 3], p, root)\nbad = verify(recs[n // 3].replace(b\"ok\", b\"KO\"), p, root)\nprint(f\" N = {n:6d}: on-chain 32 bytes (vs {32*n:8d} if each record hash were written);\"\nf\" proof {len(p):2d} hashes = {32*len(p):3d} bytes; genuine verifies: {ok}; tampered\nverifies: {bad}\")\nprint(\"(2) Is a hash on a public ledger secret?\")\nsecret = int.from_bytes(os.urandom(3), \"big\") & 0xFFFFF # a 20-bit value, e.g. a short response\nor PIN\npublic = H(secret.to_bytes(4, \"big\"))\n\nt = time.time()\nfound = next(v for v in range(1 << 20) if H(v.to_bytes(4, \"big\")) == public)\nprint(f\" unsalted: SHA-256 of a 20-bit value inverted by enumeration in {time.time()-t:.2f} s\"\nf\" (found {found:#07x}, true {secret:#07x})\")\nsalt = os.urandom(16)\ncommit = H(salt + secret.to_bytes(4, \"big\"))\nprint(f\" salted commitment H(salt || value), 128-bit salt kept off-chain: enumeration must also\nguess the salt,\"\nf\" 2^{128 + 20} work\")\nprint(f\" rule: H(x) hides x only if x itself has enough min-entropy (>= 128 bits for long-lived\nrecords)\")\nprint(f\" a 64-bit value: 2^64 SHA-256 at 1e12 per second takes {2**64/1e12/86400:.0f} days -\nfeasible for a funded attacker\")\n(1) Merkle anchoring\nN = 8: on-chain 32 bytes (vs 256 if each record hash were written); proof 3 hashes =\n96 bytes; genuine verifies: True; tampered verifies: False\nN = 1024: on-chain 32 bytes (vs 32768 if each record hash were written); proof 10 hashes =\n320 bytes; genuine verifies: True; tampered verifies: False\nN = 16384: on-chain 32 bytes (vs 524288 if each record hash were written); proof 14 hashes =\n448 bytes; genuine verifies: True; tampered verifies: False\n(2) Is a hash on a public ledger secret?\nunsalted: SHA-256 of a 20-bit value inverted by enumeration in 0.30 s (found 0xcbca0, true 0xcbca0\n)\nsalted commitment H(salt || value), 128-bit salt kept off-chain: enumeration must also guess the\nsalt, 2^148 work\nrule: H(x) hides x only if x itself has enough min-entropy (>= 128 bits for long-lived records)\na 64-bit value: 2^64 SHA-256 at 1e12 per second takes 214 days - feasible for a funded attacker"
+"code": "\"\"\"Lab 6.3 - Anchoring device records on a ledger with a Merkle tree, and what a hash does NOT hide.\n(1) Batch N records into one Merkle root: one 32-byte on-chain write per batch; each device keeps a\n\nd0 d1 d2 d3 d4 d5 d6 d7\nh h h h\nh h\nroot\ngateway batches records\nof N devices\nblock block block block\none 32-byte root per batch\nRed path: the inclusion proof for d3 is its sibling\nhashes up to the root, log2 N of them. Anyone\nholding d3 and the proof can check it against the\non-chain root; changing d3 changes the root.\nFigure 6.11 Merkle anchoring. On-chain cost is constant per batch; proof size grows logarithmically. Leaves\nand inner nodes are hashed with different prefixes (domain separation) so that a leaf cannot be passed off as\nan inner node. SOFTWARE-TESTED (Lab 6.3)\nlog2(N)-hash inclusion proof. Verify a proof; tamper with one record and watch verification fail.\n(2) A public hash of a low-entropy field is reversible by enumeration. A salted commitment is not.\"\"\"\nimport hashlib, os, math, time\nH = lambda b: hashlib.sha256(b).digest()\ndef tree(leaves):\nlv = [H(b\"\\x00\" + l) for l in leaves] # domain-separated leaf hash\nlevels = [lv]\nwhile len(lv) > 1:\nif len(lv) % 2: lv = lv + [lv[-1]]\nlv = [H(b\"\\x01\" + lv[i] + lv[i + 1]) for i in range(0, len(lv), 2)]\nlevels.append(lv)\nreturn levels\ndef proof(levels, i):\np = []\nfor lv in levels[:-1]:\nif len(lv) % 2: lv = lv + [lv[-1]]\np.append((lv[i ^ 1], i & 1)); i //= 2\nreturn p\ndef verify(leaf, p, root):\nh = H(b\"\\x00\" + leaf)\nfor sib, right in p: h = H(b\"\\x01\" + (sib + h if right else h + sib))\nreturn h == root\nprint(\"(1) Merkle anchoring\")\nfor n in (8, 1024, 16384):\nrecs = [f\"device-{i:06d}|fw=2.3.1|attest=ok|t=1763300000\".encode() for i in range(n)]\nlv = tree(recs); root = lv[-1][0]; p = proof(lv, n // 3)\nok = verify(recs[n // 3], p, root)\nbad = verify(recs[n // 3].replace(b\"ok\", b\"KO\"), p, root)\nprint(f\" N = {n:6d}: on-chain 32 bytes (vs {32*n:8d} if each record hash were written);\"\nf\" proof {len(p):2d} hashes = {32*len(p):3d} bytes; genuine verifies: {ok}; tampered\nverifies: {bad}\")\nprint(\"(2) Is a hash on a public ledger secret?\")\nsecret = int.from_bytes(os.urandom(3), \"big\") & 0xFFFFF # a 20-bit value, e.g. a short response\nor PIN\npublic = H(secret.to_bytes(4, \"big\"))\n\nt = time.time()\nfound = next(v for v in range(1 << 20) if H(v.to_bytes(4, \"big\")) == public)\nprint(f\" unsalted: SHA-256 of a 20-bit value inverted by enumeration in {time.time()-t:.2f} s\"\nf\" (found {found:#07x}, true {secret:#07x})\")\nsalt = os.urandom(16)\ncommit = H(salt + secret.to_bytes(4, \"big\"))\nprint(f\" salted commitment H(salt || value), 128-bit salt kept off-chain: enumeration must also\nguess the salt,\"\nf\" 2^{128 + 20} work\")\nprint(f\" rule: H(x) hides x only if x itself has enough min-entropy (>= 128 bits for long-lived\nrecords)\")\nprint(f\" a 64-bit value: 2^64 SHA-256 at 1e12 per second takes {2**64/1e12/86400:.0f} days -\nfeasible for a funded attacker\")\n(1) Merkle anchoring\nN = 8: on-chain 32 bytes (vs 256 if each record hash were written); proof 3 hashes =\n96 bytes; genuine verifies: True; tampered verifies: False\nN = 1024: on-chain 32 bytes (vs 32768 if each record hash were written); proof 10 hashes =\n320 bytes; genuine verifies: True; tampered verifies: False\nN = 16384: on-chain 32 bytes (vs 524288 if each record hash were written); proof 14 hashes =\n448 bytes; genuine verifies: True; tampered verifies: False\n(2) Is a hash on a public ledger secret?\nunsalted: SHA-256 of a 20-bit value inverted by enumeration in 0.30 s (found 0xcbca0, true 0xcbca0\n)\nsalted commitment H(salt || value), 128-bit salt kept off-chain: enumeration must also guess the\nsalt, 2^148 work\nrule: H(x) hides x only if x itself has enough min-entropy (>= 128 bits for long-lived records)\na 64-bit value: 2^64 SHA-256 at 1e12 per second takes 214 days - feasible for a funded attacker",
+"figs": [
+{
+"num": "Figure 6.11",
+"img": "fig-6-11.webp",
+"w": 1309,
+"h": 459,
+"text": "Merkle anchoring. On-chain cost is constant per batch; proof size grows logarithmically. Leaves and inner nodes are hashed with different prefixes (domain separation) so that a leaf cannot be passed off as"
+}
+]
 },
 {
 "t": "p",
@@ -7680,7 +6539,10 @@
 {
 "t": "figure",
 "num": "Figure 6.12",
-"text": "Six stages of a device identity. Chapters 3 and 5 secure stages 1 and 4; this chapter secures 2, 3 and 5. Most real breaches enter at stage 2 or 6, where processes are manual. STANDARD"
+"text": "Six stages of a device identity. Chapters 3 and 5 secure stages 1 and 4; this chapter secures 2, 3 and 5. Most real breaches enter at stage 2 or 6, where processes are manual. STANDARD",
+"img": "fig-6-12.webp",
+"w": 1309,
+"h": 203
 }
 ]
 },
@@ -7866,16 +6728,18 @@
 {
 "t": "figure",
 "num": "Figure 7.1",
-"text": "REAL WORLD Die photograph of an NVIDIA Tegra 2 system-on-chip with its upper metal layers removed: processor cores, memories and accelerators appear as distinct blocks. Every block began as RTL like the examples in this chapter; a security bug written there is copied into every chip made. STANDARD"
-},
-{
-"t": "p",
-"text": "Debug and test CWE-1191 debug/test interface without proper access control; CWE-1244 internal asset exposed to unsafe debug access level; CWE-1234 internal or debug modes override locks Locks and configuration CWE-1231 lock bit can be modified; CWE-1233 security-sensitive controls without lock bit protection; CWE-1271 uninitialised security register on reset Isolation and sharing CWE-1189 improper isolation of shared resources on an SoC; CWE-226 sensitive information not removed before reuse; CWE-1272 information not cleared before debug or power-state transition Microarchitecture CWE-1423 shared predictor state exposed by transient execution (Spectre class, Chapter 2) Physical CWE-1247 improper protection against voltage and clock glitches; side-channel and fault classes (Chapters 2, 9) Logic and crypto CWE-1245 improper FSMs; CWE-1240 cryptographic primitive with a risky implementation; CWE-1239 improper zeroisation"
+"text": "REAL WORLD Die photograph of an NVIDIA Tegra 2 system-on-chip with its upper metal layers removed: processor cores, memories and accelerators appear as distinct blocks. Every block began as RTL like the examples in this chapter; a security bug written there is copied into every chip made. STANDARD",
+"img": "rw-7-1.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "figure",
 "num": "Figure 7.2",
-"text": "Hardware weakness classes with representative CWE entries. CWE-226, 1189, 1191, 1234, 1247 and 1423 are in the main table of the 2025 Most Important Hardware Weaknesses list, and CWE-1231, 1233, 1244 and 1272 in its expert-insight table; the grouping is this book’s. CHECKED (list membership, partial) [R1]"
+"text": "Hardware weakness classes with representative CWE entries. CWE-226, 1189, 1191, 1234, 1247 and 1423 are in the main table of the 2025 Most Important Hardware Weaknesses list, and CWE-1231, 1233, 1244 and 1272 in its expert-insight table; the grouping is this book’s. CHECKED (list membership, partial) [R1]",
+"img": "fig-7-2.webp",
+"w": 1309,
+"h": 521
 }
 ]
 },
@@ -7913,45 +6777,12 @@
 "text": "Safe reset values Every security register has an explicit reset value, chosen"
 },
 {
-"t": "p",
-"text": "to be the secure state (locked, disabled, zeroed)."
-},
-{
-"t": "labels",
-"items": [
-"Lifecycle-gated debug",
-"Debug and test access depends on a one-way lifecycle",
-"state in OTP (e.g. TEST, PROD, RMA), not on a writable"
-]
-},
-{
-"t": "p",
-"text": "bit."
-},
-{
-"t": "p",
-"text": "Zeroisation"
-},
-{
-"t": "p",
-"text": "Keys and plaintext buffers are cleared on reset, on lifecycle change and before a resource is reused; verify it. Hardened FSMs Sparse state encodings (Hamming distance ≥ 3), every unused code goes to an alarm state, redundant counters for loops that guard security decisions."
-},
-{
-"t": "p",
-"text": "Constant-time datapaths"
-},
-{
-"t": "p",
-"text": "Latency and access patterns independent of secret data:"
-},
-{
-"t": "p",
-"text": "no early exit, no secret-dependent memory index."
-},
-{
 "t": "figure",
 "num": "Figure 7.3",
-"text": "Six secure-RTL patterns. Each one closes one or more of the CWE classes of Figure 7.2."
+"text": "Six secure-RTL patterns. Each one closes one or more of the CWE classes of Figure 7.2.",
+"img": "fig-7-3.webp",
+"w": 1309,
+"h": 426
 },
 {
 "t": "labels",
@@ -8022,7 +6853,10 @@
 {
 "t": "figure",
 "num": "Figure 7.4",
-"text": "Left: correlation of the correct hypothesis for key byte 0 across the ten clock edges (2000 traces, noise σ = 4): only the last-round update leaks under this model. Right: the correct key separates from the best wrong guess between 400 and 800 traces. SOFTWARE-TESTED (computed from the Lab 7.2 data) DEEP DIVE | How many traces? Predicting the correlation and the attack cost optional on a first reading The register has 128 bits; the model predicts the Hamming distance of one byte (8 bits). If"
+"text": "Left: correlation of the correct hypothesis for key byte 0 across the ten clock edges (2000 traces, noise σ = 4): only the last-round update leaks under this model. Right: the correct key separates from the best wrong guess between 400 and 800 traces. SOFTWARE-TESTED (computed from the Lab 7.2 data) DEEP DIVE | How many traces? Predicting the correlation and the attack cost optional on a first reading The register has 128 bits; the model predicts the Hamming distance of one byte (8 bits). If",
+"img": "fig-7-4.webp",
+"w": 1309,
+"h": 355
 },
 {
 "t": "labels",
@@ -8065,26 +6899,12 @@
 "text": "Simulation checks the behaviours you thought of. A formal tool checks all behaviours of the design against a property, for every input sequence, and either proves it or returns a counterexample trace. For security this difference is decisive: attackers search exactly the input sequences nobody thought of."
 },
 {
-"t": "labels",
-"items": [
-"Integrity",
-"example",
-"a lock, once set, stays set; a",
-"register changes only through",
-"its access path",
-"how it is stated",
-"safety assertion: past_lock |-> lock",
-"how it is checked"
-]
-},
-{
-"t": "p",
-"text": "model checking (BMC, induction) Confidentiality example the key never reaches the debug port while locked how it is stated over all states: assertion on the output; in general: no information flow how it is checked assertions; information-flow tracking; self-composition Constant time example latency does not depend on secret inputs how it is stated a hyperproperty: compares two runs that differ only in the secret how it is checked miter of two copies + model checking Availability example a request is eventually served; an alarm is eventually raised how it is stated liveness: req |-> s_eventually ack how it is checked liveness checking; often bounded in practice"
-},
-{
 "t": "figure",
 "num": "Figure 7.5",
-"text": "Security properties and how to verify them. Integrity is the easy case; confidentiality and constant time compare pairs of executions and need more than a single assertion in general. STANDARD"
+"text": "Security properties and how to verify them. Integrity is the easy case; confidentiality and constant time compare pairs of executions and need more than a single assertion in general. STANDARD",
+"img": "fig-7-5.webp",
+"w": 1309,
+"h": 471
 },
 {
 "t": "h3",
@@ -8131,36 +6951,12 @@
 "text": "Assertions state what must not appear at an output. Information-flow tracking (IFT) asks a more general question: can anything about the secret influence this output? Each signal gets a shadow “taint” bit; secrets start tainted; taint propagates through logic."
 },
 {
-"t": "labels",
-"items": [
-"AND",
-"key bit a",
-"(tainted)",
-"b = lock = 0",
-"(untainted)",
-"y = 0"
-]
-},
-{
-"t": "p",
-"text": "conservative: output tainted, because an input is tainted. False alarm: the output is 0 whatever the key."
-},
-{
-"t": "p",
-"text": "GLIFT: tout = tab + tba + tatb = 0:"
-},
-{
-"t": "p",
-"text": "the key cannot change the output"
-},
-{
-"t": "p",
-"text": "while b = 0."
-},
-{
 "t": "figure",
 "num": "Figure 7.6",
-"text": "Conservative versus precise (gate-level, GLIFT) taint propagation for one AND gate [R6]."
+"text": "Conservative versus precise (gate-level, GLIFT) taint propagation for one AND gate [R6].",
+"img": "fig-7-6.webp",
+"w": 1309,
+"h": 145
 },
 {
 "t": "p",
@@ -8194,43 +6990,12 @@
 "text": "Chapter 3 introduced masking: split each secret into random shares so that no single intermediate value depends on it. For a linear operation (XOR) the shares can be processed separately. For a non-linear one (AND) the shares must be combined, and that is where hardware masking succeeds or fails."
 },
 {
-"t": "labels",
-"items": [
-"a0b0",
-"a0b1",
-"reg",
-"c0",
-"a1b1",
-"a1b0",
-"reg",
-"c1",
-"z",
-"domain 0 (shares a0, b0)",
-"domain 1 (shares a1, b1)",
-"c0 ⊕ c1 = a0b0 ⊕ a0b1 ⊕ a1b1 ⊕ a1b0 = (a0 ⊕"
-]
-},
-{
-"t": "p",
-"text": "a1)(b0 ⊕ b1) = ab."
-},
-{
-"t": "labels",
-"items": [
-"The cross-domain products a0b1 and a1b0",
-"would leak if combined directly; the fresh bit z",
-"refreshes them, and the register stops glitches",
-"from carrying b1 into domain 0 before z has done"
-]
-},
-{
-"t": "p",
-"text": "its work."
-},
-{
 "t": "figure",
 "num": "Figure 7.7",
-"text": "A first-order domain-oriented masked (DOM) AND gate [R8]. One fresh random bit per AND, one register stage on the cross terms. STANDARD"
+"text": "A first-order domain-oriented masked (DOM) AND gate [R8]. One fresh random bit per AND, one register stage on the cross terms. STANDARD",
+"img": "fig-7-7.webp",
+"w": 1309,
+"h": 439
 },
 {
 "t": "lab",
@@ -8437,7 +7202,10 @@
 {
 "t": "figure",
 "num": "Figure 8.1",
-"text": "REAL WORLD An IBM Quantum System One at IBM’s Thomas J. Watson Research Center."
+"text": "REAL WORLD An IBM Quantum System One at IBM’s Thomas J. Watson Research Center.",
+"img": "rw-8-1.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "p",
@@ -8446,7 +7214,10 @@
 {
 "t": "figure",
 "num": "Figure 8.2",
-"text": "Mosca’s inequality. Nobody knows z; the point of the inequality is that x and y are under your control and often larger than people assume. STANDARD"
+"text": "Mosca’s inequality. Nobody knows z; the point of the inequality is that x and y are under your control and often larger than people assume. STANDARD",
+"img": "fig-8-2.webp",
+"w": 1309,
+"h": 280
 }
 ]
 },
@@ -8460,13 +7231,12 @@
 "text": "Policy has set dates. The NSA’s CNSA 2.0 asks national-security systems to support and prefer quantum-resistant algorithms for software and firmware signing by 2025 and to use them exclusively by 2030, with web and cloud services exclusive by 2033 [R3]. Deployment is already large: X25519MLKEM768, a hybrid of X25519 and ML-KEM-768, is negotiated by default by Chrome 131+, Edge 131+ and Firefox 132+ [R4], and Cloudflare has reported that a majority of human-initiated HTTPS traffic to its network uses post-quantum key exchange since late 2025 STANDARD (secondary reports). In hardware, the open-source Caliptra 2.1 root of trust (October 2025) integrates the Adams Bridge 2.0 accelerator for ML-DSA and ML-KEM with side-channel countermeasures [R5]."
 },
 {
-"t": "p",
-"text": "ML-KEM FIPS 203, Aug. 2024 Module-LWE lattices key encapsulation; the general-purpose replacement for ECDH ML-DSA FIPS 204, Aug. 2024 Module-LWE/SIS lattices signatures; general purpose SLH-DSA FIPS 205, Aug. 2024 hash functions only (SPHINCS+) conservative stateless signatures; large and slow FN-DSA FIPS 206, in development NTRU lattices (Falcon) compact signatures; floating-point sampling is hard to protect HQC selected 11 Mar. 2025 error-correcting codes backup KEM on a different hardness assumption; draft standard to follow LMS, XMSS SP 800-208, 2020 hash functions, stateful firmware signing; the signer must never reuse a one-time key"
-},
-{
 "t": "figure",
 "num": "Figure 8.3",
-"text": "NIST post-quantum standards. FIPS 203, 204 and 205 were published on 13 August 2024; HQC was selected on 11 March 2025 [R1, R2]. FN-DSA was still a draft in sources from mid-2026; check its status before relying on it. CHECKED"
+"text": "NIST post-quantum standards. FIPS 203, 204 and 205 were published on 13 August 2024; HQC was selected on 11 March 2025 [R1, R2]. FN-DSA was still a draft in sources from mid-2026; check its status before relying on it. CHECKED",
+"img": "fig-8-3.webp",
+"w": 1309,
+"h": 478
 }
 ]
 },
@@ -8479,32 +7249,12 @@
 "text": "Chapter 4 built Regev encryption from single numbers. ML-KEM replaces numbers by polynomials in Rq = Zq[X]/(X256 + 1) with q = 3329, and vectors of k of them (k = 2, 3, 4 for ML-KEM-512, -768, -1024)."
 },
 {
-"t": "labels",
-"items": [
-"KeyGen",
-"seed ρ →",
-"matrix A",
-"secret s, error",
-"e (small)",
-"t = As + e",
-"public key (t, ρ)",
-"Encrypt m",
-"u = A⊤r + e1",
-"v = t⊤r + e2 + ⌈q/2⌋m",
-"(r, e1, e2 small)",
-"Decrypt",
-"w = v − s⊤u",
-"= ⌈q/2⌋m + e",
-"⊤r − s⊤e1 + e2",
-"| {z }",
-"small noise",
-"round each coefficient to 0 or q/2"
-]
-},
-{
 "t": "figure",
 "num": "Figure 8.4",
-"text": "The public-key encryption inside ML-KEM (K-PKE), with compression omitted. The terms s ⊤A⊤r cancel exactly; only a sum of products of small polynomials remains, and decryption is correct while every coefficient of that noise stays below q/4. STANDARD"
+"text": "The public-key encryption inside ML-KEM (K-PKE), with compression omitted. The terms s ⊤A⊤r cancel exactly; only a sum of products of small polynomials remains, and decryption is correct while every coefficient of that noise stays below q/4. STANDARD",
+"img": "fig-8-4.webp",
+"w": 1309,
+"h": 225
 },
 {
 "t": "box",
@@ -8533,7 +7283,10 @@
 {
 "t": "figure",
 "num": "Figure 8.5",
-"text": "ML-KEM sizes per parameter set (k = 2, 3, 4). The shared secret is 32 bytes in all three. For comparison, an X25519 public key is 32 bytes. ML-KEM-768 values were checked by running the library in Lab 4.5. STANDARD ; ML-KEM-768 CHECKED"
+"text": "ML-KEM sizes per parameter set (k = 2, 3, 4). The shared secret is 32 bytes in all three. For comparison, an X25519 public key is 32 bytes. ML-KEM-768 values were checked by running the library in Lab 4.5. STANDARD ; ML-KEM-768 CHECKED",
+"img": "fig-8-5.webp",
+"w": 1309,
+"h": 392
 }
 ]
 },
@@ -8546,38 +7299,12 @@
 "text": "Multiplying two polynomials of 256 coefficients directly takes 2562 = 65 536 coefficient products. Because q − 1 = 3328 = 28· 13, the field Z3329 contains a primitive 256-th root of unity, ζ = 17, and the multiplication can be done like an FFT: transform both operands, multiply pointwise, transform back. Since X256 + 1 needs a 512-th root of unity to split completely and Z3329 has none, ML-KEM’s NTT stops one layer early: it splits Rq into 128 quadratic pieces Zq[X]/(X2 − γi) and multiplies those as degree-1 polynomials (“base-case multiplication”)."
 },
 {
-"t": "labels",
-"items": [
-"a",
-"b ×ζ",
-"+",
-"−",
-"a + ζb mod q",
-"a − ζb mod q",
-"One Cooley–Tukey butterfly: one modular"
-]
-},
-{
-"t": "p",
-"text": "multiplication, one addition, one subtraction."
-},
-{
-"t": "labels",
-"items": [
-"An NTT of 256 coefficients is 7 layers of 128",
-"butterflies. Hardware designs choose how",
-"many butterflies run in parallel and how the",
-"coefficient memory is banked so that each"
-]
-},
-{
-"t": "p",
-"text": "butterfly finds both operands in one cycle."
-},
-{
 "t": "figure",
 "num": "Figure 8.6",
-"text": "The Cooley–Tukey butterfly. It is the same shape as the fast Hadamard transform of Figure 5.15, with a twiddle factor ζ and arithmetic modulo q. STANDARD"
+"text": "The Cooley–Tukey butterfly. It is the same shape as the fast Hadamard transform of Figure 5.15, with a twiddle factor ζ and arithmetic modulo q. STANDARD",
+"img": "fig-8-6.webp",
+"w": 1309,
+"h": 221
 },
 {
 "t": "lab",
@@ -8655,38 +7382,12 @@
 "text": "ML-KEM is IND-CCA secure because decapsulation uses a variant of the Fujisaki–Okamoto transform: decrypt, re-encrypt the recovered message, compare with the received ciphertext, and if they differ return a pseudorandom key derived from a secret value z (implicit rejection). The mathematics is sound; the implementation is a rich target."
 },
 {
-"t": "labels",
-"items": [
-"decrypt",
-"m′ =Dec(s, c)",
-"hash",
-"(K, r) = G(m′, h)",
-"re-encrypt",
-"c",
-"′ =Enc(m′",
-"; r)",
-"compare",
-"c",
-"′ = c?",
-"select",
-"K or J(z, c)",
-"NTT and s⊤u: power/EM",
-"CPA on secret coefficients",
-"message bits enter",
-"Keccak: singletrace attacks on m′",
-"re-encryption depends",
-"on m′: plaintextchecking oracles",
-"non-constant-time",
-"compare (KyberSlashlike) or a skipped",
-"compare by fault",
-"a fault that forces",
-"the “accept” path"
-]
-},
-{
 "t": "figure",
 "num": "Figure 8.7",
-"text": "ML-KEM decapsulation and where implementations have been attacked. Every stage handles a value derived from the secret key or from the decrypted message, so every stage must be constant-time and, against power or EM adversaries, protected [R8]. STANDARD"
+"text": "ML-KEM decapsulation and where implementations have been attacked. Every stage handles a value derived from the secret key or from the decrypted message, so every stage must be constant-time and, against power or EM adversaries, protected [R8]. STANDARD",
+"img": "fig-8-7.webp",
+"w": 1309,
+"h": 223
 },
 {
 "t": "li",
@@ -8868,29 +7569,18 @@
 {
 "t": "figure",
 "num": "Figure 9.1",
-"text": "REAL WORLD A semi-automatic wafer probe station: microscope, chuck and micromanipulators that place needle probes on pads a few micrometres wide. Built for test and failure analysis, the same class of equipment is used for invasive microprobing of chip internals. STANDARD"
-},
-{
-"t": "labels",
-"items": [
-"passivation",
-"thick top metals: power, shield",
-"intermediate metals: global routing",
-"local metals M1–M3: cell wiring",
-"transistors (FEOL)",
-"silicon substrate (thinned for backside access)",
-"microprobe",
-"through top metal"
-]
-},
-{
-"t": "p",
-"text": "FIB: cut, deposit, reroute a shield EM probe, front side laser fault injection (infrared through silicon) photon emission read-out of switching transistors"
+"text": "REAL WORLD A semi-automatic wafer probe station: microscope, chuck and micromanipulators that place needle probes on pads a few micrometres wide. Built for test and failure analysis, the same class of equipment is used for invasive microprobing of chip internals. STANDARD",
+"img": "rw-9-1.webp",
+"w": 1309,
+"h": 512
 },
 {
 "t": "figure",
 "num": "Figure 9.2",
-"text": "Where physical attacks enter a flip-chip or bare die. Front-side attacks must get through the metal stack, which is why sensitive nets are routed low and covered by shields. Back-side attacks need only thinned silicon, which is transparent to infrared, so the transistors themselves are exposed. STANDARD"
+"text": "Where physical attacks enter a flip-chip or bare die. Front-side attacks must get through the metal stack, which is why sensitive nets are routed low and covered by shields. Back-side attacks need only thinned silicon, which is transparent to infrared, so the transistors themselves are exposed. STANDARD",
+"img": "fig-9-2.webp",
+"w": 1309,
+"h": 583
 }
 ]
 },
@@ -8906,7 +7596,10 @@
 {
 "t": "figure",
 "num": "Figure 9.3",
-"text": "REAL WORLD Micrograph of an Infineon TPM chip (SLB9673). Large areas of the top metal are covered by fine, densely routed meandering lines, the visual signature of a protective mesh over the circuitry."
+"text": "REAL WORLD Micrograph of an Infineon TPM chip (SLB9673). Large areas of the top metal are covered by fine, densely routed meandering lines, the visual signature of a protective mesh over the circuitry.",
+"img": "rw-9-3.webp",
+"w": 1309,
+"h": 562
 },
 {
 "t": "p",
@@ -8915,7 +7608,10 @@
 {
 "t": "figure",
 "num": "Figure 9.4",
-"text": "An active shield. Its strength is not the metal but the unpredictability of the values: with b independent random bits per check, a wrong guess survives t checks with probability 2 −bt . STANDARD"
+"text": "An active shield. Its strength is not the metal but the unpredictability of the values: with b independent random bits per check, a wrong guess survives t checks with probability 2 −bt . STANDARD",
+"img": "fig-9-4.webp",
+"w": 1309,
+"h": 355
 },
 {
 "t": "p",
@@ -8962,7 +7658,10 @@
 {
 "t": "figure",
 "num": "Figure 9.5",
-"text": "Lab 9.1 as a chart. The attack cost grows roughly in proportion to the PDN time constant: a useful but weak effect, since the attacker controls the number of traces. SOFTWARE-TESTED (simulated, first-order RC model) undoes the isolation."
+"text": "Lab 9.1 as a chart. The attack cost grows roughly in proportion to the PDN time constant: a useful but weak effect, since the attacker controls the number of traces. SOFTWARE-TESTED (simulated, first-order RC model) undoes the isolation.",
+"img": "fig-9-5.webp",
+"w": 1309,
+"h": 365
 }
 ]
 },
@@ -9030,7 +7729,10 @@
 {
 "t": "figure",
 "num": "Figure 9.6",
-"text": "Mean trigger voltage for four toggle rates (the deterministic mean of the Lab 9.2 model). Only rates above pcrit = 0.075 ever cross the threshold. SOFTWARE-TESTED (model, illustrative parameters)"
+"text": "Mean trigger voltage for four toggle rates (the deterministic mean of the Lab 9.2 model). Only rates above pcrit = 0.075 ever cross the threshold. SOFTWARE-TESTED (model, illustrative parameters)",
+"img": "fig-9-6.webp",
+"w": 1309,
+"h": 362
 }
 ]
 },
@@ -9063,35 +7765,12 @@
 "text": "(7 ns) still works but the canary (8 ns) fails: an early warning. At 6.5 ns and 5 ns the counter loses an increment and the alarm fires at the same clock edge, so the system must treat the result of that cycle as invalid (discard, reset, zeroise). Two design rules follow. The canary’s delay must exceed the real critical path in every corner of process, voltage and temperature, or a cold, fast chip will have faults the canary misses; and canaries must be spread across the die, because a glitch on a local clock branch, or a laser pulse, affects only nearby paths. Both are physical-design tasks: place canaries next to the critical paths, and verify the margin with corner-based timing analysis."
 },
 {
-"t": "labels",
-"items": [
-"clk",
-"short period",
-"critical path 7 ns",
-"canary 8 ns"
-]
-},
-{
-"t": "p",
-"text": "Normal period 10 ns = 2 units here."
-},
-{
-"t": "labels",
-"items": [
-"The glitch edge arrives 1.7 units after",
-"the previous one: after the critical",
-"path settles (1.4) but before the canary",
-"does (1.6). The canary fails first: alarm"
-]
-},
-{
-"t": "p",
-"text": "without data fault."
-},
-{
 "t": "figure",
 "num": "Figure 9.7",
-"text": "Timing view of the canary. Choosing the canary delay is a trade-off: too close to the critical path and corners eat the margin; too long and normal jitter causes false alarms. ILLUSTRATIVE"
+"text": "Timing view of the canary. Choosing the canary delay is a trade-off: too close to the critical path and corners eat the margin; too long and normal jitter causes false alarms. ILLUSTRATIVE",
+"img": "fig-9-7.webp",
+"w": 1309,
+"h": 257
 },
 {
 "t": "p",
@@ -9110,7 +7789,10 @@
 {
 "t": "figure",
 "num": "Figure 9.8",
-"text": "REAL WORLD The I/O die of an AMD EPYC 7702 processor photographed in near-infrared light."
+"text": "REAL WORLD The I/O die of an AMD EPYC 7702 processor photographed in near-infrared light.",
+"img": "rw-9-8.webp",
+"w": 1309,
+"h": 530
 },
 {
 "t": "p",
@@ -9119,7 +7801,10 @@
 {
 "t": "figure",
 "num": "Figure 9.9",
-"text": "REAL WORLD Close-up of a high-bandwidth-memory stack (several DRAM dies on a logic die) on the silicon interposer of an NVIDIA Tesla P100, annotated by the photographer with layer thicknesses."
+"text": "REAL WORLD Close-up of a high-bandwidth-memory stack (several DRAM dies on a logic die) on the silicon interposer of an NVIDIA Tesla P100, annotated by the photographer with layer thicknesses.",
+"img": "rw-9-9.webp",
+"w": 1309,
+"h": 560
 },
 {
 "t": "p",
@@ -9149,22 +7834,12 @@
 "text": "Long-wire crosstalk. On Xilinx FPGAs, a long routing wire carrying a logic 1 changes the propagation delay of an adjacent but unconnected long wire. The effect was demonstrated as a"
 },
 {
-"t": "labels",
-"items": [
-"one FPGA die",
-"victim tenant",
-"AES core with key",
-"attacker tenant"
-]
-},
-{
-"t": "p",
-"text": "TDC or RO sensor; power-wasting circuits shared power-delivery network adjacent long wires: victim value changes the attacker wire’s delay (1) voltage-drop side channel (2) long-wire crosstalk (3) power-wasting faults"
-},
-{
 "t": "figure",
 "num": "Figure 9.10",
-"text": "Three ways one FPGA tenant can attack another without any logical connection [R4, R5, R6]."
+"text": "Three ways one FPGA tenant can attack another without any logical connection [R4, R5, R6].",
+"img": "fig-9-10.webp",
+"w": 1309,
+"h": 324
 },
 {
 "t": "p",
@@ -9199,26 +7874,12 @@
 "text": "In wave dynamic differential logic (WDDL) every signal is carried on two rails, true and false; in each cycle both rails are precharged to 0 and then exactly one rises [R7]. Every gate therefore makes exactly one transition per cycle whatever the data, and the supply current is, in the ideal case, data-independent. The ideal holds only if the two rails have identical capacitive loads: any mismatch between the true and false nets reintroduces a data-dependent current. That is a layout problem of exactly the kind analog designers solve every day."
 },
 {
-"t": "labels",
-"items": [
-"Matched differential routing",
-"route true and false rails as a pair: same layers, same",
-"length, same neighbours; shield the pair",
-"Common-centroid placement",
-"place the two halves of a balanced structure (dual-rail",
-"gates, arbiter PUF stages, RO pairs) around a common",
-"centre so linear gradients cancel",
-"Layout-dependent effects"
-]
-},
-{
-"t": "p",
-"text": "well proximity, length of diffusion and stress shift transistor parameters by position: an asymmetry the attacker does not need to know to exploit Extraction-based sign-off run parasitic extraction and simulate the current of both rails per gate; flag any imbalance above a threshold"
-},
-{
 "t": "figure",
 "num": "Figure 9.11",
-"text": "Analog layout disciplines as security disciplines. The same symmetry that makes a differential pair match makes a dual-rail gate leak less and an arbiter PUF measure variation instead of layout (§5.2)."
+"text": "Analog layout disciplines as security disciplines. The same symmetry that makes a differential pair match makes a dual-rail gate leak less and an arbiter PUF measure variation instead of layout (§5.2).",
+"img": "fig-9-11.webp",
+"w": 1309,
+"h": 268
 },
 {
 "t": "p",

@@ -4,9 +4,9 @@ export type Block =
   | { t: 'p' | 'li'; text: string }
   | { t: 'h3'; num: string; text: string }
   | { t: 'labels'; items: string[] }
-  | { t: 'figure'; num: string; text: string }
+  | { t: 'figure'; num: string; text: string; img?: string; w?: number; h?: number }
   | { t: 'box'; kind: string; text: string }
-  | { t: 'lab'; title: string; code: string }
+  | { t: 'lab'; title: string; code: string; figs?: { num: string; text: string; img: string; w: number; h: number }[] }
   | { t: 'cyu' }
 export interface Section { num: string; title: string; blocks: Block[] }
 export interface Cyu { id: string; text: string; answer: string }
