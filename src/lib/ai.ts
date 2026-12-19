@@ -63,7 +63,7 @@ export interface Attachment {
 
 export const SYSTEM_PROMPT = `You are a rigorous hardware-security tutor and research assistant for a PhD researcher (analog IC engineer; research on PUF-based authentication and blockchain-IoT).
 Be precise and technical. Separate verified facts from assumptions. When unsure, say so. Use short sections and equations in plain text when useful.
-When a document is attached, ground answers in it and cite page/section where possible.`
+When documents are provided, ground answers in them. Cite pages as (p. N) and book sections as (§x.y), only for pages/sections you were actually given. If the provided text does not contain the answer, say so instead of guessing.`
 
 export async function blobToBase64(b: Blob): Promise<string> {
   const buf = new Uint8Array(await b.arrayBuffer())
@@ -81,7 +81,17 @@ export async function listGeminiModels(key: string): Promise<string[]> {
     .map((m: { name: string }) => m.name.replace(/^models\//, ''))
 }
 
-async function gemini(s: AiSettings, msgs: ChatMsg[], system: string, att?: Attachment) {
+/** Error with a message meant for the user (rate limits, missing key). */
+export class AiError extends Error {}
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+/** Seconds Gemini asks us to wait (RetryInfo.retryDelay like "23s"), if it says. */
+const retryAfter = (body: string) => { const m = body.match(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/); return m ? Math.ceil(Number(m[1])) : null }
+const FALLBACK_MODEL = 'gemini-flash-lite-latest'
+let status: ((s: string) => void) | undefined
+/** Optional progress line for the UI ("waiting for the rate limit…"). */
+export function onAiStatus(f?: (s: string) => void) { status = f }
+
+async function gemini(s: AiSettings, msgs: ChatMsg[], system: string, att?: Attachment, model = s.geminiModel, attempt = 0): Promise<string> {
   const contents = msgs.map((m, i) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [
@@ -90,16 +100,38 @@ async function gemini(s: AiSettings, msgs: ChatMsg[], system: string, att?: Atta
     ],
   }))
   const r = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.geminiModel)}:generateContent?key=${encodeURIComponent(s.geminiKey)}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(s.geminiKey)}`,
     {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.3 } }),
     },
   )
+  if (r.status === 429 || r.status === 503) {
+    const body = await r.text()
+    const wait = retryAfter(body)
+    const daily = /per ?day|PerDay|daily/i.test(body)
+    if (!daily && attempt < 2 && (wait === null || wait <= 40)) {
+      const w = wait ?? (r.status === 503 ? 4 : 15) * (attempt + 1)
+      status?.(`Gemini is busy or rate-limited; retrying in ${w}s…`)
+      await sleep(w * 1000)
+      status?.('')
+      return gemini(s, msgs, system, att, model, attempt + 1)
+    }
+    if (model !== FALLBACK_MODEL) {
+      status?.('Free-tier limit reached for this model; trying the lighter Flash-Lite model…')
+      try { return await gemini(s, msgs, system, att, FALLBACK_MODEL, 2) } catch (e) { if (e instanceof AiError) throw e } finally { status?.('') }
+    }
+    throw new AiError(daily
+      ? 'You have used today\'s free Gemini quota. It resets daily (midnight Pacific time). You can keep reading and try again later, or add a key with billing in Settings.'
+      : `Gemini's free tier is rate-limited right now${wait ? `; try again in about ${wait}s` : ''}. Shorter questions and fewer pages help.`)
+  }
+  if (r.status === 400 && /API key not valid/i.test(await r.clone().text())) throw new AiError('The Gemini API key was rejected. Check it in Settings.')
   if (!r.ok) throw new Error(`Gemini ${r.status}: ${(await r.text()).slice(0, 400)}`)
   const j = await r.json()
-  return (j.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('') || '(empty response)'
+  const txt = (j.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('')
+  if (!txt && j.candidates?.[0]?.finishReason) return `(No answer: the model stopped with reason ${j.candidates[0].finishReason}.)`
+  return txt || '(empty response)'
 }
 
 async function claude(s: AiSettings, msgs: ChatMsg[], system: string, att?: Attachment) {

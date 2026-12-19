@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp, Minus, Plus, Search, X } from 'lucide-react'
 import * as pdfjs from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { clearScope, paintHighlights } from '../lib/highlight'
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
 
@@ -11,10 +12,12 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
  * - pinch or +/- to zoom; invisible text layer for selecting/copying text; search with jump-to-page
  * - reports the current page so the caller can reopen at the same place
  */
-interface Props { blob: Blob; initialPage?: number; onPage?: (page: number, pages: number) => void; fill?: boolean }
+interface Props { blob: Blob; initialPage?: number; onPage?: (page: number, pages: number) => void; fill?: boolean; initialQuery?: string; highlights?: { page?: number; text: string; color: string }[]; goto?: { page: number; key: number } }
 const KEEP = 3 // pages kept rendered around the visible ones
 
-export default function PdfViewer({ blob, initialPage = 1, onPage, fill }: Props) {
+export default function PdfViewer({ blob, initialPage = 1, onPage, fill, initialQuery, highlights, goto }: Props) {
+  const hlRef = useRef(highlights ?? [])
+  hlRef.current = highlights ?? []
   const scroller = useRef<HTMLDivElement>(null)
   const [doc, setDoc] = useState<pdfjs.PDFDocumentProxy | null>(null)
   const [ratio, setRatio] = useState(1.414) // height / width of page 1, used for placeholders
@@ -86,6 +89,7 @@ export default function PdfViewer({ blob, initialPage = 1, onPage, fill }: Props
       textCache.current.set(n, text.items.map((i) => ('str' in i ? i.str : '')).join(' '))
       await new pdfjs.TextLayer({ textContentSource: text, container: tl, viewport: vp }).render()
       markHits(tl)
+      paintHighlights(`pdf-${n}`, tl, hlRef.current.filter((h) => h.page === n))
     } catch (e) {
       if (!cancelled && !String(e).includes('Rendering cancelled')) host.textContent = `Page ${n} could not be drawn.`
     }
@@ -96,10 +100,25 @@ export default function PdfViewer({ blob, initialPage = 1, onPage, fill }: Props
   qRef.current = hits ? q : ''
   function markHits(tl: Element) {
     const needle = qRef.current.trim().toLowerCase()
-    tl.querySelectorAll('span').forEach((s) => s.classList.toggle('hit', !!needle && (s.textContent ?? '').toLowerCase().includes(needle)))
+    const spans = Array.from(tl.querySelectorAll('span'))
+    const exact = spans.filter((s) => !!needle && (s.textContent ?? '').toLowerCase().includes(needle))
+    // a phrase often spans several text runs: fall back to runs holding any of its words
+    const words = needle.split(/\s+/).filter((w) => w.length > 2)
+    const hit = exact.length || words.length < 2 ? new Set(exact) : new Set(spans.filter((s) => { const t = (s.textContent ?? '').toLowerCase(); return words.some((w) => t.includes(w)) }))
+    spans.forEach((s) => s.classList.toggle('hit', hit.has(s)))
   }
 
+  // repaint saved highlights when they change
+  useEffect(() => {
+    scroller.current?.querySelectorAll<HTMLElement>('[data-page]').forEach((h) => {
+      const tl = h.querySelector('.textLayer'); const n = Number(h.dataset.page)
+      if (tl) paintHighlights(`pdf-${n}`, tl, (highlights ?? []).filter((x) => x.page === n))
+    })
+  }, [highlights])
+  useEffect(() => () => { for (let i = 1; i <= (doc?.numPages ?? 0); i++) clearScope(`pdf-${i}`) }, [doc])
+
   const release = (n: number, host?: HTMLElement | null) => {
+    clearScope(`pdf-${n}`)
     rendered.current.get(n)?.cancel()
     rendered.current.delete(n)
     if (host) host.replaceChildren()
@@ -183,7 +202,7 @@ export default function PdfViewer({ blob, initialPage = 1, onPage, fill }: Props
     const el = scroller.current?.querySelector<HTMLElement>(`[data-page="${n}"]`)
     if (el && scroller.current) scroller.current.scrollTop = el.offsetTop - 8
   }
-  const runSearch = async () => {
+  const runSearch = async (jumpFirst = true) => {
     if (!doc || !q.trim()) return
     const needle = q.trim().toLowerCase(), out: { page: number; snippet: string }[] = []
     for (let n = 1; n <= doc.numPages; n++) {
@@ -193,9 +212,19 @@ export default function PdfViewer({ blob, initialPage = 1, onPage, fill }: Props
       if (i >= 0) out.push({ page: n, snippet: '…' + t.slice(Math.max(0, i - 40), i + needle.length + 60) + '…' })
     }
     setHits(out); setHitIdx(0)
-    if (out[0]) jump(out[0].page)
+    qRef.current = out.length ? q : ''
+    if (out[0] && jumpFirst) jump(out[0].page)
+    if (!jumpFirst) { const i = out.findIndex((h) => h.page >= page); setHitIdx(Math.max(0, i)) }
     scroller.current?.querySelectorAll('.textLayer').forEach((tl) => markHits(tl))
   }
+  useEffect(() => { if (goto) jump(goto.page) }, [goto]) // eslint-disable-line react-hooks/exhaustive-deps
+  const askedQ = useRef(false)
+  useEffect(() => {
+    if (!doc || !initialQuery || askedQ.current || pageW <= 0) return
+    askedQ.current = true
+    setQ(initialQuery); setSearchOpen(true)
+  }, [doc, initialQuery, pageW])
+  useEffect(() => { if (askedQ.current && q === initialQuery && searchOpen && !hits && doc) void runSearch(false) }, [q, searchOpen, doc]) // eslint-disable-line react-hooks/exhaustive-deps
   const placeholders = useMemo(() => Array.from({ length: pages }, (_, i) => i + 1), [pages])
 
   if (err) return <div className="p-4 text-sm text-rose-300">Could not open this PDF: {err}</div>
@@ -210,7 +239,7 @@ export default function PdfViewer({ blob, initialPage = 1, onPage, fill }: Props
           <button className="btn-ghost px-2 py-1" onClick={() => setZoom((z) => Math.min(4, z * 1.2))} aria-label="Zoom in"><Plus size={15} /></button>
         </div>
         {searchOpen && (
-          <form className="flex w-full items-center gap-1.5" onSubmit={(e) => { e.preventDefault(); runSearch() }}>
+          <form className="flex w-full items-center gap-1.5" onSubmit={(e) => { e.preventDefault(); void runSearch() }}>
             <input className="input py-1.5" autoFocus value={q} onChange={(e) => { setQ(e.target.value); setHits(null) }} placeholder="Find in document…" />
             {hits && hits.length > 0 && <>
               <span className="shrink-0 font-mono text-[11px] text-ink-400">{hitIdx + 1}/{hits.length}</span>

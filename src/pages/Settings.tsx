@@ -1,10 +1,12 @@
-import { Cloud, Download, Info, KeyRound, LayoutGrid, LogOut, ShieldCheck, Upload } from 'lucide-react'
-import { useState } from 'react'
+import { BookMarked, Cloud, Download, Info, KeyRound, LayoutGrid, LogOut, ShieldCheck, Upload } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { DEFAULT_TABS, getTabs, NAV, TABS_KEY, useTheme } from '../App'
 import changelog from '../../CHANGELOG.md?raw'
 import { exportFull, importFull, saveOrShare } from '../lib/backup'
 import { secretsAreSecure } from '../lib/secure'
 import { Segmented } from '../components/ui'
+import { ZoteroSettings } from '../components/ZoteroSettings'
 import { type AiSettings, listGeminiModels, loadAi, type ProviderId, saveAi } from '../lib/ai'
 import { exportAll, importAll, migrateLocalToCloud, useBackendKind } from '../lib/store'
 import { getSupabase, supabaseConfigured, useSession } from '../lib/supabase'
@@ -15,6 +17,8 @@ function Section({ title, children, icon }: { title: string; children: React.Rea
 
 export default function SettingsPage() {
   const [theme, setTheme] = useTheme()
+  const loc = useLocation()
+  useEffect(() => { if (loc.hash) setTimeout(() => document.getElementById(loc.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200) }, [loc.hash])
   const [ai, setAi] = useState<AiSettings>(loadAi())
   const [models, setModels] = useState<string[]>([])
   const [msg, setMsg] = useState<string | null>(null)
@@ -91,6 +95,10 @@ export default function SettingsPage() {
             <p className="text-xs text-ink-400">For multi-user use: keys stay server-side in Supabase secrets; only signed-in users can call it. See supabase/functions/ai-proxy.</p>
           </>)}
         </div>
+      </Section>
+
+      <Section title="Zotero" icon={<BookMarked size={18} />}>
+        <ZoteroSettings />
       </Section>
 
       <Section title="Cloud sync & accounts" icon={<Cloud size={18} />}>

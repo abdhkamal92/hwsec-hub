@@ -2,7 +2,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Bot, Maximize2, Send, Settings, Sparkles, Trash2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { aiReady, chat, type ChatMsg, SYSTEM_PROMPT } from '../lib/ai'
+import { AiError, aiReady, chat, type ChatMsg, onAiStatus, SYSTEM_PROMPT } from '../lib/ai'
+import { ASK_EVENT, type AskRequest } from '../lib/ask'
+import { Answer } from './Answer'
 import { useBackClose } from '../lib/back'
 
 /** What the user is looking at: the page title plus the visible text of <main>. */
@@ -23,22 +25,34 @@ export default function AssistantDock() {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const end = useRef<HTMLDivElement>(null)
+  const [aiStatus, setAiStatus] = useState('')
   useBackClose(open, () => setOpen(false))
+  useEffect(() => { if (!busy) return; onAiStatus(setAiStatus); return () => { onAiStatus(undefined); setAiStatus('') } }, [busy])
+  // "Ask AI" from a text selection or a highlight anywhere in the app
+  const sendRef = useRef<(t: string, passage?: AskRequest) => void>(() => {})
+  useEffect(() => {
+    const on = (e: Event) => { const r = (e as CustomEvent<AskRequest>).detail; setOpen(true); sendRef.current(r.question, r) }
+    window.addEventListener(ASK_EVENT, on)
+    return () => window.removeEventListener(ASK_EVENT, on)
+  }, [])
   useEffect(() => { localStorage.setItem('hwsec.dock', JSON.stringify(msgs.slice(-30))); end.current?.scrollIntoView({ block: 'end' }) }, [msgs, open])
-  if (loc.pathname.startsWith('/assistant')) return null
   const ready = aiReady()
-  const send = async (text = input) => {
+  const send = async (text = input, ask?: AskRequest) => {
     if (!text.trim() || busy) return
     setErr(null); setBusy(true)
-    const next: ChatMsg[] = [...msgs, { role: 'user', content: text }]
+    const shown = ask?.passage ? `${text}\n\n“${ask.passage.slice(0, 600)}${ask.passage.length > 600 ? '…' : ''}”` : text
+    const next: ChatMsg[] = [...msgs, { role: 'user', content: shown }]
     setMsgs(next); setInput('')
     try {
       const ctx = pageContext()
-      const system = `${SYSTEM_PROMPT}\n\nThe user is on the page "${ctx.title}" of their Hardware Security Hub app (route ${loc.pathname}). Answer about what is on that page unless they ask otherwise; cite section numbers (§x.y) when the page is a book chapter. Be concise: this is a side panel.\n<page>\n${ctx.text}\n</page>`
+      const sel = ask?.passage ? `\n\nThe user selected this passage${ask.source ? ` from ${ask.source}` : ''}:\n<selection>\n${ask.passage}\n</selection>` : ''
+      const system = `${SYSTEM_PROMPT}\n\nThe user is on the page "${ctx.title}" of their Hardware Security Hub app (route ${loc.pathname}). Answer about what is on that page unless they ask otherwise; cite section numbers (§x.y) when the page is a book chapter. Be concise: this is a side panel.\n<page>\n${ctx.text}\n</page>${sel}`
       const reply = await chat(next, { system })
       setMsgs([...next, { role: 'assistant', content: reply }])
-    } catch (e) { setErr(String((e as Error).message)) } finally { setBusy(false) }
+    } catch (e) { setErr(e instanceof AiError ? e.message : String((e as Error).message)) } finally { setBusy(false) }
   }
+  sendRef.current = (t, a) => { void send(t, a) }
+  if (loc.pathname.startsWith('/assistant')) return null
   return (
     <>
       {!open && (
@@ -65,10 +79,10 @@ export default function AssistantDock() {
               )}
               {msgs.map((m, i) => (
                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : ''}`}>
-                  <div className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${m.role === 'user' ? 'bg-indigo-500/20' : 'bg-white/[.05]'}`}>{m.content}</div>
+                  <div className={`min-w-0 max-w-[88%] break-words rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${m.role === 'user' ? 'whitespace-pre-wrap bg-indigo-500/20' : 'bg-white/[.05]'}`}>{m.role === 'user' ? m.content : <Answer text={m.content} />}</div>
                 </div>
               ))}
-              {busy && <div className="flex items-center gap-2 text-sm text-ink-400"><span className="h-2 w-2 animate-ping rounded-full bg-indigo-400" /> Thinking…</div>}
+              {busy && <div className="flex items-center gap-2 text-sm text-ink-400"><span className="h-2 w-2 animate-ping rounded-full bg-indigo-400" /> {aiStatus || 'Thinking…'}</div>}
               {err && <div className="break-words rounded-lg bg-rose-500/10 p-3 text-sm text-rose-200">{err}</div>}
               <div ref={end} />
             </div>

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 — research workflow
+- Add papers by DOI, arXiv id, IACR ePrint or any article link: metadata from Crossref, DataCite, OpenAlex, arXiv or the publisher page, and the open-access PDF is downloaded when one exists.
+- Share to the app from Chrome, Gmail, Files or Drive ("Add to library"): links, DOIs and PDFs. Shared PDFs are read for their DOI/arXiv id to fill the metadata.
+- Duplicate check by DOI, arXiv id and title, with "attach PDF to the existing item".
+- Collections (a paper can be in several), structured reading notes (Problem / Method / Results / Limitations / My idea) next to free notes.
+- Export BibTeX or RIS for the whole library, a collection or a selection; two-way metadata sync with Zotero.
+- Full-text index of every PDF on the device; search inside PDFs from the library, jump to the page with the match highlighted.
+- Global search (header, Ctrl K): book, labs, library, notes, highlights and PDF text.
+- Highlights in four colours and notes on any selected text in the book and in PDFs; "Ask AI" on a selection.
+- Assistant: one saved chat per paper, comparison or chapter; preset prompts (summary, novelty, critique, threat model, equations, quiz); answers cite pages and sections as tappable links; the most relevant pages of long PDFs are sent; compare up to five papers; "Draft my notes" fills the structured notes.
+- Gemini free tier: automatic retry after a rate limit, fallback to Flash-Lite, and a clear message when the daily quota is used up.
+- News "For you" ranking from your keywords, collections, papers and PhD plan, with the matched terms shown; AI summaries say what they are based on.
+
 ## 0.8.0 — foundations
 - News refreshes on the phone itself every 6 hours (no reinstall needed) and is kept for offline reading. New / Unread / Saved filters; YouTube talks.
 - Library: add books and papers from the phone or Google Drive (the Android file picker), read them in a full-screen reader, ask the AI about them.
