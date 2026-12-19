@@ -29,7 +29,7 @@ export function Glift() {
       intro={<>Every wire carries a value and a <b>taint bit</b> (“depends on the secret key”). GLIFT propagates taint precisely: an AND with a constant 0 output does not depend on the key, so it is untainted. The security property: <i>no tainted value may reach the debug port</i>.</>}
       takeaway={<>Conservative tracking (taint = OR of input taints) flags the masked status bit as a leak although it cannot leak — false positives. Precise GLIFT shows the real flow: the debug MUX leaks the key whenever <Mono>debug_en ∧ ¬lock</Mono>, and if <Mono>lock</Mono> itself depends on the secret, even the select leaks. Formal tools prove “no flow” for all inputs (§7.5).</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <svg viewBox="0 0 560 250" className="w-full rounded-2xl border border-white/[.06] bg-ink-950/60">
+        <svg viewBox="0 0 560 250" className="lab-stage w-full rounded-2xl border border-white/[.06] bg-ink-950/60">
           {/* inputs */}
           <Lbl x={8} y={34} s="key" w={K} /><Lbl x={8} y={94} s="debug_en" w={D} /><Lbl x={8} y={144} s="lock" w={L} /><Lbl x={8} y={214} s="mask" w={M} />
           <Wire d="M90 30 H200 V60 H330" x={K} />
@@ -105,7 +105,7 @@ export function Bmc() {
           <Stat label="Result" value={result.cex ? `CEX at depth ${result.depth}` : `no CEX ≤ ${k}`} tone={result.cex ? 'bad' : 'good'} sub={result.cex ? 'property violated' : bug ? 'increase k…' : 'holds up to k (not a proof)'} />
           <Stat label="Transitions explored" value={result.explored} />
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="flex gap-2 overflow-x-auto pb-2">
             {result.frames.map((f, d) => (
               <motion.div key={d} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d * 0.05 }} className="min-w-[96px] rounded-xl border border-white/[.07] p-2">
@@ -167,7 +167,7 @@ export function MaskedAndProbe() {
       intro={<>A first-order masked AND (DOM style): c₀ = a₀b₀ ⊕ (a₀b₁ ⊕ r), c₁ = a₁b₁ ⊕ (a₁b₀ ⊕ r). Pick a probe; the tool enumerates every share and random value and checks whether the observation’s distribution depends on the secret (a, b). Then turn on glitches.</>}
       takeaway={<>In the ideal probing model one probe never leaks. With glitches, a probe on c₀ sees everything feeding its combinational cloud — including b₀ and b₁ together, which reveals b. Registering the cross term (a₀b₁ ⊕ r) before it meets the rest stops the glitch from propagating: this is why DOM/TI insert registers, and why masking in RTL needs a glitch-aware verifier (SILVER, PROLEAD, maskVerif).</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
-        <div>
+        <div className="lab-stage">
           <div className="label">Wires (click to probe, max 2)</div>
           <div className="flex flex-wrap gap-1.5">{Object.keys(SIGS).map((s) => <button key={s} onClick={() => toggle(s)} className={`chip font-mono ${probe.includes(s) ? 'border-rose-400 bg-rose-500/15 text-rose-100' : ''}`}>{s}</button>)}</div>
           <div className="mt-3 text-sm">Observed signals: {uniq.map((s) => <Mono key={s} className="mr-1">{s}</Mono>)}</div>

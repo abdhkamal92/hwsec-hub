@@ -39,3 +39,21 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .prose-book li { @apply my-1.5 leading-relaxed text-ink-200; }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .safe-top { padding-top: env(safe-area-inset-top); }
+
+/* Lab stage: on phones the main visual stays pinned under the header while you scroll
+   through the controls, so a toggle or slider always shows its effect on screen. */
+@media (max-width: 767px) {
+  .lab-stage {
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + 66px);
+    z-index: 6;
+    order: -1;
+    max-height: 52vh;
+    overflow-y: auto;
+    margin: -0.25rem -0.5rem 0;
+    padding: 0.25rem 0.5rem 0.5rem;
+    border-radius: 1rem;
+    background: rgb(var(--ink-950));
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.7);
+  }
+}

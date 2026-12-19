@@ -31,7 +31,7 @@ export function LoweAttack() {
       intro={<>The 1978 public-key protocol was believed secure for 17 years. In 1995 Gavin Lowe used a model checker (FDR) to find a man-in-the-middle run. The Dolev–Yao attacker controls the network: she can read, block, replay and compose messages, but cannot break the encryption.</>}
       takeaway={<>The flaw is not cryptographic: message 2 did not say <i>who</i> sent it. Binding identities into every message (as SIGMA and EDHOC do, §6.5) is the cure. Tools like ProVerif and Tamarin find such attacks automatically — the book’s 90-line Python model checker reproduces this one by exhaustive search.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <div>
+        <div className="lab-stage">
           <div className="relative rounded-2xl border border-white/[.06] bg-ink-950/60 p-4" style={{ minHeight: 120 + msgs.length * 54 }}>
             <div className="flex justify-between px-2">
               <Actor id="alice" size={44} /><Actor id="mallory" size={44} label="I (insider)" /><Actor id="bob" size={44} />
@@ -131,7 +131,7 @@ export function MerkleAnchor() {
           <button className="btn-ghost w-full" onClick={doBrute}>Eve: recover reading #{sel} from its leaf hash</button>
           {brute && <div className={`text-sm ${brute.startsWith('Found') ? 'text-rose-300' : 'text-emerald-300'}`}>{brute}</div>}
         </div>
-        <div className="overflow-x-auto">
+        <div className="lab-stage overflow-x-auto">
           {N <= 32 ? (
             <div className="flex min-w-[520px] flex-col-reverse gap-3">
               {levels.map((lv, l) => (

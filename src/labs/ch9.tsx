@@ -42,7 +42,7 @@ export function A2Trojan() {
             <Stat label="Attack: trigger" value={attack.trig >= 0 ? `${attack.trig} µs` : 'never'} tone={attack.trig >= 0 ? 'bad' : 'good'} sub={`peak ${vMaxAttack.toFixed(0)}%`} />
           </div>
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="label">Capacitor voltage (% Vdd) vs time — attacker program (red) vs normal workload (blue)</div>
           <Chart height={240} yMin={0} yMax={100} series={[{ data: attack.v, color: '#ef4444', width: 2.2 }, { data: normal.v, color: '#60a5fa', width: 1.6 }]} hLines={[{ y: vth, color: '#fbbf24', label: 'trigger threshold' }]} markers={attack.trig >= 0 ? [{ x: attack.trig, color: '#ef4444', label: 'privilege bit flips' }] : []} xLabel="0 … 400 µs" />
           <svg viewBox="0 0 420 90" className="mt-2 w-full">
@@ -117,7 +117,7 @@ export function PdnFilter() {
           {integrate && <Stat label="|ρ| integrated window" value={res.rhoInt.toFixed(3)} tone="bad" />}
           <Stat label="Traces needed (α = 10⁻⁴)" value={isFinite(need) ? Math.ceil(need).toLocaleString() : '∞'} tone={need > 5000 ? 'good' : 'bad'} />
         </div>
-        <div className="space-y-3">
+        <div className="lab-stage space-y-3">
           <div>
             <div className="label">One trace (grey) and the mean of 200 (teal) — 6 clock cycles, target in cycle 3</div>
             <Chart height={130} series={[{ data: res.example, color: '#7480a8', width: 1 }, { data: res.mean, color: '#14b8a6', width: 2 }]} markers={[{ x: 24, color: '#fbbf24', label: 'target cycle' }]} />
@@ -179,7 +179,7 @@ export function TimingCanary() {
           <Slider label="Supply droop / temp slow-down" value={droop} min={0} max={25} onChange={setDroop} fmt={(v) => `+${v}%`} />
           <Slider label="Canary mismatch σ" value={mis} min={0} max={8} step={0.5} onChange={setMis} fmt={(v) => `${v}%`} />
         </div>
-        <div className="space-y-3">
+        <div className="lab-stage space-y-3">
           {[['Clock period (glitched)', glitch, '#ef4444'], ['Critical path', dCrit, '#60a5fa'], ['Canary path', dCan, '#22c55e'], ['Nominal period', T, '#7480a8']].map(([l, v, c]) => (
             <div key={l as string}>
               <div className="mb-1 flex justify-between text-xs text-ink-400"><span>{l as string}</span><span className="font-mono">{(v as number).toFixed(2)} ns</span></div>

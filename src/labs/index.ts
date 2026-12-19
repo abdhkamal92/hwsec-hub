@@ -17,7 +17,7 @@ const L = <M extends Record<string, unknown>>(loader: () => Promise<M>, name: ke
 
 export const LABS: LabMeta[] = [
   { id: 'stack-of-trust', chapter: 1, section: '1.1', title: 'The stack of trust (3D)', kind: ['3d', 'scenario'], component: L(c3d, 'StackOfTrust3D') },
-  { id: 'properties-wire', chapter: 1, section: '1.2', title: 'One message, six threats', kind: ['scenario', 'attack'], anim: 'A1', component: L(c1, 'PropertiesWire') },
+  { id: 'properties-wire', chapter: 1, section: '1.2', title: 'One message, seven threats', kind: ['scenario', 'attack'], anim: 'A1', component: L(c1, 'PropertiesWire') },
   { id: 'ecb-ctr', chapter: 1, section: '1.5', title: 'ECB vs CTR on a real image (AES-128)', kind: ['simulation', 'attack'], anim: 'A3', component: L(c1, 'EcbVsCtr') },
   { id: 'avalanche', chapter: 1, section: '1.6', title: 'Avalanche effect and HMAC', kind: ['simulation'], component: L(c1, 'Avalanche') },
   { id: 'dh', chapter: 1, section: '1.7', title: 'Diffie–Hellman and the man in the middle', kind: ['scenario', 'walkthrough', 'attack'], anim: 'A2', component: L(c1, 'DiffieHellman') },

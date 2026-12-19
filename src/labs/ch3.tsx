@@ -44,7 +44,7 @@ export function MaskingProbe() {
           <Stat label="Probes placed" value={probes.filter((p) => p < nShares).length} sub={`security order d = ${order}`} />
           <Stat label="Verdict" value={leaks ? 'LEAKS x' : 'independent of x'} tone={leaks ? 'bad' : 'good'} />
         </div>
-        <div>
+        <div className="lab-stage">
           <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[.06] bg-ink-950/60 p-4">
             <div className="grid h-16 w-16 place-items-center rounded-xl border-2 border-secret bg-secret/10 font-mono font-bold text-secret">x</div>
             <span className="text-ink-500">→ split →</span>
@@ -147,6 +147,12 @@ export function SecureBoot() {
     <LabShell title="Secure boot: a chain of signatures from ROM to application" tag="Animation A8" book="§3.5–3.6"
       intro={<>Each stage verifies the next with a real ECDSA P-256 signature (WebCrypto) before jumping to it, and checks a fused anti-rollback counter. In parallel, every image is <b>measured</b> into a PCR: PCR ← SHA-256(PCR ‖ H(image)). Try to boot a backdoored, re-signed or downgraded image.</>}
       takeaway={<>Secure boot <i>enforces</i> (halt on failure); measured boot <i>records</i> (and attestation reports the record, next lab). The root is only as good as the ROM and the OTP-fused key hash; the anti-rollback counter stops signed-but-vulnerable old images. Post-quantum: OpenTitan and Caliptra move boot signatures to hash-based or ML-DSA schemes (§4.7).</>}>
+      <div className="lab-stage mb-3 flex flex-wrap items-center gap-2">
+        <button className="btn-primary" onClick={boot} disabled={!vendor}><Lock size={16} /> Power on</button>
+        <button className="btn-ghost" onClick={reset}>Reset images</button>
+        <div className="w-72"><Toggle label="Measured boot only (no enforcement)" checked={measuredOnly} onChange={(v) => { setMeasuredOnly(v); setResult(null) }} /></div>
+        {result && <span className={`text-sm font-semibold ${result.length === stages.length && result.every((r) => r.ok) ? 'text-emerald-300' : 'text-rose-300'}`}>{result.length === stages.length && result.every((r) => r.ok) ? 'Booted to application.' : `Boot halted at stage ${result.length - 1}.`}</span>}
+      </div>
       <div className="space-y-2">
         {stages.map((s, i) => {
           const r = result?.[i]
@@ -169,12 +175,6 @@ export function SecureBoot() {
             </motion.div>
           )
         })}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button className="btn-primary" onClick={boot} disabled={!vendor}><Lock size={16} /> Power on</button>
-        <button className="btn-ghost" onClick={reset}>Reset images</button>
-        <div className="w-72"><Toggle label="Measured boot only (no enforcement)" checked={measuredOnly} onChange={(v) => { setMeasuredOnly(v); setResult(null) }} /></div>
-        {result && <span className={`text-sm font-semibold ${result.length === stages.length && result.every((r) => r.ok) ? 'text-emerald-300' : 'text-rose-300'}`}>{result.length === stages.length && result.every((r) => r.ok) ? 'Booted to application.' : `Boot halted at stage ${result.length - 1}.`}</span>}
       </div>
     </LabShell>
   )
@@ -290,7 +290,7 @@ export function RoTrng() {
           <Toggle label="Von Neumann debiasing" checked={vn} onChange={setVn} color="#22c55e" />
           <button className="btn-ghost w-full" onClick={() => setSeed(seed + 1)}>Resample</button>
         </div>
-        <div className="space-y-3">
+        <div className="lab-stage space-y-3">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Stat label="Accumulated σ" value={`${(sigmaAcc * 100).toFixed(1)}% T`} tone={sigmaAcc > 0.3 ? 'good' : sigmaAcc > 0.1 ? 'warn' : 'bad'} sub={sigmaAcc > 0.3 ? 'phase ≈ uniform' : 'phase predictable'} />
             <Stat label="P(1)" value={p1.toFixed(3)} tone={Math.abs(p1 - 0.5) < 0.02 ? 'good' : 'bad'} />
