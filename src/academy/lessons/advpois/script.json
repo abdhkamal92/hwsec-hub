@@ -3,8 +3,8 @@
  "cues": [
   {
    "id": "hook",
-   "say": "صورة باندا. الموديل واثق إنها باندا. غيرنا كل pixel بمقدار محدش يشوفه. ودلوقتي هو واثق إنها قرد.",
-   "en": "A picture of a panda. The model is sure it is a panda. We changed every pixel by an amount nobody can see. Now it is sure it is a gibbon."
+   "say": "صورة باندا. الموديل واثق إنها باندا. غيرنا كل pixel بمقدار محدش يشوفه. ودلوقتي هو واثق إنها حيوان تاني خالص.",
+   "en": "A picture of a panda. The model is sure it is a panda. We changed every pixel by an amount nobody can see. Now it is sure it is another animal altogether."
   },
   {
    "id": "hook2",

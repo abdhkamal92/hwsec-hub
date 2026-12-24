@@ -132,7 +132,7 @@
   },
   {
    "id": "map1",
-   "say": "نجمعهم في جدول. على الجنب: المهاجم عايز إيه؟ يبوظ، ولا يخدع، ولا يسرق؟",
+   "say": "نجمعهم في جدول. على الجنب: المهاجم عايز إيه؟ يبوظ الموديل، ولا يضحك عليه، ولا يسرقه؟",
    "en": "Put them in a table. Down the side: what does the attacker want? To spoil, to fool, or to steal?"
   },
   {
@@ -183,7 +183,7 @@
   },
   {
    "id": "ex1",
-   "say": "تعالى نملا الجدول ده سوا. المثال: مساعد في موقع شركة طيران، بيرد على الناس.",
+   "say": "تعالى نجرب الجدول ده سوا. المثال: مساعد في موقع شركة طيران، بيرد على الناس.",
    "en": "Let us fill in that table together. The example is an assistant on an airline's site that answers people."
   },
   {

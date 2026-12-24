@@ -83,7 +83,7 @@
   },
   {
    "id": "age1",
-   "say": "فنسأل سؤال أذكى: الشريحة تقدر تقولنا هي اشتغلت قد إيه؟ زي عداد العربية؟",
+   "say": "فنسأل سؤال أحسن: الشريحة تقدر تقولنا هي اشتغلت قد إيه؟ زي عداد العربية؟",
    "en": "So a smarter question: can the chip tell us how long it has worked, like the mileage on a car?"
   },
   {
@@ -209,7 +209,7 @@
   },
   {
    "id": "ex3",
-   "say": "قسنا المية. خمسة وتسعين طلعوا تحت النص. وخمسة طلعوا حوالي تلاتة في المية.",
+   "say": "اختبرنا المية. خمسة وتسعين طلعوا تحت النص. وخمسة طلعوا حوالي تلاتة في المية.",
    "en": "We measured all hundred. Ninety-five were under a half. Five were around three per cent."
   },
   {
