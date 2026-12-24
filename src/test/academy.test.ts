@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import arbiterScript from '../academy/lessons/arbiter/script.json'
-import arbiterTiming from '../academy/lessons/arbiter/timing.json'
-import powerScript from '../academy/lessons/power/script.json'
-import powerTiming from '../academy/lessons/power/timing.json'
+import minutes from '../academy/minutes.json'
 import { demoChips, fingerprints, gaps, makeChip, respond, SMALL } from '../academy/lessons/arbiter/sim'
 import { cpaRun, KEY, tracesNeeded, tvla } from '../academy/lessons/power/sim'
 import { LESSONS, MODULES } from '../academy/plan'
@@ -11,6 +8,8 @@ import { BOOK } from '../content/book'
 import { LABS } from '../labs'
 
 const RECORDINGS = Object.keys(import.meta.glob('../../public/academy/*.mp3'))
+const scripts = import.meta.glob<Script>('../academy/lessons/*/script.json', { eager: true, import: 'default' })
+const timings = import.meta.glob<Timing>('../academy/lessons/*/timing.json', { eager: true, import: 'default' })
 
 describe('academy plan', () => {
   it('covers every teaching section of the book once and links only to labs that exist', () => {
@@ -25,8 +24,14 @@ describe('academy plan', () => {
   })
 })
 
-describe.each([['power', powerScript, powerTiming], ['arbiter', arbiterScript, arbiterTiming]] as const)('lesson %s', (name, s, t) => {
-  const script = s as unknown as Script, timing = t as unknown as Timing
+it('every planned video has a script, and every recording can be watched', () => {
+  expect(Object.keys(scripts)).toHaveLength(LESSONS.length)
+  expect(LESSONS.filter((l) => l.load)).toHaveLength(Object.keys(minutes).length)
+  expect(RECORDINGS).toHaveLength(Object.keys(minutes).length)
+})
+
+describe.each(Object.keys(minutes))('lesson %s', (name) => {
+  const script = scripts[`../academy/lessons/${name}/script.json`], timing = timings[`../academy/lessons/${name}/timing.json`]
   it('has a time for every line, in order, and runs 5 to 8 minutes', () => {
     let last = 0
     for (const c of script.cues) { const [a, b] = timing.cues[c.id]; expect(a).toBeGreaterThanOrEqual(last); expect(b).toBeGreaterThan(a); last = b }

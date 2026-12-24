@@ -165,6 +165,10 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "64k", str(out)], input=audio.astype("<f4").tobytes(), check=True)
         (folder / "timing.json").write_text(json.dumps({"duration": round(len(audio) / SR, 3), "voice": a.speaker, "cues": timing}) + "\n")
+        listed = ROOT / "src/academy/minutes.json"  # the app offers every lesson listed here
+        minutes = json.loads(listed.read_text()) if listed.exists() else {}
+        minutes[lesson] = round(len(audio) / SR / 60)
+        listed.write_text(json.dumps(minutes, indent=1, sort_keys=True) + "\n")
         print(f"{lesson}: {len(audio) / SR / 60:.1f} min, {len(poor)} of {len(cues)} lines below par, took {(time.time() - began) / 60:.0f} min", *poor, sep="\n", flush=True)
 
 
