@@ -15,5 +15,6 @@
  "timing": 5,
  "trng": 5,
  "trojan": 5,
+ "wall": 5,
  "xorpuf": 5
 }
