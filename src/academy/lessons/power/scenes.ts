@@ -222,7 +222,7 @@ const step1: Scene = { from: 's1', to: 's1', draw(f) {
 } }
 
 const PT = 0x53, X = PT ^ KEY, V = SBOX[X]
-const step2: Scene = { from: 's2a', to: 's2b', draw(f) {
+const step2: Scene = { from: 's2a', to: 's2c', draw(f) {
   f.head('Choose something the key touches', f.k('s2a')); rail(f, 1)
   const a = f.k('s2a', 0.3), b = f.span('s2b', 0.05, 0.25), c = f.span('s2b', 0.35, 0.5), d = f.span('s2b', 0.65, 0.85), y = 300
   f.box(400, y - 60, 130, 120, { r: 18, fill: '#10233a', stroke: C.blue, alpha: a }); f.text(hex(PT), 465, y + 2, { size: 54, mono: true, color: C.blue, alpha: a }); f.text('plaintext', 465, y + 95, { size: 28, color: C.dim, alpha: a })
@@ -236,7 +236,15 @@ const step2: Scene = { from: 's2a', to: 's2b', draw(f) {
   f.arrow(970, y, 1045, y, C.dim, a)
   if (c > 0) f.glow(1130, y, 130, C.gold, 0.5 * c)
   f.box(1060, y - 60, 140, 120, { r: 18, fill: c > 0 ? '#3a2a10' : C.panel, stroke: c > 0 ? C.gold : C.line, alpha: a }); f.text(c > 0.3 ? hex(V) : 'v', 1130, y + 2, { size: 54, mono: true, color: C.gold, alpha: a })
-  f.alpha(d, () => {
+  const w = f.k('s2c', 0.3), wrong = SBOX[X ^ 2]
+  // One wrong guess bit: compare the two real S-box outputs.
+  f.alpha(w, () => {
+    for (const [v, y0, l, col] of [[V, 470, 'right guess', C.green], [wrong, 575, 'one bit wrong', C.red]] as const) {
+      f.text(l, 500, y0 + 34, { size: 32, color: col, alpha: y0 > 500 ? f.span('s2c', 0.4, 0.5) : 1 })
+      for (let i = 0; i < 8; i++) { const on = (v >> (7 - i)) & 1, diff = y0 > 500 && ((v ^ V) >> (7 - i)) & 1, k = y0 > 500 ? f.span('s2c', 0.42 + i * 0.02, 0.5 + i * 0.02) : 1; f.box(650 + i * 70, y0, 60, 62, { r: 10, fill: diff ? '#3b1414' : C.panel, stroke: diff ? C.red : C.line, lw: diff ? 5 : 3, alpha: k }); f.text(String(on), 680 + i * 70, y0 + 33, { size: 34, mono: true, color: diff ? C.red : C.dim, alpha: k }) }
+    }
+  })
+  f.alpha(d * (1 - w), () => {
     for (let i = 0; i < 8; i++) { const on = (V >> (7 - i)) & 1; f.box(520 + i * 74, 500, 64, 64, { r: 10, fill: on ? '#3a2a10' : C.panel, stroke: on ? C.gold : C.line }); f.text(String(on), 552 + i * 74, 534, { size: 36, mono: true, color: on ? C.gold : C.dim }) }
     f.text(`Hamming weight = ${hw8(V)}`, 815, 615, { size: 40, color: C.green })
   })
@@ -340,7 +348,7 @@ const noise: Scene = { from: 'noise1', to: 'noise3', draw(f) {
   f.alpha(on, () => {
     f.box(870, 190, 330, 150, { r: 20, fill: C.panel, stroke: C.line }); f.text(`ρ = ${r.toFixed(2)}`, 1035, 232, { size: 40, mono: true, color: C.green }); f.text(`≈ ${Math.round(tracesNeeded(r) / 10) * 10} traces`, 1035, 292, { size: 40, weight: 700, color: C.gold })
   })
-  f.text('n ∝ 1 / ρ²', 1035, 420, { size: 60, weight: 700, alpha: f.span('noise2', 0.05, 0.2) }); f.text('half the ρ, four times the work', 1035, 490, { size: 28, color: C.dim, alpha: mv })
+  f.text('n ∝ 1 / ρ²', 1035, 420, { size: 60, weight: 700, alpha: f.span('noise2', 0.05, 0.2) }); f.text('half the ρ, four times the work', 1025, 490, { size: 27, color: C.dim, alpha: mv })
   f.pill('the information is still there', 1010, 645, C.red, { alpha: f.span('noise3', 0.5, 0.7), size: 28 })
 } }
 
@@ -403,7 +411,7 @@ const hiding: Scene = { from: 'def1', to: 'def1', draw(f) {
   for (let i = 0; i < 4; i++) { const j = 0.5 + b * 0.32 * nz(i * 13 + Math.floor(f.t * 1.6)); f.path(wave(690, 1170, 240 + i * 66, (u) => 48 * bump(u, j, 0.04), 110), [C.green, C.teal, C.gold, C.pink][i], 4) }
   f.pill('raises the cost, keeps the leak', W / 2, 630, C.gold, { alpha: f.span('def1', 0.72, 0.85), size: 36 })
 } }
-const maskingS: Scene = { from: 'def2', to: 'def2', draw(f) {
+const maskingS: Scene = { from: 'def2', to: 'def2b', draw(f) {
   f.head('Defence 2: masking', f.k('def2'), C.green)
   const k = f.span('def2', 0.2, 0.45), step = Math.floor(f.t * 1.4), m = Math.floor(((nz(step * 3.3) + 1) / 2) * 255), x = V
   const byte = (v: number, cx: number, cy: number, col: string, l: string, al: number) => { f.box(cx - 95, cy - 60, 190, 120, { r: 20, fill: C.panel2, stroke: col, lw: 5, alpha: al }); f.text(hex(v), cx, cy + 2, { size: 62, mono: true, color: col, alpha: al }); f.text(l, cx, cy + 92, { size: 32, color: C.dim, alpha: al }) }
@@ -412,7 +420,10 @@ const maskingS: Scene = { from: 'def2', to: 'def2', draw(f) {
   byte(x ^ m, 640, 230, C.blue, 'share 1', k); byte(m, 640, 470, C.pink, 'share 2 (random)', k)
   const q = f.span('def2', 0.6, 0.75); f.path([[745, 230], [1120, 230]], C.blue, 6, k); f.path([[745, 470], [1120, 470]], C.pink, 6, k)
   const lx = 960; f.box(lx - 55, 175, 110, 110, { r: 55, stroke: C.text, lw: 7, fill: '#0d0906', alpha: q }); f.path([[lx + 40, 270], [lx + 85, 320]], C.text, 12, 1, { alpha: q }); f.text(hex(x ^ m), lx, 232, { size: 42, mono: true, color: C.blue, alpha: q })
-  f.text('one wire = random data', lx, 370, { size: 34, color: C.green, alpha: q }); f.text('secret = share 1 ⊕ share 2', W / 2, 650, { size: 38, color: C.dim, alpha: k })
+  f.text('one wire = random data', lx - 85, 370, { size: 34, color: C.green, alpha: q }); const cost = f.t >= f.at('def2b') ? 1 : 0, g = f.span('def2b', 0.55, 0.68)
+  f.text('secret = share 1 ⊕ share 2', W / 2, 650, { size: 38, color: C.dim, alpha: k * (1 - cost) })
+  f.pill('more area', 330, 650, C.gold, { alpha: f.span('def2b', 0.05, 0.2), size: 32 }); f.pill('fresh randomness', 640, 650, C.gold, { alpha: f.span('def2b', 0.2, 0.35), size: 32 }); f.pill('glitches leak', 970, 650, C.red, { alpha: g, size: 32 })
+  if (g > 0) { f.path([[1075, 230], [1100, 290], [1080, 340], [1105, 400], [1085, 470]], C.red, 7, g); f.glow(1090, 350, 130, C.red, g * (0.5 + 0.3 * Math.sin(f.t * 9))) }
 } }
 const decap: Scene = { from: 'def3', to: 'def3', draw(f) {
   f.head('Decoupling smooths. It does not erase.', f.k('def3'), C.gold)

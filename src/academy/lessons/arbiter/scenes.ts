@@ -156,12 +156,13 @@ const race0: Scene = { from: 'race1', to: 'race3', draw(f) {
   f.text(f.span('race3', 0.7, 0.85) > 0.5 ? 'bottom first: 0' : 'top first: 1', W / 2, 620, { size: 44, weight: 700, color: C.green, alpha: f.span('race3', 0.4, 0.5) })
 } }
 
-const stage: Scene = { from: 'stage', to: 'stage', draw(f) {
+const stage: Scene = { from: 'stage', to: 'stage2', draw(f) {
   f.head('One stage, one challenge bit', f.k('stage'))
   const chip = demoChips().a, a = f.span('stage', 0.25, 0.4), b = f.span('stage', 0.65, 0.78)
   const loop = (s: number) => ((Math.max(0, f.t - f.at('stage')) * 0.55 + s) % 1.25)
   f.alpha(Math.max(0.12, a), () => { race(f, chip, [0], Math.min(1, loop(0)) * 0.999, 100, 380, 460, 170, { latch: false }); f.text('0 = straight', 330, 590, { size: 46, weight: 700, color: C.dim }) })
   f.alpha(Math.max(0.12, b), () => { race(f, chip, [1], Math.min(1, loop(0.4)) * 0.999, 720, 380, 460, 170, { latch: false }); f.text('1 = crossed', 950, 590, { size: 46, weight: 700, color: C.gold }) })
+  f.text('the bit picks the wires, not the speed', W / 2, 665, { size: 38, color: C.brand, alpha: f.span('stage2', 0.3, 0.5) })
 } }
 
 const RX = 110, RW = 900
@@ -185,13 +186,14 @@ const flip: Scene = { from: 'flip', to: 'flip', draw(f) {
   f.text('1 → 0: a different winner', W / 2, 620, { size: 46, weight: 700, color: C.green, alpha: f.span('flip', 0.76, 0.88) })
 } }
 
-const space: Scene = { from: 'space', to: 'space', draw(f) {
+const space: Scene = { from: 'space', to: 'space2', draw(f) {
   const k = f.span('space', 0, 0.35)
   for (let i = 0; i < 64; i++) f.box(64 + i * 18, 120, 14, 60, { r: 4, fill: (i * 5 + Math.floor(f.t * 6)) % 3 ? C.deep : C.gold, alpha: clamp(k * 64 - i) })
   f.text('64 stages', W / 2, 225, { size: 38, color: C.dim, alpha: k })
   const p = f.span('space', 0.35, 0.5); f.glow(W / 2, 370, 320, C.deep, 0.5 * p); f.text('2', W / 2 - 60, 390, { size: 210, weight: 700, color: C.brand, alpha: p }); f.text('64', W / 2 + 60, 310, { size: 96, weight: 700, color: C.gold, alpha: p })
   f.text('≈ 18,400,000,000,000,000,000 challenges', W / 2, 540, { size: 42, alpha: f.span('space', 0.5, 0.62) })
-  f.text('at 1 million per second: about 585,000 years', W / 2, 620, { size: 38, color: C.dim, alpha: f.span('space', 0.68, 0.82) })
+  f.text('at 1 million per second: about 585,000 years', W / 2, 620, { size: 38, color: C.dim, alpha: f.span('space', 0.68, 0.82) * (1 - f.k('space2', 0, 0.4)) })
+  f.text('many questions ≠ a big secret', W / 2, 630, { size: 50, weight: 700, color: C.red, alpha: f.span('space2', 0.25, 0.45) })
 } }
 
 const two: Scene = { from: 'two1', to: 'two2', draw(f) {
@@ -199,7 +201,7 @@ const two: Scene = { from: 'two1', to: 'two2', draw(f) {
   const m = f.span('two2', 0.35, 0.45)
   f.head(m > 0.5 ? 'Two fingerprints' : 'Same challenge, two chips', f.k('two1'))
   if (m < 1) f.alpha(1 - m, () => {
-    const u = SMALL * f.span('two1', 0.35, 1, (k) => k)
+    const u = SMALL * f.span('two1', 0.2, 0.75, (k) => k)
     f.text('A', 60, 250, { size: 60, weight: 700, color: C.brand }); race(f, a, c, u, RX, 260, RW, 110)
     f.text('B', 60, 540, { size: 60, weight: 700, color: C.teal }); race(f, b, c, u, RX, 550, RW, 110, { bits: false })
     f.text('same question', 1150, 135, { size: 28, color: C.dim }); f.pill('≠', 1068, 405, C.red, { size: 40, alpha: f.span('two2', 0.02, 0.1) })
@@ -239,7 +241,7 @@ const oneboard: Scene = { from: 'oneboard', to: 'oneboard', draw(f) {
   if (m > 0) f.alpha(m, () => { for (let i = 0; i < 24; i++) f.chip(155 + (i % 8) * 139, 205 + Math.floor(i / 8) * 140, 84, { color: C.green, alpha: clamp(f.span('oneboard', 0.6, 1) * 34 - i) }); f.text('measure a population, report an interval', W / 2, 640, { size: 42, weight: 700, color: C.green }) })
 } }
 
-const noise1: Scene = { from: 'noise1', to: 'noise1', draw(f) {
+const noise1: Scene = { from: 'noise1', to: 'noise2', draw(f) {
   f.head('When the race is too close', f.k('noise1'))
   const s = f.since('noise1'), y1 = 260, y2 = 400, n = f.span('noise1', 0.55, 0.65)
   f.path([[110, y1], [980, y1]], '#6b4e33', 10); f.path([[110, y2], [980, y2]], '#6b4e33', 10)
@@ -248,7 +250,8 @@ const noise1: Scene = { from: 'noise1', to: 'noise1', draw(f) {
   f.box(1000, 210, 130, 240, { r: 20, fill: C.panel2, stroke: C.brand, lw: 5 }); f.text(q < 1 ? '?' : j > 0 ? '1' : '0', 1065, 332, { size: 90, weight: 700, mono: true, color: q < 1 ? C.dim : C.green })
   f.text('same chip, same challenge', W / 2, 500, { size: 38, color: C.dim })
   for (let i = 0; i < 9; i++) { const past = rnd - 8 + i; if (past < 0 || past >= rnd) continue; const v = (f.at('noise1') + past * 1.15 - f.at('noise1')) / (f.end('noise1') - f.at('noise1')) > 0.55 ? nz(past * 5 + 2) > 0 : true; f.box(W / 2 - 270 + i * 62, 555, 52, 60, { r: 10, fill: v ? '#10352a' : '#3b1414', stroke: v ? C.green : C.red }); f.text(v ? '1' : '0', W / 2 - 244 + i * 62, 587, { size: 36, mono: true, color: v ? C.green : C.red }) }
-  f.text('noise picks the winner', W / 2, 670, { size: 38, color: C.gold, alpha: n })
+  f.text('noise picks the winner', W / 2, 670, { size: 38, color: C.gold, alpha: n * (1 - f.k('noise2', 0, 0.4)) })
+  f.pill('majority vote', 420, 665, C.green, { alpha: f.span('noise2', 0.3, 0.42), size: 34 }); f.pill('drop near ties', 850, 665, C.blue, { alpha: f.span('noise2', 0.6, 0.72), size: 34 })
 } }
 
 const math: Scene = { from: 'math1', to: 'math2', draw(f) {
@@ -335,7 +338,7 @@ const fpga4: Scene = { from: 'fpga4', to: 'fpga4', draw(f) {
   f.text(`${Math.round(36 * k)} %`, W / 2, 545, { size: 110, weight: 700, color: C.red, alpha: clamp(k * 4) }); f.text('of responses changed (Basys 3, book §5.2)', W / 2, 640, { size: 34, color: C.dim, alpha: k })
 } }
 
-const use: Scene = { from: 'use1', to: 'use3', draw(f) {
+const use: Scene = { from: 'use1', to: 'use4', draw(f) {
   f.head('The response never leaves the chip', f.k('use1'), C.green)
   const b = f.k('use1', 0.3)
   f.box(60, 160, 850, 330, { r: 34, fill: '#120f0a', stroke: C.green, lw: 6, alpha: b }); f.text('inside the chip', 485, 455, { size: 32, color: C.green, alpha: b })
@@ -345,7 +348,22 @@ const use: Scene = { from: 'use1', to: 'use3', draw(f) {
   names.forEach((n, i) => { const k = i === 0 ? f.k('use1', 0.6) : f.span('use2', 0.02 + i * 0.17, 0.12 + i * 0.17); f.box(xs[i] - ws[i] / 2, 250, ws[i], 120, { r: 18, fill: C.panel2, stroke: cs[i], lw: 4, alpha: k }); f.text(n, xs[i], 312, { size: i === 1 ? 26 : 38, color: cs[i], alpha: k }); if (i) f.arrow(xs[i - 1] + ws[i - 1] / 2 + 3, 310, xs[i] - ws[i] / 2 - 16, 310, C.dim, k) })
   f.arrow(882, 310, 1000, 310, C.blue, o, 7); f.box(1020, 250, 200, 120, { r: 18, fill: '#10233a', stroke: C.blue, alpha: o }); f.text('9F 3C 71', 1120, 312, { size: 34, mono: true, color: C.blue, alpha: o })
   const e = f.span('use3', 0.1, 0.35)
-  f.alpha(e, () => { f.box(210, 545, 860, 120, { r: 24, fill: '#1c0f0c', stroke: C.red }); f.text('attacker', 330, 605, { size: 38, color: C.red }); f.text('raw responses to learn from: 0', 750, 605, { size: 38, weight: 700 }) })
+  const ask = f.k('use4', 0.2)
+  f.text('How many responses can the attacker see?', W / 2, 690, { size: 38, weight: 700, color: C.gold, alpha: ask })
+  f.alpha(e, () => { f.box(210, 535, 860, 120, { r: 24, fill: '#1c0f0c', stroke: C.red }); f.text('attacker', 330, 605, { size: 38, color: C.red }); f.text('raw responses to learn from: 0', 750, 605, { size: 38, weight: 700 }) })
+} }
+
+const xor: Scene = { from: 'ml4', to: 'ml4', draw(f) {
+  f.head('Harder: XOR several races', f.k('ml4'))
+  for (let i = 0; i < 4; i++) {
+    const y = 180 + i * 110, k = f.k('ml4', 0.2 + i * 0.25), bit = nz(Math.floor(f.t * 0.9) * 7 + i * 3) > 0 ? 1 : 0
+    f.box(110, y - 38, 560, 76, { r: 16, fill: C.panel, stroke: C.brand, alpha: k })
+    f.alpha(k, () => { for (const [dy, col, o] of [[-14, TOP, 0], [14, BOT, 0.03]] as const) { const x = lerp(140, 640, (f.t * 0.9 + o * (i % 2 ? 1 : -1) + 1) % 1); f.path([[140, y + dy], [640, y + dy]], '#6b4e33', 4); f.glow(x, y + dy, 32, col, 0.9); f.dot(x, y + dy, 7, col) } })
+    f.text(String(bit), 715, y, { size: 44, mono: true, color: C.gold, alpha: k }); f.arrow(745, y, 865, lerp(y, 345, 0.8), C.dim, k)
+  }
+  const k = f.k('ml4', 1.2, 0.7, back); f.box(885, 280, 130, 130, { r: 65, fill: C.panel2, stroke: C.brand, lw: 6, alpha: clamp(k) }); f.text('⊕', 950, 347, { size: 90, color: C.brand, alpha: clamp(k) })
+  f.arrow(1015, 345, 1100, 345, C.dim, clamp(k)); f.text('r', 1150, 345, { size: 70, weight: 700, color: C.gold, alpha: clamp(k) })
+  f.pill('no longer linear', 390, 640, C.green, { alpha: f.span('ml4', 0.4, 0.52), size: 34 }); f.pill('still breakable', 850, 640, C.red, { alpha: f.span('ml4', 0.6, 0.72), size: 34 })
 } }
 
 const recap: Scene = { from: 'recap1', to: 'recap2', draw(f) {
@@ -360,4 +378,4 @@ const recap: Scene = { from: 'recap1', to: 'recap2', draw(f) {
   }
 } }
 
-export const scenes: Scene[] = [hook1, hook2, title, layout, why, crp, race0, stage, run, flip, space, two, mets, oneboard, noise1, math, math34, ml, ml2, fpga, fpga4, use, recap]
+export const scenes: Scene[] = [hook1, hook2, title, layout, why, crp, race0, stage, run, flip, space, two, mets, oneboard, noise1, math, math34, ml, ml2, xor, fpga, fpga4, use, recap]

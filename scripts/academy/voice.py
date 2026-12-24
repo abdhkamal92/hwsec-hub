@@ -17,7 +17,7 @@ import soundfile as sf
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SR = 24000
-LEAD, GAP, SECTION_GAP, TAIL = 0.3, 0.4, 0.55, 1.2  # seconds of silence
+LEAD, GAP, SECTION_GAP, TAIL = 0.3, 0.65, 0.6, 1.5  # seconds of silence
 
 
 def trim(x):
