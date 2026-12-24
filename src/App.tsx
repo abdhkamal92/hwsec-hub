@@ -13,6 +13,8 @@ const BookPage = lazy(() => import('./pages/Book'))
 const ChapterPage = lazy(() => import('./pages/Chapter'))
 const AcademyPage = lazy(() => import('./pages/Academy'))
 const LessonPage = lazy(() => import('./pages/Lesson'))
+const ModuleReviewPage = lazy(() => import('./pages/ModuleReview'))
+const FinalPage = lazy(() => import('./pages/Final'))
 const LabsPage = lazy(() => import('./pages/Labs'))
 const LabPage = lazy(() => import('./pages/Lab'))
 const QuizPage = lazy(() => import('./pages/Quizzes'))
@@ -25,7 +27,7 @@ const ReaderPage = lazy(() => import('./pages/Reader'))
 const AssistantDock = lazy(() => import('./components/AssistantDock'))
 
 // Warm the route chunks once the first screen is idle, so opening a page never waits on a fetch.
-const PRELOAD = [() => import('./pages/Academy'), () => import('./pages/Lesson'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant'), () => import('./pages/Book'), () => import('./pages/Chapter')]
+const PRELOAD = [() => import('./pages/Academy'), () => import('./pages/Lesson'), () => import('./pages/ModuleReview'), () => import('./pages/Final'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant'), () => import('./pages/Book'), () => import('./pages/Chapter')]
 function preloadRoutes() {
   const run = () => PRELOAD.reduce((p, f) => p.then(() => f().catch(() => {})), Promise.resolve() as Promise<unknown>)
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback
@@ -139,6 +141,8 @@ function Shell() {
                 <Route path="/book" element={<BookPage />} />
                 <Route path="/book/:num" element={<ChapterPage />} />
                 <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/module/:num" element={<ModuleReviewPage />} />
+                <Route path="/academy/final" element={<FinalPage />} />
                 <Route path="/academy/:id" element={<LessonPage />} />
                 <Route path="/labs" element={<LabsPage />} />
                 <Route path="/labs/:id" element={<LabPage />} />

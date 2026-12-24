@@ -1,5 +1,6 @@
-import { CheckCircle2, Clock3, Play } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { CheckCircle2, Clock3, ListChecks, Play, Trophy } from 'lucide-react'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { LESSONS, MODULES } from '../academy/plan'
 import { upNext, useAcademyProgress } from '../academy/progress'
 import type { LessonMeta } from '../academy/types'
@@ -8,6 +9,8 @@ const ready = LESSONS.filter((l) => l.load)
 
 export default function AcademyPage() {
   const progress = useAcademyProgress()
+  const { hash } = useLocation()
+  useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }) }, [hash])
   const done = ready.filter((l) => progress[l.id]?.done).length
   const started = (l: LessonMeta) => (progress[l.id]?.t ?? 0) > 5
   const next = upNext(LESSONS, progress).slice(0, 2)
@@ -31,7 +34,7 @@ export default function AcademyPage() {
     <div className="space-y-6">
       <div>
         <h1 className="h1">Hardware Security Academy</h1>
-        <p className="mt-2 max-w-2xl text-ink-400">Learn hardware security from the first threat model to attacks on real silicon, in short animated lessons narrated in Egyptian Arabic with English terms. Every lesson has questions, and most have a lab to try. {MODULES.length} modules, {ready.length === LESSONS.length ? `${ready.length} videos, about ${Math.round(ready.reduce((n, l) => n + l.minutes!, 0) / 6) / 10} hours` : `${LESSONS.length} videos planned, ${ready.length} ready to watch`}{done > 0 ? `, ${done} finished` : ''}.</p>
+        <p className="mt-2 max-w-2xl text-ink-400">Learn security from the first password to attacks on real silicon and on AI, in short animated lessons narrated in Egyptian Arabic with English terms. Every lesson has questions, and most have a lab to try. {MODULES.length} modules, {ready.length === LESSONS.length ? `${ready.length} videos, about ${Math.round(ready.reduce((n, l) => n + l.minutes!, 0) / 6) / 10} hours` : `${LESSONS.length} videos planned, ${ready.length} ready to watch`}{done > 0 ? `, ${done} finished` : ''}.</p>
       </div>
       {next.length > 0 && <section><h2 className="mb-2 text-lg font-bold">{next.some(started) ? 'Continue' : 'Watch next'}</h2><div className="grid gap-x-3 md:grid-cols-2">{next.map((l) => row(l, MODULES.find((m) => m.lessons.includes(l))!.hue))}</div></section>}
       <div className="grid items-start gap-3 md:grid-cols-2">
@@ -42,9 +45,17 @@ export default function AcademyPage() {
               <div className="min-w-0"><h2 className="text-lg font-bold leading-snug">{m.num}. {m.title}</h2><p className="text-sm text-ink-400">{m.goal}</p></div>
             </div>
             {m.lessons.map((l) => row(l, m.hue))}
+            <Link to={`/academy/module/${m.num}`} className="mt-2 flex items-center gap-3 rounded-xl border border-dashed px-3 py-3 text-sm hover:bg-white/[.04]" style={{ borderColor: m.hue + '88' }}>
+              <span className="grid w-10 shrink-0 place-items-center" style={{ color: m.hue }}>{progress[`review:${m.num}`]?.done ? <CheckCircle2 size={20} /> : <ListChecks size={20} />}</span>
+              <span className="min-w-0 flex-1"><b className="block">Module review</b><span className="text-xs text-ink-400">attacks with solutions, and questions</span></span>
+            </Link>
           </section>
         ))}
       </div>
+      <Link to="/academy/final" className="card card-hover flex items-center gap-4 border-amber-400/40 p-5">
+        <Trophy size={36} className="shrink-0 text-amber-300" />
+        <span><b className="block text-lg">Put it all together</b><span className="text-sm text-ink-400">Case studies of real incidents, products to protect, a security test plan and the final exam</span></span>
+      </Link>
     </div>
   )
 }

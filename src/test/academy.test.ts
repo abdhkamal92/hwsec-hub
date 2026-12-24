@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import minutes from '../academy/minutes.json'
 import { demoChips, fingerprints, gaps, makeChip, respond, SMALL } from '../academy/lessons/arbiter/sim'
 import { cpaRun, KEY, tracesNeeded, tvla } from '../academy/lessons/power/sim'
+import { CASES, TESTS, USES } from '../academy/capstone'
 import { LESSONS, MODULES } from '../academy/plan'
+import { EXAMPLES } from '../academy/review'
 import type { Script, Timing } from '../academy/types'
 import { BOOK } from '../content/book'
 import { LABS } from '../labs'
@@ -13,15 +15,29 @@ const timings = import.meta.glob<Timing>('../academy/lessons/*/timing.json', { e
 
 describe('academy plan', () => {
   it('covers every teaching section of the book once and links only to labs that exist', () => {
-    expect(MODULES).toHaveLength(10)
-    expect(LESSONS.length).toBeLessThan(50)
+    expect(MODULES.map((m) => m.num)).toEqual(Array.from({ length: 16 }, (_, i) => i))
+    expect(LESSONS).toHaveLength(67)
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(67)
     const planned = LESSONS.flatMap((l) => l.sections), real = BOOK.chapters.flatMap((c) => c.sections.map((s) => s.num))
     expect(new Set(planned).size).toBe(planned.length)
     for (const s of planned) expect(real, `§${s}`).toContain(s)
     // Lab listings, one-page summaries, the glossary and the outlook are reference pages, not lessons.
     expect(real.filter((s) => !planned.includes(s))).toEqual(['1.12', '1.13', '1.15', '1.16', '2.13', '2.14', '3.14', '4.15', '4.16'])
     for (const l of LESSONS) for (const x of l.labs) expect(LABS.map((y) => y.id), `${l.id} ${x}`).toContain(x)
+    for (const l of LESSONS) expect(l.sections.length + (l.sources?.length ?? 0), l.id).toBeGreaterThan(0)
   })
+})
+
+it('every module ends with attack examples, and all links in the reviews and the final section work', () => {
+  const ids = LESSONS.map((l) => l.id)
+  for (const m of MODULES) {
+    expect(EXAMPLES[m.num], `module ${m.num}`).toHaveLength(3)
+    for (const x of EXAMPLES[m.num]) { expect(m.lessons.map((l) => l.id), x.attack).toContain(x.lesson); expect(x.options[x.answer]).toBeDefined(); expect(x.steps.length).toBeGreaterThan(2) }
+  }
+  for (const c of CASES) { expect(c.sources.length, c.id).toBeGreaterThan(0); for (const l of c.lessons) expect(ids, c.id).toContain(l) }
+  for (const u of USES) for (const c of u.choices) expect(c.options[c.best]).toBeDefined()
+  for (const t of TESTS) expect(ids, t.id).toContain(t.lesson)
+  expect(new Set(TESTS.map((t) => t.id)).size).toBe(TESTS.length)
 })
 
 it('every planned video has a script, and every recording can be watched', () => {
