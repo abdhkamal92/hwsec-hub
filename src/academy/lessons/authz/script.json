@@ -4,7 +4,8 @@
   {
    "id": "hook",
    "say": "افتح فاتورتك على الموقع. وبص على العنوان فوق، في آخره رقم: خمسمية. غيره وخليه خمسمية وواحد.",
-   "en": "Open your invoice on a website. Look at the address: it ends in 500. Change it to 501."
+   "en": "Open your invoice on a website. Look at the address: it ends in 500. Change it to 501.",
+   "speak": "افتح فاتورتك على الموقع. وبص على العنوان فوق، في آخْرُه رقم: خمسمية. غيره وخليه خمسمية وواحد."
   },
   {
    "id": "hook2",
@@ -14,12 +15,13 @@
   {
    "id": "title",
    "say": "ال server كان عارف انت مين. بس نسي يسأل: مسموحلك؟ ده موضوعنا، authorization.",
-   "en": "The server knew who you are. It forgot to ask: are you allowed? That is our topic, authorization."
+   "en": "The server knew who you are. It forgot to ask: are you allowed? That is our topic, authorization.",
+   "speak": "ال server كان عارف انت مين. بس نسي يسأل: مسموح لك؟ ده موضوعنا، authorization."
   },
   {
    "id": "top1",
    "say": "وقايمة OWASP، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في 2021، وتاني في 2025.",
-   "speak": "وقايمة أواسب، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في ألفين واحد وعشرين، وتاني في ألفين خمسة وعشرين.",
+   "speak": "وقايمة OWASP، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في ألفين واحد وعشرين، وتاني في ألفين خمسة وعشرين.",
    "en": "The OWASP list, the best known ranking of web holes, puts it at number one. In 2021, and again in 2025."
   },
   {
@@ -76,7 +78,8 @@
   {
    "id": "rbac4",
    "say": "بس بص بعد خمس سنين. سارة اتنقلت تلات مرات، ومحدش شال القديم. بقى معاها كل حاجة.",
-   "en": "But look five years later. Sara moved three times and nobody removed the old roles. Now she holds everything."
+   "en": "But look five years later. Sara moved three times and nobody removed the old roles. Now she holds everything.",
+   "speak": "بس بص بعد خمس سنين. سَارَه اتنقلت تلات مرات، ومحدش شال القديم. بقى معاها كل حاجة."
   },
   {
    "id": "abac1",
@@ -122,7 +125,8 @@
   {
    "id": "dep3",
    "say": "فبتقولها: اطبعيلي الملف السري. وهي بتقراه بصلاحيتها هي، وتديهولك.",
-   "en": "So you tell it: print the secret file for me. It reads the file with its own permission and hands it to you."
+   "en": "So you tell it: print the secret file for me. It reads the file with its own permission and hands it to you.",
+   "speak": "فبتقولها: إطْبَعي لي الملف السري. وهي بتقراه بصلاحيتها هي، وتديهولك."
   },
   {
    "id": "dep4",
