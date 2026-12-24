@@ -166,7 +166,8 @@
   {
    "id": "tree2",
    "say": "وشهادات المواقع اللي المتصفح بيثق فيها، مفاتيحها الجذر في HSMs مقفولة، بتتشغل كام مرة في السنة.",
-   "en": "The root keys of the certificates your browser trusts live in locked HSMs that are switched on a few times a year."
+   "en": "The root keys of the certificates your browser trusts live in locked HSMs that are switched on a few times a year.",
+   "speak": "وشهادات المواقع اللي المتصفح بيثق فيها، مفاتيحها الجذر في إتش إس إمز مقفولة، بتتشغل كام مرة في السنة."
   },
   {
    "id": "tree3",

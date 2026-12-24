@@ -126,12 +126,14 @@
   {
    "id": "root3",
    "say": "وفيه رقم حقيقي. في أندرويد، ثغرات ال memory كانت أكتر من سبعين في المية من الكل، في 2019.",
-   "en": "There is a real number. In Android, memory holes were more than seventy per cent of all of them in 2019."
+   "en": "There is a real number. In Android, memory holes were more than seventy per cent of all of them in 2019.",
+   "speak": "وفيه رقم حقيقي. في أندرويد، ثغرات ال memory كانت أكتر من سبعين في المية من الكل، في ألفين وتسعتاشر."
   },
   {
    "id": "root4",
    "say": "وبعد ما الكود الجديد بقى بلغات آمنة، نزلت تحت عشرين في المية في 2025.",
-   "en": "After new code moved to safe languages, that fell below twenty per cent in 2025."
+   "en": "After new code moved to safe languages, that fell below twenty per cent in 2025.",
+   "speak": "وبعد ما الكود الجديد بقى بلغات آمنة، نزلت تحت عشرين في المية في ألفين خمسة وعشرين."
   },
   {
    "id": "root5",

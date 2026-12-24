@@ -168,7 +168,8 @@
   {
    "id": "fix1",
    "say": "الدفاع. أول حاجة: مصدر عشوائي سليم، ومراقب. وده درس ال TRNG.",
-   "en": "The defence. First: a sound random source that is monitored. That was the TRNG lesson."
+   "en": "The defence. First: a sound random source that is monitored. That was the TRNG lesson.",
+   "speak": "الدفاع. أول حاجة: مصدر عشوائي سليم، ومراقب. وده درس ال تي آر إن جي."
   },
   {
    "id": "fix2",

@@ -63,7 +63,8 @@
   {
    "id": "pcr1",
    "say": "فاكر ال PCRs؟ سجلات بتتزود بس، ومبتتمسحش. كل مرحلة في ال boot بتسيب أثرها فيها.",
-   "en": "Remember the PCRs? Registers that can only be extended, never wiped. Every boot stage leaves its mark there."
+   "en": "Remember the PCRs? Registers that can only be extended, never wiped. Every boot stage leaves its mark there.",
+   "speak": "فاكر ال بي سي آرز؟ سجلات بتتزود بس، ومبتتمسحش. كل مرحلة في ال boot بتسيب أثرها فيها."
   },
   {
    "id": "pcr2",
@@ -78,7 +79,8 @@
   {
    "id": "seal2",
    "say": "الشرط: متفتحش السر ده، غير لو ال PCRs قيمتها كذا بالظبط.",
-   "en": "The condition: do not open this secret unless the PCRs have exactly these values."
+   "en": "The condition: do not open this secret unless the PCRs have exactly these values.",
+   "speak": "الشرط: متفتحش السر ده، غير لو ال بي سي آرز قيمتها كذا بالظبط."
   },
   {
    "id": "seal3",
