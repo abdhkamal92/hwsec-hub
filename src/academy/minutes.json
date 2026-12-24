@@ -3,6 +3,8 @@
  "arbiter": 5,
  "fault": 5,
  "fuzzy": 5,
+ "ledger": 5,
+ "lockdown": 5,
  "masking": 5,
  "mlkem": 5,
  "pdn": 5,
