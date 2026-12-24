@@ -47,7 +47,7 @@ export function ArbiterRace() {
   const model = dot(w, phi(chal))
   const W = 560, X = (i: number) => 30 + (i / n) * (W - 90)
   return (
-    <LabShell title="The arbiter PUF: a race decided by manufacturing variation" tag="Animation A9 · Lab 5.1" book="§3.9 · §5.2"
+    <LabShell title="The arbiter PUF: a race decided by manufacturing variation"
       intro={<>Two edges race through {n} switch stages. Each challenge bit sets a stage straight (0) or crossed (1). Tiny random delay differences (σ ≈ 1 ps on 100 ps) decide which edge reaches the arbiter first. Click the stages to flip challenge bits, or fabricate a new chip.</>}
       takeaway={<>The race reduces exactly to a linear function: Δ = w·Φ(c), with only n+1 hidden weights. That is why a plain arbiter PUF has 2ⁿ challenges but only ~n bits of “secret”, and why machine learning models it from a few hundred CRPs (next lab). The book’s first lab version had α and β swapped and agreed on only 50 % of signs — the check below is how you catch that.</>}>
       <svg viewBox={`0 0 ${W} 170`} className="lab-stage w-full">
@@ -115,9 +115,9 @@ export function PufMetrics() {
   const [ul, uh] = wilson(res.ones, res.bits)
   const [fl, fh] = wilson(res.flips, res.total)
   return (
-    <LabShell title="Evaluating a PUF with error bars: uniformity, uniqueness, reliability" tag="Lab 5.5" book="§5.5"
+    <LabShell title="Evaluating a PUF with error bars: uniformity, uniqueness, reliability"
       intro={<>Simulate a batch of arbiter (or XOR-arbiter) PUF chips. The classic plot: the intra-chip distance histogram (same chip, repeated noisy reads) must sit far from the inter-chip histogram (different chips, same challenges). Every number gets a 95 % Wilson interval.</>}
-      takeaway={<>“Uniqueness = 49.8 %” on 5 chips is not a result. Report intervals, number of chips and conditions (temperature, voltage). XOR-ing k chains improves resistance to modelling but multiplies the flip rate by about k — the reliability/security trade-off in one slider. And none of these metrics measures unpredictability: min-entropy does (§5.1).</>}>
+      takeaway={<>“Uniqueness = 49.8 %” on 5 chips is not a result. Report intervals, number of chips and conditions (temperature, voltage). XOR-ing k chains improves resistance to modelling but multiplies the flip rate by about k — the reliability/security trade-off in one slider. And none of these metrics measures unpredictability: min-entropy does.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Slider label="Chips" value={chips} min={3} max={60} onChange={setChips} />
@@ -196,7 +196,7 @@ export function PufModeling() {
     }, 30)
   }
   return (
-    <LabShell title="Strong PUFs and why they keep falling: a modelling attack in your browser" tag="Lab 5.2 · 5.3" book="§5.3"
+    <LabShell title="Strong PUFs and why they keep falling: a modelling attack in your browser"
       intro={<>The attacker records challenge–response pairs and trains logistic regression on the public feature vector Φ(c). Because a plain arbiter PUF <i>is</i> a linear classifier on Φ, a few hundred CRPs predict unseen responses with high accuracy. XOR several chains and the single linear model fails — until a better model (product of linear terms, neural nets) is used.</>}
       takeaway={<>Arbiter, XOR and interpose PUFs have all been modelled in the literature, so a strong PUF should never expose raw CRPs. Practical designs use the PUF as a weak PUF (key generation behind a fuzzy extractor) or wrap CRPs in a protocol with hashing, limited CRP use, and the ledger/identity binding of Chapter 6.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
@@ -246,7 +246,7 @@ export function FuzzyExtractor() {
   const nBits = keyBits * rep
   const remaining = Math.max(0, nBits * hBit - (nBits - keyBits))
   return (
-    <LabShell title="The fuzzy extractor: from a noisy fingerprint to a stable key" tag="Animation A15 · Lab 5.6" book="§5.6"
+    <LabShell title="The fuzzy extractor: from a noisy fingerprint to a stable key"
       intro={<>Enrolment: pick a random key, encode it with a repetition code, and publish helper = R ⊕ C(k). Reconstruction: read a noisy R′, compute R′ ⊕ helper = C(k) ⊕ noise, and majority-decode. Raise the bit error rate and watch decoding fail.</>}
       takeaway={<>Helper data is public and leaks up to n − k bits of min-entropy. With biased PUF bits that leak can exceed what the response contains, leaving <b>zero</b> secret key bits — debias first. Real designs use BCH/Reed–Muller/polar codes (much better rate than repetition) and must integrity-protect the helper data against manipulation attacks.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
@@ -302,9 +302,9 @@ export function MinEntropy() {
   let lf = 0
   for (let i = 2; i <= nEl; i++) lf += Math.log2(i)
   return (
-    <LabShell title="Counting what an attacker cannot guess: min-entropy" book="§5.1 · CYU 5.4"
+    <LabShell title="Counting what an attacker cannot guess: min-entropy"
       intro={<>Shannon entropy measures the average surprise; an attacker makes their <i>best</i> guess. Min-entropy H∞ = −log₂ max P(x) is the security-relevant measure, and it is always ≤ Shannon entropy.</>}
-      takeaway={<>A PUF bit with P(1) = 0.6 has 0.971 bits of Shannon entropy but only 0.737 bits of min-entropy. Count min-entropy; Shannon entropy and uniqueness both flatter a PUF (the chapter’s first “sentence to keep”).</>}>
+      takeaway={<>A PUF bit with P(1) = 0.6 has 0.971 bits of Shannon entropy but only 0.737 bits of min-entropy. Count min-entropy; Shannon entropy and uniqueness both flatter a PUF .</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Segmented value={mode} onChange={setMode} options={[{ value: 'bit', label: 'Biased bit' }, { value: 'perm', label: 'RO ordering' }]} />

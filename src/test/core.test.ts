@@ -4,6 +4,7 @@ import { mod, mpow, nttMulNegacyclic, schoolbookNegacyclic } from '../lib/pqc'
 import { phi } from '../labs/ch5'
 import { nextPhdItem } from '../pages/phdUtil'
 import type { PhdItem } from '../lib/types'
+import { LESSONS } from '../academy/plan'
 import { BOOK } from '../content/book'
 
 describe('bit and statistics helpers', () => {
@@ -100,7 +101,7 @@ describe('book content', () => {
 
 describe('Android widget summary', async () => {
   const { widgetSummary } = await import('../lib/widget')
-  it('picks next item, next open milestone, latest news and section totals', () => {
+  it('picks next item, next open milestone, latest news and lesson totals', () => {
     const base = { description: '', phase: '', start: '2027-01-01', progress: 0, createdAt: '', updatedAt: '' }
     const phd = [
       { ...base, id: 'm1', title: 'Qualifier', kind: 'milestone', status: 'todo', due: '2027-05-01', dependsOn: ['t1'] },
@@ -115,6 +116,6 @@ describe('Android widget summary', async () => {
     expect(w.milestone?.title).toBe('Qualifier')
     expect(w.news?.title).toBe('new')
     expect(w.read).toBe(5)
-    expect(w.total).toBe(BOOK.chapters.reduce((a, c) => a + c.sections.length, 0))
+    expect(w.total).toBe(LESSONS.length)
   })
 })

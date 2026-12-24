@@ -2,8 +2,8 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 
 export interface LabMeta {
   id: string
-  chapter: number
-  section: string // book section it belongs to, e.g. "1.2"
+  chapter?: number // where the reference book uses it
+  section?: string // e.g. "1.2"
   title: string
   kind: ('scenario' | 'simulation' | 'calculator' | '3d' | 'attack' | 'walkthrough' | 'analysis' | 'comparison')[]
   anim?: string // book animation code, e.g. "A1"

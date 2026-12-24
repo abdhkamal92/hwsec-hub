@@ -11,10 +11,12 @@ export interface LessonContent { script: Script; timing: Timing; draw: (ctx: Can
 
 export interface LessonMeta {
   id: string // module.video, e.g. "3.2"
+  name: string // folder under lessons/
   title: string
-  sections: string[] // book sections it covers
+  sections: string[] // sections of the reference book on the same topic, if any
   labs: string[] // lab ids to try after it
   summary?: string
+  sources?: [title: string, url: string][] // papers and standards behind the lesson
   load?: () => Promise<LessonContent> // absent = planned, not produced yet
   audio?: string
   minutes?: number

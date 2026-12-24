@@ -1,29 +1,32 @@
-import { ArrowRight, BookOpen, CalendarClock, ExternalLink, FileText, FlaskConical, Flag, GraduationCap, Library, Newspaper, Play, Sparkles, Target, Upload } from 'lucide-react'
+import { ArrowRight, CalendarClock, Clapperboard, ExternalLink, FileText, FlaskConical, Flag, GraduationCap, Library, Newspaper, Play, Sparkles, Target, Upload } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { CHAPTER_ART, META as BOOK } from '../content/meta'
+import { LESSONS, MODULES } from '../academy/plan'
+import { upNext, useAcademyProgress } from '../academy/progress'
 import { LABS } from '../labs'
 import { markRead, useNews } from '../lib/news'
-import { getBookPos, getDocPos } from '../lib/readingPos'
+import { getDocPos } from '../lib/readingPos'
 import { useCollection } from '../lib/store'
 import { daysBetween, nextPhdItem, today } from './phdUtil'
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening' }
 const dueLabel = (due: string) => { const d = daysBetween(today(), due); return d < 0 ? `${-d} days overdue` : d === 0 ? 'due today' : `in ${d} days` }
 
-/** Daily dashboard: where you stopped, what is next in the PhD, what is new in the field. */
+/** Daily dashboard: the next lesson, where you stopped reading, what is next in the PhD, what is new in the field. */
 export default function HomePage() {
-  const reading = useCollection('reading')
+  const progress = useAcademyProgress()
   const attempts = useCollection('quizAttempts')
   const phd = useCollection('phd')
   const docs = useCollection('docs')
   const news = useNews()
-  const totalSections = BOOK.chapters.reduce((a, c) => a + c.sections.length, 0)
-  const pct = Math.round((reading.items.length / totalSections) * 100)
+  const done = LESSONS.filter((l) => progress[l.id]?.done).length
+  const pct = Math.round((done / LESSONS.length) * 100)
+  const lesson = upNext(LESSONS, progress)[0] ?? LESSONS[0]
+  const mod = MODULES.find((m) => m.lessons.includes(lesson))!
+  const started = (progress[lesson.id]?.t ?? 0) > 5
   const avg = attempts.items.length ? attempts.items.reduce((a, x) => a + x.score / x.total, 0) / attempts.items.length : null
   const next = nextPhdItem(phd.items)
   const milestone = useMemo(() => phd.items.filter((i) => i.kind === 'milestone' && i.status !== 'done').sort((a, b) => a.due.localeCompare(b.due))[0], [phd.items])
-  const bookPos = getBookPos()
   const docPos = getDocPos()
   const lastDoc = docPos ? docs.items.find((d) => d.id === docPos.docId) : undefined
   const fresh = useMemo(() => {
@@ -42,21 +45,24 @@ export default function HomePage() {
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">{greet()}</h1>
         </div>
         <div className="flex gap-2 text-xs">
-          <span className="chip"><BookOpen size={12} /> {pct}% of the book</span>
+          <span className="chip"><Clapperboard size={12} /> {done} of {LESSONS.length} lessons</span>
           {avg !== null && <span className="chip"><GraduationCap size={12} /> quiz {Math.round(avg * 100)}%</span>}
         </div>
       </section>
 
       {/* Continue */}
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <Link to={bookPos ? `/book/${bookPos.chapter}` : '/book/1'} className="card card-hover relative overflow-hidden p-4">
-          <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full" style={{ background: `radial-gradient(circle, ${CHAPTER_ART[bookPos?.chapter ?? 1].hue}40, transparent 70%)` }} />
-          <div className="relative">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink-300"><BookOpen size={15} className="text-indigo-300" /> Continue the book</div>
-            <div className="mt-2 line-clamp-2 font-bold leading-snug">{bookPos ? `§${bookPos.section} ${bookPos.title}` : 'Start with Chapter 1'}</div>
-            <div className="mt-1 text-xs text-ink-400">{bookPos ? `Chapter ${bookPos.chapter} · ${BOOK.chapters.find((c) => c.num === bookPos.chapter)?.title ?? ''}` : BOOK.chapters[0].title}</div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full bg-indigo-400" style={{ width: `${pct}%` }} /></div>
+        <Link to={`/academy/${lesson.id}`} className="card card-hover relative overflow-hidden p-4">
+          <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full" style={{ background: `radial-gradient(circle, ${mod.hue}40, transparent 70%)` }} />
+          <div className="relative flex items-center gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{ background: mod.hue, color: '#120c07' }}><Play size={24} fill="currentColor" className="ml-1" /></span>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-semibold text-ink-300">{started ? 'Continue the Academy' : done ? 'Next in the Academy' : 'Start the Academy'}</div>
+              <div className="mt-1 line-clamp-2 font-bold leading-snug">{lesson.title}</div>
+              <div className="mt-1 text-xs text-ink-400">Module {mod.num}: {mod.title}{lesson.minutes ? ` · ${lesson.minutes} min` : ''}</div>
+            </div>
           </div>
+          <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: mod.hue }} /></div>
         </Link>
         {lastDoc && docPos ? (
           <Link to={`/read/${lastDoc.id}`} className="card card-hover p-4">
@@ -71,6 +77,26 @@ export default function HomePage() {
             <div><div className="font-bold">Add books and papers</div><div className="text-xs text-ink-400">Upload PDFs from your device or Google Drive, read them here and ask the AI about them.</div></div>
           </Link>
         )}
+      </section>
+
+      {/* Academy */}
+      <section>
+        <div className="mb-2 flex items-end justify-between"><h2 className="text-base font-bold">Academy modules</h2><Link to="/academy" className="flex items-center gap-1 text-sm text-indigo-300">All lessons <ArrowRight size={14} /></Link></div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {MODULES.map((m) => {
+            const seen = m.lessons.filter((l) => progress[l.id]?.done).length
+            return (
+              <Link key={m.num} to={`/academy#m-${m.num}`} className="card card-hover flex min-w-0 items-center gap-3 p-3">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lg" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-semibold leading-snug">{m.title}</div>
+                  <div className="text-xs text-ink-400">{seen} of {m.lessons.length} lessons</div>
+                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full" style={{ width: `${(seen / m.lessons.length) * 100}%`, background: m.hue }} /></div>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
       </section>
 
       {/* PhD */}
@@ -121,24 +147,6 @@ export default function HomePage() {
         ].map((a) => (
           <Link key={a.to} to={a.to} className="card card-hover flex items-center gap-2 p-3 text-sm font-semibold"><a.icon size={16} className={a.c} /> {a.label}</Link>
         ))}
-      </section>
-
-      <section>
-        <div className="mb-2 flex items-end justify-between"><h2 className="text-base font-bold">Chapters</h2><Link to="/book" className="flex items-center gap-1 text-sm text-indigo-300">All <ArrowRight size={14} /></Link></div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {BOOK.chapters.map((c) => {
-            const read = reading.items.filter((r) => r.chapter === c.num).length
-            return (
-              <Link key={c.num} to={`/book/${c.num}`} className="card card-hover flex min-w-0 items-center gap-3 p-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lg" style={{ background: CHAPTER_ART[c.num].hue + '22' }}>{CHAPTER_ART[c.num].icon}</div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold">{c.num}. {c.title}</div>
-                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full" style={{ width: `${(read / c.sections.length) * 100}%`, background: CHAPTER_ART[c.num].hue }} /></div>
-                </div>
-              </Link>
-            )
-          })}
-        </div>
       </section>
     </div>
   )

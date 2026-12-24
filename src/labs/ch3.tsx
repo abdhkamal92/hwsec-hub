@@ -34,7 +34,7 @@ export function MaskingProbe() {
   const leaks = Math.abs(dist[0] - dist[1]) > 0.1
   const toggle = (i: number) => setProbes((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i].slice(-3)))
   return (
-    <LabShell title="Why masking works: shares, probes and the probing model" tag="Animation A16" book="§3.13 · §7.7"
+    <LabShell title="Why masking works: shares, probes and the probing model"
       intro={<>A secret bit x is split into d+1 random shares whose XOR is x. An attacker with <b>t probes</b> sees t wires. Click wires to place probes. Each panel shows how often the probed value is 1 when x = 0 versus x = 1 — if the two differ, the probes leak.</>}
       takeaway={<>With d+1 shares, any d probes see uniformly random values independent of x: d-th order security in the probing model. The cost: area grows ~(d+1)², fresh randomness every cycle, and in real hardware <b>glitches</b> can combine shares inside combinational logic, so a single physical probe may act like several (Lab 7.5: glitch-extended probes).</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
@@ -144,9 +144,9 @@ export function SecureBoot() {
     setSigs(await Promise.all(DEFAULT_STAGES.map((s) => crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, vendor.privateKey, enc(s.image + '|v' + s.version)))))
   }
   return (
-    <LabShell title="Secure boot: a chain of signatures from ROM to application" tag="Animation A8" book="§3.5–3.6"
+    <LabShell title="Secure boot: a chain of signatures from ROM to application"
       intro={<>Each stage verifies the next with a real ECDSA P-256 signature (WebCrypto) before jumping to it, and checks a fused anti-rollback counter. In parallel, every image is <b>measured</b> into a PCR: PCR ← SHA-256(PCR ‖ H(image)). Try to boot a backdoored, re-signed or downgraded image.</>}
-      takeaway={<>Secure boot <i>enforces</i> (halt on failure); measured boot <i>records</i> (and attestation reports the record, next lab). The root is only as good as the ROM and the OTP-fused key hash; the anti-rollback counter stops signed-but-vulnerable old images. Post-quantum: OpenTitan and Caliptra move boot signatures to hash-based or ML-DSA schemes (§4.7).</>}>
+      takeaway={<>Secure boot <i>enforces</i> (halt on failure); measured boot <i>records</i> (and attestation reports the record, next lab). The root is only as good as the ROM and the OTP-fused key hash; the anti-rollback counter stops signed-but-vulnerable old images. Post-quantum: OpenTitan and Caliptra move boot signatures to hash-based or ML-DSA schemes.</>}>
       <div className="lab-stage mb-3 flex flex-wrap items-center gap-2">
         <button className="btn-primary" onClick={boot} disabled={!vendor}><Lock size={16} /> Power on</button>
         <button className="btn-ghost" onClick={reset}>Reset images</button>
@@ -212,9 +212,9 @@ export function Attestation() {
     setVerdict({ ok: true, why: 'Fresh, signed by the device, and the measurement matches the golden value.' })
   }
   return (
-    <LabShell title="Remote attestation: proving what software is running" tag="Animation A11" book="§3.7"
+    <LabShell title="Remote attestation: proving what software is running"
       intro={<>The verifier (Bob) sends a fresh nonce. The device’s root of trust signs <Mono>(PCR ‖ nonce)</Mono> with a key the software cannot read. Bob checks the signature, the nonce, and the PCR against a known-good value.</>}
-      takeaway={<>Attestation proves what was <i>measured at load time</i>, not that the software is bug-free or still uncompromised at runtime. The nonce gives freshness, the hardware key gives authenticity — and for privacy, real systems use pseudonymous keys (DAA, §4.6) so attestation does not become a tracking identifier.</>}>
+      takeaway={<>Attestation proves what was <i>measured at load time</i>, not that the software is bug-free or still uncompromised at runtime. The nonce gives freshness, the hardware key gives authenticity — and for privacy, real systems use pseudonymous keys (DAA) so attestation does not become a tracking identifier.</>}>
       <div className="grid gap-4 md:grid-cols-[1fr_1fr]">
         <div className="space-y-3 rounded-2xl border border-white/[.06] p-4">
           <div className="flex items-center gap-3"><Actor id="alice" size={44} label="device + RoT" /><div className="text-sm">Firmware running:</div></div>
@@ -279,7 +279,7 @@ export function RoTrng() {
   const cutoff = 1 + Math.ceil(20 / Math.max(hmin, 0.05))
   const sigmaAcc = (jitter / 100) * Math.sqrt(div)
   return (
-    <LabShell title="From jitter to random bits: inside a ring-oscillator TRNG" tag="Animation A10" book="§3.10 · §5.7"
+    <LabShell title="From jitter to random bits: inside a ring-oscillator TRNG"
       intro={<>A fast ring oscillator is sampled by a slow clock. Thermal jitter accumulates as a random walk: after k periods its standard deviation is σ·√k. If the accumulated jitter is small compared with one period, the sampled bits are <b>predictable</b>, whatever statistical tests say.</>}
       takeaway={<>Entropy comes from the physics model (accumulated jitter vs period), not from passing statistical tests. Debiasing (von Neumann) fixes bias but not correlation, and it costs throughput. SP 800-90B requires continuous health tests like the repetition-count test shown, so a failing source is caught in the field.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
@@ -338,7 +338,7 @@ const DEFS: Record<string, { label: string; cost: number; note: string }> = {
   dup: { label: 'Duplicated critical checks', cost: 1, note: 'code/RTL discipline' },
   debuglock: { label: 'Debug lock + authenticated unlock', cost: 1, note: 'lifecycle state in OTP' },
   trng: { label: 'TRNG with health tests + DRBG', cost: 2, note: 'SP 800-90A/B/C' },
-  pqc: { label: 'Crypto agility + PQC (ML-KEM/ML-DSA, LMS boot)', cost: 2, note: 'larger keys/signatures, §8' },
+  pqc: { label: 'Crypto agility + PQC (ML-KEM/ML-DSA, LMS boot)', cost: 2, note: 'larger keys/signatures' },
 }
 export function IotDefencePlanner() {
   const [sel, setSel] = useState<string[]>(['remote', 'clone', 'fw', 'debug'])
@@ -346,7 +346,7 @@ export function IotDefencePlanner() {
   const needed = [...new Set(THREAT_LIST.filter((t) => sel.includes(t.id)).flatMap((t) => t.defs))]
   const cost = needed.reduce((a, d) => a + DEFS[d].cost, 0)
   return (
-    <LabShell title="Choosing defences for an IoT node" book="§3.12"
+    <LabShell title="Choosing defences for an IoT node"
       intro={<>Start from the threat model, not from the product catalogue. Tick the threats that apply to your device; the planner lists the defences each one requires and their relative cost.</>}
       takeaway={<>Defences are only justified by a threat. A smart-home sensor rarely needs masking; a payment terminal or a car key does. Over budget? Revisit the assumptions (does the attacker really hold the device?) before cutting the cheap essentials: secure boot, debug lock, good randomness.</>}>
       <div className="grid gap-4 md:grid-cols-2">

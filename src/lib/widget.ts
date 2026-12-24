@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { useEffect } from 'react'
-import { META as BOOK } from '../content/meta'
+import { LESSONS } from '../academy/plan'
+import { useAcademyProgress } from '../academy/progress'
 import { nextPhdItem } from '../pages/phdUtil'
 import type { NewsItem, PhdItem } from './types'
 import { useCollection } from './store'
@@ -21,15 +22,15 @@ export interface WidgetData {
   updatedAt: string
 }
 
-export function widgetSummary(phd: PhdItem[], readCount: number, news: NewsItem[]): WidgetData {
+export function widgetSummary(phd: PhdItem[], lessonsDone: number, news: NewsItem[]): WidgetData {
   const next = nextPhdItem(phd)
   const milestone = phd.filter((i) => i.kind === 'milestone' && i.status !== 'done').sort((a, b) => a.due.localeCompare(b.due))[0]
   const latest = [...news].sort((a, b) => b.published.localeCompare(a.published))[0]
   return {
     next: next ? { title: next.title, due: next.due, kind: next.kind } : null,
     milestone: milestone ? { title: milestone.title, due: milestone.due } : null,
-    read: readCount,
-    total: BOOK.chapters.reduce((a, c) => a + c.sections.length, 0),
+    read: lessonsDone,
+    total: LESSONS.length,
     news: latest ? { title: latest.title, source: latest.source } : null,
     updatedAt: new Date().toISOString(),
   }
@@ -38,11 +39,11 @@ export function widgetSummary(phd: PhdItem[], readCount: number, news: NewsItem[
 /** Mount once at the root: pushes a fresh summary to the widget whenever the data changes. No-op on the web. */
 export function useWidgetSync() {
   const phd = useCollection('phd')
-  const reading = useCollection('reading')
+  const progress = useAcademyProgress()
   const news = useNews()
   useEffect(() => {
-    if (!Capacitor.isNativePlatform() || phd.loading || reading.loading) return
-    const data = widgetSummary(phd.items, reading.items.length, news.items)
+    if (!Capacitor.isNativePlatform() || phd.loading) return
+    const data = widgetSummary(phd.items, LESSONS.filter((l) => progress[l.id]?.done).length, news.items)
     Bridge.update({ data: JSON.stringify(data) }).catch(() => {})
-  }, [phd.items, reading.items, phd.loading, reading.loading, news.items])
+  }, [phd.items, phd.loading, progress, news.items])
 }

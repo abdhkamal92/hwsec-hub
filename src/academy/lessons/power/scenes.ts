@@ -386,7 +386,7 @@ const templ: Scene = { from: 'templ', to: 'templ', draw(f) {
   f.box(690, 140, 530, 400, { r: 24, fill: C.panel, stroke: C.red, alpha: b }); f.text('2  Attack', 955, 185, { size: 40, color: C.red, alpha: b }); f.alpha(b, () => f.chip(830, 370, 170, { color: C.red, label: 'target' }))
   f.path(wave(940, 1190, 390, (u) => 80 * bump(u, 0.56, 0.12) + 9 * nz(Math.floor(u * 60) + Math.floor(f.t * 9) * 60), 60), C.pink, 5, b); f.text('match!', 1070, 450, { size: 38, color: C.pink, alpha: f.span('templ', 0.55, 0.65) })
   const c = f.span('templ', 0.68, 0.8)
-  f.text('With 20 traces:', 160, 615, { size: 34, color: C.dim, align: 'left', alpha: c }); f.pill('templates 98 %', 660, 615, C.green, { alpha: c, size: 34 }); f.pill('CPA 58 %', 1010, 615, C.gold, { alpha: c, size: 34 }); f.text('success rate, book Lab 2.6 (simulated)', W / 2, 680, { size: 26, color: C.dim, alpha: c })
+  f.text('With 20 traces:', 160, 615, { size: 34, color: C.dim, align: 'left', alpha: c }); f.pill('templates 98 %', 660, 615, C.green, { alpha: c, size: 34 }); f.pill('CPA 58 %', 1010, 615, C.gold, { alpha: c, size: 34 }); f.text('success rate (simulated)', W / 2, 680, { size: 26, color: C.dim, alpha: c })
 } }
 
 const tv: Scene = { from: 'tvla1', to: 'tvla3', draw(f) {
@@ -435,7 +435,7 @@ const decap: Scene = { from: 'def3', to: 'def3', draw(f) {
   const b = f.span('def3', 0.6, 0.85)
   f.text('traces needed', 970, 180, { size: 36, color: C.dim }); f.box(820, 540 - 27, 110, 27, { r: 8, fill: C.blue }); f.text('93', 875, 482, { size: 42, weight: 700, color: C.blue }); f.text('fast PDN', 875, 580, { size: 30, color: C.dim })
   const h = 262 * b; f.box(1020, 540 - h, 110, h, { r: 8, fill: C.gold }); f.text(`≈ ${Math.round((900 * b) / 10) * 10}`, 1075, 508 - h, { size: 42, weight: 700, color: C.gold, alpha: b }); f.text('heavy decap', 1075, 580, { size: 30, color: C.dim })
-  f.text('book Lab 9.1 (simulated)', 970, 640, { size: 26, color: C.dim })
+  f.text('simulated', 970, 640, { size: 26, color: C.dim })
 } }
 
 const recap: Scene = { from: 'recap1', to: 'recap2', draw(f) {

@@ -5,7 +5,7 @@ const files = import.meta.glob<{ lesson: LessonContent }>('./lessons/*/index.ts'
 /** A lesson can be watched once voice.py has recorded it, which adds its length to minutes.json. */
 const p = (id: string, name: string, title: string, sections: string, labs: string, summary: string): LessonMeta => {
   const length = (minutes as Record<string, number>)[name]
-  return { id, title, sections: sections.split(' '), labs: labs ? labs.split(' ') : [], summary, ...(length ? { load: () => files[`./lessons/${name}/index.ts`]().then((m) => m.lesson), audio: `./academy/${name}.mp3`, minutes: length } : {}) }
+  return { id, name, title, sections: sections ? sections.split(' ') : [], labs: labs ? labs.split(' ') : [], summary, ...(length ? { load: () => files[`./lessons/${name}/index.ts`]().then((m) => m.lesson), audio: `./academy/${name}.mp3`, minutes: length } : {}) }
 }
 
 /** Light metadata only: Home, search and the module list import this without pulling in any lesson. */
@@ -46,7 +46,7 @@ export const MODULES: ModuleMeta[] = [
     p('7.2', 'presi', 'Finding leakage before silicon', '7.3 7.4 7.7', 'presi-cpa masked-and', 'Attack your own RTL before the mask set exists: count bit flips, run the correlation, then hunt glitches in a masked gate.'),
     p('7.3', 'formal', 'Formal proofs and information-flow tracking', '7.5 7.6', 'bmc glift', 'Do not try inputs, prove a sentence. Bounded checking, induction, and following a secret like ink through the gates.')] },
   { num: 8, title: 'Post-quantum hardware', goal: 'What changes on the chip, and by when.', hue: '#f472b6', icon: '⚛️', lessons: [
-    p('8.1', 'quantum', 'The quantum threat and the migration clock', '1.9 4.7 8.1 8.2 8.7', 'mosca pqc-sizes', 'What a quantum computer breaks, what it does not, and one inequality that tells you when to start moving.'),
+    p('8.1', 'quantum', 'The quantum threat and the migration clock', '1.9 4.7 8.1 8.2 8.7', 'mosca pqc-sizes strength', 'What a quantum computer breaks, what it does not, and one inequality that tells you when to start moving.'),
     p('8.2', 'mlkem', 'Inside ML-KEM: hiding a bit in noise', '8.3', 'lwe', 'Equations with a small error that nobody can solve. Encrypt one bit on a clock of 3329 numbers and read it back.'),
     p('8.3', 'ntt', 'The NTT, division-free reduction and leaks', '8.4 8.5 8.6', 'ntt barrett', 'The hardware heart of ML-KEM: a butterfly, a remainder without a division, and the leaks that follow the secret.')] },
   { num: 9, title: 'Physical design and analog security', goal: 'Where layout engineers decide security.', hue: '#fb923c', icon: '📐', lessons: [
@@ -61,3 +61,8 @@ export const MODULES: ModuleMeta[] = [
     p('10.4', 'frontier', 'AI hardware, regulation and open research', '4.10 4.12 4.13 4.14', '', 'AI chips as victims and as tools, the new European law, and four open questions worth a paper.')] },
 ]
 export const LESSONS = MODULES.flatMap((m) => m.lessons)
+/** The lesson a lab belongs to: the one that teaches the lab's topic, else the first that links to it. */
+export function lessonOfLab(lab: { id: string; section?: string }): { lesson: LessonMeta; module: ModuleMeta } | undefined {
+  const all = MODULES.flatMap((module) => module.lessons.filter((l) => l.labs.includes(lab.id)).map((lesson) => ({ lesson, module })))
+  return all.find((x) => !!lab.section && x.lesson.sections.includes(lab.section)) ?? all[0]
+}

@@ -25,9 +25,9 @@ export function Paillier() {
   const cScaled = modpow(c1, BigInt(k), n2)
   const short = (x: bigint) => { const s = x.toString(); return s.length > 18 ? s.slice(0, 8) + '…' + s.slice(-6) : s }
   return (
-    <LabShell title="Computing on encrypted data: Paillier, an additive homomorphism" tag="Animation A12 · Lab 4.1" book="§4.2"
+    <LabShell title="Computing on encrypted data: Paillier, an additive homomorphism"
       intro={<>The server never sees m₁ or m₂, yet multiplying the two ciphertexts adds the plaintexts, and raising a ciphertext to k multiplies its plaintext by k. Encryption is randomised: press “re-encrypt” and the ciphertexts change while their sum still decrypts correctly.</>}
-      takeaway={<>Paillier is <i>partially</i> homomorphic (additions only) — enough for private aggregation of sensor readings or votes. FHE (BFV/CKKS/TFHE) supports both + and ×, at 10³–10⁶× the cost; that cost is why FHE accelerators are an active hardware research area (§4.2).</>}>
+      takeaway={<>Paillier is <i>partially</i> homomorphic (additions only) — enough for private aggregation of sensor readings or votes. FHE (BFV/CKKS/TFHE) supports both + and ×, at 10³–10⁶× the cost; that cost is why FHE accelerators are an active hardware research area.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <div className="flex gap-2"><input className="input font-mono" type="number" value={p} onChange={(e) => setP(+e.target.value)} /><input className="input font-mono" type="number" value={q} onChange={(e) => setQ(+e.target.value)} /></div>
@@ -94,7 +94,7 @@ export function SchnorrZk() {
     return { c1, c2, s1, s2, xr }
   }, [reuse, x])
   return (
-    <LabShell title="Proving without revealing: Schnorr identification" tag="Animation A13 · Lab 4.3 / 4.6" book="§4.4"
+    <LabShell title="Proving without revealing: Schnorr identification"
       intro={<>Alice proves she knows x with y = gˣ mod p, without revealing x. Commit t = gʳ, Bob challenges c, Alice answers s = r + c·x mod q, Bob checks gˢ = t·yᶜ. A cheater without x must guess c in advance; each round catches her with probability 1 − 1/|C|.</>}
       takeaway={<>Completeness, soundness (cheating succeeds with (1/|C|)^rounds), zero knowledge (transcripts can be simulated without x). Reusing r is fatal: two answers to two challenges give x = (s₁−s₂)/(c₁−c₂) — the same bug that broke the PS3’s ECDSA. In hardware, r must come from a healthy TRNG.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
@@ -144,7 +144,7 @@ export function SecretSharingMpc() {
   const total = partySums.reduce((a, b) => (a + b) % M, 0)
   const names = ['Alice', 'Bob', 'Carol']
   return (
-    <LabShell title="Multiparty computation: the average salary nobody reveals" tag="Lab 4.2" book="§4.3"
+    <LabShell title="Multiparty computation: the average salary nobody reveals"
       intro={<>Each party splits its private value into three random shares modulo M that sum to the value, keeping one and sending one to each other party. Each party adds the shares it holds; publishing only those sums reveals the total, and nothing else.</>}
       takeaway={<>Any single share (or any n−1 shares) is uniformly random: perfect privacy against up to n−1 colluding parties for addition. Multiplication needs interaction (Beaver triples, Lab 4.2). In hardware, threshold implementations use the same idea against side channels — masking is MPC between wires.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
@@ -204,7 +204,7 @@ export function DiffPrivacy() {
   const guessAcc = samples.withA.filter((v, i) => v - samples.without[i] > 0).length / samples.withA.length
   const bound = Math.exp(eps / queries) / (1 + Math.exp(eps / queries))
   return (
-    <LabShell title="Differential privacy: the differencing attack and the Laplace mechanism" tag="Lab 4.4" book="§4.5"
+    <LabShell title="Differential privacy: the differencing attack and the Laplace mechanism"
       intro={<>A utility publishes “how many of {N} households were home today”. Querying the count with and without Alice reveals her exactly — even though no record is published. Adding Laplace noise of scale Δ/ε makes the two worlds statistically close.</>}
       takeaway={<>ε bounds how much any one person changes the output distribution: e^ε. Every query spends budget (sequential composition), so a fixed total ε means more noise per answer. Local DP on the device (e.g. a smart meter) avoids trusting the server but costs much more noise.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">

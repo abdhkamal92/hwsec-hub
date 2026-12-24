@@ -1,7 +1,7 @@
 import { CheckCircle2, Clock3, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LESSONS, MODULES } from '../academy/plan'
-import { useAcademyProgress } from '../academy/progress'
+import { upNext, useAcademyProgress } from '../academy/progress'
 import type { LessonMeta } from '../academy/types'
 
 const ready = LESSONS.filter((l) => l.load)
@@ -10,8 +10,7 @@ export default function AcademyPage() {
   const progress = useAcademyProgress()
   const done = ready.filter((l) => progress[l.id]?.done).length
   const started = (l: LessonMeta) => (progress[l.id]?.t ?? 0) > 5
-  const open = ready.filter((l) => !progress[l.id]?.done)
-  const next = [...open.filter(started), ...open.filter((l) => !started(l))].slice(0, 2)
+  const next = upNext(LESSONS, progress).slice(0, 2)
   const row = (l: LessonMeta, hue: string) => {
     const p = progress[l.id]
     if (!l.load) return (
@@ -32,12 +31,12 @@ export default function AcademyPage() {
     <div className="space-y-6">
       <div>
         <h1 className="h1">Hardware Security Academy</h1>
-        <p className="mt-2 max-w-2xl text-ink-400">The book as short animated lessons, narrated in Egyptian Arabic with English terms. {MODULES.length} modules, {ready.length === LESSONS.length ? `${ready.length} videos, about ${Math.round(ready.reduce((n, l) => n + l.minutes!, 0) / 6) / 10} hours` : `${LESSONS.length} videos planned, ${ready.length} ready to watch`}{done > 0 ? `, ${done} finished` : ''}.</p>
+        <p className="mt-2 max-w-2xl text-ink-400">Learn hardware security from the first threat model to attacks on real silicon, in short animated lessons narrated in Egyptian Arabic with English terms. Every lesson has questions, and most have a lab to try. {MODULES.length} modules, {ready.length === LESSONS.length ? `${ready.length} videos, about ${Math.round(ready.reduce((n, l) => n + l.minutes!, 0) / 6) / 10} hours` : `${LESSONS.length} videos planned, ${ready.length} ready to watch`}{done > 0 ? `, ${done} finished` : ''}.</p>
       </div>
       {next.length > 0 && <section><h2 className="mb-2 text-lg font-bold">{next.some(started) ? 'Continue' : 'Watch next'}</h2><div className="grid gap-x-3 md:grid-cols-2">{next.map((l) => row(l, MODULES.find((m) => m.lessons.includes(l))!.hue))}</div></section>}
       <div className="grid items-start gap-3 md:grid-cols-2">
         {MODULES.map((m) => (
-          <section key={m.num} className="card p-4">
+          <section key={m.num} id={`m-${m.num}`} className="card scroll-mt-24 p-4">
             <div className="mb-2 flex items-center gap-3">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>
               <div className="min-w-0"><h2 className="text-lg font-bold leading-snug">{m.num}. {m.title}</h2><p className="text-sm text-ink-400">{m.goal}</p></div>

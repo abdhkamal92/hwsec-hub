@@ -21,9 +21,9 @@ export default function BookPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="eyebrow">The book</div>
+        <div className="eyebrow">Reference book</div>
         <h1 className="h1 mt-1">{BOOK.title}</h1>
-        <p className="mt-2 max-w-2xl text-ink-400">Nine chapters in two parts. Every section keeps the original text, with the interactive labs placed where they belong.</p>
+        <p className="mt-2 max-w-2xl text-ink-400">Background reading for the Academy. Nine chapters in two parts. Every section keeps the original text, with the interactive labs placed where they belong.</p>
       </div>
       <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-ink-950/60 px-3"><Search size={16} className="text-ink-400" /><input className="w-full bg-transparent py-2.5 text-sm outline-none" placeholder="Search the whole book (e.g. fuzzy extractor, Rowhammer, SIGMA)…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       {hits.length > 0 && (

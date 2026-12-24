@@ -46,9 +46,9 @@ export function TimingAttack() {
   useEffect(reset, [secret, ct, noise, reps])
   const correct = state.known === secret
   return (
-    <LabShell title="A secret in the timing: the early-exit comparison" tag="Animation A4" book="§2.2 · Lab 1.4"
+    <LabShell title="A secret in the timing: the early-exit comparison"
       intro={<>The device checks a PIN with a loop that returns at the first wrong digit. Each extra correct digit costs 3 more cycles. The attacker averages several noisy measurements per candidate and keeps the slowest — recovering the PIN digit by digit in 16·n·reps queries instead of 16ⁿ.</>}
-      takeaway={<>The fix is constant-time code: compare every byte and accumulate differences with OR, then branch once. In RTL the same principle applies to any data-dependent latency: early-out multipliers, cache hits, variable-time division (KyberSlash, §8.6).</>}>
+      takeaway={<>The fix is constant-time code: compare every byte and accumulate differences with OR, then branch once. In RTL the same principle applies to any data-dependent latency: early-out multipliers, cache hits, variable-time division (KyberSlash).</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <label className="label">Secret PIN (hex)</label>
@@ -152,9 +152,9 @@ export function PowerCPA({ defaultModel = 'hw' }: { defaultModel?: 'hw' | 'hd' }
   const z = 3.719 // z_{1-α} for α = 1e-4
   const need = rho > 0.001 ? 3 + 8 * (z / Math.log((1 + rho) / (1 - rho))) ** 2 : Infinity
   return (
-    <LabShell title="Reading a key from a power trace: correlation power analysis" tag="Animation A5" book="§2.3 · §2.12 · §7.4"
+    <LabShell title="Reading a key from a power trace: correlation power analysis"
       intro={<>Simulated traces of an AES first round: at sample {LEAK_AT} the chip’s power follows the {model === 'hw' ? 'Hamming weight of S(p ⊕ k)' : 'Hamming distance of the state register (p → S(p ⊕ k))'} plus Gaussian noise. For each of the 256 key guesses the attacker predicts that leakage and correlates it with the measurements. This is real CPA on {n.toLocaleString()} traces, computed in your browser.</>}
-      takeaway={<>Traces needed grow as 1/ρ²: doubling the noise quadruples the cost; a first-order mask drives ρ to zero, so a first-order CPA fails and the attacker must go to second order (roughly the square of the traces). The leakage model matters: registers leak Hamming distance, which is what pre-silicon toggle-count CPA (§7.4) uses.</>}>
+      takeaway={<>Traces needed grow as 1/ρ²: doubling the noise quadruples the cost; a first-order mask drives ρ to zero, so a first-order CPA fails and the attacker must go to second order (roughly the square of the traces). The leakage model matters: registers leak Hamming distance, which is what pre-silicon toggle-count CPA uses.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Slider label="Secret key byte" value={key} min={0} max={255} onChange={setKey} fmt={(v) => '0x' + v.toString(16).padStart(2, '0')} />
@@ -230,9 +230,9 @@ export function ClockGlitch() {
   }
   const T = 60
   return (
-    <LabShell title="One glitch, one skipped check: clock-glitch fault injection" tag="Animation A6" book="§2.4 · §9.5"
+    <LabShell title="One glitch, one skipped check: clock-glitch fault injection"
       intro={<>The attacker shortens one clock cycle. If that cycle is shorter than the critical path of the instruction executing in it, the result is not latched in time and the instruction is effectively skipped. Hit the <Mono>BNE deny</Mono> and the CPU falls through to <Mono>grant_access</Mono>.</>}
-      takeaway={<>Attackers do exactly the parameter scan on the right with a ChipWhisperer. Countermeasures: duplicate and complement critical checks (fault needs to hit twice), glitch/timing canaries (§9.5) that detect a shortened cycle, and secure-by-default flow (deny unless every check passed).</>}>
+      takeaway={<>Attackers do exactly the parameter scan on the right with a ChipWhisperer. Countermeasures: duplicate and complement critical checks (fault needs to hit twice), glitch/timing canaries that detect a shortened cycle, and secure-by-default flow (deny unless every check passed).</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
         <div className="lab-stage">
           <svg viewBox={`0 0 ${PROG.length * T + 20} 90`} className="w-full">
@@ -298,7 +298,7 @@ export function Spectre() {
   const times = useMemo(() => Array.from({ length: 256 }, (_, i) => (step >= 4 ? (i === secret && !fence ? 40 + R.gauss() * 6 : 220 + R.gauss() * 18) : 0)), [step, secret, fence, R])
   const leaked = step >= 4 && !fence
   return (
-    <LabShell title="Spectre in two minutes: speculation leaves footprints in the cache" tag="Animation A7" book="§2.6"
+    <LabShell title="Spectre in two minutes: speculation leaves footprints in the cache"
       intro={<><Mono>if (x &lt; array1_len) y = probe[array1[x] * 4096];</Mono> — architecturally safe, microarchitecturally leaky. Step through the five phases of Spectre v1 with a flush+reload covert channel.</>}
       takeaway={<>The ISA promises that squashed instructions have no effect, but the cache, TLB and predictors are state too. Mitigations: speculation barriers (lfence) or index masking on bounds checks, and in hardware: don’t let speculative loads change shared microarchitectural state (e.g. invisible speculation research, partitioned caches).</>}>
       <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
@@ -350,9 +350,9 @@ export function TrojanTrigger() {
   const pDetect = -Math.expm1(T * Math.log1p(-pTrig))
   const curve = Array.from({ length: 30 }, (_, i) => -Math.expm1(10 ** (i / 2) * Math.log1p(-pTrig)))
   return (
-    <LabShell title="Hardware Trojans: why random testing does not find them" book="§2.8"
+    <LabShell title="Hardware Trojans: why random testing does not find them"
       intro={<>A Trojan fires only when a rare condition holds: a specific pattern on k internal nets (combinational) or a rare event counted many times (sequential). Functional testing must <i>activate</i> it to see it. How likely is that?</>}
-      takeaway={<>With k ≈ 30 rare nets, even 10⁹ random vectors almost never trigger the payload. That is why Trojan detection uses side-channel fingerprints (extra power/delay), rare-net analysis (MERO-style N-detect tests), formal checks of information flow (§7.5–7.6) and, after fabrication, imaging (§2.9).</>}>
+      takeaway={<>With k ≈ 30 rare nets, even 10⁹ random vectors almost never trigger the payload. That is why Trojan detection uses side-channel fingerprints (extra power/delay), rare-net analysis (MERO-style N-detect tests), formal checks of information flow and, after fabrication, imaging.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Segmented value={kind} onChange={setKind} options={[{ value: 'comb', label: 'Combinational' }, { value: 'seq', label: 'Sequential' }]} />

@@ -101,7 +101,7 @@ const right: Scene = S('right1', 'right2', 'A model shaped like the circuit', (f
   for (let i = 0; i < 3; i++) { const y = 190 + i * 125, k = on(f, `right1@${0.1 + i * 0.12}`); f.alpha(k, () => { f.text(`w${'₁₂₃'[i]} · Φ`, 170, y, { size: 48, weight: 700, color: C.pink }); f.arrow(270, y, 390, lerp(y, 315, 0.7), C.dim, 1, 5); for (let j = 0; j < 9; j++) f.box(80 + j * 20, y + 34, 14, 8 + 18 * Math.abs(Math.sin(f.t * 1.3 + j * 2 + i)), { r: 3, fill: C.pink, alpha: 0.7 }) }) }
   const m = on(f, 'right1@0.55'); f.alpha(m, () => { f.dot(460, 315, 52, C.panel2); f.box(408, 263, 104, 104, { r: 52, stroke: C.gold, lw: 6 }); f.text('×', 460, 315, { size: 70, color: C.gold }) }); f.text('all learned together', 300, 585, { size: 34, color: C.dim, alpha: on(f, 'right1@0.7') })
   bars(f, 640, 530, 560, 340, 100, [['right2@0.15', 'linear', 55, '55 %', C.dim], ['right2@0.35', '2 chains', 99, '99 %', C.red], ['right2@0.5', '3 chains', 97, '97 %', C.red]], 32)
-  f.text('book simulation', 920, 625, { size: 30, color: C.dim, alpha: on(f, 'right2@0.3') })
+  f.text('simulation', 920, 625, { size: 30, color: C.dim, alpha: on(f, 'right2@0.3') })
 })
 const cost: Scene = S('right3', 'right4', 'The attacker pays in answers', (f) => {
   const it: [string, string, number, string, string][] = [['right3@0.1', '1 chain', 2.8, '640', C.green], ['right3@0.4', '2 chains', 3.6, 'a few thousand', C.gold], ['right3@0.65', '3 chains', 4.3, '20,000', C.gold], ['right4@0.15', '5 or more', 6.4, 'millions', C.red]]

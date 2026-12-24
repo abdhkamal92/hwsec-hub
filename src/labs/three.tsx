@@ -65,7 +65,7 @@ export function StackOfTrust3D({ compact = false }: { compact?: boolean }) {
   )
   if (compact) return canvas
   return (
-    <LabShell title="The stack of trust" tag="3D" book="§1.1 · Figure 1.1" intro={<>Software assumes the layers below behave as documented. Nothing checks that assumption from above: an operating system cannot tell that the processor under it is lying. Rotate the stack and attack a layer.</>}
+    <LabShell title="The stack of trust" intro={<>Software assumes the layers below behave as documented. Nothing checks that assumption from above: an operating system cannot tell that the processor under it is lying. Rotate the stack and attack a layer.</>}
       takeaway={<>A flaw low in the stack silently breaks the guarantees of every layer above it — that is why hardware security is the foundation, and why a mask-set flaw stays for the 10–20 year life of an industrial part.</>}>
       {canvas}
     </LabShell>
@@ -137,7 +137,7 @@ export function Rowhammer3D() {
   useEffect(() => setCharge(new Float32Array(ROWS * COLS).fill(1)), [aggr, rateM, refresh, trr, trrEntries])
   const flips = charge.reduce((a, v) => a + (v < 0 ? 1 : 0), 0)
   return (
-    <LabShell title="Rowhammer: faults from software" tag="3D" book="§2.5"
+    <LabShell title="Rowhammer: faults from software"
       intro={<>Repeatedly activating “aggressor” DRAM rows disturbs the cells of neighbouring “victim” rows; if enough activations happen between two refreshes, charge leaks past the sense threshold and bits flip — from unprivileged code. Click rows to choose aggressors (red), then hammer.</>}
       takeaway={<>Double-sided hammering (aggressors on both sides of a victim) is far more effective. Target Row Refresh (TRR) tracks a few hot rows; many-sided patterns that overflow its tracker bypass it (TRRespass, 2020). Robust fixes are in-DRAM: per-row activation counters (PRAC in DDR5), ECC as a last line, and refresh-management commands. ILLUSTRATIVE thresholds; real HC_first values vary per chip generation.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
@@ -213,9 +213,9 @@ export function ActiveShield3D() {
   const reached = overKey && (hits.length === 0 || !alarm)
   const wrap = useRef<HTMLDivElement>(null)
   return (
-    <LabShell title="Active shield versus a laser" tag="Animation A22 · 3D" book="§9.2"
+    <LabShell title="Active shield versus a laser"
       intro={<>A mesh of top-metal lines covers the sensitive logic; each line carries a signal that is checked at the far end. Click the die to aim a laser or FIB at the key register. A spot wider than the line pitch must cut a line, which the shield detects.</>}
-      takeaway={<>Static shields are bypassed with a FIB bridge; dynamic shields drive random sequences and compare them, so a bridge must reconnect exactly the right line. Pitch below the attacker’s spot size, plus light/laser sensors and backside protection (backside power delivery changes this picture, §9.6), are what certified secure elements use.</>}>
+      takeaway={<>Static shields are bypassed with a FIB bridge; dynamic shields drive random sequences and compare them, so a bridge must reconnect exactly the right line. Pitch below the attacker’s spot size, plus light/laser sensors and backside protection (backside power delivery changes this picture), are what certified secure elements use.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
         <div ref={wrap} className="lab-stage relative h-[300px] md:h-[380px] overflow-hidden rounded-2xl border border-white/[.06] bg-gradient-to-b from-ink-900 to-ink-950">
           <LabelRoot.Provider value={wrap}>

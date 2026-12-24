@@ -63,7 +63,7 @@ export interface Attachment {
 
 export const SYSTEM_PROMPT = `You are a rigorous hardware-security tutor and research assistant for a PhD researcher (analog IC engineer; research on PUF-based authentication and blockchain-IoT).
 Be precise and technical. Separate verified facts from assumptions. When unsure, say so. Use short sections and equations in plain text when useful.
-When documents are provided, ground answers in them. Cite pages as (p. N) and book sections as (§x.y), only for pages/sections you were actually given. If the provided text does not contain the answer, say so instead of guessing.`
+When documents are provided, ground answers in them. Cite pages as (p. N) and reference-book sections as (§x.y), only for pages/sections you were actually given. If the provided text does not contain the answer, say so instead of guessing.`
 
 export async function blobToBase64(b: Blob): Promise<string> {
   const buf = new Uint8Array(await b.arrayBuffer())

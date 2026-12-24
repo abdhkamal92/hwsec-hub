@@ -71,7 +71,7 @@ export default function SettingsPage() {
           ))}
         </div>
         {tabs.length !== 4 && <p className="mt-2 text-xs text-amber-300">Select {4 - tabs.length} more.</p>}
-        <button className="mt-3 text-xs text-ink-400 underline" onClick={() => { localStorage.setItem(TABS_KEY, JSON.stringify(DEFAULT_TABS)); setTabsState(DEFAULT_TABS); window.dispatchEvent(new Event('hwsec-tabs')) }}>Reset to Home · Book · Library · News</button>
+        <button className="mt-3 text-xs text-ink-400 underline" onClick={() => { localStorage.setItem(TABS_KEY, JSON.stringify(DEFAULT_TABS)); setTabsState(DEFAULT_TABS); window.dispatchEvent(new Event('hwsec-tabs')) }}>Reset to Home · Academy · Labs · Library</button>
       </Section>
 
       <Section title="AI provider" icon={<KeyRound size={18} />}>
@@ -148,7 +148,7 @@ export default function SettingsPage() {
         </div>
       </Section>
 
-      <div className="text-center text-xs text-ink-500">Hardware Security Hub · built on “Hardware Security: Zero to Hero” · open source code, book content © its author</div>
+      <div className="text-center text-xs text-ink-500">Hardware Security Hub · reference book “Hardware Security: Zero to Hero” © its author</div>
     </div>
   )
 }

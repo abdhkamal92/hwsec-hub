@@ -26,7 +26,7 @@ export function A2Trojan() {
   const crit = vth / (100 - vth) / ((dv / 100) * tau) * 100
   const vMaxNormal = Math.max(...normal.v), vMaxAttack = Math.max(...attack.v)
   return (
-    <LabShell title="A2: an analog Trojan the size of a gate" tag="Animation A23 · Lab 9.2" book="§9.4"
+    <LabShell title="A2: an analog Trojan the size of a gate"
       intro={<>A2 (Yang et al., IEEE S&amp;P 2016) hides a capacitor next to a rarely-toggling wire. Each toggle pumps a little charge onto the capacitor; leakage drains it. Normal software never toggles the wire fast enough to cross the threshold, but a specific attacker program does — and the comparator flips a privilege bit.</>}
       takeaway={<>The trigger is a charge-pump/leakage balance: a few transistors, invisible to digital functional verification and to most side-channel fingerprinting. Defences sit at the analog/layout level: split manufacturing, layout-vs-schematic checks against golden layouts, imaging, and run-time monitoring of unusual toggle rates. This is where an analog designer’s eye matters.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
@@ -104,9 +104,9 @@ export function PdnFilter() {
   const need = 3 + 8 * (3.719 / Math.log((1 + best) / (1 - best))) ** 2
   const H = Array.from({ length: 40 }, (_, i) => { const f = 10 ** (i / 13 - 1); return 20 * Math.log10(1 / Math.sqrt(1 + (2 * Math.PI * f * tauRatio) ** 2)) })
   return (
-    <LabShell title="The power-delivery network: a filter, not a fence" tag="Lab 9.1" book="§9.3"
+    <LabShell title="The power-delivery network: a filter, not a fence"
       intro={<>The on-die decap and package inductance form a low-pass filter between the switching current and the pin the attacker probes. A slower PDN (larger τ relative to the clock) smears each cycle’s current into the next, mixing the target cycle with unrelated activity. Does that stop CPA?</>}
-      takeaway={<>Filtering divides ρ, so traces needed grow as 1/ρ² — but the information is still there. The book’s lab: even at τ = 10 T the attack needs about 900 traces instead of 93. Integrating over the right window recovers much of the loss. Real protection needs on-chip regulation with isolation (e.g. integrated voltage regulators, current-flattening) or masking, not just a heavier filter.</>}>
+      takeaway={<>Filtering divides ρ, so traces needed grow as 1/ρ² — but the information is still there. In a reference simulation, even at τ = 10 T the attack needs about 900 traces instead of 93. Integrating over the right window recovers much of the loss. Real protection needs on-chip regulation with isolation (e.g. integrated voltage regulators, current-flattening) or masking, not just a heavier filter.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Slider label="PDN time constant τ / T_clk" value={tauRatio} min={0.1} max={10} step={0.1} onChange={setTauRatio} />
@@ -166,7 +166,7 @@ export function TimingCanary() {
   }, [crit, mis, T])
   const sc = (v: number) => `${(v / (T * 1.2)) * 100}%`
   return (
-    <LabShell title="Detecting clock glitches with a timing canary" book="§9.5"
+    <LabShell title="Detecting clock glitches with a timing canary"
       intro={<>A canary is a replica path designed slightly <i>longer</i> than the real critical path. If a glitch shortens the cycle enough to break the real logic, the canary fails first and raises an alarm. The design question is the margin: too small and mismatch lets attacks slip through; too large and the canary fires under normal PVT variation.</>}
       takeaway={<>This is an analog sizing problem in disguise: the canary must track the critical path across process, voltage and temperature, and local mismatch sets the minimum safe margin — the trade-off curve on the right is the one to put in a paper. Pair canaries with voltage-glitch sensors; neither alone covers EM or laser faults.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
