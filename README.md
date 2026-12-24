@@ -1,13 +1,14 @@
 # HWSec Hub
 
-A PhD hub for hardware security: the book *Hardware Security: Zero to Hero (Ed. 2.1)* as an interactive lab, plus a research library, quizzes, a PhD tracker and a daily news feed. Web and Android come from one codebase.
+A Hardware Security Academy: 67 animated lessons in 16 modules, from passwords to attacks on AI, with interactive labs, reviews and a final exam. Around it: a reference book, a research library, a PhD tracker and a daily news feed. Web, Android and macOS come from one codebase.
 
 ## What's inside
 
 | Module | What it does |
 |---|---|
-| **Book** | All 9 chapters, parsed from the book text. Each has Read, Labs, Self-check, Problems (with Appendix A solutions) and References tabs, full-text search, and reading progress. |
-| **Labs (45)** | All 23 book animations (A1–A23) plus extras. The labs run real computation in the browser: AES (ECB vs CTR, nonce reuse), ECDSA secure boot with PCRs and anti-rollback, Diffie–Hellman with a man in the middle, toy RSA, CPA on simulated AES traces (HW/HD, masking, traces-needed formula), timing and clock-glitch attacks, Spectre, Trojans, arbiter-PUF race and logistic-regression modelling, a fuzzy extractor, TRNG min-entropy, Paillier, Schnorr ZK (including nonce-reuse key extraction), MPC, differential privacy, Lowe's attack, SIGMA misbinding, Merkle anchoring, GLIFT, BMC, glitch-extended probing, NTT butterflies (checked against schoolbook at n=256), Barrett/Montgomery (exhaustively checked), LWE, PQC sizes, A2 Trojan, PDN filtering, timing canaries. 3D scenes: stack of trust, Rowhammer DRAM bank, active shield vs laser/FIB. |
+| **Academy** | 16 modules of motion-graphics videos, 5 to 8 minutes each, narrated in Egyptian Arabic with English terms. Each lesson has quick checks, a quiz, labs and sources. Each module ends with attack-and-solution examples and all its questions. A final section holds case studies, use cases, a security test plan and an exam. |
+| **Reference book** | *Hardware Security: Zero to Hero (Ed. 2.1)*, all 9 chapters, parsed from the book text. Each has Read, Labs, Self-check, Problems (with Appendix A solutions) and References tabs, full-text search, and reading progress. |
+| **Labs (64)** | All 23 book animations (A1–A23) plus extras. The labs run real computation in the browser: AES (ECB vs CTR, nonce reuse), ECDSA secure boot with PCRs and anti-rollback, Diffie–Hellman with a man in the middle, toy RSA, CPA on simulated AES traces (HW/HD, masking, traces-needed formula), timing and clock-glitch attacks, Spectre, Trojans, arbiter-PUF race and logistic-regression modelling, a fuzzy extractor, TRNG min-entropy, Paillier, Schnorr ZK (including nonce-reuse key extraction), MPC, differential privacy, Lowe's attack, SIGMA misbinding, Merkle anchoring, GLIFT, BMC, glitch-extended probing, NTT butterflies (checked against schoolbook at n=256), Barrett/Montgomery (exhaustively checked), LWE, PQC sizes, A2 Trojan, PDN filtering, timing canaries. For the lessons beyond the book: password cracking, phishing, biometric thresholds, sessions, permissions, buffer overflow, TPM sealing, Shamir sharing, attestation relay, chip lifecycle, bus firewall, undervolted RSA, SAT attack on logic locking, ageing oscillators, car relay, ECDSA nonce reuse, adversarial examples, agent permissions and bit flips in a model. 3D scenes: stack of trust, Rowhammer DRAM bank, active shield vs laser/FIB. |
 | **Quizzes** | Authored MCQs per chapter with explanations, flashcards built from the self-checks and starred problems, a mixed exam, and score history. |
 | **Library** | Import by DOI/arXiv id (Crossref, then DataCite), upload PDFs, categories (paper, magazine, article, thesis, standard, book, slides), tags, status, notes, an in-app PDF viewer, Ask AI about a PDF, and an "Open in NotebookLM" link. |
 | **PhD tracker** | Tasks and milestones with dependencies, shown as a Gantt chart (dependency arrows, today line), a timeline, milestones and a list. Shows the next actionable item. Comes with an editable relative-date template. |
@@ -78,7 +79,8 @@ A lesson lives in `src/academy/lessons/<name>/`: `script.json` (narration, capti
 1. Write `script.json`, then `node scripts/academy/draft_timing.mjs <name>` for estimated timings, and draw the scenes.
 2. `python scripts/academy/voice.py <name>` records the voice and writes `public/academy/<name>.mp3` and the real timings. Setup is described at the top of the script. A normal laptop CPU works, slowly; nothing is paid for.
 3. The script adds the lesson to `src/academy/minutes.json`, and the app then offers it. Titles, order and summaries are in `src/academy/plan.ts`.
-4. Optional: `node scripts/academy/film.mjs <name> out.mp4` exports an MP4.
+4. When a module gets its last lesson, add its three attack examples to `src/academy/review.ts`. Case studies, use cases and test cases are in `src/academy/capstone.ts`.
+5. Optional: `node scripts/academy/film.mjs <name> out.mp4` exports an MP4.
 
 The narration is synthetic. It is made with [VoiceTut-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS) (Apache-2.0) using one of its built-in speakers. Its audio codec is Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. That codec licence needs an extra agreement above 100,000 users a year; read it before selling anything built on these recordings.
 
