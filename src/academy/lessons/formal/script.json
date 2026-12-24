@@ -6,7 +6,7 @@
     {"id": "title", "say": "فالنهارده مش هنجرب. هنثبت. رياضيًا، على كل ال inputs، ولكل الوقت.", "en": "So today we do not try. We prove. Mathematically, for all inputs, for all time."},
     {"id": "prop1", "section": "A sentence instead of a test", "say": "نرجع للقفل بتاع ال debug port. بدل ما نكتب اختبار، هنكتب جملة.", "en": "Back to the lock on the debug port. Instead of a test, we write a sentence."},
     {"id": "prop2", "say": "طول ما القفل مقفول، ال port بيطلع أصفار. دي جملة، ومفيهاش أي مثال. ودي اسمها property.", "en": "As long as the lock is closed, the port gives zeros. It is a sentence with no example in it. This is called a property."},
-    {"id": "prop3", "say": "وجملة تانية: لو اتقفل مرة، ميتفتحش تاني من غير reset.", "en": "And a second sentence: once it is locked, it does not open again without a reset."},
+    {"id": "prop3", "say": "وجملة تانية: لو اتقفل مرة، ميتفتحش تاني إلا لو عملنا reset.", "en": "And a second sentence: once it is locked, it does not open again unless we reset it."},
     {"id": "prop4", "say": "وبعدين نسأل الأداة سؤال معكوس: لاقيلي أي طريقة، أي طريقة في الدنيا، تكسر الجملة دي.", "en": "Then we ask the tool a reversed question: find me a way, any way in the world, to break this sentence."},
     {"id": "prop5", "say": "لاحظ الفرق. الاختبار بيسأل: هل المثال ده تمام؟ والإثبات بيسأل: هل فيه مثال واحد مش تمام؟", "en": "Notice the difference. A test asks: is this example fine? A proof asks: is there a single example that is not?"},
     {"id": "bmc1", "section": "Unrolling time", "say": "الأداة بتعمل إيه؟ بتاخد الدايرة، وتعمل منها نسخ. نسخة لكل cycle، ورا بعض.", "en": "What does the tool do? It takes the circuit and makes copies of it: one for every cycle, one after another."},
