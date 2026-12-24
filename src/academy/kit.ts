@@ -184,7 +184,7 @@ export function hbars(f: Frame, x: number, y: number, labelW: number, w: number,
 }
 
 // ---- diagrams
-type Icon = 'person' | 'thief' | 'server' | 'phone' | 'cloud' | 'car' | 'lock' | 'open' | 'key' | 'doc' | 'eye' | 'db' | 'bulb' | 'chip' | 'meter' | 'home' | 'laser' | 'shield' | 'clock' | 'factory' | 'mail' | 'robot' | 'finger' | 'card' | 'camera' | 'usb' | 'printer' | 'laptop'
+export type Icon = 'person' | 'thief' | 'server' | 'phone' | 'cloud' | 'car' | 'lock' | 'open' | 'key' | 'doc' | 'eye' | 'db' | 'bulb' | 'chip' | 'meter' | 'home' | 'laser' | 'shield' | 'clock' | 'factory' | 'mail' | 'robot' | 'finger' | 'card' | 'camera' | 'usb' | 'printer' | 'laptop'
 export function icon(f: Frame, name: Icon, x: number, y: number, s: number, col: string = C.brand, alpha = 1) {
   const b = (px: number, py: number, w: number, h: number, r = 8, fill = '#17100b', lw = 6) => f.box(px, py, w, h, { r, fill, stroke: col, lw })
   const l = (...p: [number, number][]) => f.path(p, col, 6), { ctx } = f
