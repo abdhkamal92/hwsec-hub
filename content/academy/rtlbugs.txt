@@ -1,0 +1,61 @@
+# 7.1
+## Every test was green
+hook | مهندس كتب اختبار لل debug port. مفتوح، بيطلع المفتاح. مقفول، بيطلع أصفار. نجح. والشريحة نزلت السوق. وبعد شهر، المفتاح على النت. | An engineer wrote a test for the debug port. Open: it shows the key. Locked: it shows zeros. Passed. The chip shipped. A month later, the key was on the internet.
+hook2 | إيه اللي حصل؟ كان فيه وضع تالت، وضع الاختبار. ومحدش سأل: طب ولو مقفول، ووضع الاختبار شغال؟ | What happened? There was a third mode: test mode. And nobody asked: what if it is locked, and test mode is on?
+title | دي أكتر طريقة بتدخل بيها الثغرات في ال RTL. مش هجوم عبقري. سؤال محدش سأله. | This is the most common way holes get into RTL. Not a brilliant attack. A question nobody asked.
+## Tests that ask the wrong question
+wrong1 | الاختبارات العادية بتسأل: هل الحاجة دي بتشتغل؟ وده سؤال مهم طبعًا. | Ordinary tests ask: does this feature work? And of course that is an important question.
+wrong2 | بس الأمان بيسأل العكس: هل الحاجة دي بترفض تشتغل، لما المفروض ترفض؟ في كل الحالات؟ | But security asks the opposite: does it refuse to work when it should refuse? In every case?
+wrong3 | الباب بيفتح بالمفتاح، تمام. بس جربت تزقه؟ جربت الشباك؟ جربت المفتاح بتاع الجيران؟ | The door opens with the key, fine. But did you try pushing it? Did you try the window? Did you try the neighbours' key?
+wrong4 | والمشكلة إن الغلطة في السيليكون مبتتصلحش. فالسؤال ده لازم يتسأل قبل التصنيع، مش بعده. | And a mistake in silicon cannot be repaired. So that question must be asked before fabrication, not after.
+wrong5 | وكمان ال hardware تحت كل حاجة. لو هو سايب ثغرة، مفيش software فوقيه يقدر يحمي نفسه منها. | And hardware sits under everything. If it leaves a hole, no software above it can protect itself from it.
+## The usual suspects
+sus1 | الحلو إن الغلطات بتتكرر. وفيه قايمة عالمية ليها، اسمها CWE. تعالى نشوف أشهر أربعة. | The good news is that mistakes repeat, and there is a public list of them, called CWE. Let us see the four most famous.
+sus2 | الأولى: قفل بيتفتح بال software. register اسمه lock، وأي كود يقدر يكتب فيه zero. ده مش قفل، ده اقتراح. | The first: a lock that software can open. A register called lock, where any code can write zero. That is not a lock, it is a suggestion.
+sus3 | الحل سطر واحد. القيمة الجديدة هي القديمة أو اللي مكتوب. فتقدر تقفل، ومتقدرش تفتح، غير ب reset. | The fix is one line. The new value is the old one OR the written one. You can lock, but you cannot unlock, except with a reset.
+sus4 | التانية: وضع اختبار بيعدي من فوق القفل. دي قصة أول الفيديو. وضع الاختبار نفسه لازم يسأل القفل الأول. | The second: a test mode that goes over the lock. That is the story from the start. Test mode itself must ask the lock first.
+sus5 | التالتة: سر مبيتمسحش. التشفير خلص، والمفتاح لسه قاعد في ال register. واللي بعدك يقراه. | The third: a secret that is never cleared. The encryption is finished, and the key still sits in the register. Whoever comes next reads it.
+sus6 | والرابعة: address بيتراجع غلط. جزء من الذاكرة السرية ليه عنوان تاني، ومحدش حاطط عليه حماية. | And the fourth: an address checked wrongly. Part of the secret memory has a second address, and nobody put protection on that one.
+sus7 | لاحظ إن مفيش واحدة منهم محتاجة عبقري. كلهم سطر أو اتنين، ومهندس مستعجل. | Notice that none of them needs a genius. Each is a line or two, and an engineer in a hurry.
+sus8 | وعشان كده القايمة دي مفيدة جدًا. امشي عليها في كل review، زي الطيار ما بيمشي على ال checklist قبل ما يطلع. | That is why the list is so useful. Walk through it in every review, the way a pilot walks through a checklist before take-off.
+sus9 | وكل غلطة فيهم ليها رقم. فلما تكتب bug report، اكتب الرقم، والكل هيفهمك على طول. | Each mistake in it has a number. So when you write a bug report, give the number, and everyone understands you at once.
+## A state machine that can be pushed
+fsm1 | تعالى نبص على ال state machine بتاعة القفل. تلات حالات: مقفول، بيراجع، مفتوح. | Let us look at the lock's state machine. Three states: locked, checking, open.
+fsm2 | أرخص ترميز، اتنين bit. مقفول zero zero، ومفتوح one zero. يعني بينهم bit واحد بس. | The cheapest encoding uses two bits. Locked is zero zero, and open is one zero. There is only one bit between them.
+fsm3 | نبضة ليزر تقلب ال bit ده، والباب اتفتح. من غير باسورد، ومن غير ما أي سطر كود يتنفذ. | A laser pulse flips that bit, and the door is open. No password, and no line of code executed.
+fsm4 | الحل نباعد الأكواد عن بعض. ستة bits، وكل كود مختلف عن أي كود تاني في تلات أماكن على الأقل. | The fix is to move the codes apart. Six bits, with every code different from any other in at least three places.
+fsm5 | دلوقتي لو bit أو اتنين اتقلبوا، بنقع على كود مش موجود. وأي كود غريب، يروح على حالة الإنذار. | Now if one or two bits flip, we land on a code that does not exist. And any unknown code goes to the alarm state.
+fsm6 | والإنذار ده بيفضل قافل لحد ال reset. ميرجعش لوحده. | And the alarm stays locked until a reset. It does not go back by itself.
+fsm7 | وده بيكلفك أربع flip flops زيادة بس. رخيصة جدًا قدام قفل بيتفتح بنبضة. | And it costs you only four extra flip-flops. Very cheap, next to a lock that opens with one pulse.
+## The helpful enemy
+syn1 | وهنا فيه عدو محدش بيشك فيه. ال synthesis tool بتاعتك. | And here is an enemy nobody suspects: your own synthesis tool.
+syn2 | هي شايفة إن الأكواد الغريبة مستحيل يتوصلها. فبتقول: حالة الإنذار دي ملهاش لازمة. وتمسحها. | It sees that the illegal codes can never be reached. So it says: this alarm state is useless. And it removes it.
+syn3 | أو ترجع الترميز لاتنين bit، عشان توفرلك مساحة. وانت لسه فاكر نفسك محمي. | Or it re-encodes to two bits to save you area. And you still think you are protected.
+syn4 | الأداة مش غلطانة. انت مقلتلهاش إن المهاجم موجود. فلازم تقفل ال optimization هنا، وتراجع ال netlist بعينك. | The tool is not wrong. You did not tell it that an attacker exists. So switch the optimisation off here, and check the netlist with your own eyes.
+syn5 | نفس الكلام على المقارنة المكررة، وعلى ال shares بتاعة ال masking. أي حاجة شكلها زيادة، ممكن تختفي. | The same goes for a duplicated comparison, and for masking shares. Anything that looks redundant can disappear.
+syn6 | فالقاعدة: اللي بيتراجع هو ال netlist، مش ال RTL. لأن اللي هيتصنع هو ال netlist. | So the rule: what you review is the netlist, not the RTL, because the netlist is what gets built.
+## Six habits
+hab1 | نجمع العادات الكويسة في مكان واحد. القفل بيتقفل بس. وال reset بيرجع دايمًا للوضع المقفول. | Let us collect the good habits in one place. A lock only locks. And reset always returns to the locked state.
+hab2 | امسح السر أول ما تخلص منه، وعند ال reset، وعند دخول وضع الاختبار. | Clear a secret as soon as you are done with it, at reset, and when entering test mode.
+hab3 | قارن ال tag كله في نفس الوقت. XOR للكل، وبعدين OR، وبعدين قرار. من غير خروج بدري. | Compare the whole tag at the same time: XOR everything, then OR, then decide. With no early exit.
+hab4 | وقرار الفتح محتاج شرطين مستقلين، مش شرط واحد. عشان glitch واحدة متكفيش. | And the decision to open needs two independent conditions, not one, so that a single glitch is not enough.
+hab5 | وأي حاجة مش معروفة، تروح للرفض. ال default في الكود، هو أهم سطر فيه. | And anything unknown goes to refusal. The default branch is the most important line in the code.
+hab6 | والعادات دي مبتكلفش مساحة تقريبًا. بتكلف تركيز بس، وقت ما بتكتب. | These habits cost almost no area. They only cost attention while you write.
+## A process, not a hero
+proc1 | طب إزاي نمسك الحاجات دي في مشروع كبير؟ مش بمهندس شاطر. ب process. | How do we catch these in a big project? Not with one clever engineer. With a process.
+proc2 | أول خطوة، قايمة. أنهي registers فيها أسرار؟ وأنهي interfaces المهاجم يوصلها؟ ورقة واحدة، قبل أول سطر RTL. | The first step is a list. Which registers hold secrets? Which interfaces can an attacker reach? One page, before the first line of RTL.
+proc3 | تاني خطوة، كل قفل وكل debug path، اكتب عليه assertion. جملة الأداة تراجعها في كل regression. | The second: for every lock and every debug path, write an assertion. A sentence the tool checks in every regression.
+proc4 | تالت خطوة، fuzzing. برنامج بيرمي inputs غريبة على التصميم، ويزقه لحالات انت عمرك ما فكرت فيها. | The third: fuzzing. A program throws strange inputs at the design, and pushes it into states you never thought of.
+proc5 | ورابع خطوة، هات حد مكتبش الكود، وقوله: اكسره. في مسابقات زي Hack at DAC، فرق كاملة بتدور على ثغرات مزروعة. | The fourth: bring someone who did not write the code, and tell them: break it. In contests like Hack at DAC, whole teams hunt for planted holes.
+proc6 | والنتيجة دايمًا واحدة: مفيش طريقة لوحدها بتمسك كل حاجة. الخليط هو اللي بيكسب. | And the result is always the same: no method catches everything alone. The mix wins.
+## Recap
+recap1 | نلخص. الاختبار العادي بيثبت إن الباب بيفتح. الأمان محتاج يثبت إنه مبيفتحش. | To sum up. An ordinary test proves that the door opens. Security must prove that it does not.
+recap2 | باعد أكواد ال state machine، وراجع اللي الأداة عملته، واكتب كل قفل كجملة تتثبت. | Move the state codes apart, check what the tool did, and write every lock as a sentence that can be proven.
+next | وفي الفيديوهات الجاية، هنخلي الأداة تثبت الجملة دي فعلًا، على كل الاحتمالات. | In the coming videos, we let the tool really prove that sentence, for every possibility.
+? wrong2 | Which question does a functional test usually miss? | Does the feature work? | *Does it refuse in every state where it should? | Is it fast enough? | Does it fit the area? | A debug port that also works while locked passes every feature test.
+? fsm5 | Codes are at least three bits apart. A pulse flips one bit. What happens? | The lock opens | Nothing is noticed | *The machine lands on an illegal code and raises the alarm | It restarts from open | One or two flips can never reach another legal code.
+Q What is wrong with a lock register that software can write to zero? | It is too wide | *Any code can unlock it | It needs a clock | It resets too slowly | A set-only lock keeps the old value ORed with the new one.
+Q Why might a synthesis tool delete your alarm state? | It is a bug in the tool | *It considers illegal codes unreachable | It saves power | The state has no name | The tool does not know about fault attackers, so tell it or check the netlist.
+Q How should a tag be compared in hardware? | Byte by byte, stop at a mismatch | *All bytes at once, then one decision | Only the first word | In software | An early exit leaks the position of the first wrong byte.
+Q When should a secret register be cleared? | Never | Only at power-off | *After use, at reset and on entering test mode | Once a day | Otherwise the next user or the scan chain can read it.
+Q What did the hardware hacking contests show? | Formal tools find everything | Manual review is useless | *Each technique misses bugs, a combination finds the most | Fuzzing is enough | So plan for several methods.

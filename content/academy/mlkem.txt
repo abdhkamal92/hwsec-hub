@@ -1,0 +1,59 @@
+# 8.2
+## A problem a child can solve
+hook | عندك أربع معادلات فيهم أربع مجاهيل. أي طالب في إعدادي يحلهم. زود على كل معادلة غلطة صغيرة، واحد أو اتنين. ومفيش computer في العالم هيعرف يحلهم. | You have equations with a few unknowns. Any schoolchild can solve them. Add a small error to each one, just a one or a two. And with enough unknowns, no computer in the world can solve them.
+hook2 | الغلطة الصغيرة دي، هي اللي هتحمي الإنترنت من ال quantum computers. | That small error is what will protect the internet from quantum computers.
+title | النهارده هنفهم ML-KEM من أول رقم. وهنشفر بيه bit واحد، بإيدينا. | Today we understand ML-KEM from the first number, and encrypt one bit with it by hand.
+## Arithmetic on a clock
+clk1 | أول حاجة، كل الحساب هنا على ساعة. بس مش اتناشر رقم. الساعة بتاعتنا فيها تلات آلاف تلتمية تسعة وعشرين رقم. | First, all the arithmetic happens on a clock. But not with twelve numbers: our clock has 3329.
+clk2 | لو عديت الآخر، بترجع من الأول. الرقم ده بنسميه q. وهنشوف ليه اختاروه بالذات في الفيديو الجاي. | If you pass the end, you start again. We call this number q. In the next video we see why this one was chosen.
+clk3 | والساعة دي مهمة، لأنها بتخلي كل الأرقام في نفس الحجم. مفيش رقم كبير يفضح اللي حصل. | The clock matters because it keeps all numbers the same size. No large number gives away what happened.
+## Hiding a secret in noise
+lwe1 | عندي سر، مجموعة أرقام صغيرة. وهديك معادلات: أرقام عشوائية معروفة، مضروبة في السر، والناتج. | I have a secret: a set of small numbers. And I will give you equations: known random numbers, multiplied by the secret, and the result.
+lwe2 | لو الناتج مظبوط، تحلها في لحظة. بطرح معادلة من معادلة، لحد ما كل مجهول يبان لوحده. | If the result is exact, you solve it in a moment, by subtracting one equation from another until each unknown stands alone.
+lwe3 | بس أنا هزود على كل ناتج noise صغير. زائد واحد، أو ناقص اتنين. وانت مش عارف كام. | But I add a small noise to each result. Plus one, or minus two. And you do not know how much.
+lwe4 | دلوقتي كل ما تطرح معادلة من التانية، ال noise بيتجمع. وتضرب، فيكبر. وبعد كام خطوة، غطى على كل حاجة. | Now whenever you subtract one equation from another, the noise adds up. You multiply, and it grows. After a few steps it has covered everything.
+lwe5 | المسألة دي اسمها LWE، Learning With Errors. ولحد النهارده، محدش يعرف طريقة سريعة ليها. ولا حتى على quantum computer. | This problem is called LWE, learning with errors. To this day nobody knows a fast way to solve it. Not even on a quantum computer.
+lwe6 | وخد بالك من كلمة محدش يعرف. ده مش إثبات إنها مستحيلة. ده زي RSA بالظبط، ثقة جاية من سنين محاولات. | Notice the words: nobody knows. That is not a proof that it is impossible. Just as with RSA, it is confidence that comes from years of trying.
+lwe7 | والفرق إن الهجمات ال quantum المعروفة، زي Shor، محتاجة نمط متكرر. وال noise هنا بيكسر النمط ده. | The difference is that known quantum attacks, like Shor's, need a repeating pattern. And here the noise breaks that pattern.
+## The keys
+key1 | نعمل المفاتيح. Alice اختارت سر، s، أرقام صغيرة. وضربته في مصفوفة عشوائية A، وزودت noise. الناتج اسمه t. | Let us make the keys. Alice chooses a secret, s, of small numbers. She multiplies it by a random matrix A, and adds noise. The result is called t.
+key2 | المفتاح العام هو A و t. تنشرهم لكل الناس. واللي عايز يرجع ل s، لازم يحل المسألة الصعبة. | The public key is A and t. She publishes them to everyone. Whoever wants to get back to s must solve the hard problem.
+key3 | لاحظ إن السر نفسه أرقام صغيرة جدًا. اتنين، ناقص واحد، zero. ومع ذلك، محدش عارف يوصله. | Notice that the secret itself is made of very small numbers: two, minus one, zero. And still nobody can reach it.
+## Sending one bit
+enc1 | Bob عايز يبعتلها bit واحد. zero أو one. نرجع للساعة. ال zero عند رقم zero، فوق. | Bob wants to send her one bit: zero or one. Back to the clock. Zero sits at number zero, at the top.
+enc2 | وال one في الناحية التانية خالص. عند نص ال q، ألف ستمية خمسة وستين، تحت. أبعد نقطتين ممكنين عن بعض. | And one sits on the far side, at half of q, 1665, at the bottom. The two points farthest from each other.
+enc2b | ليه الأبعد؟ عشان ال noise لما ييجي ويزق النقطة شوية، نفضل عارفين كانت فين. | Why the farthest? So that when the noise pushes the point a little, we still know where it was.
+enc3 | Bob كمان اختار سر صغير من عنده، r. وخلطه مع المفتاح العام، وزود noise، وحط ال bit فوق الخليط. | Bob also chooses a small secret of his own, r. He mixes it with the public key, adds noise, and puts the bit on top of the mixture.
+enc4 | وبعت حاجتين: الخليط اللي فيه ال bit، وحاجة تانية تساعد Alice. وللي بيتفرج، الاتنين أرقام عشوائية. | He sends two things: the mixture that holds the bit, and something that helps Alice. To anyone watching, both look like random numbers.
+## The magic cancellation
+dec1 | Alice تستخدم سرها، وتطرح. وهنا بيحصل السحر. الأجزاء الكبيرة كلها بتروح مع بعض. | Alice uses her secret, and subtracts. And here the magic happens: all the large parts cancel each other.
+dec2 | لأن الاتنين، كل واحد من ناحيته، حسب نفس الضرب. s مع A مع r. زي Diffie-Hellman بالظبط، بس بالمصفوفات. | Because both, each from their own side, computed the same product: s with A with r. Just like Diffie–Hellman, but with matrices.
+dec3 | فاضل إيه؟ ال bit، وشوية noise صغير. فالنتيجة مش zero بالظبط ولا نص بالظبط. نقطة قريبة من واحد فيهم. | What is left? The bit, and a little noise. So the result is not exactly zero and not exactly half. It is a point close to one of them.
+dec4 | Alice بتبص: النقطة أقرب لفوق ولا لتحت؟ فوق يبقى zero، وتحت يبقى one. وال noise اتمسح. | Alice looks: is the point nearer to the top or the bottom? Top means zero, bottom means one. And the noise is wiped away.
+dec5 | ده نفس شغل أي receiver. عندك إشارة عليها noise، و threshold في النص. طول ما ال noise أصغر من الربع، ال bit بيطلع صح. | It is the work of any receiver. A signal with noise on it, and a threshold in the middle. As long as the noise is under a quarter, the bit comes out right.
+dec6 | وفي الحقيقة مش bit واحد. ميتين ستة وخمسين bit بيتبعتوا مرة واحدة، ومنهم بيطلع المفتاح المشترك. | In reality it is not one bit. 256 bits are sent at once, and the shared key is made from them.
+## The noise budget
+bud1 | يعني عندنا ميزانية noise. قليل زيادة، والمهاجم يحل المعادلات. كتير زيادة، و Alice نفسها تقرا غلط. | So we have a noise budget. Too little, and the attacker solves the equations. Too much, and Alice herself reads wrongly.
+bud2 | في ML-KEM، ال noise انحرافه المعياري حوالي أربعين. والحد تمنمية اتنين وتلاتين. المسافة واسعة جدًا. | In ML-KEM the noise has a standard deviation of about forty, and the limit is 832. The margin is very wide.
+bud3 | وبعد ما تضيف الضغط اللي بيصغر الرسالة، احتمال الغلط بيبقى أقل من واحد على اتنين أُس مية ستة وتلاتين. مش هتشوفها في حياتك. | Even after adding the compression that shrinks the message, the chance of an error is below one in two to the 136. You will never see it.
+bud4 | بس لو حد عمل fault وكبر ال noise ده، ممكن يعمل غلط مقصود. وكل غلطة بتحصل، بتسرب حاجة عن السر. | But if someone injects a fault and enlarges that noise, they can cause deliberate errors. And every error that happens leaks something about the secret.
+bud5 | عشان كده Alice بعد ما تفك، بتشفر تاني بنفسها، وتقارن. لو مش زي بعض، بترجع مفتاح عشوائي وبتسكت. | That is why Alice, after decrypting, encrypts again herself and compares. If they differ, she returns a random key and says nothing.
+bud6 | السكوت ده مقصود. لو قالت: غلط، المهاجم هيستخدم الكلمة دي ضدها. زي ما شفنا في ال fuzzy extractor. | That silence is deliberate. If she said: wrong, the attacker would use that word against her. As we saw with the fuzzy extractor.
+## From numbers to polynomials
+poly1 | فيه مشكلة أخيرة. المصفوفة العشوائية A كبيرة جدًا. عشان أمان حقيقي، محتاجين مئات المجاهيل، ومئات آلاف الأرقام. | One last problem. The random matrix A is very large. For real security we need hundreds of unknowns, and hundreds of thousands of numbers.
+poly2 | فبدل كل رقم، حطينا polynomial. ميتين ستة وخمسين رقم ماشيين مع بعض كعيلة واحدة. | So in place of each number we put a polynomial: 256 numbers that move together as one family.
+poly3 | والمصفوفة بقت تلاتة في تلاتة بس، في الحجم الوسط. وحتى دي مش بتتبعت. بنبعت بذرة اتنين وتلاتين byte، والكل يولدها منها. | The matrix is now only three by three, in the middle size. And even that is not sent. We send a 32-byte seed, and everyone generates it from there.
+poly4 | وعشان كده الاسم ML: module lattice. وفيه تلات أحجام. خمسمية واتناشر، وسبعمية تمانية وستين، وألف أربعة وعشرين. | That is where ML comes from: module lattice. And there are three sizes: 512, 768 and 1024.
+poly5 | والوسط، سبعمية تمانية وستين، هو اللي معظم الناس بتستخدمه. وهو اللي في المتصفح بتاعك. | The middle one, 768, is what most people use. It is the one in your browser.
+poly6 | والفرق بين الأحجام في عدد ال polynomials بس. نفس ال q، ونفس الدايرة. وده كنز لمهندس ال hardware. | The sizes differ only in the number of polynomials. The same q, and the same circuit. For a hardware engineer, that is a treasure.
+## Recap
+recap1 | نلخص. السر مستخبي ورا غلطات صغيرة. صاحبه يقدر يمسحها، وغيره بيغرق فيها. | To sum up. The secret hides behind small errors. Its owner can wipe them away, and everyone else drowns in them.
+recap2 | وال bit متحط على ساعة، بين أبعد نقطتين. والقراية threshold، زي أي receiver. | And the bit sits on a clock, at one of the two farthest points. Reading it is a threshold, as in any receiver.
+lab | افتح ال lab، وزود ال noise بالراحة. وشوف امتى Alice هتبدأ تقرا غلط. | Open the lab, and raise the noise slowly. See when Alice starts to read wrongly.
+? lwe4 | Why does solving the equations by elimination fail? | There are too few equations | *Each step adds and multiplies the errors until they cover the answer | The numbers are secret | It needs a prime | Exact equations are easy. The noise grows with every combination.
+? dec4 | The result is 1700, with q = 3329. Which bit was sent? | 0 | *1 | It cannot be known | Both | 1700 is close to half of q, 1665, so it is a one.
+Q What is public in ML-KEM? | s and A | *A and t | s and the noise | Only the seed of s | t is A times s plus noise, and getting back to s is the hard problem.
+Q Why does decryption work? | The noise is removed first | *Both sides computed the same large term, so it cancels | Alice guesses | The key is short | What remains is the bit plus a small noise.
+Q What happens if the noise is chosen too small? | Decryption fails | *The equations become easy to solve | The key grows | Nothing | The noise is what makes the problem hard.
+Q Why use polynomials in place of numbers? | They are more secure | *They shrink the keys and the matrix | They need no noise | They avoid multiplication | 256 coefficients travel together, so a 3 by 3 matrix is enough.
+Q Is LWE proven to be impossible for quantum computers? | Yes | *No, but no fast method is known after years of effort | Only for q = 3329 | It has already been broken | The same kind of confidence that RSA had, against the known attacks.

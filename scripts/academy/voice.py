@@ -24,6 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SR = 24000
 GOOD, TRIES = 0.93, 3  # share of the script that must be heard back; takes per line
 LEAD, GAP, SECTION_GAP, TAIL = 0.3, 0.8, 0.6, 1.5  # seconds of silence
+SHORTEST, GAP_MAX = 303, 1.2  # a short lesson gets longer pauses, up to GAP_MAX, to last five minutes
 
 
 def trim(x):
@@ -140,14 +141,19 @@ def main():
     for lesson in a.lessons:
         folder = ROOT / "src/academy/lessons" / lesson
         cues = json.loads((folder / "script.json").read_text())["cues"]
-        parts, timing, now, began, poor = [np.zeros(int(LEAD * SR))], {}, LEAD, time.time(), []
-        for i, c in enumerate(cues):
+        lines, began, poor = [], time.time(), []
+        for c in cues:
             x, score, ran, said, seed = studio.line(lesson, c)
             if score < GOOD or ran:
                 poor.append(f"  {c['id']} seed {seed}: heard {score:.2f}, {ran} run-on\n    {c['say']}\n    {said}")
-            x = level(widen(trim(x), c.get("speak", c["say"])))
+            lines.append(level(widen(trim(x), c.get("speak", c["say"]))))
+        sections = sum(1 for c in cues[1:] if c.get("section"))
+        speech = sum(len(x) for x in lines) / SR + LEAD + TAIL + SECTION_GAP * sections
+        gap = min(GAP_MAX, max(GAP, (SHORTEST - speech) / (len(lines) - 1)))
+        parts, timing, now = [np.zeros(int(LEAD * SR))], {}, LEAD
+        for i, (c, x) in enumerate(zip(cues, lines)):
             if i:
-                pause = GAP + (SECTION_GAP if c.get("section") else 0)
+                pause = gap + (SECTION_GAP if c.get("section") else 0)
                 parts.append(np.zeros(int(pause * SR)))
                 now += int(pause * SR) / SR
             timing[c["id"]] = [round(now, 3), round(now + len(x) / SR, 3)]

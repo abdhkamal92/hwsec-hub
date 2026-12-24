@@ -1,0 +1,59 @@
+# 4.4
+## Prove what you are running
+hook | عندك ألف sensor في الشارع. وواحد فيهم اتاخترق. وهو بيقولك: أنا تمام، كله تمام. تصدقه؟ | You have a thousand sensors in the street. One of them has been hacked. And it tells you: I am fine, everything is fine. Do you believe it?
+hook2 | طبعًا هيقول كده. لأن ال software المخترق، هو اللي بيرد عليك. | Of course it says that. Because the hacked software is the one that answers you.
+title | فالسؤال: إزاي جهاز يثبت هو مشغل إيه، من غير ما نصدق كلامه؟ ده اسمه remote attestation. | So the question: how can a device prove what it is running, without our believing its word? This is called remote attestation.
+## Measure, do not judge
+meas1 | في ال secure boot، كل مرحلة كانت بتراجع اللي بعدها، وبترفض. هنا هنعمل حاجة تانية: نقيس ونسجل. | In secure boot every stage checked the next, and refused. Here we do something else: we measure and record.
+meas2 | قبل ما أي كود يشتغل، بنحسب ال hash بتاعه. ده هو القياس. وبنسجله في مكان محدش يقدر يمسحه. | Before any code runs, we compute its hash. That is the measurement. And we record it in a place nobody can erase.
+meas3 | المكان ده اسمه PCR. register غريب شوية. متقدرش تكتب فيه. تقدر بس تزود عليه. | That place is called a PCR, a slightly strange register. You cannot write to it. You can only add to it.
+meas4 | القيمة الجديدة، هي hash القديمة مع القياس الجديد. فكل حاجة اشتغلت، سابت أثرها جواه. | The new value is the hash of the old one together with the new measurement. So everything that ran has left its trace inside.
+meas5 | زي ما تخلط ألوان في كوباية. تقدر تزود لون، بس عمرك ما هتطلع لون دخل. | Like mixing colours in a glass. You can add a colour, but you can never take one out.
+meas6 | وحتى الترتيب بيفرق. نفس البرامج بترتيب مختلف، بتطلع قيمة مختلفة. | Even the order matters. The same programs in a different order give a different value.
+meas7 | وال server عنده نفس الوصفة. فبيحسب القيمة اللي المفروض تطلع، ويقارن. | And the server has the same recipe. So it computes the value that should come out, and compares.
+## The quote
+quote1 | دلوقتي ال server عايز يتأكد. فبيبعت سؤال، ومعاه رقم عشوائي جديد، nonce. | Now the server wants to check. So it sends a question with a new random number, a nonce.
+quote2 | الجهاز بياخد قيمة ال PCR، ومعاها ال nonce، ويوقع عليهم. بمفتاح جوه ال hardware، ال software نفسه ميقدرش يشوفه. | The device takes the PCR value and the nonce, and signs them, with a key inside the hardware that even the software cannot see.
+quote3 | ال server بيراجع تلات حاجات. التوقيع صح؟ ال nonce بتاعي؟ والقيمة دي معروفة عندي؟ | The server checks three things. Is the signature right? Is the nonce mine? And is this value one that I know?
+quote4 | لو فيه rootkit اشتغل، القيمة هتختلف. وال rootkit نفسه ميقدرش يرجعها، لأنه مبيعرفش يمسح. | If a rootkit ran, the value will differ. And the rootkit cannot put it back, because it cannot erase.
+quote5 | ومن غير ال nonce، الجهاز المخترق يبعت إجابة امبارح، من قبل ما يتخترق. فالإثبات من غير رقم جديد، بيثبت الماضي بس. | Without the nonce, the hacked device sends yesterday's answer, from before it was hacked. A proof without a new number proves only the past.
+quote6 | طب ال server يعمل إيه لو الإجابة غلط؟ يعزل الجهاز، ويبعتله update نضيف، ويسأله تاني. | And what does the server do if the answer is wrong? It isolates the device, sends it a clean update, and asks again.
+quote7 | ومين يضمن إن المفتاح ده جوه شريحة حقيقية؟ شهادة من المصنع، زي ما شفنا في التوقيعات. | And who guarantees that this key is inside a real chip? A certificate from the manufacturer, as we saw with signatures.
+## Small devices: DICE
+dice1 | كل ده جميل، بس محتاج شريحة TPM. و sensor بدولارين مش هيستحملها. فطلعت فكرة أصغر، اسمها DICE. | All this is nice, but it needs a TPM chip, and a two-dollar sensor cannot afford one. So a smaller idea appeared, called DICE.
+dice2 | الجهاز فيه سر واحد بس. أول كود بيشتغل بيقراه مرة واحدة، وبعدها الباب بيتقفل لحد ال reset الجاي. | The device has a single secret. The first code to run reads it once, and then the door closes until the next reset.
+dice3 | وبعدين بيخلط السر ده مع قياس المرحلة اللي بعدها. النتيجة سر جديد، بيسلمه ليها. وكل مرحلة تعمل نفس الحاجة. | Then it mixes that secret with the measurement of the next stage. The result is a new secret, handed to that stage. And every stage does the same.
+dice4 | فلو حرف واحد اتغير في ال firmware، السر اللي طالع هيختلف، والمفاتيح كلها هتختلف. الجهاز بقى شخص تاني. | So if one letter of the firmware changes, the secret that comes out differs, and all the keys differ. The device has become another person.
+dice5 | يعني مش محتاج يعترف إنه اتغير. هو ببساطة مبقاش عارف المفتاح القديم. | So it does not need to confess that it changed. It simply no longer knows the old key.
+dice6 | والسر الأولاني ده، ال PUF مناسب ليه جدًا. فريد لكل جهاز، ومش متخزن في أي حتة. | And for that first secret, a PUF fits very well: unique to every device, and stored nowhere.
+dice7 | ولو أنت بتشتغل على FPGA، ممكن تدخل ال bitstream نفسه في القياس. ساعتها الهوية بتبقى مربوطة بالدايرة كلها. | If you work on an FPGA, you can put the bitstream itself into the measurement. Then the identity is tied to the whole circuit.
+## A family of vaults
+fam1 | تعالى نشوف العيلة كلها. أصغرهم ال TPM. شريحة جنب ال processor، بتقيس وتوقع. | Let us meet the whole family. The smallest is the TPM: a chip next to the processor that measures and signs.
+fam2 | بس خد بالك، هي متوصلة بأسلاك على ال board. واللي معاه الجهاز، ممكن يتصنت على الأسلاك دي. | But notice that it is connected by wires on the board. And whoever has the device can listen to those wires.
+fam3 | بعدها ال secure element. اللي في كارت البنك وال SIM. كمبيوتر صغير كامل، متحصن ضد القياس وال glitch. | Next is the secure element, in your bank card and SIM. A complete tiny computer, hardened against measurement and glitches.
+fam4 | وأكبرهم ال HSM. كارت أو صندوق في ال data center، بيمسح مفاتيحه لو حد حاول يفتحه. | And the biggest is the HSM: a card or a box in the data centre that erases its keys if anyone tries to open it.
+fam5 | الفرق الحقيقي بينهم مش الحجم. الفرق هو الحدود: إيه اللي جوه وبتثق فيه، وإيه اللي برا. | The real difference between them is not size. It is the boundary: what is inside and trusted, and what is outside.
+## A room inside the processor
+tee1 | طب لو عايز تشغل كود كبير في أمان؟ محتاج أوضة مقفولة جوه ال processor نفسه. دي اسمها TEE. | And if you want to run large code safely? You need a locked room inside the processor itself. That is called a TEE.
+tee2 | في الموبايل فيه عالمين. عالم عادي فيه التطبيقات، وعالم آمن صغير فيه البصمة والدفع. دي TrustZone. | In your phone there are two worlds: a normal one with the apps, and a small secure one with the fingerprint and payments. This is TrustZone.
+tee3 | وفي ال server، التطبيق يقدر يعمل لنفسه enclave. ال operating system نفسه ميقدرش يبص جواه. | On a server, an application can make itself an enclave, and even the operating system cannot look inside.
+tee4 | وأحدث جيل بيحمي machine كاملة من صاحب ال cloud نفسه. انت مأجر السيرفر، ومش مضطر تثق في اللي مأجرهولك. | And the newest generation protects a whole machine from the cloud owner. You rent the server without having to trust whoever rents it to you.
+tee5 | بس الأوضة دي حيطانها رفيعة. هي بتشارك ال cache وال power مع باقي ال processor. فال side channels لسه بتعدي. | But this room has thin walls. It shares the cache and the power with the rest of the processor. So side channels still get through.
+tee6 | فاستخدمها عشان تقلل اللي بتثق فيه، مش عشان تبطل تفكر في الهجمات الفيزيائية. | So use them to shrink what you must trust, not to stop thinking about physical attacks.
+## Reading a certificate
+cert1 | وفي الآخر، المورد هيقولك: الشريحة بتاعتي certified. اسأله تلات أسئلة قبل ما تفرح. | In the end the vendor will say: my chip is certified. Ask three questions before you celebrate.
+cert2 | إيه اللي اتختبر بالظبط؟ بأنهي إعدادات؟ وضد مهاجم قوته إيه؟ | What exactly was tested? In which configuration? And against how strong an attacker?
+cert3 | لأن الشهادة على الشريحة، مش على منتجك. لو ال software بتاعك بيطبع المفتاح في ال log، مفيش شهادة هتنقذك. | Because the certificate is for the chip, not for your product. If your software prints the key into the log, no certificate will save you.
+cert4 | وفيه دلوقتي شرايح root of trust مفتوحة المصدر، زي OpenTitan و Caliptra. تقدر تراجع التصميم بنفسك، سطر سطر. | And there are now open-source root-of-trust designs, like OpenTitan and Caliptra. You can review the design yourself, line by line.
+cert5 | وده فرق كبير. لأن في الأمان، التصميم اللي اتراجع من ناس كتير، غالبًا أحسن من التصميم اللي محدش شافه. | And that matters. In security, a design reviewed by many people is usually better than one nobody has seen.
+## Recap
+recap1 | نلخص. قيس كل حاجة قبل ما تشتغل، وسجلها في مكان مبيتمسحش، ووقع عليها مع رقم جديد. | To sum up. Measure everything before it runs, record it where it cannot be erased, and sign it with a new number.
+recap2 | ولو الجهاز صغير، خلي المفتاح نفسه يتغير مع الكود. وساعتها الكدب بيبقى مستحيل. | And if the device is small, let the key itself change with the code. Then lying becomes impossible.
+lab | افتح ال lab، وازرع rootkit في مرحلة واحدة. وشوف القيمة النهائية بتفضحه إزاي. | Open the lab, plant a rootkit in one stage, and see how the final value gives it away.
+? meas5 | Malware runs, then tries to restore the old PCR value. Can it? | Yes, it writes the old value | *No, a PCR can only be extended | Yes, after a delay | Only with the server's help | The new value always hashes the old one in, so nothing can be taken out.
+? quote5 | Why does the server send a new nonce each time? | To encrypt the answer | *So an old, clean quote cannot be replayed | To save bandwidth | To pick the key | Without freshness the device could attest its own past.
+Q How does measured boot differ from secure boot? | It is faster | *It records what ran instead of refusing it | It needs no hash | It encrypts the firmware | A verifier decides later. Most platforms do both.
+Q In DICE, what happens when the firmware changes? | The device refuses to start | *All derived secrets and keys change | The UDS is erased | Nothing | The measurement is mixed into the secret handed to the next stage.
+Q Which weakness does a discrete TPM have? | It is too slow | *The bus between it and the processor can be probed | It has no key | It cannot sign | The wires on the board are outside its boundary.
+Q Why do side channels still reach into a TEE? | The TEE has no key | *It shares caches and power with the rest of the processor | It is encrypted | It is small | Isolation is logical, while the physics is shared.
+Q What does a chip certificate not cover? | The chip | The tested configuration | *How your product uses the chip | The attacker level | It covers a defined target, configuration and attacker.

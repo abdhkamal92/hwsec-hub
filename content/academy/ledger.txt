@@ -1,0 +1,59 @@
+# 6.3
+## Nineteen papers, most of them broken
+hook | في سنة ألفين وخمستاشر، باحثين مسكوا تسعتاشر protocol مبنيين على strong PUF. وراجعوهم واحد واحد. معظمهم وقع. | In 2015, researchers took nineteen protocols built on strong PUFs, and reviewed them one by one. Most of them fell.
+hook2 | والغريب إن الهجوم غالبًا مكانش على ال PUF نفسه. كان على الكلام اللي حواليه. | And the strange thing is that the attack was usually not on the PUF itself. It was on the conversation around it.
+title | النهارده هنتعلم أربع أسئلة تفحص بيهم أي protocol فيه PUF. وبعدين نشوف ال blockchain، ممكن يفيد فين بالظبط. | Today we learn four questions to examine any protocol with a PUF. Then we see where exactly a blockchain can help.
+## The simple idea and its hole
+simple1 | الفكرة البسيطة: في المصنع، نسأل ال PUF ألف سؤال، ونسجل الإجابات عند ال server. | The simple idea: in the factory we ask the PUF a thousand questions, and store the answers at the server.
+simple2 | وبعدين في الشارع، ال server يبعت سؤال منهم، والجهاز يرد. لو الإجابة زي المتسجل، يبقى هو. | Later in the field, the server sends one of them and the device answers. If the answer matches the record, it is the one.
+simple3 | المشكلة إن السؤال والإجابة ماشيين مكشوفين. و Eve بتجمعهم. ومع شوية آلاف، تعمل نموذج يرد زي ال PUF بالظبط. | The trouble is that question and answer travel in the open, and Eve collects them. With a few thousand, she builds a model that answers just like the PUF.
+## Four questions
+q1 | السؤال الأول: إيه اللي متخزن، وفين، ومين يقدر يقراه؟ جدول الإجابات عند ال server هو كنز. لو اتسرق، كل الأجهزة اتنسخت. | The first question: what is stored, where, and who can read it? The table of answers at the server is a treasure. If it is stolen, every device is cloned.
+q2 | السؤال التاني: هل المهاجم يقدر يسأل ال PUF براحته؟ لو آه، اعتبر إن عنده نموذج ليه من بكرة. | The second: can the attacker query the PUF freely? If yes, assume that tomorrow they have a model of it.
+q3 | السؤال التالت: إيه اللي بيحصل لما ال PUF يغلط؟ لو الجهاز بيقول فشلت، المهاجم يلعب في ال helper data، ويسمع الرد. | The third: what happens when the PUF makes an error? If the device says it failed, the attacker plays with the helper data and listens to the reply.
+q4 | كل نجاح أو فشل، بيقوله معلومة صغيرة عن المفتاح. وبعد شوية، المعلومات الصغيرة دي بتبقى المفتاح كله. | Every success or failure tells them one small thing about the key. After a while, those small things become the whole key.
+q5 | والسؤال الرابع: إيه اللي بيثبت إن الرسالة دي مش بتاعة امبارح؟ محتاجين nonce، زي ما اتعلمنا. | And the fourth: what proves that this message is not from yesterday? We need a nonce, as we have learned.
+## The conservative answer
+safe1 | طب إيه التصميم الآمن؟ متخليش إجابة ال PUF تخرج من الشريحة أصلًا. | So what is the safe design? Never let the PUF's answer leave the chip at all.
+safe2 | جوه، ال fuzzy extractor بيطلع منها مفتاح ثابت. والمفتاح ده بيحسب HMAC على ال nonce. واللي بيخرج هو ال HMAC بس. | Inside, the fuzzy extractor makes a stable key from it. That key computes an HMAC over the nonce. And only the HMAC goes out.
+safe3 | كده Eve ممكن تجمع مليون رد، ومتتعلمش أي حاجة عن ال PUF. لأنها بتهاجم HMAC، مش سلسلة تأخير. | Now Eve can collect a million replies and learn nothing about the PUF, because she is attacking HMAC, not a delay chain.
+safe4 | مش أشيك تصميم للنشر، بس ده اللي بيعيش. ولو هتعمل حاجة تانية، لازم تثبت إن الأربع أسئلة ليهم إجابة. | It is not the flashiest design to publish, but it is the one that survives. If you do something else, you must show that the four questions have answers.
+## What a ledger really gives
+led1 | نيجي بقى لل blockchain. انسى العملات. هو في الآخر دفتر، نسخ كتير منه، وكل الناس متفقة على ترتيب السطور. | Now to the blockchain. Forget the coins. In the end it is a notebook with many copies, where everyone agrees on the order of the lines.
+led2 | بيديك أربع حاجات. محدش يغير القديم من غير ما يبان. والترتيب متفق عليه. ومفيش مدير واحد يقدر يزور. | It gives you four things. Nobody can change the past without it showing. The order is agreed. No single administrator can forge it.
+led3 | والرابعة، قواعد بتتنفذ عند الكل بنفس الطريقة. ودي اسمها smart contracts. | And the fourth: rules that run the same way for everyone, called smart contracts.
+led4 | بس هو ميعرفش الحقيقة. لو sensor كدب وقال الحرارة خمسين، ال blockchain هيحفظ الكدبة دي للأبد، وبأمان تام. | But it does not know the truth. If a sensor lies and says fifty degrees, the blockchain will keep that lie forever, in perfect safety.
+led5 | وكمان مش سر. أي حاجة تكتبها هناك، كل node تقدر تقراها. النهارده، وبعد عشرين سنة. | And it is not secret. Anything you write there can be read by every node, today and twenty years from now.
+## Write 32 bytes, not the data
+mer1 | عندك ستاشر ألف قراءة في الساعة. هتكتبهم كلهم؟ غالي جدًا، ومكشوف. فبنعمل حاجة أذكى. | You have sixteen thousand readings an hour. Will you write them all? Very expensive, and exposed. So we do something smarter.
+mer2 | ناخد hash لكل قراءة. وبعدين كل اتنين hash مع بعض، يبقوا واحد. ونطلع لفوق، لحد ما يفضل رقم واحد. | Take a hash of every reading. Then every two hashes together become one. And up we go, until a single number is left.
+mer3 | دي Merkle tree. والرقم اللي فوق، الجذر، اتنين وتلاتين byte بس. ده اللي بنكتبه في ال blockchain. | This is a Merkle tree. The number on top, the root, is only 32 bytes. That is what we write to the blockchain.
+mer4 | ولو حد شك في قراءة، ناخدها ونطلع بيها السلم. أربعتاشر hash بس، ونوصل للجذر. طابق؟ يبقى محدش لمسها. | If someone doubts a reading, we take it and climb the ladder. Only fourteen hashes, and we reach the root. It matches? Then nobody has touched it.
+mer5 | غير رقم واحد في قراءة واحدة، والطريق كله لفوق بيتغير، والجذر مش هيطابق. | Change one digit in one reading, and the whole path upward changes, and the root will not match.
+## A hash is not a hiding place
+hid1 | ودلوقتي فخ وقعت فيه أبحاث كتير. يقولك: احنا مش بنكتب إجابة ال PUF، احنا بنكتب ال hash بتاعها. يبقى أمان. | Now a trap that caught many papers. They say: we do not write the PUF's response, we write its hash. So it is safe.
+hid2 | لو الإجابة عشرين bit، عندك مليون احتمال بس. ال laptop يجربهم كلهم، ويحسب ال hash لكل واحد، في تلت ثانية. | If the response is twenty bits, there are only a million possibilities. A laptop tries them all, hashing each one, in a third of a second.
+hid3 | ال hash بيخبي الحاجة اللي محدش يقدر يخمنها بس. لو تتخمن، يبقى مكشوفة. | A hash hides only what cannot be guessed. If it can be guessed, it is exposed.
+hid4 | والحل إنك تزود رقم عشوائي سري طويل قبل ال hash. اسمه salt. مية تمانية وعشرين bit على الأقل. | The fix is to add a long, secret random number before hashing, called a salt. At least 128 bits.
+hid5 | أو الأحسن، متكتبهاش هناك خالص. لأن اللي اتكتب مش هيتمسح. وال PUF متقدرش تغيره. | Or better, do not write it there at all. What is written cannot be erased, and you cannot change a PUF.
+## A device's whole life
+life1 | وخلينا نبص على عمر الجهاز كله. بيتولد في المصنع، وبيتسجل. وبعدين صاحبه يستلمه، وياخد هويته الجديدة. | Let us look at the device's whole life. It is born in the factory and enrolled. Then its owner receives it, and it gets its new identity.
+life2 | بيشتغل سنين، وبيثبت نفسه كل يوم. وبيتحدث، والتحديث موقع، ومبيرجعش لورا. | It works for years, proving itself every day. It is updated, with signed updates that never go back.
+life3 | وفي الآخر بيموت. وهنا الناس بتنسى. لازم تلغي هويته، وتمسح مفاتيحه، وتشيل تسجيل ال PUF بتاعه من ال server. | And in the end it dies. This is where people forget. You must revoke its identity, erase its keys, and delete its PUF enrolment from the server.
+life4 | لأن جهاز في الزبالة، ولسه الشبكة بتثق فيه، هو أسهل باب للمهاجم. | Because a device in the trash that the network still trusts is the easiest door for an attacker.
+## Do you need one?
+need1 | وآخر سؤال، انت محتاج blockchain أصلًا؟ لو فيه جهة واحدة الكل بيثق فيها، database عادية وتوقيع أسرع وأرخص. | One last question: do you need a blockchain at all? If there is one party everyone trusts, a plain database with signatures is faster and cheaper.
+need2 | بتحتاجه لما يبقى فيه أطراف مش واثقين في بعض، ومحتاجين تاريخ واحد متفقين عليه. | You need one when parties do not trust each other, and need a single history they agree on.
+need3 | ولو بتكتب paper في الموضوع ده، ابدأ بالجملة دي. لأنها أول حاجة ال reviewer هيسألك عليها. | And if you write a paper on this, begin with that sentence. It is the first thing a reviewer will ask.
+need4 | ومتخافش لو الإجابة طلعت: مش محتاج. دي نتيجة محترمة، وبتوفر عليك سنة شغل. | And do not be afraid if the answer is: I do not need one. That is a respectable result, and it saves you a year of work.
+## Recap
+recap1 | نلخص. إجابة ال PUF متخرجش من الشريحة. وافحص أي protocol بالأربع أسئلة. | To sum up. The PUF's answer does not leave the chip. And examine every protocol with the four questions.
+recap2 | وال blockchain بيحفظ اللي اتكتب. فاكتب جذر الشجرة بس، ومتكتبش سر، ولا حتى ال hash بتاعه. | And the blockchain preserves what is written. So write only the root of the tree. Never write a secret, not even its hash.
+lab | افتح ال lab، وغير قراءة واحدة، وامشي مع الطريق لفوق لحد ما الجذر يتكسر. | Open the lab, change one reading, and follow the path upward until the root breaks.
+? safe3 | Why does a million HMAC replies teach Eve nothing about the PUF? | They are short | *The PUF response never leaves the chip, only a keyed hash does | HMAC is slow | The nonce is secret | To learn anything she would have to break HMAC itself.
+? hid2 | A 20-bit PUF response is hashed and published. Is it hidden? | Yes, hashes are one-way | *No, all million values can be tried at once | Only on a private chain | Yes, if SHA-256 is used | A hash protects only inputs that cannot be guessed.
+Q Why is an error message from a PUF device dangerous? | It is too long | *With manipulated helper data, success or failure reveals key bits | It drains the battery | It reveals the date | The failure becomes an oracle.
+Q What does a ledger not provide? | Order | Tamper evidence | *Truth of the data written to it | Shared rules | A false reading is preserved just as safely as a true one.
+Q How many hashes prove one record among 16 384? | 16 384 | 128 | *14 | 2 | The path has log2 of the number of records.
+Q What belongs on-chain for a batch of readings? | All readings | The PUF responses | *The Merkle root | The device keys | 32 bytes commit to the whole batch.
+Q When is a plain database with signatures enough? | Never | *When all parties trust one operator | When there are many devices | When data is public | A ledger earns its cost only between parties that do not trust each other.

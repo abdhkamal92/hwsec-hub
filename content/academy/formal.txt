@@ -1,0 +1,64 @@
+# 7.3
+## Every input, every state
+hook | عندك دايرة فيها أربعين bit بس من ال inputs. عايز تجرب كل الاحتمالات؟ بمليون تجربة في الثانية، محتاج اتناشر يوم. ودي cycle واحدة بس. | You have a circuit with only forty input bits. Want to try every possibility? At a million tries a second, you need twelve days. And that is for one single cycle.
+hook2 | والمهاجم محتاج احتمال واحد بس، انت مجربتهوش. | And the attacker needs only one possibility that you did not try.
+title | فالنهارده مش هنجرب. هنثبت. رياضيًا، على كل ال inputs، ولكل الوقت. | So today we do not try. We prove. Mathematically, for all inputs, for all time.
+## A sentence instead of a test
+prop1 | نرجع للقفل بتاع ال debug port. بدل ما نكتب اختبار، هنكتب جملة. | Back to the lock on the debug port. Instead of a test, we write a sentence.
+prop2 | طول ما القفل مقفول، ال port بيطلع أصفار. دي جملة، ومفيهاش أي مثال. ودي اسمها property. | As long as the lock is closed, the port gives zeros. It is a sentence with no example in it. This is called a property.
+prop3 | وجملة تانية: لو اتقفل مرة، ميتفتحش تاني من غير reset. | And a second sentence: once it is locked, it does not open again without a reset.
+prop4 | وبعدين نسأل الأداة سؤال معكوس: لاقيلي أي طريقة، أي طريقة في الدنيا، تكسر الجملة دي. | Then we ask the tool a reversed question: find me a way, any way in the world, to break this sentence.
+prop5 | لاحظ الفرق. الاختبار بيسأل: هل المثال ده تمام؟ والإثبات بيسأل: هل فيه مثال واحد مش تمام؟ | Notice the difference. A test asks: is this example fine? A proof asks: is there a single example that is not?
+## Unrolling time
+bmc1 | الأداة بتعمل إيه؟ بتاخد الدايرة، وتعمل منها نسخ. نسخة لكل cycle، ورا بعض. | What does the tool do? It takes the circuit and makes copies of it: one for every cycle, one after another.
+bmc2 | ال output بتاع الأولى داخل على التانية. فالزمن بقى قدامك مفرود على الترابيزة. | The state coming out of the first goes into the second. So time lies spread out in front of you on the table.
+bmc3 | وكل ده بيتحول لمعادلة منطقية واحدة كبيرة. ونسأل SAT solver: فيه inputs تخلي الجملة تقع؟ | All of it becomes one large logical equation. And we ask a SAT solver: are there inputs that make the sentence fail?
+bmc4 | وال solver ذكي. مبيجربش واحد واحد. لما طريق يفشل، بيفهم ليه، ويشيل معاه ملايين الطرق اللي زيه. | The solver is smart. It does not try one by one. When a path fails it understands why, and removes millions of similar paths with it.
+## Two cycles to the key
+bug1 | جربناها على التصميم القديم. والإجابة جت في أقل من ثانية: آه، فيه طريقة. | We tried it on the old design. And the answer came in less than a second: yes, there is a way.
+bug2 | ال cycle الأولى: اكتب one في وضع الاختبار. ال cycle التانية: المفتاح على ال port، والقفل لسه مقفول. | Cycle one: write a one to test mode. Cycle two: the key is on the port, and the lock is still closed.
+bug3 | خطوتين. مش محتاجة ليزر ولا glitch. كتابتين عاديين على ال bus. | Two steps. No laser, no glitch. Ordinary writes on the bus.
+bug4 | والأجمل إن الأداة ادتك ال waveform كامل. تفتحه، وتشوف الثغرة بعينك، وتصلحها. | And best of all, the tool hands you the complete waveform. You open it, see the hole with your own eyes, and fix it.
+bug5 | والاختبار العادي على نفس التصميم كان ناجح. مفتوح يطلع المفتاح، ومقفول يطلع أصفار. | And the ordinary test on the same design had passed. Open gives the key, locked gives zeros.
+## From two cycles to forever
+ind1 | صلحنا، وشغلنا تاني. مفيش طريقة في عشر cycles. بس طب ولو المهاجم صبر لحداشر؟ | We fixed it and ran again. There is no way within ten cycles. But what if the attacker waits for eleven?
+ind2 | هنا بنستخدم فكرة من المدرسة: induction. زي أحجار الدومينو. | Here we use an idea from school: induction. Like dominoes.
+ind3 | نثبت إن أول حجر سليم. ونثبت إن لو أي حجر سليم، يبقى اللي بعده سليم. خلاص، كلهم سلام، للأبد. | We prove that the first one is good. And we prove that if any one is good, the next is good too. That is it: all of them are good, forever.
+ind4 | وساعتها الأداة بتقول: مثبت. مش لحد عشر cycles، ولا لحد مليون. لكل الوقت. | Then the tool says: proven. Not up to ten cycles, not up to a million. For all time.
+ind5 | وأحيانًا بترفض، والتصميم سليم. لأنها بتبدأ من حالات مستحيل توصلها. فتساعدها بجملة زيادة، تقولها الحالات دي مش موجودة. | Sometimes it refuses although the design is right, because it starts from states that can never be reached. So you help it with one more sentence that rules those states out.
+ind6 | فمتخافش من الرفض. اقرا المثال اللي ادتهولك، واسأل: الحالة دي ممكن تحصل فعلًا؟ | So do not fear a refusal. Read the example it gave you, and ask: can this state really happen?
+## Following the secret
+ift1 | الجمل دي ممتازة، لو انت عارف تكتبها. بس فيه سؤال أعم: هل السر ده، بيأثر على ال output ده، بأي شكل؟ | These sentences are great if you know what to write. But there is a more general question: does this secret affect this output in any way?
+ift2 | نعملها بحبر. نلون ال bits السرية برتقالي، ونسيب اللون يمشي مع الإشارة جوه الدايرة. | We do it with ink. We colour the secret bits orange, and let the colour travel with the signal through the circuit.
+ift3 | لو اللون وصل ال debug pin، فيه تسريب. اسمها information flow tracking. | If the colour reaches the debug pin, there is a leak. This is called information-flow tracking.
+ift4 | والحلو إنك مش محتاج تعرف الثغرة شكلها إيه. بس تقول: ده سر، وده مكان عام. والأداة تتابع. | The nice thing is that you do not need to know what the hole looks like. You only say: this is secret, and this is public. The tool follows it.
+## A closed gate stops the ink
+gl1 | بس لازم ندقق. تعالى نبص على AND gate واحد. input سري ملون، و input عادي. | But we must be careful. Look at one AND gate: one secret, coloured input, and one ordinary input.
+gl2 | الطريقة الكسولة بتقول: أي لون داخل، يبقى ال output ملون. وبسرعة، الشريحة كلها بتبقى برتقالي. وملهاش أي فايدة. | The lazy way says: any colour going in colours the output. Very soon the whole chip is orange, and it tells you nothing.
+gl3 | الطريقة الدقيقة بتسأل: ال input التاني بكام؟ لو zero، ال output هيبقى zero مهما كان السر. فاللون وقف هنا. | The precise way asks: what is the other input? If it is zero, the output is zero whatever the secret is. So the colour stops here.
+gl4 | ولو one، السر بيعدي زي ما هو، واللون معاه. دي اسمها GLIFT. | And if it is one, the secret passes as it is, and the colour with it. This is called GLIFT.
+gl5 | طبقناها على القفل. مقفول، اللون بيقف عند ال gate. مفتوح، بيعدي، وده طبيعي. | We applied it to the lock. Closed: the colour stops at the gate. Open: it passes, and that is expected.
+gl6 | وفي التصميم القديم، مقفول ومعاه وضع الاختبار، اللون عدى. الثغرة بانت، من غير ما نكتب عنها أي جملة. | And in the old design, locked with test mode on, the colour went through. The hole showed itself without our writing any sentence about it.
+gl7 | ولو جمعت الاتنين، الحبر والإثبات، تقدر تسأل: فيه أي حالة في الدنيا، اللون بيوصل فيها لل port؟ | And if you combine the two, ink and proof, you can ask: is there any state in the world in which the colour reaches the port?
+## Two runs, side by side
+two1 | وفيه نوع أصعب من الأسئلة. عايز أثبت إن الوقت مبيعتمدش على المفتاح. دي متبانش من تشغيلة واحدة. | There is a harder kind of question. I want to prove that the time does not depend on the key. One run cannot show that.
+two2 | فبنحط نسختين من التصميم جنب بعض. نفس الرسالة، ومفتاحين مختلفين. ونقول للأداة: أثبتي إنهم بيخلصوا مع بعض دايمًا. | So we put two copies of the design side by side. The same message, two different keys. And we tell the tool: prove that they always finish together.
+two3 | لو فيه فرق cycle واحدة، لأي مفتاحين في الدنيا، هتلاقيه. | If there is a difference of a single cycle, for any two keys in the world, it will find it.
+two4 | ودي نفس فكرة ال timing attack، بس مقلوبة. بدل ما المهاجم يدور على الفرق، انت بتثبت إنه مش موجود. | It is the same idea as a timing attack, turned around. Instead of the attacker searching for a difference, you prove there is none.
+## The honest limit
+lim1 | والأداة ليها حدود. التصميم الكبير بياخد وقت رهيب. فطبقها على الحتت الصغيرة المهمة: القفل، وال FSM، وال key manager. | The tool has limits. A large design takes a frightening amount of time. So apply it to the small parts that matter: the lock, the state machine, the key manager.
+lim2 | والأهم، هي بتثبت الجملة اللي انت كتبتها، مش الجملة اللي كنت تقصدها. جملة ضعيفة، بتطلع إثبات أخضر ومعناه صفر. | More important: it proves the sentence you wrote, not the one you meant. A weak sentence gives a green proof that means nothing.
+lim3 | فاختبر الجملة نفسها. رجع الثغرة القديمة للكود بإيدك، وشوف الأداة هتمسكها ولا لأ. | So test the sentence itself. Put the old bug back into the code by hand, and see whether the tool catches it.
+lim4 | وال AI دلوقتي بيساعد يكتب الجمل دي. مفيد، بس لازم مهندس يقراها، ويقول: آه، هو ده اللي أنا أقصده. | AI can now help write these sentences. It is useful, but an engineer must read them and say: yes, that is what I meant.
+lim5 | وابدأ صغير. جملة واحدة على قفل واحد، هتعلمك أكتر من أي كورس. | And start small. One sentence on one lock will teach you more than any course.
+## Recap
+recap1 | نلخص. الاختبار بيقول: ملقتش مشكلة. والإثبات بيقول: مفيش مشكلة، في الجملة دي. | To sum up. A test says: I did not find a problem. A proof says: there is no problem, in this sentence.
+recap2 | اكتب الجملة صح، وجربها على كود مكسور، وبعدين صدق اللون الأخضر. | Write the sentence right, try it on broken code, and only then believe the green light.
+lab | افتح ال lab، ولون المفتاح، وشغل وضع الاختبار. وشوف الحبر بيوصل فين. | Open the lab, colour the key, turn on test mode, and see where the ink arrives.
+? bmc4 | How does a SAT solver cover all inputs without trying each? | It guesses randomly | *It learns from each failure and removes whole families of cases | It uses a faster clock | It tests only the corners | Each conflict yields a rule that excludes many assignments at once.
+? gl3 | A secret enters an AND gate whose other input is 0. Does information flow? | Yes, always | *No, the output is 0 whatever the secret is | Only at high speed | Only if the secret is 1 | GLIFT uses the value of the other input, which conservative tracking ignores.
+Q What does bounded model checking for 10 cycles prove? | The property holds forever | *No violation is reachable within 10 cycles | Nothing | The timing closes | Induction is needed to go beyond the bound.
+Q What are the two parts of an induction proof? | Read and write | *The start is good, and a good state always leads to a good state | Setup and hold | Lock and reset | Together they cover every reachable cycle.
+Q How do you verify constant time formally? | Run one long simulation | *Compare two copies with different secrets | Measure the power | Count the gates | Timing independence is a statement about pairs of runs.
+Q A property passes. How do you check that it says what you meant? | Ask the tool again | Make it longer | *Put a known bug back and see whether the proof fails | Run it at night | A property that never fails may be empty.
+Q Why does conservative taint tracking become useless on real designs? | It is too slow | *It marks nearly everything as tainted | It misses all leaks | It needs silicon | It cannot tell a closed gate from an open one.

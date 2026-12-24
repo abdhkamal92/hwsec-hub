@@ -1,0 +1,59 @@
+# 1.3
+## Secure against whom?
+hook | مهندس وقف قدام مدير وقال: الشريحة دي secure. المدير سأله سؤال واحد: ضد مين؟ والمهندس معرفش يرد. | An engineer stood in front of a manager and said: this chip is secure. The manager asked one question: against whom? And the engineer had no answer.
+hook2 | ضد طفل بيلعب؟ ولا ضد طالب معاه oscilloscope؟ ولا ضد معمل فيه microscope بمليون دولار؟ | Against a child playing? Against a student with an oscilloscope? Or against a lab with a million-dollar microscope?
+title | الإجابة على السؤال ده اسمها threat model. ومن غيرها، أي كلام عن الأمان هو كلام في الهوا. | The answer to that question is called a threat model. Without it, any talk about security is just air.
+## The capability ladder
+lad1 | تعالى نرتب المهاجمين على سلم. كل ما نطلع درجة، المهاجم بيقرب أكتر من السيليكون، وبيدفع أكتر. | Let us put the attackers on a ladder. With every rung the attacker gets closer to the silicon, and pays more.
+lad2 | الدرجة صفر، remote. واحد بعيد، معاه laptop بس. بيبعت packets، وبيشوف الرد، ووقت الرد. | Rung zero is remote. Someone far away with only a laptop. They send packets, and watch the answers and their timing.
+lad3 | الدرجة واحد، software على نفس الشريحة. app عادي نزل على الموبايل، وبيشارك معاك ال cache والذاكرة. | Rung one is software on the same chip. An ordinary app on the phone that shares the cache and the memory with you.
+lad4 | الدرجة اتنين، الجهاز بقى في إيده. مبيفتحوش، بس بيقيس ال power، وبيعمل glitch. وده بمئات أو كام ألف دولار. | Rung two: the device is in their hands. They do not open it, but they measure power and inject glitches. That costs hundreds to a few thousand dollars.
+lad5 | الدرجة تلاتة، بيشيل ال package، والشريحة لسه سليمة. وبيضرب ليزر على حتة معينة. عشرات الآلاف. | Rung three: they remove the package, with the die still intact, and fire a laser at one spot. Tens of thousands.
+lad6 | والدرجة أربعة، بيعدل في السيليكون نفسه. إبرة على سلك جوه الشريحة، أو شعاع أيونات بيقطع ويوصل. | And rung four: they modify the silicon itself. A needle on a wire inside the chip, or an ion beam that cuts and connects.
+lad7 | والأرقام دي تقريبية، عشان تاخد فكرة عن الحجم بس. اللي بيفرق هو انت بتحمي نفسك لحد أنهي درجة. | These figures are only orders of magnitude, to give you a feeling. What matters is up to which rung you protect.
+lad8 | ومتنساش إن السلم ده تراكمي. اللي واقف على الدرجة اتنين، يقدر يعمل كل اللي تحتيه كمان. | And do not forget that the ladder adds up. Whoever stands on rung two can also do everything below it.
+## Four questions
+q0 | حلو، دلوقتي نعمل threat model بجد. الموضوع كله أربع أسئلة. ورقة وقلم، وهنبدأ. | Good, now let us build a real threat model. It is only four questions. Paper and a pen, and we start.
+q1 | السؤال الأول: احنا بنبني إيه؟ ارسمه. الأجزاء، والبيانات ماشية منين لفين. | The first question: what are we building? Draw it. The parts, and where the data flows.
+q2 | وارسم خط بين أي جزئين مش بيثقوا في بعض بنفس الدرجة. الخط ده اسمه trust boundary. | And draw a line between any two parts that do not trust each other equally. That line is called a trust boundary.
+q3 | وركز على الخطوط دي، لأن الهجوم دايمًا بيحصل عند الحدود. زي أي بلد، المشاكل بتبقى على ال border. | Watch those lines, because attacks happen at boundaries. Like any country, the trouble is at the border.
+q3b | في ال sensor بتاعنا مثلًا، فيه حد بين الجهاز والشبكة. وحد تاني بين ال processor وال flash اللي جنبه على ال board. | In our sensor, for example, there is one boundary between the device and the network, and another between the processor and the flash beside it on the board.
+q4 | السؤال التاني: إيه اللي ممكن يغلط؟ وهنا فيه قايمة جاهزة بتساعدك، اسمها STRIDE. | The second question: what can go wrong? Here a ready-made list helps you, called STRIDE.
+q5 | ست حروف، ست تهديدات. حد ينتحل شخصية، أو يغير بيانات، أو ينكر، أو يسرب، أو يوقف الخدمة، أو ياخد صلاحية مش بتاعته. | Six letters, six threats: someone spoofs an identity, tampers with data, denies an action, leaks information, stops the service, or takes a privilege that is not theirs.
+q6 | امسك كل سهم في الرسمة، واسأله الست أسئلة دول. وزود عليهم اتنين القايمة نسيتهم، ال privacy وال freshness. | Take every arrow in the drawing and ask it these six questions. And add two that the list forgot: privacy and freshness.
+q7 | السؤال التالت: هنعمل إيه؟ عندك أربع اختيارات. تقلل الخطر، أو تلغي الجزء ده خالص، أو تنقله لحد تاني، أو تقبله وتكتب إنك قبلته. | The third question: what will we do? You have four choices. Reduce the risk, remove that part, transfer it to someone else, or accept it and write that you did.
+q8 | والسؤال الرابع: عملنا شغل كويس؟ وده مبيتجاوبش بالكلام. هاجم التصميم بتاعك بنفسك. | And the fourth question: did we do a good job? Words do not answer that. Attack your own design.
+q9 | وال threat model مش ورقة بتتكتب مرة وتتنسي. كل ما التصميم يتغير، ارجع للأربع أسئلة. | And a threat model is not a paper you write once and forget. Every time the design changes, go back to the four questions.
+## The attack tree
+tree1 | تعالى نشوف المهاجم بيفكر إزاي. هنرسم شجرة، وفوق خالص الهدف بتاعه: يجيب المفتاح. | Let us see how the attacker thinks. We draw a tree, and at the very top is their goal: get the key.
+tree2 | وتحتيه كل الطرق الممكنة. يقيس ال power. أو يقرا ال flash. أو يدخل من ال debug port. أو يستغل غلطة في ال protocol من بعيد. | Below it are all the possible ways. Measure the power. Or read the flash. Or enter through the debug port. Or use a protocol mistake from far away.
+tree2b | وفيه فروع محتاجة خطوتين مع بعض. يفتح ال package، وكمان يحط إبرة. الاتنين لازم يحصلوا. | Some branches need two steps together: open the package, and also place a needle. Both must happen.
+tree3 | وعلى كل فرع، اكتب التمن. ده محتاج معمل، وده محتاج يوم شغل، وده محتاج laptop وبس. | On every branch, write the price. This one needs a lab, this one a day of work, and this one only a laptop.
+tree4 | المهاجم مش هيختار أصعب طريق عشان يثبت إنه شاطر. هيختار الأرخص. دايمًا. | The attacker will not pick the hardest way to prove they are clever. They pick the cheapest. Always.
+tree5 | يعني لو صرفت سنة تحمي ال power، وسايب ال JTAG مفتوح، انت محميتش أي حاجة. | So if you spent a year protecting the power and left JTAG open, you have protected nothing.
+tree6 | قوة النظام مش متوسط قوة الطرق كلها. قوته هي أضعف طريق فيهم. | The strength of the system is not the average of all paths. It is the weakest one.
+## Break one, break all
+one1 | وفيه قصة بتتكرر من عشرات السنين. شركة حطت نفس المفتاح في كل الأجهزة، عشان الإنتاج يبقى أسهل. | And there is a story that has repeated for decades. A company put the same key in every device, to make production easier.
+one2 | واحد اشترى جهاز واحد، وقعد عليه شهر في المعمل، وطلع المفتاح. درجة اتنين على السلم. | Somebody bought one device, spent a month on it in the lab, and pulled out the key. Rung two on the ladder.
+one3 | وبعد كده نشر المفتاح على النت. فجأة أي حد معاه laptop، بيفتح مليون جهاز من بيته. الهجوم نزل من درجة اتنين لدرجة صفر. | Then they published the key online. Suddenly anyone with a laptop can open a million devices from home. The attack fell from rung two to rung zero.
+one4 | لو كان لكل جهاز مفتاح مختلف، كان الشهر ده جاب جهاز واحد بس. وهنا بقى قيمة ال PUF. | If every device had a different key, that month would have bought one device. And this is where a PUF earns its place.
+## Old rules that still hold
+rule1 | وفيه قواعد قديمة لسه شغالة. أولهم قاعدة Kerckhoffs، من سنة ألف تمنمية تلاتة وتمانين. | There are old rules that still work. The first is Kerckhoffs's principle, from 1883.
+rule2 | افترض إن المهاجم عارف كل حاجة عن التصميم، إلا المفتاح. لأن فعلًا، ممكن يفتح الشريحة ويصورها. | Assume the attacker knows everything about the design except the key. Because they really can open the chip and photograph it.
+rule3 | وتاني قاعدة، قلل الحاجات اللي لازم تثق فيها. اللي متقدرش تراجعه، متقدرش تثق فيه. | The second rule: keep small the things you must trust. What you cannot review, you cannot trust.
+rule4 | وتالت قاعدة، ال security اقتصاد. مفيش حاجة مستحيل تتكسر. انت بس عايز تخلي الكسر أغلى من المكسب. | And the third: security is economics. Nothing is unbreakable. You only want breaking it to cost more than it earns.
+rule5 | مفتاح بيحمي لعبة بعشرين دولار، مش زي مفتاح بيحمي بنك. كل واحد وله ميزانية هجوم. | A key that protects a twenty-dollar toy is not like a key that protects a bank. Each one deserves its own attack budget.
+## The honest sentence
+paper1 | ولو بتكتب paper، ال reviewer هيدور على جملة واحدة: بتقاوم مين بالظبط، وبكام trace؟ | And if you write a paper, the reviewer will look for one sentence: whom exactly do you resist, and with how many traces?
+paper2 | وقول بصراحة إيه اللي مش بتحميه. دي مش نقطة ضعف في ال paper، دي قوة. لأن اللي مش مكتوب، هيتحسب عليك نسيان. | And say honestly what you do not protect. That is not a weakness of the paper, it is a strength. What is not written will be counted as forgotten.
+## Recap
+recap1 | نلخص. مفيش حاجة اسمها secure وخلاص. فيه secure ضد مين، ولحد أنهي درجة. | To sum up. There is no such thing as just secure. There is secure against whom, and up to which rung.
+recap2 | ارسم النظام، واسأل الأربع أسئلة، واقفل أرخص طريق الأول. | Draw the system, ask the four questions, and close the cheapest path first.
+next | المرة الجاية وانت بتراجع أي design، ابدأ بالسؤال ده: مين المهاجم، ومعاه إيه في إيده؟ | Next time you review any design, begin with this question: who is the attacker, and what do they have in their hands?
+? lad5 | An attacker measures power on a packaged chip. Which rung is that? | Rung 0 | *Rung 2 | Rung 4 | They hold the device, but the package stays intact: non-invasive physical access.
+? tree4 | Four paths lead to the key. Which one do you fix first? | The most interesting | The most expensive | *The cheapest for the attacker | The strength of the system is its weakest path.
+Q Where do attacks happen in a system drawing? | In the largest block | *At trust boundaries | At the power supply | In the documentation | A boundary is where data passes between parts that trust each other differently.
+Q Why is one shared key in all devices so dangerous? | It is slower | *One extracted key turns a lab attack into a remote attack on all units | It cannot be encrypted | It wears out the flash | Break one, break all. Per-device keys stop the scaling.
+Q What does Kerckhoffs's principle ask you to assume? | The key is public | *Everything except the key is known to the attacker | The attacker is remote | The cipher is secret | Hardware can be opened and imaged, so secrecy of the design is no defence.
+Q Which two properties does STRIDE leave out? | Integrity and availability | *Privacy and freshness | Authenticity and authorisation | Cost and area | Add them by hand when you walk the arrows.
+Q Which sentence belongs in a paper? | "Resistant to physical attacks" | "Military-grade security" | *"Resists a non-invasive attacker with one million power traces" | "Practically unbreakable" | It names the rung and a number, so it can be tested and refuted.

@@ -1,0 +1,61 @@
+# 2.3
+## Two strangers and one spy
+hook | اتنين عمرهم ما اتقابلوا. بيتكلموا قدام كل الناس، على سلك مكشوف. وفي الآخر، بقى معاهم سر، محدش تاني يعرفه. إزاي؟ | Two people who have never met. They talk in front of everyone, on an open wire. And at the end they share a secret that nobody else knows. How?
+hook2 | لحد سنة ستة وسبعين، الناس كانت فاكرة إن ده مستحيل. وبعدين طلعت فكرة غيرت العالم. | Until 1976, people thought this was impossible. Then came an idea that changed the world.
+title | النهارده هنشوف الفكرة دي، وبعدين نشوف إزاي بتقع، وإزاي التوقيع والشهادات بيقفلوا الثغرة. | Today we see this idea, then we see how it fails, and how signatures and certificates close the gap.
+## The key problem
+prob1 | التشفير العادي سريع وقوي. بس محتاج مفتاح مشترك. وعشان نبعت المفتاح، محتاجين قناة آمنة. وعشان نعمل قناة آمنة، محتاجين مفتاح. | Ordinary encryption is fast and strong, but it needs a shared key. To send the key we need a safe channel. And to make a safe channel, we need a key.
+prob2 | وكمان العدد بيكبر بسرعة. ألف جهاز بيكلموا بعض، محتاجين حوالي نص مليون مفتاح. | And the number grows fast. A thousand devices talking to each other need about half a million keys.
+prob3 | تخيل مصنع لازم يزرع نص مليون مفتاح، ويغيرهم كل ما جهاز جديد يدخل. مش عملي خالص. | Imagine a factory that must plant half a million keys, and change them whenever a new device joins. It is not practical at all.
+## Mixing colours
+mix1 | تعالى نحلها بالألوان الأول. Alice و Bob متفقين على لون عادي، أصفر، وكل الناس شايفاه. | Let us solve it with colours first. Alice and Bob agree on an ordinary colour, yellow, and everyone can see it.
+mix2 | كل واحد عنده لون سري. Alice خلطت الأصفر بلونها، وبعتت الخليط. و Bob عمل نفس الحاجة. | Each has a secret colour. Alice mixed the yellow with hers, and sent the mixture. Bob did the same.
+mix3 | وكل واحد زود لونه السري على اللي وصله. فبقى عند الاتنين نفس اللون بالظبط. تلات ألوان مخلوطين. | Then each added their own secret colour to what arrived. Now both have exactly the same colour: three colours mixed.
+mix4 | و Eve شافت الخليطين، بس متقدرش تفصل لون عن لون. الخلط سهل، والفصل صعب جدًا. | Eve saw both mixtures, but she cannot separate one colour from another. Mixing is easy, separating is very hard.
+## Diffie–Hellman with numbers
+dh1 | دلوقتي نعملها بالأرقام. بدل الخلط، هنرفع رقم لأس، وناخد باقي القسمة على رقم أولي. | Now with numbers. Instead of mixing, we raise a number to a power and take the remainder after dividing by a prime.
+dh2 | ناخد تلاتة وعشرين كرقم أولي، وخمسة كبداية. Alice اختارت ستة، فخمسة أُس ستة، باقي القسمة بيطلع تمانية. | Take 23 as the prime, and 5 as the start. Alice chose 6, so five to the sixth leaves a remainder of 8.
+dh3 | و Bob اختار خمستاشر، فطلعله تسعتاشر. وكل واحد بعت الرقم اللي طلعله، قدام الناس كلها. | Bob chose 15, and got 19. Each sent the number they got, in front of everyone.
+dh4 | Alice خدت التسعتاشر، ورفعتها لأس ستة. و Bob خد التمانية، ورفعها لأس خمستاشر. والاتنين طلعلهم اتنين. | Alice took the 19 and raised it to the sixth. Bob took the 8 and raised it to the fifteenth. And both got 2.
+dh5 | وفي الحقيقة الرقم الأولي طوله آلاف ال bits. و Eve لو قعدت لآخر عمر الكون، مش هتلاقي الأس. | In reality the prime is thousands of bits long. And if Eve sat until the end of the universe, she would not find the exponent.
+## The woman in the middle
+mitm1 | جميل. بس فيه سؤال محدش سأله. Alice بقى معاها سر مشترك، بس مع مين؟ | Beautiful. But there is a question nobody asked. Alice now shares a secret, but with whom?
+mitm2 | Mallory وقفت في النص. عملت التبادل مع Alice وقالتلها أنا Bob. وعملته مع Bob وقالتله أنا Alice. | Mallory stood in the middle. She did the exchange with Alice and said: I am Bob. And she did it with Bob and said: I am Alice.
+mitm3 | بقى معاها مفتاحين. بتفك رسالة Alice، وتقراها، وتشفرها تاني لـ Bob. والاتنين مبسوطين، ومش حاسين بحاجة. | Now she has two keys. She decrypts Alice's message, reads it, and encrypts it again for Bob. Both are happy, and notice nothing.
+mitm4 | الرياضة كانت صح مية في المية. اللي كان ناقص هو إثبات الهوية. | The mathematics was one hundred percent right. What was missing was proof of identity.
+## A signature
+sig1 | والحل التوقيع الرقمي. كل واحد عنده مفتاحين. واحد خاص، مبيطلعش من عنده أبدًا. وواحد عام، بيوزعه على الناس كلها. | The answer is the digital signature. Everyone has two keys: a private one that never leaves them, and a public one they give to everybody.
+sig2 | بالخاص بتوقع، وبالعام أي حد يتأكد. زي ختم عندك لوحدك، وكل الناس عارفة شكله. | You sign with the private key, and anyone can check with the public one. Like a seal that only you own, but everyone knows what it looks like.
+sig3 | في RSA مثلًا، ناخد رقمين أوليين، واحد وستين وتلاتة وخمسين. نضربهم، يطلع تلات آلاف ميتين تلاتة وتلاتين. | In RSA, for example, take two primes, 61 and 53. Multiply them and you get 3233.
+sig4 | الضرب سهل، لكن لو معاك الناتج بس، ترجع للرقمين صعب. ومع أرقام طولها ألفين bit، بقى مستحيل عمليًا. | Multiplying is easy, but going back from the product to the two numbers is hard. With numbers of 2048 bits, it is practically impossible.
+sig5 | والتوقيع بيتعمل على ال hash بتاع الرسالة، مش الرسالة كلها. فلو حرف اتغير، التوقيع بيقع. | And the signature is made on the hash of the message, not on the whole message. So if one letter changes, the signature fails.
+## Curves
+ecc1 | والنهارده معظم الأجهزة الصغيرة بتستخدم elliptic curves. نفس الفكرة، بس على نقط فوق منحنى. | Today most small devices use elliptic curves. The same idea, but on points of a curve.
+ecc2 | ناخد نقطة، ونجمعها على نفسها ملايين المرات. الطلوع سهل. لكن تعرف كام مرة جمعناها؟ دي الصعبة. | Take a point and add it to itself an enormous number of times. Going forward is easy. Knowing how many times? That is the hard part.
+ecc3 | وميزتها الحجم. مفتاح ميتين ستة وخمسين bit هنا، قوته زي RSA بتلات آلاف. عشان كده بتناسب ال IoT. | Its advantage is size. A 256-bit key here is as strong as RSA with three thousand. That is why it suits IoT.
+ecc4 | بس حتى هنا، العملية الواحدة بتاخد عشرات ال milliseconds على processor صغير. عشان كده فيه accelerator مخصوص ليها في شرايح كتير. | Even so, one operation takes tens of milliseconds on a small processor. That is why many chips have a dedicated accelerator for it.
+## The PlayStation mistake
+ps1 | وفي ال ECDSA فيه فخ مشهور. كل توقيع محتاج رقم عشوائي جديد. جديد فعلًا، كل مرة. | ECDSA has a famous trap. Every signature needs a fresh random number. Truly fresh, every time.
+ps2 | في PlayStation 3، الرقم كان ثابت. نفس الرقم في كل توقيع. فتوقيعين اتنين كفاية، وبمعادلة من بتوع المدرسة، المفتاح الخاص طلع. | On the PlayStation 3 the number was constant. The same number in every signature. Two signatures were enough, and with school algebra, the private key came out.
+ps3 | ومن ساعتها، أي حد يقدر يوقع software، وال console هيصدق إنه من Sony. وال algorithm نفسه مكانش فيه أي غلطة. | From then on, anyone could sign software, and the console would believe it came from Sony. And there was nothing wrong with the algorithm itself.
+ps4 | والنهارده بنحسب الرقم ده من المفتاح والرسالة نفسهم. فمش محتاجين مولد عشوائي وقت التوقيع أصلًا. | Today we compute that number from the key and the message themselves. So no random generator is needed at signing time at all.
+## Whose key is it?
+cert1 | طب المفتاح العام ده، إيه اللي يثبت إنه بتاع Bob فعلًا؟ رجعنا لنفس المشكلة. | And this public key, what proves that it really is Bob's? We are back to the same problem.
+cert2 | هنا بتيجي الشهادة. جهة موثوقة، اسمها CA، بتوقع على جملة واحدة: المفتاح ده بتاع Bob. | This is where the certificate comes in. A trusted party, called a CA, signs one sentence: this key belongs to Bob.
+cert3 | والسلسلة ممكن تطول. مفتاح أصلي بيوقع للمصنع، والمصنع بيوقع للجهاز. وانت محتاج تثق في أول واحد بس. | The chain can grow. A root key signs for the manufacturer, and the manufacturer signs for the device. And you need to trust only the first one.
+cert4 | ومفتاح الجهاز الخاص بيفضل جوه الشريحة. مبيطلعش، ولا حتى للمصنع اللي عملها. | And the device's private key stays inside the chip. It never comes out, not even for the factory that made it.
+## Putting it together
+tls1 | كده معانا كل القطع. وده بالظبط اللي بيحصل كل ما تفتح موقع: تبادل مفاتيح، وتوقيع، وبعدين تشفير سريع لباقي الكلام. | Now we have all the pieces. And this is exactly what happens every time you open a website: a key exchange, a signature, then fast encryption for the rest.
+tls2 | ليه مش بنستخدم المفاتيح العامة في كل حاجة؟ لأنها أبطأ حوالي ألف مرة. بنستخدمها في البداية بس. | Why not use public keys for everything? Because they are about a thousand times slower. We use them only at the start.
+tls3 | والمفاتيح دي بتتولد جديدة في كل جلسة. فلو حد سرق المفتاح الأصلي بعد سنة، مش هيعرف يفتح الكلام القديم. | And those keys are generated fresh for every session. If someone steals the long-term key a year later, they still cannot open the old conversations.
+## Recap
+recap1 | نلخص. Diffie-Hellman بيعمل سر مشترك، بس مش بيقولك مع مين. والتوقيع هو اللي بيقول. | To sum up. Diffie–Hellman makes a shared secret, but does not say with whom. The signature is what says it.
+recap2 | والشهادة بتربط المفتاح باسم. والرقم العشوائي لو اتكرر، كل ده بيقع. | And a certificate ties a key to a name. And if the random number repeats, all of this falls.
+lab | افتح ال lab، والعب دور Mallory بنفسك. وشوف إزاي التوقيع بيوقفك. | Open the lab, and play Mallory yourself. See how a signature stops you.
+? dh5 | Eve saw 8 and 19 on the wire. Why does she not know the shared 2? | The numbers were encrypted | *She would have to find a secret exponent | She did not see the prime | Raising to a power is easy, going back from the result to the exponent is hard for large primes.
+? mitm4 | What did the exchange lack when Mallory succeeded? | A larger prime | A faster chip | *Authentication of the two sides | Diffie–Hellman gives a secret shared with whoever answered.
+Q How many keys do 1000 devices need to talk pairwise with symmetric keys? | 1000 | 2000 | *About half a million | One | n(n−1)/2 = 499 500.
+Q What leaked the PlayStation 3 signing key? | A weak curve | *The same random number used in every signature | A stolen server | A short password | Two signatures with one nonce give two equations and two unknowns.
+Q What does a certificate say? | This message is secret | *This public key belongs to this name | This device is fast | This key is random | A CA signs that binding, and you need to trust only the CA's key.
+Q Why do protocols use public-key operations only at the start? | They leak | *They are about a thousand times slower than symmetric ones | They need a CA online | They are patented | Afterwards a fast authenticated cipher takes over.
+Q What do fresh per-session keys give? | Smaller messages | *Old conversations stay closed even if a long-term key is stolen later | Faster signatures | No need for certificates | This is called forward secrecy.

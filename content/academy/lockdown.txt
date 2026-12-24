@@ -1,0 +1,61 @@
+# 4.2
+## One skipped instruction
+hook | سطر واحد في الكود: لو الباسورد غلط، اقفل. نبضة كهربا طولها nanoseconds، وال processor نط السطر ده كأنه مش موجود. | One line of code: if the password is wrong, lock. A pulse a few nanoseconds long, and the processor jumped over that line as if it were not there.
+hook2 | في ال module اللي فات شفنا الهجمات. النهارده هنقف في الناحية التانية، ونبني جهاز بيعرف إنه بيتهاجم. | In the last module we saw the attacks. Today we stand on the other side, and build a device that knows it is being attacked.
+title | هنعمله على طبقات: يحس، ويتأكد، ويقفل الأبواب، وفي الآخر نختار إيه اللي يستاهل الفلوس. | We build it in layers: it senses, it double-checks, it locks the doors, and at the end we choose what is worth the money.
+## Feel the attack
+sen1 | أول طبقة، إحساس. المهاجم عشان يعمل fault، لازم يخرج حاجة برا الحدود: الكهربا، أو ال clock، أو الحرارة، أو ضوء. | The first layer is feeling. To cause a fault, the attacker must push something out of bounds: the supply, the clock, the temperature, or light.
+sen2 | فنحط sensor لكل واحد. مقارن بيراقب ال supply، ودايرة بتراقب ال clock، و photodiode بتحس بالليزر. | So we place a sensor for each: a comparator watches the supply, a circuit watches the clock, and a photodiode feels the laser.
+sen3 | وأذكى واحد فيهم اسمه canary. سلسلة تأخير، أبطأ شوية من أبطأ path عندك. لو ال timing اتلعب فيه، هي هتقع قبل الدايرة. | The cleverest is called a canary: a delay chain slightly slower than your slowest path. If someone plays with the timing, it fails before the circuit does.
+sen4 | زي عصفور الكناريا اللي كان العمال بياخدوه معاهم في المنجم. لو تعب، يخرجوا كلهم فورًا. | Like the canary bird miners took down with them. If it got sick, everyone went out at once.
+sen5 | بس ال sensor ليه مشكلة. لو حساس زيادة، الجهاز هيقف مع كل noise عادي. ولو مش حساس، الهجوم هيعدي. | But a sensor has a problem. Too sensitive, and the device stops at every ordinary noise. Not sensitive enough, and the attack goes through.
+sen6 | فالمعايرة هنا شغل حقيقي. لازم تجربه على الشرايح البطيئة والسريعة، وعلى البرد والحر. | So calibration here is real work. You must try it on slow and fast chips, in the cold and in the heat.
+## Check yourself
+chk1 | تاني طبقة، ال sensor ممكن يفوته حاجة. فالحساب نفسه لازم يراجع نفسه. | The second layer: a sensor may miss something. So the computation must check itself.
+chk2 | أبسط طريقة، احسب مرتين وقارن. بس لو المهاجم عمل نفس ال glitch مرتين، هيطلعوا زي بعض، غلط. | The simplest way: compute twice and compare. But if the attacker repeats the same glitch twice, both come out equal, and wrong.
+chk3 | أحسن منها، إنك تعمل العكس. شفر، وبعدين فك التشفير، وشوف رجعت لنفس الرسالة ولا لأ. | Better: do the reverse. Encrypt, then decrypt, and see whether you come back to the same message.
+chk4 | لأن الغلطة اللي هتخدع الاتجاهين مع بعض، أصعب بكتير. | Because a fault that fools both directions together is much harder.
+chk5 | وفي التوقيع، راجع التوقيع قبل ما تبعته. توقيع RSA واحد غلط، ممكن يطلع المفتاح كله. | And with signatures, verify the signature before you send it. One faulty RSA signature can give away the entire key.
+chk6 | وده اتعمل فعلًا من سنة ستة وتسعين. فمتبعتش أي نتيجة لبرا، قبل ما تتأكد منها. | This has been known since 1996. So never send any result outside before you have checked it.
+## Write code that expects lies
+code1 | تالت طبقة، الكود نفسه. ومتخليش قرار الأمان واقف على bit واحد. | The third layer is the code itself. Do not let a security decision stand on a single bit.
+code2 | لو zero يعني لأ، و one يعني آه، قلبة واحدة بتفتح الباب. استخدم رقم طويل للآه، ورقم طويل مختلف خالص للأ. | If zero means no and one means yes, a single flip opens the door. Use a long number for yes, and a completely different long number for no.
+code3 | وراجع القرار أكتر من مرة، في أماكن مختلفة. وخلي الوضع الطبيعي دايمًا هو الرفض. | Check the decision more than once, in different places. And make refusal the normal state.
+code4 | وزود تأخير عشوائي قبل المراجعة. عشان المهاجم ميعرفش يظبط النبضة على نفس اللحظة كل مرة. | And add a random delay before the check, so the attacker cannot aim the pulse at the same moment every time.
+code5 | والحاجات دي بتتعمل في ال hardware برضه. ال state machine، خلي الحالات بتاعتها بعيدة عن بعض، وأي حالة غريبة تروح للقفل. | The same is done in hardware. Keep the states of a state machine far apart, and let any unknown state go to lock.
+## And when it fires?
+resp1 | طب ال sensor صرخ. نعمل إيه؟ ده سؤال تصميم، مش سؤال تقني بس. | Now the sensor has screamed. What do we do? This is a design question, not only a technical one.
+resp2 | أول مرة، امسح المفاتيح من ال registers واعمل reset. ممكن تبقى صدفة. | The first time, clear the keys from the registers and reset. It may be an accident.
+resp3 | لو اتكررت، عد المرات في ذاكرة ثابتة. وبعد حد معين، اقفل الجهاز خالص. | If it repeats, count the times in permanent memory. And after a limit, lock the device for good.
+resp4 | بس افتكر إن ده سلاح ذو حدين. لو القفل سهل، أي حد معدي ممكن يموت الجهاز بتاعك من برا. | But remember that this cuts both ways. If locking is easy, anyone passing by can kill your device from outside.
+## Protect the memory
+mem1 | رابع طبقة، الذاكرة. في Rowhammer، الحل الجد إن الذاكرة نفسها تعد. كل صف يعرف اتفتح كام مرة، ولما يعدي الحد، تجدد جيرانه. | The fourth layer is memory. For Rowhammer, the real answer is that the memory itself counts. Every row knows how often it was opened, and past the limit its neighbours are refreshed.
+mem2 | ولو الذاكرة برا الشريحة، التشفير لوحده مش كفاية. حد ممكن يرجع قيمة قديمة مكانها، وانت مش هتحس. | If the memory is off the chip, encryption alone is not enough. Someone can put an old value back in its place, and you will not notice.
+mem3 | محتاج ختم وعداد لكل سطر. وده بياخد مساحة ووقت، عشان كده ناس كتير بتوفره. وبتدفع التمن بعدين. | You need a seal and a counter for every line. That takes space and time, so many people save it. And they pay for it later.
+mem4 | و ECC بيساعد، لأنه بيصلح bit واحد. بس اتثبت أكتر من مرة إن Rowhammer بيقدر يعدي من جنبه. | And ECC helps, because it corrects a single bit. But it has been shown more than once that Rowhammer can get past it.
+## Lock every door
+lock1 | خامس طبقة، الأبواب. ال JTAG بيتقفل ب fuse في آخر التصنيع. أو يفضل موجود، بس بيطلب إثبات بمفتاح مختلف لكل جهاز. | The fifth layer is the doors. JTAG is closed with a fuse at the end of production. Or it stays, but demands proof with a key that differs per device.
+lock2 | والاختيار التاني ده أحسن لو الأجهزة بترجعلك عشان تحللها. | The second choice is better if devices come back to you for analysis.
+lock3 | وال scan chain، أول ما تدخل وضع الاختبار، كل registers السرية لازم تتمسح قبلها. | And the scan chain: the moment you enter test mode, every secret register must be cleared first.
+lock4 | وفي ال FPGA، التشفير مش كفاية. لازم تتأكد إن ال bitstream جاي منك، قبل ما تحمله. | And on an FPGA, encryption is not enough. You must verify that the bitstream came from you before you load it.
+lock5 | وسلسلة التوريد كمان باب. سجل هوية كل شريحة في خطوة بتثق فيها، عشان المقلد يبان من أول اتصال. | The supply chain is a door too. Record the identity of every chip at a step you trust, so a fake shows at its first connection.
+## Before the mask set
+pre1 | وكل ده أرخص بكتير لو اتعمل بدري. غلطة تتمسك في ال RTL، بتكلف ساعة. نفس الغلطة بعد التصنيع، بتكلف منتج. | And all of this is much cheaper when done early. A bug caught in RTL costs an hour. The same bug after fabrication costs a product.
+pre2 | فاكتب الجملة: مفيش أي طريق من المفتاح لل debug port. وخلي أداة formal تثبتها، على كل الاحتمالات. | So write the sentence: there is no path from the key to the debug port. And let a formal tool prove it, for every possibility.
+pre3 | وفيه قايمة عالمية اسمها CWE، فيها أشهر الغلطات في ال hardware. امشي عليها في كل design review. | And there is a public list called CWE, with the most common hardware mistakes. Go through it in every design review.
+## Choose, do not collect
+pick1 | طب نحط كل ده في sensor بخمسة دولار؟ لأ طبعًا. وهنا بيرجع ال threat model. | Do we put all of this in a five-dollar sensor? Of course not. And here the threat model returns.
+pick2 | لو المهاجم بعيد بس، ابدأ ب secure boot، و protocol محترم، ومفتاح مختلف لكل جهاز. دي أرخص حاجات، وبتقفل أكبر باب. | If the attacker is only remote, start with secure boot, a proper protocol, and a different key per device. These are the cheapest, and they close the biggest door.
+pick3 | لو هيمسك الجهاز في إيده، زود قفل ال debug، والحماية من ال glitch، وال masking. | If they will hold the device in their hands, add the debug lock, glitch protection, and masking.
+pick4 | ولو عنده معمل كامل، متبنيش بنفسك. اشتري secure element متختبر ومعاه شهادة. | And if they have a full lab, do not build it yourself. Buy a tested secure element with a certificate.
+## Recap
+recap1 | نلخص. حس بالهجوم، وراجع حسابك، ومتثقش في bit واحد، واقفل كل باب. | To sum up. Feel the attack, check your computation, do not trust a single bit, and close every door.
+recap2 | وابدأ بالأرخص اللي بيقفل أكبر باب. الحماية مش مجموعة طوابع. | And start with the cheapest thing that closes the biggest door. Defences are not a stamp collection.
+lab | افتح ال lab، واختار المهاجم والميزانية. وشوف الحمايات اللي هتطلعلك. | Open the lab, choose the attacker and the budget, and see which defences come out.
+? chk2 | You compute twice and compare. When does an attacker still win? | Never | *When the same fault hits both runs | When the key is long | When the clock is slow | Identical faults give identical wrong results. Inverting the computation is stronger.
+? code2 | Why use long, very different codes for "yes" and "no"? | They run faster | They save memory | *One flipped bit can no longer change the decision | The compiler needs it | Many bits must flip in exactly the right way.
+Q What is a timing canary? | A backup clock | *A delay chain slightly slower than the critical path that fails first | A temperature sensor | A test pattern | Its failure warns before real logic computes something wrong.
+Q Why verify an RSA signature before releasing it? | It is a legal rule | *One faulty signature can reveal the private key | It is faster | It saves power | A fault in one half of the CRT computation lets anyone factor the modulus.
+Q Memory outside the chip is encrypted. What is still possible? | Reading the plaintext | *Replaying an old value | Nothing | Guessing the key | Encryption gives no integrity and no freshness.
+Q What should happen first when test mode is entered? | The clock doubles | *All secret registers are cleared | JTAG is enabled | The key is copied | Otherwise the scan chain shifts the secrets out.
+Q A cheap sensor faces only remote attackers. Where do you start? | An active shield | Laser sensors | *Secure boot, a sound protocol and per-device keys | Dual-rail logic | They are cheap and close the largest door.
