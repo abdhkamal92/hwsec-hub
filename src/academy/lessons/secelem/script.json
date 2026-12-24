@@ -70,6 +70,7 @@
   {
    "id": "in7",
    "say": "يعني كل دفاع شفناه في الموديولز، متجمع في كام مللي مربع. دي الفكرة كلها.",
+   "speak": "يعني كل دفاع شفناه في الموديولز، متجمع في كام ميلّي مربع. دي الفكرة كلها.",
    "en": "So every defence from our modules sits together in a few square millimetres. That is the whole idea."
   },
   {
@@ -238,11 +239,13 @@
   {
    "id": "recap2",
    "say": "قوته إن السر والعداد والقرار، التلاتة جواه. لو واحد فيهم برا، الباب مفتوح.",
+   "speak": "قوته إن السر والعدّاد والقرار، التلاتة جواه. لو واحد فيهم برا، الباب مفتوح.",
    "en": "Its strength is that the secret, the counter and the decision are all inside. If one is outside, the door is open."
   },
   {
    "id": "lab",
    "say": "راجع الأسئلة. وجاوب في كل سؤال: السر فين؟ والعداد فين؟ والقرار فين؟",
+   "speak": "راجع الأسئلة. وجاوب في كل سؤال، السر فين؟ والعدّاد فين؟ والقرار فين؟",
    "en": "Go through the questions, and for each ask: where is the secret, where is the counter, and where is the decision?"
   }
  ],

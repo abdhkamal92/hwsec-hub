@@ -133,9 +133,9 @@
   },
   {
    "id": "api1",
-   "say": "وال software بيكلم ال HSM بواجهة موحدة، أشهرها PKCS eleven. وفيها فخ.",
+   "say": "وال software بيكلم ال HSM بواجهة موحدة، مشهورة من التسعينات. وفيها فخ.",
    "speak": "وال software بيكلم ال إتش إس إم بواجهة موحدة، مشهورة من التسعينات. وفيها فخ.",
-   "en": "Software talks to the HSM through a standard interface. The best known is PKCS#11, and it has a trap."
+   "en": "Software talks to the HSM through a standard interface. PKCS#11, well known since the nineties, and it has a trap."
   },
   {
    "id": "api2",
@@ -190,6 +190,7 @@
   {
    "id": "lvl2",
    "say": "اتنين: لو اتفتح، يبان عليه. تلاتة: يحس ويمسح المفاتيح. أربعة: يقاوم حتى لعب الحرارة والفولت.",
+   "speak": "اتنين، لو اتفتح، يبان عليه. تلاتة، يحس ويمسح المفاتيح. أربعة، يقاوم حتى لعب الحرارة والفولت.",
    "en": "Two: opening it leaves a mark. Three: it senses and wipes the keys. Four: it resists even playing with temperature and voltage."
   },
   {
