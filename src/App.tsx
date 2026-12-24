@@ -70,7 +70,7 @@ function Brand() {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Hardware Security Hub, home">
       <img src="./favicon.svg" alt="" className="h-9 w-9 shrink-0 rounded-xl" />
-      <span className="font-display truncate text-[19px] font-bold leading-tight">Hardware Security Hub</span>
+      <span className="font-display text-[19px] font-bold leading-tight">Hardware Security Hub</span>
     </Link>
   )
 }
@@ -103,7 +103,7 @@ function Shell() {
     <div className="min-h-full md:pl-64">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/[.06] bg-ink-950 p-4 md:flex">
         <Brand />
-        <button className="mt-5 flex items-center gap-2 rounded-xl border border-white/[.08] bg-ink-900 px-3 py-2 text-sm text-ink-400 hover:text-ink-200" onClick={() => setSearch(true)}><Search size={15} /> Search everything <kbd className="ml-auto font-mono text-[10px]">Ctrl K</kbd></button>
+        <button className="mt-5 flex items-center gap-2 rounded-xl border border-white/[.08] bg-ink-900 px-3 py-2 text-sm text-ink-400 hover:text-ink-200" onClick={() => setSearch(true)}><Search size={15} /> Search everything <kbd className="ml-auto font-mono text-[10px]">{/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
         <nav className="mt-4 flex-1 space-y-1">{NAV.map(link)}</nav>
         <div className="space-y-2 border-t border-white/[.06] pt-3 text-xs text-ink-400">
           <button className="btn-ghost w-full justify-start" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />} {theme === 'dark' ? 'Light' : 'Dark'} theme</button>

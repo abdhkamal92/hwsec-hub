@@ -1,0 +1,40 @@
+{
+  "name": "hardware-security-hub",
+  "productName": "Hardware Security Hub",
+  "version": "0.0.0",
+  "private": true,
+  "description": "macOS app of Hardware Security Hub",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.63.0"
+  },
+  "build": {
+    "appId": "io.github.abdhkamal92.hwsechub",
+    "files": [
+      "main.cjs",
+      "preload.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist",
+        "to": "dist"
+      }
+    ],
+    "artifactName": "hwsec-hub-mac.${ext}",
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "../public/icon-512.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}

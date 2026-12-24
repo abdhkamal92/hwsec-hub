@@ -1,14 +1,22 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
+import { desktop } from './http'
 
-/** API keys: Android Keystore-backed store on the phone (SecureStorePlugin.java), localStorage on the web.
+/** API keys: Android Keystore-backed store on the phone (SecureStorePlugin.java), Keychain-encrypted file on macOS
+ *  (desktop/main.cjs), localStorage on the web.
  *  Values are cached in memory after initSecrets() so the rest of the app can read them synchronously. */
 interface SecureStore {
   get(o: { key: string }): Promise<{ value: string | null }>
   set(o: { key: string; value: string }): Promise<void>
   remove(o: { key: string }): Promise<void>
 }
-const Native = registerPlugin<SecureStore>('SecureStore')
-const native = Capacitor.isNativePlatform()
+const Native: SecureStore = desktop
+  ? {
+      get: async ({ key }) => ({ value: await desktop!.secret('get', key) }),
+      set: async ({ key, value }) => { await desktop!.secret('set', key, value) },
+      remove: async ({ key }) => { await desktop!.secret('remove', key) },
+    }
+  : registerPlugin<SecureStore>('SecureStore')
+const native = Capacitor.isNativePlatform() || !!desktop
 const mem: Record<string, string> = {}
 const WEB = 'hwsec.secret.' // web build only: no keystore in a browser
 export const SECRET_KEYS = ['geminiKey', 'claudeKey', 'zoteroKey'] as const

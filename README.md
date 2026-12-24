@@ -39,6 +39,12 @@ The **Android APK** workflow builds a debug APK on every push to `main` (Actions
 
 **Home-screen widget.** Long-press the home screen → Widgets → HWSec Hub. It shows the next actionable PhD item and the next milestone (with days left), book reading progress, and the latest news headline, and opens the app on tap. The app pushes fresh data to it whenever your tracker or reading progress changes (`src/lib/widget.ts` → `android/app/src/main/java/.../WidgetBridgePlugin.java` → `HubWidgetProvider.java`). Open the app once after installing so the widget has data.
 
+## macOS app
+
+`desktop/` is an Electron shell around the same web build. The **macOS app** workflow builds one `.dmg` for Apple silicon and Intel, opens the app on a Mac and checks it, and on `main` publishes it to the rolling release `mac-latest`. It runs only when `desktop/` or the version changes, because macOS minutes count ten times against the free Actions quota.
+
+The app is signed ad hoc, not notarised (that needs a paid Apple Developer account), so macOS blocks the first start: System Settings → Privacy & Security → **Open Anyway**. API keys are encrypted with the Keychain. To run it locally: `npm run build && cd desktop && npm ci && npm start`.
+
 ## Supabase (optional, for sync and multi-user)
 
 1. Create a free project at supabase.com.

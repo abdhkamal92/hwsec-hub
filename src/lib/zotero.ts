@@ -2,9 +2,9 @@
  * Two-way metadata sync with a Zotero library (Zotero Web API v3, https://www.zotero.org/support/dev/web_api/v3/basics).
  * - push: library items without a Zotero key are created there; changed ones are updated (version-checked).
  * - pull: Zotero items not in this app are imported (metadata only; PDFs stay where they are).
- * Credentials: the user's numeric user ID and a private API key with write access, stored in the Keystore.
+ * Credentials: the user's numeric user ID and a private API key with write access, stored with the other secrets (lib/secure.ts).
  */
-import { CapacitorHttp } from '@capacitor/core'
+import { nativeRequest } from './http'
 import { native, normDoi } from './papers'
 import { getSecret, setSecret } from './secure'
 import { nowIso, uid } from './store'
@@ -25,9 +25,8 @@ export function saveZotero(c: ZoteroCfg) {
 async function api(c: ZoteroCfg, method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown, extra: Record<string, string> = {}) {
   const headers = { 'Zotero-API-Key': c.apiKey, 'Zotero-API-Version': '3', 'content-type': 'application/json', ...extra }
   if (native) {
-    const r = await CapacitorHttp.request({ method, url: BASE + path, headers, data: body })
-    const h = Object.fromEntries(Object.entries(r.headers ?? {}).map(([k, v]) => [k.toLowerCase(), String(v)]))
-    return { status: r.status, data: typeof r.data === 'string' && r.data ? safeJson(r.data) : r.data, headers: h }
+    const r = await nativeRequest({ method, url: BASE + path, headers, body: body ? JSON.stringify(body) : undefined })
+    return { status: r.status, data: r.data ? safeJson(r.data) : null, headers: r.headers }
   }
   const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
   const t = await r.text()

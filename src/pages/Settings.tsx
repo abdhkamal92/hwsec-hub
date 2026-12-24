@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { DEFAULT_TABS, getTabs, NAV, TABS_KEY, useTheme } from '../App'
 import changelog from '../../CHANGELOG.md?raw'
 import { exportFull, importFull, saveOrShare } from '../lib/backup'
+import { desktop } from '../lib/http'
 import { secretsAreSecure } from '../lib/secure'
 import { Segmented } from '../components/ui'
 import { ZoteroSettings } from '../components/ZoteroSettings'
@@ -74,7 +75,7 @@ export default function SettingsPage() {
       </Section>
 
       <Section title="AI provider" icon={<KeyRound size={18} />}>
-        <p className="mb-3 flex items-center gap-2 text-xs text-ink-400"><ShieldCheck size={14} className={secretsAreSecure ? 'text-emerald-400' : 'text-amber-400'} />{secretsAreSecure ? 'Keys are encrypted with the Android Keystore on this phone.' : 'In the browser, keys are kept in this browser’s local storage.'}</p>
+        <p className="mb-3 flex items-center gap-2 text-xs text-ink-400"><ShieldCheck size={14} className={secretsAreSecure ? 'text-emerald-400' : 'text-amber-400'} />{desktop ? 'Keys are encrypted with the macOS Keychain on this Mac.' : secretsAreSecure ? 'Keys are encrypted with the Android Keystore on this phone.' : 'In the browser, keys are kept in this browser’s local storage.'}</p>
         <Segmented value={ai.provider} onChange={(v: ProviderId) => upd({ provider: v })} options={[{ value: 'gemini', label: 'Gemini (free tier)' }, { value: 'claude', label: 'Claude API' }, { value: 'proxy', label: 'Supabase proxy' }]} />
         <div className="mt-4 space-y-3">
           {ai.provider === 'gemini' && (<>
