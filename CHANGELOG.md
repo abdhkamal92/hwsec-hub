@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 — Academy (pilot)
+- New Academy section next to the book: 10 modules and 39 planned video lessons covering all nine chapters. Two are ready: "Reading a key from a power trace" (3.2) and "The arbiter PUF, a race inside the chip" (5.1).
+- Lessons are motion graphics drawn on the device in sync with an Egyptian Arabic voice-over with English terms. The correlation attack, the PUF race and the t-test are real simulations, not drawings.
+- Player: play, seek, speed, English or Arabic captions, full screen (turns sideways on a phone), and it resumes where you stopped. Works offline.
+- Optional quick checks inside the video, a five-question quiz after it, and links to the matching labs and book sections. Academy progress is part of the full backup.
+
 ## 0.9.0 — research workflow
 - Add papers by DOI, arXiv id, IACR ePrint or any article link: metadata from Crossref, DataCite, OpenAlex, arXiv or the publisher page, and the open-access PDF is downloaded when one exists.
 - Share to the app from Chrome, Gmail, Files or Drive ("Add to library"): links, DOIs and PDFs. Shared PDFs are read for their DOI/arXiv id to fill the metadata.

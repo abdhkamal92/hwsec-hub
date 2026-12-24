@@ -65,6 +65,17 @@ The app is a static site with a hash router, so any static host works. Import th
 | Claude API | Pay per token, billed separately from a Claude.ai subscription |
 | Custom domain | Optional, about USD 10–15 per year |
 
+## Academy lessons
+
+A lesson lives in `src/academy/lessons/<name>/`: `script.json` (narration, captions, questions), `scenes.ts` (the drawing, a pure function of time) and `timing.json` (written from the recording). Scenes are tied to narration lines, so a new recording re-times the pictures by itself.
+
+1. Write `script.json`, then `node scripts/academy/draft_timing.mjs <name>` for estimated timings, and draw the scenes.
+2. `python scripts/academy/voice.py <name>` records the voice and writes `public/academy/<name>.mp3` and the real timings. Setup is described at the top of the script. A normal laptop CPU works, slowly; nothing is paid for.
+3. Add `load` and `audio` to the lesson in `src/academy/plan.ts`.
+4. Optional: `node scripts/academy/film.mjs <name> out.mp4` exports an MP4.
+
+The narration is synthetic. It is made with [VoiceTut-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS) (Apache-2.0) using one of its built-in speakers. Its audio codec is Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. That codec licence needs an extra agreement above 100,000 users a year; read it before selling anything built on these recordings.
+
 ## Not done yet
 
 - **NotebookLM:** there is no public API, so the app only links out to it.

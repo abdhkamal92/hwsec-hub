@@ -6,7 +6,8 @@ import type { LessonContent } from '../../src/academy/types'
 const lessons = import.meta.glob<{ lesson: LessonContent }>('../../src/academy/lessons/*/index.ts')
 const canvas = document.getElementById('c') as HTMLCanvasElement, ctx = canvas.getContext('2d')!
 Object.assign(window, {
-  async open(name: string, width: number) {
+  ready: true,
+  async openLesson(name: string, width: number) {
     await Promise.all(['700 40px "Space Grotesk Variable"', '600 40px "Space Grotesk Variable"'].map((f) => document.fonts.load(f)))
     const { lesson } = await lessons[`../../src/academy/lessons/${name}/index.ts`]()
     canvas.width = width; canvas.height = (width * H) / W

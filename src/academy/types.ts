@@ -1,7 +1,7 @@
 import type { Mcq } from '../content/quizzes'
 
-/** One narration line. `say` is what the voice reads (Egyptian Arabic, English terms); `en` is the English caption. */
-export interface Cue { id: string; section?: string; say: string; en: string }
+/** One narration line. `say` is what the voice reads (Egyptian Arabic, English terms), `speak` an optional respelling for the voice only; `en` is the English caption. */
+export interface Cue { id: string; section?: string; say: string; speak?: string; en: string }
 /** The video stops at the end of cue `after` and asks. Always skippable. */
 export interface Checkpoint { after: string; q: string; options: string[]; answer: number; why: string }
 export interface Script { id: string; cues: Cue[]; checkpoints: Checkpoint[]; quiz: Mcq[] }
