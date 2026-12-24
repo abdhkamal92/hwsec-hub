@@ -101,7 +101,8 @@
   },
   {
    "id": "salt2",
-   "say": "الحل اسمه salt. رقم عشوائي لكل مستخدم، بيتخلط مع الكلمة قبل ال hash.",
+   "say": "الحل اسمه salt، يعني ملح. رقم عشوائي لكل مستخدم، بيتخلط مع الكلمة قبل ال hash.",
+   "speak": "الحل اسمه سولت، يعني ملح. رقم عشوائي لكل مستخدم، بيتخلط مع الكلمة قبل ال hash.",
    "en": "The fix is called a salt: a random number for each user, mixed with the word before hashing."
   },
   {
@@ -226,7 +227,8 @@
   },
   {
    "id": "ex4",
-   "say": "نصلحها إزاي، من غير ما نستنى الناس تغير كلمة السر؟ ناخد ال hash القديم نفسه، وندخله في دالة بطيئة، ومعاه salt.",
+   "say": "نصلحها إزاي، من غير ما نستنى الناس تغير كلمة السر؟ ناخد ال hash القديم نفسه، وندخله في دالة بطيئة، مع salt.",
+   "speak": "نصلحها إزاي، من غير ما نستنى الناس تغير كلمة السر؟ ناخد ال hash القديم نفسه، وندخله في دالة بطيئة، مع سولت.",
    "en": "How do we fix it without waiting for people to change passwords? Take the old hash itself and feed it into a slow function, with a salt."
   },
   {
@@ -236,12 +238,13 @@
   },
   {
    "id": "ex6",
-   "say": "كده القاعدة كلها اتحمت في يوم واحد. ومفيش مستخدم واحد حس بحاجة.",
+   "say": "كده القاعدة كلها بقت محمية في يوم واحد. ومفيش مستخدم واحد حس بحاجة.",
    "en": "The whole database is protected in one day, and not one user noticed."
   },
   {
    "id": "recap1",
-   "say": "نلخص. خزن hash بطيء، ومعاه salt مختلف لكل مستخدم. ومتخزنش الكلمة نفسها أبدًا.",
+   "say": "نلخص. خزن hash بطيء، مع salt مختلف لكل مستخدم. ومتخزنش الكلمة نفسها أبدًا.",
+   "speak": "نلخص. خزن hash بطيء، مع سولت مختلف لكل مستخدم. ومتخزنش الكلمة نفسها أبدًا.",
    "en": "To sum up: store a slow hash with a different salt for each user. Never store the word itself."
   },
   {

@@ -4,6 +4,7 @@
   {
    "id": "hook",
    "say": "افتح فاتورتك على الموقع. وبص على العنوان فوق، في آخره رقم: خمسمية. غيره وخليه خمسمية وواحد.",
+   "speak": "افتح فاتورتك على الموقع. وبص على العنوان فوق، في آخْرُه رقم: خمسمية. غيره وخليه خمسمية وواحد.",
    "en": "Open your invoice on a website. Look at the address: it ends in 500. Change it to 501."
   },
   {
@@ -14,12 +15,13 @@
   {
    "id": "title",
    "say": "ال server كان عارف انت مين. بس نسي يسأل: مسموحلك؟ ده موضوعنا، authorization.",
+   "speak": "ال server كان عارف انت مين. بس نسي يسأل: مسموح لك؟ ده موضوعنا، authorization.",
    "en": "The server knew who you are. It forgot to ask: are you allowed? That is our topic, authorization."
   },
   {
    "id": "top1",
    "say": "وقايمة OWASP، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في 2021، وتاني في 2025.",
-   "speak": "وقايمة أواسب، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في ألفين واحد وعشرين، وتاني في ألفين خمسة وعشرين.",
+   "speak": "وقايمة OWASP، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في ألفين واحد وعشرين، وتاني في ألفين خمسة وعشرين.",
    "en": "The OWASP list, the best known ranking of web holes, puts it at number one. In 2021, and again in 2025."
   },
   {
@@ -29,8 +31,8 @@
   },
   {
    "id": "q2",
-   "say": "سارة، عايزة تقرا، ملف المرتبات. والإجابة: أيوه، أو لأ.",
-   "en": "Sara wants to read the payroll file. The answer is yes or no."
+   "say": "نادية، عايزة تقرا، ملف المرتبات. والإجابة: أيوه، أو لأ.",
+   "en": "Nadia wants to read the payroll file. The answer is yes or no."
   },
   {
    "id": "q3",
@@ -65,18 +67,18 @@
   },
   {
    "id": "rbac2",
-   "say": "المحاسب يقرا المرتبات. سارة محاسبة، يبقى سارة تقرا المرتبات.",
-   "en": "An accountant reads payroll. Sara is an accountant, so Sara reads payroll."
+   "say": "المحاسب يقرا المرتبات. نادية محاسبة، يبقى نادية تقرا المرتبات.",
+   "en": "An accountant reads payroll. Nadia is an accountant, so Nadia reads payroll."
   },
   {
    "id": "rbac3",
-   "say": "ويوم ما سارة تتنقل، نغير سطر واحد. مش نلف على ميت ملف.",
-   "en": "The day Sara moves, we change one line instead of visiting a hundred files."
+   "say": "ويوم ما نادية تتنقل، نغير سطر واحد. مش نلف على ميت ملف.",
+   "en": "The day Nadia moves, we change one line instead of visiting a hundred files."
   },
   {
    "id": "rbac4",
-   "say": "بس بص بعد خمس سنين. سارة اتنقلت تلات مرات، ومحدش شال القديم. بقى معاها كل حاجة.",
-   "en": "But look five years later. Sara moved three times and nobody removed the old roles. Now she holds everything."
+   "say": "بس بص بعد خمس سنين. نادية اتنقلت تلات مرات، ومحدش شال القديم. بقى معاها كل حاجة.",
+   "en": "But look five years later. Nadia moved three times and nobody removed the old roles. Now she holds everything."
   },
   {
    "id": "abac1",
@@ -96,8 +98,8 @@
   },
   {
    "id": "least2",
-   "say": "مش عشان مش بنثق في سارة. عشان يوم ما حساب سارة يتسرق، الخسارة تبقى على قدها.",
-   "en": "Not because we distrust Sara, but because the day Sara's account is stolen, the loss stays small."
+   "say": "مش عشان مش بنثق في نادية. عشان يوم ما حساب نادية يتسرق، الخنادية تبقى على قدها.",
+   "en": "Not because we distrust Nadia, but because the day Nadia's account is stolen, the loss stays small."
   },
   {
    "id": "least3",
@@ -122,6 +124,7 @@
   {
    "id": "dep3",
    "say": "فبتقولها: اطبعيلي الملف السري. وهي بتقراه بصلاحيتها هي، وتديهولك.",
+   "speak": "فبتقولها: إطْبَعي لي الملف السري. وهي بتقراه بصلاحيتها هي، وتديهولك.",
    "en": "So you tell it: print the secret file for me. It reads the file with its own permission and hands it to you."
   },
   {
@@ -177,7 +180,7 @@
   },
   {
    "id": "chip2",
-   "say": "وكل صفحة في ال memory عليها: تتقري، أو تتكتب، أو تتنفذ. ودي قايمة صلاحيات.",
+   "say": "وكل صفحة في ال memory عليها: تتقري، أو تتكتب، أو تتنفذ. وده جدول صلاحيات.",
    "en": "Every page of memory is marked readable, writable or executable. That is a permission list."
   },
   {
@@ -232,7 +235,7 @@
   },
   {
    "id": "recap1",
-   "say": "نلخص. اسأل في كل طلب: مين، وإيه، وفي إيه. والأصل ممنوع، وأقل صلاحية تكفي.",
+   "say": "نلخص. اسأل في كل طلب: مين، وإيه، وفي إيه. والأصل ممنوع، ومتديش صلاحية أكتر من اللازم.",
    "en": "To sum up: for every request ask who, what, and to what. Deny by default, with the least privilege that works."
   },
   {
@@ -242,7 +245,7 @@
   },
   {
    "id": "lab",
-   "say": "افتح ال lab، ووزع الصلاحيات على فريق. وبعدها اسرق حساب واحد، وشوف الخسارة وصلت لفين.",
+   "say": "افتح ال lab، ووزع الصلاحيات على فريق. وبعدها اسرق حساب واحد، وشوف الخنادية وصلت لفين.",
    "en": "Open the lab and hand out permissions to a team. Then steal one account and see how far the damage goes."
   }
  ],

@@ -33,7 +33,7 @@
   },
   {
    "id": "work4",
-   "say": "لاحظ الكلمة: شبه. مش: هو هو. صباعك مبلول، أو مايل، أو عليه جرح.",
+   "say": "خد بالك من كلمة: شبه. يعني قريب منه، مش نفسه بالظبط. لأن صباعك ممكن يبقى مبلول، أو مايل، أو عليه جرح.",
    "en": "Notice the word: similar, not identical. Your finger is wet, or tilted, or has a cut."
   },
   {
@@ -74,8 +74,8 @@
   },
   {
    "id": "num1",
-   "say": "نشوف أرقام حقيقية. Apple بتقول إن احتمال واحد غريب يفتح بالبصمة، أقل من واحد في خمسين ألف.",
-   "speak": "نشوف أرقام حقيقية. آبل بتقول إن احتمال واحد غريب يفتح بالبصمة، أقل من واحد في خمسين ألف.",
+   "say": "نشوف أرقام حقيقية. شركة Apple بتقول إن احتمال واحد غريب يفتح بالبصمة، أقل من واحد في خمسين ألف.",
+   "speak": "نشوف أرقام حقيقية. شركة آبل بتقول إن احتمال واحد غريب يفتح بالبصمة، أقل من واحد في خمسين ألف.",
    "en": "Some real numbers. Apple says the chance that a random person opens it by fingerprint is less than one in fifty thousand."
   },
   {
@@ -158,7 +158,7 @@
   },
   {
    "id": "where1",
-   "say": "وأهم سؤال: ال template بتتخزن فين؟",
+   "say": "والسؤال الأهم. ال template دي بتتخزن فين؟",
    "en": "The most important question: where is the template stored?"
   },
   {
