@@ -202,7 +202,8 @@
   },
   {
    "id": "ex3",
-   "say": "بعد متين قياس، الترتيب بقى عشرة. وبعد خمسمية، بقى الأول. يعني اتكسر عند خمسمية.",
+   "say": "بعد ميتين قياس، الترتيب بقى عشرة. وبعد خمسمية، بقى الأول. يعني اتكسر عند خمسمية.",
+   "speak": "بعد متين قياس، الترتيب بقى عشرة. وبعد خمسمية، بقى الأول. يعني اتكسر عند خمسمية.",
    "en": "After two hundred measurements the rank is ten. After five hundred it is first. So it breaks at five hundred."
   },
   {
@@ -238,8 +239,7 @@
   },
   {
    "id": "lab",
-   "say": "راجع الأسئلة، وبعدها افتح lab ال power analysis. وزود ال jitter، وشوف الهجوم القديم بيقع إمتى.",
-   "speak": "راجع الأسئلة، وبعدها افتح lab ال power analysis. وزود الضوضاء، وشوف الهجوم القديم بيقع إمتى.",
+   "say": "راجع الأسئلة، وبعدها افتح lab ال power analysis. وزود الضوضاء، وشوف الهجوم القديم بيقع إمتى.",
    "en": "Go through the questions, then open the power analysis lab, add noise, and see when the old attack fails."
   }
  ],

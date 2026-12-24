@@ -80,7 +80,7 @@
   },
   {
    "id": "van4",
-   "say": "لو الهجوم محتاج نقط أكتر من الحد، يبقى نجحت. يعني: ممكن تتكسر، بس بتمن عالي.",
+   "say": "لو الهجوم محتاج نقط أكتر من الحد، يبقى نجحت. يعني: ممكن تتكسر، بس هتكلف المهاجم كتير.",
    "en": "If the attack needs more points than the limit, you pass. In other words: it can be broken, but at a high price."
   },
   {
@@ -185,7 +185,7 @@
   },
   {
    "id": "ask4",
-   "say": "والشهادة لسه سارية؟ وفين كتاب الإرشادات؟ الشهادات دي على الإنترنت، فراجعها بنفسك.",
+   "say": "والشهادة لسه شغالة، ولا تاريخها خلص؟ وفين كتاب الإرشادات؟ الشهادات دي على الإنترنت، فراجعها بنفسك.",
    "en": "Is the certificate still valid? And where is the guidance book? These certificates are online, so check them yourself."
   },
   {
