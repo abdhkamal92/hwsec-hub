@@ -185,6 +185,56 @@
    "en": "And think of the back side as well, because the shield on top does not see an attack from below."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحسبها. نفترض إن استخراج السر من شريحة واحدة، بيكلف ميت ألف دولار. رقم للمثال.",
+   "en": "Let us do the sums. Assume that getting the secret out of one chip costs a hundred thousand dollars. A number for the example."
+  },
+  {
+   "id": "ex2",
+   "say": "المنتج الأول: كل الأجهزة فيها نفس المفتاح. وعندك مليون جهاز.",
+   "en": "Product one: every device holds the same key, and there are a million of them."
+  },
+  {
+   "id": "ex3",
+   "say": "يعني كسر الجهاز الواحد، كلف المهاجم عشر سنت بس. صفقة ممتازة.",
+   "en": "So breaking each device cost the attacker ten cents. An excellent deal."
+  },
+  {
+   "id": "ex4",
+   "say": "المنتج التاني: نفس الشريحة بالظبط، بس مفتاح مختلف في كل جهاز.",
+   "en": "Product two: exactly the same chip, but a different key in each device."
+  },
+  {
+   "id": "ex5",
+   "say": "دلوقتي المية ألف، بتجيب جهاز واحد. ومين هيدفع ميت ألف، عشان يفتح سماعة؟",
+   "en": "Now the hundred thousand buys one device. Who pays a hundred thousand to open a pair of headphones?"
+  },
+  {
+   "id": "ex6",
+   "say": "خد بالك: ولا transistor واحد اتغير في الشريحة. اللي اتغير هو قيمة الجايزة.",
+   "en": "Notice: not one transistor changed. What changed is the value of the prize."
+  },
+  {
+   "id": "ex7",
+   "say": "طب فيه حالة لسه خطر؟ آه. لو الجهاز الواحد نفسه غالي. زي محفظة عملات، أو خزنة بنك.",
+   "en": "Is any case still dangerous? Yes, when a single device is valuable by itself, like a crypto wallet or a bank vault."
+  },
+  {
+   "id": "ex8",
+   "say": "وهنا بس، بيستاهل ندفع في الدرع، والحساسات، وال masking. كل طبقة تزود الرقم.",
+   "en": "Only there is it worth paying for the shield, the sensors and masking. Each layer raises the number."
+  },
+  {
+   "id": "ex9",
+   "say": "فقبل ما تختار دفاع، اكتب الرقمين دول جنب بعض: تكلفة الهجوم، وقيمة الجايزة.",
+   "en": "So before choosing a defence, write these two numbers side by side: the cost of the attack and the value of the prize."
+  },
+  {
+   "id": "ex10",
+   "say": "ولو الجايزة أقل من التكلفة، المهاجم العاقل هيروح يدور على حد تاني.",
+   "en": "If the prize is smaller than the cost, a sensible attacker goes looking for somebody else."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. أي شريحة ممكن تتقري. السؤال: بكام؟ وفي وقت قد إيه؟",
    "en": "To sum up: any chip can be read. The question is at what price, and in how much time."

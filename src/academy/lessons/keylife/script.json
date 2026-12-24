@@ -195,6 +195,36 @@
    "en": "The last stage of the lifecycle is scrap: a fuse tells the chip, you are finished, and it never works again."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. جهاز رجع من عميل، وبيقع كل شوية. والمهندس محتاج يفتح debug عشان يفهم.",
+   "en": "An example. A device came back from a customer and keeps crashing, and the engineer needs debug to understand it."
+  },
+  {
+   "id": "ex2",
+   "say": "لو فتحه على طول، هيشوف أسرار العميل. ولو مفتحوش، مش هيعرف العيب. نعمل إيه؟",
+   "en": "Open it straight away and they see the customer's secrets. Leave it closed and they never find the fault. What now?"
+  },
+  {
+   "id": "ex3",
+   "say": "الشريحة بتبعت رقمها، ورقم عشوائي. والشركة بترد بتصريح متوقع، للشريحة دي بس.",
+   "en": "The chip sends its number and a random number. The company answers with a signed permit, for this chip only."
+  },
+  {
+   "id": "ex4",
+   "say": "وقبل ما ال debug يفتح، الهاردوير نفسه بيمسح مفاتيح العميل. مش المهندس اللي بيمسح.",
+   "en": "Before debug opens, the hardware itself wipes the customer's keys. Not the engineer."
+  },
+  {
+   "id": "ex5",
+   "say": "دلوقتي المهندس شايف كل حاجة، ومفيش حاجة تتسرق. والتصريح مينفعش على أي جهاز تاني.",
+   "en": "Now the engineer sees everything and there is nothing to steal. And the permit works on no other device."
+  },
+  {
+   "id": "ex6",
+   "say": "والجهاز ده ميرجعش للعميل تاني. خلاص، مرحلته اتغيرت، ومفيش رجوع.",
+   "en": "And that device never goes back to the customer. Its stage has changed, and there is no way back."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. المفتاح يتولد جوه، ومحدش يشوفه. والجذر ميتستخدمش غير عشان يطلع مفاتيح تانية.",
    "en": "To sum up: the key is born inside and nobody sees it. The root is used only to make other keys."

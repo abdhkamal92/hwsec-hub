@@ -208,6 +208,36 @@
    "en": "The best design: the secret itself is not sent until the check succeeds, so nobody can forget the check."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. عندك ألف شاحن عربيات في الشوارع. وكل واحد بيبعت دليل كل ليلة.",
+   "en": "An example. You have a thousand car chargers on the streets, and each sends evidence every night."
+  },
+  {
+   "id": "ex2",
+   "say": "الليلة دي، تسعمية وتمانين سليمين. وخمستاشر معاهم firmware قديم. وخمسة، القياس بتاعهم مش معروف خالص.",
+   "en": "Tonight, nine hundred and eighty are healthy. Fifteen have old firmware. And five have a measurement nobody knows."
+  },
+  {
+   "id": "ex3",
+   "say": "الخمستاشر: غالبا كانوا مقفولين وقت التحديث. نديهم مهلة، ونحدثهم، ومنقفلهمش.",
+   "en": "The fifteen were probably off during the update. Give them time and update them. Do not shut them off."
+  },
+  {
+   "id": "ex4",
+   "say": "الخمسة هم المشكلة. نقطع عنهم مفتاح الدفع فورا. الشاحن يفضل يشحن، بس ميلمسش فلوس.",
+   "en": "The five are the problem. Cut off their payment key at once. The charger still charges, but touches no money."
+  },
+  {
+   "id": "ex5",
+   "say": "وبعدها حد يروح يبص. ممكن نلاقي حرامي، وممكن نلاقي فني غير board ونسي يسجلها.",
+   "en": "Then somebody goes to look. We may find a thief, or a technician who changed a board and forgot to record it."
+  },
+  {
+   "id": "ex6",
+   "say": "فالقرار مش سليم أو لأ وبس. فيه درجات، ولكل درجة رد جاهز ومكتوب من قبلها.",
+   "en": "So the decision is not only healthy or not. There are degrees, and each has an answer written in advance."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. اللي بيثبت، واللي بيراجع، واللي بيقرر، تلات أدوار. ومتخلطهمش.",
    "en": "To sum up: the one who proves, the one who checks and the one who decides are three roles. Do not mix them."

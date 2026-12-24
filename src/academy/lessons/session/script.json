@@ -202,6 +202,47 @@
    "en": "If somebody copies the token to their own machine it is worthless, because the key cannot be copied."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. سارة قاعدة الساعة عشرة الصبح في القاهرة، وفاتحة حسابها.",
+   "en": "An example. It is ten in the morning, and Sara is in Cairo with her account open."
+  },
+  {
+   "id": "ex2",
+   "say": "الساعة عشرة وخمس دقايق، نفس ال cookie وصلت من بلد تانية خالص. إيه اللي حصل؟",
+   "en": "At five past ten, the same cookie arrives from another country. What happened?"
+  },
+  {
+   "id": "ex3",
+   "say": "يا إما سارة شغلت VPN، يا إما ال cookie اتسرقت. والموقع مش عارف مين فيهم.",
+   "speak": "يا إما سارة شغلت في بي إن، يا إما ال cookie اتسرقت. والموقع مش عارف مين فيهم.",
+   "en": "Either Sara turned on a VPN, or the cookie was stolen. The site does not know which."
+  },
+  {
+   "id": "ex4",
+   "say": "الرد الغلط: نتجاهل. والرد الغلط التاني: نقفل الحساب، فالناس تزهق وتقفل الحماية كلها.",
+   "en": "The wrong answer is to ignore it. The other wrong answer is to lock the account, so people get fed up and turn the protection off."
+  },
+  {
+   "id": "ex5",
+   "say": "الرد الصح في النص. الموقع يطلب إثبات جديد، ب passkey، قبل أي خطوة تانية.",
+   "en": "The right answer lies between. The site asks for fresh proof, with a passkey, before anything else."
+  },
+  {
+   "id": "ex6",
+   "say": "سارة هتحط صباعها، وتكمل في ثانيتين. والحرامي معاه ال cookie، بس معهوش الجهاز.",
+   "en": "Sara touches the sensor and carries on in two seconds. The thief has the cookie but not the device."
+  },
+  {
+   "id": "ex7",
+   "say": "ولو الإثبات فشل، نلغي كل الجلسات المفتوحة مرة واحدة، ونبلغ سارة. مش واحدة بس.",
+   "en": "If the proof fails, cancel all open sessions at once, and tell Sara. Not only that one."
+  },
+  {
+   "id": "ex8",
+   "say": "والموقع مش محتاج يعرف مين الحرامي. محتاج بس يخلي التذكرة المسروقة ملهاش قيمة.",
+   "en": "The site does not need to know who the thief is. It only has to make the stolen ticket worthless."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. بعد الدخول، ال session هي هويتك. فاحميها زي ال password: عشوائية، ومشفرة، وعمرها قصير.",
    "en": "To sum up: after login the session is your identity. Protect it like a password: random, encrypted, short-lived."

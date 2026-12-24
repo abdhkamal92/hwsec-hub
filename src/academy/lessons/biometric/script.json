@@ -198,6 +198,51 @@
    "en": "And always leave another way. Some people's fingerprints cannot be read, because of manual work or age."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحسب مثال. موبايل اتسرق، وعليه بصمة. والحرامي هيجرب صباعه هو. فرصته كام؟",
+   "en": "Let us compute an example. A stolen phone has a fingerprint lock, and the thief tries their own finger. What are the odds?"
+  },
+  {
+   "id": "ex2",
+   "say": "المحاولة الواحدة، واحد في خمسين ألف. والموبايل بيسمح بخمس محاولات بس.",
+   "en": "One try is one in fifty thousand, and the phone allows only five."
+  },
+  {
+   "id": "ex3",
+   "say": "يعني واحد في العشر تلاف. فالحرامي العادي، غالبا مش هيدخل.",
+   "en": "That is one in ten thousand. An ordinary thief will most likely not get in."
+  },
+  {
+   "id": "ex4",
+   "say": "طب لو المهاجم مش عادي؟ رفع بصمتك من على شاشة الموبايل نفسه، وعمل صباع سيليكون.",
+   "en": "And if the attacker is not ordinary? They lift your print from the phone's own screen and make a silicone finger."
+  },
+  {
+   "id": "ex5",
+   "say": "دلوقتي الرقم ده ملوش أي معنى. لأنه كان محسوب على صباع غريب، مش على نسخة من صباعك.",
+   "en": "Now that number means nothing. It was computed for a stranger's finger, not for a copy of yours."
+  },
+  {
+   "id": "ex6",
+   "say": "خد بالك من الدرس. رقم واحد للصدفة، ورقم تاني خالص للتزوير. واسأل عن الاتنين.",
+   "en": "Note the lesson: one number for chance, and a quite different one for forgery. Ask about both."
+  },
+  {
+   "id": "ex7",
+   "say": "والحل العملي؟ قبل موقف مقلق، زي المطار مثلا، اقفل البصمة. أغلب الموبايلات فيها حركة سريعة لده.",
+   "en": "In practice? Before a worrying situation, such as an airport, turn the fingerprint off. Most phones have a quick gesture for it."
+  },
+  {
+   "id": "ex8",
+   "say": "وساعتها الموبايل بيطلب الرقم السري. والرقم السري، محدش يقدر يرفعه من على كوباية.",
+   "en": "Then the phone asks for the passcode, and nobody can lift a passcode from a glass."
+  },
+  {
+   "id": "ex9",
+   "say": "نفس الإصبع، ونفس الموبايل. اللي اتغير هو المهاجم. وده السؤال اللي بنبدأ بيه كل مرة.",
+   "en": "The same finger and the same phone. What changed is the attacker. And that is the question we start with every time."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. البصمة بتقول شبه، مش متطابق. وكل نظام فيه رقمين غلط، واسأل عن الاتنين.",
    "en": "To sum up: a biometric says similar, not identical. Every system has two error rates. Ask for both."

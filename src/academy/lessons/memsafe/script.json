@@ -204,6 +204,37 @@
    "en": "So keep a list of what is inside and update quickly. Like a list of ingredients: if one turns out bad, you know who is affected."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نشوف مثال حقيقي، هز الإنترنت كله في 2014. اسمه Heartbleed.",
+   "speak": "تعالى نشوف مثال حقيقي، هز الإنترنت كله في ألفين وأربعتاشر. اسمه Heartbleed.",
+   "en": "A real example that shook the whole internet in 2014, called Heartbleed."
+  },
+  {
+   "id": "ex2",
+   "say": "فيه رسالة صغيرة، بتسأل ال server: انت لسه صاحي؟ لو صاحي، رجعلي الكلمة دي، وطولها كذا.",
+   "en": "A small message asks the server: are you still awake? If so, send me back this word, and its length is so much."
+  },
+  {
+   "id": "ex3",
+   "say": "المهاجم بعت كلمة من حرف واحد، وقال: طولها أربعة وستين ألف. وال server صدقه.",
+   "en": "The attacker sent a one-letter word and said: its length is sixty-four thousand. And the server believed it."
+  },
+  {
+   "id": "ex4",
+   "say": "فرجع الحرف، ومعاه كل اللي جنبه في الذاكرة. كلمات سر، ومفاتيح، ورسايل ناس تانية.",
+   "en": "So it sent back the letter, together with everything next to it in memory. Passwords, keys, other people's messages."
+  },
+  {
+   "id": "ex5",
+   "say": "لاحظ: هنا محدش كتب بره المكان. قرينا بره المكان. والقراءة لوحدها كفاية.",
+   "en": "Notice: nobody wrote outside the space here. We read outside it. And reading alone is enough."
+  },
+  {
+   "id": "ex6",
+   "say": "والحل كان سطر واحد: الطول اللي انت قلته، أكبر من اللي وصلني فعلا؟ يبقى ارفض.",
+   "en": "And the fix was one line: is the length you claim more than what actually reached me? Then refuse."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. راجع الحدود قبل ما تكتب، أو استخدم لغة بتراجعها لوحدها.",
    "en": "To sum up: check the limits before you write, or use a language that does it for you."

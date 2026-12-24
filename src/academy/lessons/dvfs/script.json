@@ -197,6 +197,36 @@
    "en": "Ask: who can write to their registers? What is the worst value? And will the hardware refuse it?"
   },
   {
+   "id": "ex1",
+   "say": "تعالى نصمم الحد ده بنفسنا. عندنا سرعتين: واحدة هادية، وواحدة عالية.",
+   "en": "Let us design that limit ourselves. We have two speeds: a calm one and a fast one."
+  },
+  {
+   "id": "ex2",
+   "say": "الهادية بتشتغل من سبعة من عشرة فولت. والعالية محتاجة تسعة من عشرة. الأرقام دي للمثال بس.",
+   "en": "The calm one works from 0.7 volts. The fast one needs 0.9. These numbers are only for the example."
+  },
+  {
+   "id": "ex3",
+   "say": "لو كتبنا حد واحد، سبعة من عشرة، يبقى المهاجم يختار السرعة العالية، مع سبعة من عشرة. وقع.",
+   "en": "With one limit, 0.7, the attacker picks the high speed at 0.7. It fails."
+  },
+  {
+   "id": "ex4",
+   "say": "يبقى الحد لازم يبقى على الاتنين مع بعض. جدول صغير، جوه الهاردوير: كل سرعة، وأقل فولت ليها.",
+   "en": "So the limit must cover both together. A small table in hardware: each speed and its lowest voltage."
+  },
+  {
+   "id": "ex5",
+   "say": "وفيه ترتيب كمان. وانت طالع: الفولت الأول، وبعده السرعة. وانت نازل: السرعة الأول.",
+   "en": "And there is an order. Going up: voltage first, then speed. Coming down: speed first."
+  },
+  {
+   "id": "ex6",
+   "say": "والهاردوير هو اللي بيفرض الترتيب ده. ال software يطلب بس، ومينفذش.",
+   "en": "And hardware enforces that order. Software only asks. It does not do."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. الفولت والسرعة لو في إيد ال software، يبقى ال glitch في إيده كمان.",
    "en": "To sum up: if voltage and speed are in software's hands, so is the glitch."

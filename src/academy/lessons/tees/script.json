@@ -185,6 +185,46 @@
    "en": "And write the code inside in constant time, as if somebody is watching. Because somebody is."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. شركة صغيرة عندها برنامج بيحلل بيانات مرضى، وعايزة تشغله على cloud.",
+   "en": "An example. A small company has a program that analyses patients' data and wants to run it in the cloud."
+  },
+  {
+   "id": "ex2",
+   "say": "المهاجم اللي خايفين منه: موظف في شركة ال cloud. مش حد معاه مفك.",
+   "en": "The attacker they fear is an employee of the cloud company, not somebody with a screwdriver."
+  },
+  {
+   "id": "ex3",
+   "say": "الاختيار الأول: ينقلوا الجزء الحساس بس جوه enclave صغيرة. أأمن، بس عايزة شهور تعديل في الكود.",
+   "en": "Option one: move only the sensitive part into a small enclave. Safer, but months of changes to the code."
+  },
+  {
+   "id": "ex4",
+   "say": "الاختيار التاني: يشغلوا البرنامج زي ما هو، جوه جهاز وهمي متشفر. بيخلص في أيام.",
+   "en": "Option two: run the program as it is, inside an encrypted virtual machine. Done in days."
+  },
+  {
+   "id": "ex5",
+   "say": "للمهاجم ده بالذات، الاتنين كفاية. فيبدأوا بالتاني، وينقلوا المفاتيح بس ل enclave بعدين.",
+   "en": "Against this attacker both are enough. So start with the second, and move only the keys into an enclave later."
+  },
+  {
+   "id": "ex6",
+   "say": "بس فيه خطوة بتتنسي: لازم البيانات تتبعت بعد ال attestation، مش قبله.",
+   "en": "One step is often forgotten: the data must be sent after the attestation, not before it."
+  },
+  {
+   "id": "ex7",
+   "say": "من غيرها، ممكن يكونوا شغالين على جهاز عادي خالص، ومحدش قالهم.",
+   "en": "Without it, they may be running on a quite ordinary machine, and nobody told them."
+  },
+  {
+   "id": "ex8",
+   "say": "فالقاعدة: اسأل عن المهاجم، وبعدها عن وقتك، وبعدها اختار التكنولوجيا.",
+   "en": "So the rule is: ask about the attacker, then about your time, and then choose the technology."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. اسأل سؤالين عن أي TEE: الحدود حوالين إيه؟ ومين برا النطاق؟",
    "speak": "نلخص. اسأل سؤالين عن أي تي إي إي: الحدود حوالين إيه؟ ومين برا النطاق؟",

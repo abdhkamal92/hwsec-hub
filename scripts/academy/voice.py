@@ -25,7 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SR = 24000
 GOOD, TRIES = 0.93, 3  # share of the script that must be heard back; takes per line
 LEAD, GAP, SECTION_GAP, TAIL = 0.3, 0.8, 0.6, 1.5  # seconds of silence
-SHORTEST, GAP_MAX = 303, 1.2  # a short lesson gets longer pauses, up to GAP_MAX, to last five minutes
+SHORTEST, GAP_MAX = 303, 1.4  # a short lesson gets longer pauses, up to GAP_MAX, to last five minutes
 
 
 def trim(x):

@@ -202,6 +202,54 @@
    "en": "How do you test yourself? Make ten thousand signatures, measure the time, and plot it against the nonce length. If there is a slope, there is a problem."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نعملها بإيدينا، بأرقام صغيرة. كل الحسابات هنا بباقي القسمة على حداشر.",
+   "en": "Let us do it by hand with small numbers. Every calculation here is the remainder after dividing by eleven."
+  },
+  {
+   "id": "ex2",
+   "say": "عندنا توقيعين بنفس ال nonce. الأول: الرسالة اتنين، وs بسبعة. والتاني: الرسالة تسعة، وs بستة.",
+   "speak": "عندنا توقيعين بنفس ال nonce. الأول: الرسالة اتنين، وإس بسبعة. والتاني: الرسالة تسعة، وإس بستة.",
+   "en": "Two signatures with the same nonce. First: message two, s is seven. Second: message nine, s is six."
+  },
+  {
+   "id": "ex3",
+   "say": "نطرح ال s: سبعة ناقص ستة، بواحد. ونطرح الرسايل: اتنين ناقص تسعة، يعني سالب سبعة.",
+   "speak": "نطرح ال إس: سبعة ناقص ستة، بواحد. ونطرح الرسايل: اتنين ناقص تسعة، يعني سالب سبعة.",
+   "en": "Subtract the s values: seven minus six is one. Subtract the messages: two minus nine is minus seven."
+  },
+  {
+   "id": "ex4",
+   "say": "وسالب سبعة، في عالم الحداشر، يعني أربعة. نقسم أربعة على واحد. ال nonce طلع بأربعة.",
+   "en": "And minus seven, in the world of eleven, is four. Divide four by one. The nonce is four."
+  },
+  {
+   "id": "ex5",
+   "say": "دلوقتي خطوة واحدة بس. سبعة في أربعة، ناقص اتنين، على r. وr هنا بخمسة.",
+   "speak": "دلوقتي خطوة واحدة بس. سبعة في أربعة، ناقص اتنين، على آر. وآر هنا بخمسة.",
+   "en": "Now just one step. Seven times four, minus two, divided by r. And r here is five."
+  },
+  {
+   "id": "ex6",
+   "say": "والناتج تلاتة. ده المفتاح السري. طلع بأربع عمليات حسابية، من غير أي كمبيوتر.",
+   "en": "The result is three. That is the secret key. Four operations, with no computer."
+  },
+  {
+   "id": "ex7",
+   "say": "طب والمفتاح الحقيقي، اللي أطول من كده بكتير جدا؟ مش فارقة. نفس الأربع عمليات بالظبط.",
+   "en": "And if the real key is much, much longer? It makes no difference. Exactly the same four operations."
+  },
+  {
+   "id": "ex8",
+   "say": "عشان كده طول المفتاح مبيحميش من الغلطة دي. اللي بيحمي، إن الرقم ميتكررش أبدا.",
+   "en": "That is why key length does not protect against this mistake. What protects is that the number never repeats."
+  },
+  {
+   "id": "ex9",
+   "say": "جربها على ورقة بأرقام من عندك، وهتشوفها بتطلع كل مرة.",
+   "en": "Try it on paper with numbers of your own, and see it work every time."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال nonce سر زي المفتاح بالظبط. يتكرر مرة، أو يتعرف، المفتاح راح.",
    "en": "To sum up: the nonce is as secret as the key. Repeat it once, or let it be known, and the key is gone."

@@ -198,6 +198,43 @@
    "en": "But the certificate covers the box. If the administrator's password is on a sticky note, level four will not help."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. الصبح، موظف فتح ال log، ولقى أربعين ألف توقيع بالليل. والعادي مية في اليوم.",
+   "en": "An example. In the morning somebody opens the log and finds forty thousand signatures overnight. Normal is a hundred a day."
+  },
+  {
+   "id": "ex2",
+   "say": "المفتاح لسه جوه ال HSM، ومحدش سرقه. طيب هل ده يطمن؟ لأ.",
+   "speak": "المفتاح لسه جوه ال إتش إس إم، ومحدش سرقه. طيب هل ده يطمن؟ لأ.",
+   "en": "The key is still inside the HSM and nobody stole it. Is that a comfort? No."
+  },
+  {
+   "id": "ex3",
+   "say": "لأن فيه أربعين ألف ورقة متوقعة بره. ومنعرفش مكتوب فيها إيه.",
+   "en": "Because forty thousand signed papers are out there, and we do not know what they say."
+  },
+  {
+   "id": "ex4",
+   "say": "أول خطوة: نوقف الحساب اللي طلب التوقيعات. مش ال HSM كله، لأن الشركة شغالة عليه.",
+   "speak": "أول خطوة: نوقف الحساب اللي طلب التوقيعات. مش ال إتش إس إم كله، لأن الشركة شغالة عليه.",
+   "en": "Step one: stop the account that asked. Not the whole HSM, because the company runs on it."
+  },
+  {
+   "id": "ex5",
+   "say": "تاني خطوة: لو مش قادرين نحصر التوقيعات دي واحد واحد، نلغي شهادة المفتاح، ونعمل مفتاح جديد.",
+   "en": "Step two: if we cannot account for every signature, revoke the key's certificate and make a new key."
+  },
+  {
+   "id": "ex6",
+   "say": "وتالت خطوة، اللي كانت لازم تبقى من الأول: حد أقصى. أكتر من خمسمية توقيع في اليوم؟ يقف لوحده.",
+   "en": "Step three, which should have been there from the start: a limit. More than five hundred signatures a day? It stops by itself."
+  },
+  {
+   "id": "ex7",
+   "say": "سطر واحد في الإعدادات، كان هيخلي أربعين ألف مشكلة يبقوا خمسمية.",
+   "en": "One line in the settings would have turned forty thousand problems into five hundred."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. المفتاح يتولد جوه، ويتقسم على ناس، ويتمسح لو حد قرب.",
    "en": "To sum up: the key is born inside, is split between people, and is wiped if anyone comes near."

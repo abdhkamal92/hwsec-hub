@@ -198,6 +198,41 @@
    "en": "And with old devices, really destroy the chips, because today's waste is tomorrow's fake."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال بالأرقام. وصلتك مية شريحة، وفيها الاتنين oscillators. الأرقام دي للمثال.",
+   "en": "An example with numbers. You received a hundred chips with the two oscillators inside. The numbers are for illustration."
+  },
+  {
+   "id": "ex2",
+   "say": "في الشريحة الجديدة، الفرق بينهم من المصنع بيبقى أقل من نص في المية.",
+   "en": "In a new chip the difference from the factory is under half a per cent."
+  },
+  {
+   "id": "ex3",
+   "say": "قسنا المية. خمسة وتسعين طلعوا تحت النص. وخمسة طلعوا حوالي تلاتة في المية.",
+   "en": "We measured all hundred. Ninety-five were under a half. Five were around three per cent."
+  },
+  {
+   "id": "ex4",
+   "say": "الخمسة دول اشتغلوا قبل كده، ومدة طويلة. ده مش تشتت مصنع.",
+   "en": "Those five have worked before, and for a long time. That is not factory variation."
+  },
+  {
+   "id": "ex5",
+   "say": "طيب نرجع الخمسة بس؟ لأ. الخمسة دول بيقولوا إن المورد نفسه مش مضمون.",
+   "en": "So do we send back just the five? No. They tell us that the supplier cannot be trusted."
+  },
+  {
+   "id": "ex6",
+   "say": "الشحنة كلها توقف. لأن فيه أنواع تانية من التقليد، العمر مش بيكشفها.",
+   "en": "The whole shipment stops, because there are other kinds of fake that age does not reveal."
+  },
+  {
+   "id": "ex7",
+   "say": "ونكتب الأرقام دي ونبعتها للمورد. ساعات هو نفسه اتضحك عليه من حد قبله.",
+   "en": "We write these numbers down and send them to the supplier. Sometimes they were fooled themselves by somebody before them."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. المستعمل بيتكشف بالعمر. والزيادة والمنسوخ بيتكشفوا بالهوية.",
    "en": "To sum up: the used chip is caught by its age, the extra and the clone by identity."

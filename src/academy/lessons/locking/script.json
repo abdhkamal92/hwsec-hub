@@ -196,6 +196,52 @@
    "en": "And if you want a research idea, this is still open: a lock that holds, that spoils, and at a fair price."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نمشي مع الهجوم بأرقام صغيرة. القفل بتلات bits بس. يعني تمن مفاتيح.",
+   "en": "Let us follow the attack with small numbers. The lock has only three bits, so eight keys."
+  },
+  {
+   "id": "ex2",
+   "say": "أول سؤال: دخلنا رقم، والشريحة الأصلية ردت بواحد. أربع مفاتيح كانوا هيقولوا صفر. يترموا.",
+   "en": "Question one: we put in a number, and the real chip says one. Four keys would have said zero. Out they go."
+  },
+  {
+   "id": "ex3",
+   "say": "تاني سؤال: اتنين كمان غلط. فاضل اتنين.",
+   "en": "Question two: two more are wrong. Two are left."
+  },
+  {
+   "id": "ex4",
+   "say": "تالت سؤال: ال solver بيدور على رقم يفرق بين الاتنين دول. وملقاش.",
+   "en": "Question three: the solver looks for an input that separates these two. It finds none."
+  },
+  {
+   "id": "ex5",
+   "say": "يعني الاتنين بيعملوا نفس الدايرة بالظبط. خد أي واحد فيهم. وخلصنا بسؤالين.",
+   "en": "So both make exactly the same circuit. Take either. Done, with two questions."
+  },
+  {
+   "id": "ex6",
+   "say": "دلوقتي خليهم مية تمانية وعشرين bit. لو كل سؤال بيرمي النص، محتاجين مية تمانية وعشرين سؤال بس.",
+   "en": "Now make it 128 bits. If each question throws out half, we need only 128 questions."
+  },
+  {
+   "id": "ex7",
+   "say": "وده الفرق بين القفل ده وال AES. في ال AES، مفيش سؤال بيرمي النص.",
+   "speak": "وده الفرق بين القفل ده وال إيه إي إس. في ال إيه إي إس، مفيش سؤال بيرمي النص.",
+   "en": "That is the difference between this lock and AES. In AES, no question throws out half."
+  },
+  {
+   "id": "ex8",
+   "say": "فلو حد عرض عليك قفل جديد، متسألوش عن طول المفتاح. اسأله: السؤال الواحد بيرمي كام مفتاح؟",
+   "en": "So if somebody offers you a new lock, do not ask about the key length. Ask how many keys one question throws out."
+  },
+  {
+   "id": "ex9",
+   "say": "ولو الرد كان: مش عارف، يبقى القفل ده لسه مش جاهز يتحط في شريحة.",
+   "en": "And if the answer is, I do not know, that lock is not yet ready to go into a chip."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال logic locking بيحط مفتاح جوه الدايرة. ومن غيره النتيجة غلط.",
    "en": "To sum up: logic locking puts a key inside the circuit, and without it the result is wrong."

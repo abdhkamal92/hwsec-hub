@@ -195,6 +195,42 @@
    "en": "Secure boot and attestation are what tell you: this machine really is clean."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نلعب دور المدافع. الهجوم ده عدى على خمس خطوات. لو معاك فلوس لحاجة واحدة بس، تختار إيه؟",
+   "en": "Let us play the defender. This attack went through five steps. With money for one thing only, what do you choose?"
+  },
+  {
+   "id": "ex2",
+   "say": "لو اخترت تدريب الموظفين، هتقلل الضغط على اللينك. بس مش هتوصله لصفر.",
+   "en": "Choose staff training and fewer people click. But it never reaches zero."
+  },
+  {
+   "id": "ex3",
+   "say": "ولو اخترت firewall أغلى، المهاجم أصلا بيتكلم جوه TLS، زي أي موقع عادي.",
+   "speak": "ولو اخترت firewall أغلى، المهاجم أصلا بيتكلم جوه تي إل إس، زي أي موقع عادي.",
+   "en": "Choose a dearer firewall, and the attacker is talking inside TLS anyway, like any ordinary site."
+  },
+  {
+   "id": "ex4",
+   "say": "أنا هختار نسخة احتياطية متتمسحش، ومتجربة. لأنها بتحول الكارثة ليوم شغل متعب.",
+   "en": "I would choose a backup that cannot be deleted, and is tested. It turns a disaster into a hard day at work."
+  },
+  {
+   "id": "ex5",
+   "say": "بس خد بالك: دي بتحل التشفير، ومش بتحل التسريب. البيانات لسه في إيد المهاجم.",
+   "en": "But beware: that solves the encryption, not the leak. The data is still in the attacker's hands."
+  },
+  {
+   "id": "ex6",
+   "say": "فلو بياناتك هي اللي غالية، زي مستشفى مثلا، الاختيار يتغير: تقسيم الشبكة الأول.",
+   "en": "So if your data is what matters, as in a hospital, the choice changes: split the network first."
+  },
+  {
+   "id": "ex7",
+   "say": "يعني مفيش إجابة واحدة صح. فيه سؤال واحد صح: إيه أسوأ يوم ممكن يعدي عليا؟",
+   "en": "So there is no single right answer. There is one right question: what is the worst day I could have?"
+  },
+  {
    "id": "recap1",
    "say": "نلخص. الاختراق سلسلة. وانت محتاج تكسر حلقة واحدة بس، بدري.",
    "en": "To sum up: a breach is a chain, and you only need to break one link, early."

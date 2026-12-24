@@ -186,6 +186,51 @@
    "en": "And do not use it as a mere safe. If it says yes and the ordinary processor decides, the attacker will hit the processor."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. انت بتصمم قفل باب ذكي. هل محتاج secure element، ولا المعالج العادي يكفي؟",
+   "en": "An example. You are designing a smart door lock. Do you need a secure element, or is the ordinary processor enough?"
+  },
+  {
+   "id": "ex2",
+   "say": "ابدأ بالمهاجم. القفل متعلق بره البيت. يعني أي حد يقدر يفكه بمفك، وياخده معاه.",
+   "en": "Start with the attacker. The lock hangs outside the house, so anybody can unscrew it and take it away."
+  },
+  {
+   "id": "ex3",
+   "say": "طيب جواه إيه؟ مفتاح بيتكلم مع موبايلك. لو طلع، هيفتح باب بيتك انت بس.",
+   "en": "What is inside? A key that talks to your phone. If it leaks, it opens only your own door."
+  },
+  {
+   "id": "ex4",
+   "say": "والحرامي اللي معاه القفل ومعاه وقت، كان ممكن يكسر الشباك أسهل. يبقى الخطر لحد هنا متوسط.",
+   "en": "And a thief with the lock and the time could have broken the window more easily. So far the risk is moderate."
+  },
+  {
+   "id": "ex5",
+   "say": "بس استنى. لو كل الأقفال فيها نفس المفتاح بتاع الشركة، يبقى قفل واحد يفتح مليون باب.",
+   "en": "But wait. If every lock holds the same company key, then one lock opens a million doors."
+  },
+  {
+   "id": "ex6",
+   "say": "هنا الحساب اتقلب. دلوقتي يستاهل حد يصرف شهور على قفل واحد.",
+   "en": "Now the sum is reversed. It is worth somebody spending months on one lock."
+  },
+  {
+   "id": "ex7",
+   "say": "فالقرار: أول حاجة، مفتاح مختلف لكل قفل. ودي ببلاش. وبعدها، secure element لو السعر يسمح.",
+   "en": "So the decision: first a different key for each lock, which is free. Then a secure element, if the price allows."
+  },
+  {
+   "id": "ex8",
+   "say": "لاحظ إن ترتيب الأسئلة هو اللي وفر الفلوس. المهاجم الأول، وبعده القيمة، وبعدهم الشريحة.",
+   "en": "Notice that the order of the questions saved the money. The attacker first, then the value, then the chip."
+  },
+  {
+   "id": "ex9",
+   "say": "ولو المنتج نفسه كان محفظة فلوس، كنا هنبدأ من آخر القايمة، مش من أولها.",
+   "en": "And if the product were a wallet full of money, we would start from the end of the list, not from the top."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال secure element كمبيوتر كامل، معمول وهو عارف إن المهاجم ماسكه.",
    "en": "To sum up: a secure element is a whole computer, designed knowing that the attacker holds it."

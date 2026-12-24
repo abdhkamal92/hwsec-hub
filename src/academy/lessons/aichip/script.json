@@ -198,6 +198,36 @@
    "en": "For analog designers: some chips compute inside the memory itself, with current. The weight becomes a conductance, so leakage, temperature and ageing become security."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحسب ال bit ده بإيدينا. عندنا weight قيمته نص. مكتوب في ستاشر bit.",
+   "en": "Let us work out that bit by hand. A weight has the value one half, written in sixteen bits."
+  },
+  {
+   "id": "ex2",
+   "say": "اقلب آخر bit على اليمين. النص بقى نص، وحتة صغيرة جدا. الموديل مش هيحس بحاجة.",
+   "en": "Flip the last bit on the right. A half becomes a half and a tiny bit. The model feels nothing."
+  },
+  {
+   "id": "ex3",
+   "say": "دلوقتي اقلب أعلى bit في الأس. نفس ال weight بقى اتنين وتلاتين ألف، وسبعمية تمانية وستين.",
+   "en": "Now flip the top bit of the exponent. The same weight becomes 32,768."
+  },
+  {
+   "id": "ex4",
+   "say": "يعني نفس الهجوم، ونفس المجهود. ومكان ال bit، هو الفرق بين ولا حاجة وكارثة.",
+   "en": "The same attack, the same effort. The position of the bit is the difference between nothing and disaster."
+  },
+  {
+   "id": "ex5",
+   "say": "وده بيقولنا نحمي إيه الأول، لو الحماية غالية: ال bits العالية قبل الواطية.",
+   "en": "And that tells us what to protect first if protection is dear: the high bits before the low ones."
+  },
+  {
+   "id": "ex6",
+   "say": "وفيه حماية ببلاش تقريبا: لو أي weight طلع أكبر من الحد المعروف، نقصه عند الحد.",
+   "en": "And there is an almost free defence: if any weight goes above the known range, clip it to the limit."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. موديل ال AI في الآخر أرقام في memory. فبيتسرق، وبيتقلب، وبيتسرب، زي أي مفتاح.",
    "speak": "نلخص. موديل ال إيه آي في الآخر أرقام في memory. فبيتسرق، وبيتقلب، وبيتسرب، زي أي مفتاح.",

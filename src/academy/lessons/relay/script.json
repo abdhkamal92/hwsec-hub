@@ -199,6 +199,46 @@
    "en": "The lesson is bigger than cars. Whenever you say, it is near, so it is trusted, ask: how did you measure that?"
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحسب مثال. العربية سألت المفتاح، والرد رجع بعد عشرين نانو ثانية. المسافة كام؟",
+   "en": "An example. The car asked the key, and the answer came back after twenty nanoseconds. How far is it?"
+  },
+  {
+   "id": "ex2",
+   "say": "الضوء بيمشي تلاتين سنتي في النانو. يبقى عشرين نانو، ست متر. بس ده رايح وراجع.",
+   "en": "Light travels thirty centimetres in a nanosecond, so twenty is six metres. But that is there and back."
+  },
+  {
+   "id": "ex3",
+   "say": "يبقى المفتاح على بعد تلاتة متر. قريب، فالباب يفتح.",
+   "en": "So the key is three metres away. Close, so the door opens."
+  },
+  {
+   "id": "ex4",
+   "say": "دلوقتي حط ال relay في النص. الأجهزة بتاعته زودت تلتمية نانو بس. رقم صغير جدا.",
+   "en": "Now put the relay in between. Its equipment added only three hundred nanoseconds. A very small number."
+  },
+  {
+   "id": "ex5",
+   "say": "العربية بتحسب: تلتمية وعشرين نانو. يعني تمانية وأربعين متر.",
+   "en": "The car computes: 320 nanoseconds. That is forty-eight metres."
+  },
+  {
+   "id": "ex6",
+   "say": "فالباب ميفتحش. والمهاجم مش محتاج يغلط في حاجة. الفيزيا هي اللي كشفته.",
+   "en": "So the door stays shut. The attacker made no mistake. Physics gave them away."
+  },
+  {
+   "id": "ex7",
+   "say": "ولاحظ إننا مسألناش التوقيع صح ولا لأ. كان صح في الحالتين.",
+   "en": "And notice that we never asked whether the code was right. It was right both times."
+  },
+  {
+   "id": "ex8",
+   "say": "يعني الحل مش مفتاح أقوى. الحل سؤال تاني خالص: الرد ده أخد وقت قد إيه؟",
+   "en": "So the cure is not a stronger key. It is a different question altogether: how long did that answer take?"
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال relay بينقل الرسالة زي ما هي. فالتشفير لوحده مبيشوفوش.",
    "en": "To sum up: a relay passes the message on unchanged, so cryptography alone does not see it."

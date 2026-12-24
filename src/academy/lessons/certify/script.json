@@ -204,6 +204,32 @@
    "en": "If you write them after tape-out you pay twice, and may find that you need a new chip."
   },
   {
+   "id": "ex1",
+   "say": "مثال سريع. مورد بعتلك شهادة، والرقم اللي عليها كبير: EAL five. هتشتري؟",
+   "speak": "مثال سريع. مورد بعتلك شهادة، والرقم اللي عليها كبير: إي إيه إل five. هتشتري؟",
+   "en": "A quick example. A supplier sends a certificate with a big number on it: EAL five. Do you buy?"
+  },
+  {
+   "id": "ex2",
+   "say": "فتحت ال Security Target، ولقيت سطر: بنفترض إن الجهاز في أوضة مقفولة.",
+   "en": "You open the Security Target and find a line: we assume the device is in a locked room."
+  },
+  {
+   "id": "ex3",
+   "say": "وانت هتحط الجهاز ده في الشارع. يبقى الشهادة صح، بس مش ليك.",
+   "en": "And you will put this device in the street. The certificate is right, but not for you."
+  },
+  {
+   "id": "ex4",
+   "say": "الرد مش: لأ وخلاص. الرد: محتاجين نفس الشريحة، بتقييم فيه مهاجم ماسك الجهاز.",
+   "en": "The answer is not simply no. It is: we need the same chip, evaluated against an attacker who holds the device."
+  },
+  {
+   "id": "ex5",
+   "say": "والمورد الشاطر هيقولك على طول: عندنا نسخة كده، ودي شهادتها.",
+   "en": "And a good supplier will say at once: we have one like that, and here is its certificate."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. الشهادة بتقول: حد محايد هاجم المنتج ده، بالإصدار ده، بالمهاجم المكتوب ده.",
    "en": "To sum up: a certificate says that somebody neutral attacked this product, in this version, as this written attacker."

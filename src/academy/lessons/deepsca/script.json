@@ -191,6 +191,41 @@
    "en": "But if the network finds nothing, that does not prove there is no leak. It means that this network did not find one."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نقرا نتيجة حقيقية الشكل. فريق جرب الشبكة على شريحتك، ورسم ترتيب المفتاح الصح.",
+   "en": "Let us read a realistic result. A team tried the network on your chip and plotted the rank of the right key."
+  },
+  {
+   "id": "ex2",
+   "say": "في الأول، الترتيب حوالي مية تمانية وعشرين. يعني الشبكة بتخمن، ومش عارفة حاجة.",
+   "en": "At first the rank is about 128. The network is guessing and knows nothing."
+  },
+  {
+   "id": "ex3",
+   "say": "بعد متين قياس، الترتيب بقى عشرة. وبعد خمسمية، بقى الأول. يعني اتكسر عند خمسمية.",
+   "en": "After two hundred measurements the rank is ten. After five hundred it is first. So it breaks at five hundred."
+  },
+  {
+   "id": "ex4",
+   "say": "المدير بيسأل: يعني المنتج فاشل؟ الإجابة: قولي الأول المفتاح ده بيتستخدم كام مرة.",
+   "en": "The manager asks: so the product has failed? The answer: tell me first how many times that key is used."
+  },
+  {
+   "id": "ex5",
+   "say": "لو بنغير المفتاح كل خمسين رسالة، يبقى المهاجم عمره ما هيجمع خمسمية.",
+   "en": "If the key changes every fifty messages, the attacker never collects five hundred."
+  },
+  {
+   "id": "ex6",
+   "say": "ولو المفتاح ثابت طول عمر الجهاز، يبقى آه، خمسمية قياس يعني دقايق. ولازم masking.",
+   "en": "If it is fixed for the life of the device, then yes: five hundred measurements take minutes. Masking is a must."
+  },
+  {
+   "id": "ex7",
+   "say": "يعني نفس الرقم بالظبط، ممكن يبقى نجاح في منتج، وكارثة في منتج تاني.",
+   "en": "So exactly the same number can be a success in one product and a disaster in another."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال AI شال من المهاجم أصعب شغل: ظبط القياسات، واختيار النقط، وتجميع الأجزاء.",
    "speak": "نلخص. ال إيه آي شال من المهاجم أصعب شغل: ظبط القياسات، واختيار النقط، وتجميع الأجزاء.",

@@ -210,6 +210,36 @@
    "en": "Because a chip in the phone counts the attempts and slows down each time. There is no way to move the guessing outside the chip."
   },
   {
+   "id": "ex1",
+   "say": "خلينا نحل مثال سوا. موقع اتسرق منه مليون hash. من غير salt، وبدالة سريعة. تفتكر إيه اللي هيحصل؟",
+   "en": "Let us work through an example. A site lost a million hashes, with no salt and a fast function. What happens next?"
+  },
+  {
+   "id": "ex2",
+   "say": "المهاجم مش هيكسر كل واحد لوحده. هيحسب كل كلمة مرة واحدة، ويقارنها بالمليون كلهم مع بعض.",
+   "en": "The attacker does not break them one by one. Each word is computed once and compared with all million."
+  },
+  {
+   "id": "ex3",
+   "say": "يعني كل الناس اللي كاتبين نفس الكلمة السهلة، بيقعوا في نفس اللحظة.",
+   "en": "So everybody who chose the same easy word falls in the same moment."
+  },
+  {
+   "id": "ex4",
+   "say": "نصلحها إزاي، من غير ما نستنى الناس تغير كلمة السر؟ ناخد ال hash القديم نفسه، وندخله في دالة بطيئة، ومعاه salt.",
+   "en": "How do we fix it without waiting for people to change passwords? Take the old hash itself and feed it into a slow function, with a salt."
+  },
+  {
+   "id": "ex5",
+   "say": "ولما الشخص يدخل المرة الجاية، نحسبها من الأول بالطريقة الجديدة، ونمسح القديمة.",
+   "en": "The next time the person logs in, compute it afresh the new way and delete the old one."
+  },
+  {
+   "id": "ex6",
+   "say": "كده القاعدة كلها اتحمت في يوم واحد. ومفيش مستخدم واحد حس بحاجة.",
+   "en": "The whole database is protected in one day, and not one user noticed."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. خزن hash بطيء، ومعاه salt مختلف لكل مستخدم. ومتخزنش الكلمة نفسها أبدًا.",
    "en": "To sum up: store a slow hash with a different salt for each user. Never store the word itself."

@@ -183,6 +183,46 @@
    "en": "No test guarantees that a model is clean, exactly as with Trojans. So assume the model may be wrong, and design what surrounds it."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال قريب مننا. مصنع شرايح، وكاميرا بتدور على العيوب بموديل.",
+   "en": "An example close to home. A chip factory where a camera looks for defects with a model."
+  },
+  {
+   "id": "ex2",
+   "say": "الموديل ممتاز. تسعة وتسعين في المية. بس فيه شرايح معيوبة من خط واحد، بتعدي.",
+   "en": "The model is excellent: ninety-nine per cent. But defective chips from one line keep getting through."
+  },
+  {
+   "id": "ex3",
+   "say": "دورنا في صور التدريب. ولقينا متين صورة لشرايح معيوبة، مكتوب عليها سليمة.",
+   "en": "We looked through the training pictures and found two hundred of defective chips labelled healthy."
+  },
+  {
+   "id": "ex4",
+   "say": "وفي كل واحدة فيهم، نفس العلامة الصغيرة في الركن. دي مش غلطة موظف تعبان.",
+   "en": "And in each of them the same small mark in the corner. That is not a tired employee's mistake."
+  },
+  {
+   "id": "ex5",
+   "say": "نعرف منين مين عملها؟ لو كل صورة معاها مين حطها وإمتى، هنعرف في دقيقة.",
+   "en": "How do we find out who did it? If each picture records who added it and when, we know in a minute."
+  },
+  {
+   "id": "ex6",
+   "say": "نرجع لنسخة البيانات اللي قبلها، ونشيل الصور دي، وندرب من الأول.",
+   "en": "We go back to the earlier copy of the data, remove those pictures, and train again."
+  },
+  {
+   "id": "ex7",
+   "say": "ولحد ما يخلص، اختبار كهربا عادي بيراجع ورا الكاميرا. لأن مفيش حارس واحد يكفي.",
+   "en": "Until that is done, an ordinary electrical test checks behind the camera. One guard is never enough."
+  },
+  {
+   "id": "ex8",
+   "say": "والسؤال اللي يفضل معانا: مين يقدر يكتب في البيانات اللي احنا بنتعلم منها؟",
+   "en": "And the question that stays with us: who can write to the data we learn from?"
+  },
+  {
    "id": "recap1",
    "say": "نلخص. الخدعة بتزق الدخل عبر الخط. والسم بيغير الخط نفسه من البداية.",
    "en": "To sum up: fooling pushes the input across the line. Poison changes the line itself from the start."

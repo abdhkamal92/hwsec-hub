@@ -201,6 +201,41 @@
    "en": "The thief will press that button. A login is as strong as the weakest way that is still open."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. شركة فيها ألف موظف، وعايزة تقفل باب ال phishing. ومعاها ميزانية محدودة. تبدأ بمين؟",
+   "en": "An example. A company of a thousand people wants to close the phishing door on a limited budget. Who goes first?"
+  },
+  {
+   "id": "ex2",
+   "say": "مش بالمدير الأول، زي ما ناس كتير بتعمل. ابدأ بالناس اللي حسابها يفتح حسابات غيرها.",
+   "en": "Not with the boss, as many do. Start with those whose account opens other accounts."
+  },
+  {
+   "id": "ex3",
+   "say": "يعني مسؤول النظام، ومسؤول المرتبات، واللي بيرد على مكالمة: نسيت كلمة السر.",
+   "en": "The system administrator, the payroll officer, and whoever answers the call: I forgot my password."
+  },
+  {
+   "id": "ex4",
+   "say": "الشخص الأخير ده أخطر واحد. المهاجم مش هيكسر ال passkey. هيكلمه، ويقوله: أنا ضيعت المفتاح.",
+   "en": "That last person matters most. The attacker will not break the passkey, but calls and says: I lost my key."
+  },
+  {
+   "id": "ex5",
+   "say": "فالحل: استرجاع الحساب يبقى بنفس قوة الدخول. مقابلة وجها لوجه، أو مدير بيأكد من جهازه هو.",
+   "en": "So recovery must be as strong as login: face to face, or a manager who confirms from their own device."
+  },
+  {
+   "id": "ex6",
+   "say": "وكل واحد من دول، ياخد مفتاحين من أول يوم. واحد في جيبه، وواحد في الخزنة.",
+   "en": "And each of them gets two keys on day one. One in the pocket, one in the safe."
+  },
+  {
+   "id": "ex7",
+   "say": "وفي الآخر، نقيس. كام حساب لسه بيقبل كلمة سر لوحدها؟ الرقم ده لازم يوصل لصفر.",
+   "en": "And at the end we measure. How many accounts still accept a password alone? That number must reach zero."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. أي كود بتكتبه بإيدك، ممكن يتسرق منك في لحظتها. ولسه أحسن من password لوحدها.",
    "en": "To sum up: any code you type can be stolen from you on the spot. It is still better than a password alone."

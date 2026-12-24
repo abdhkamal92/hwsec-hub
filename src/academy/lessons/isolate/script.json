@@ -189,6 +189,45 @@
    "en": "Better than testing is a formal proof: no path exists from the radio to the key area, whatever happens."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نراجع تصميم سوا. الجدول بيقول: ال USB ممنوع يقرا المفاتيح. تمام كده؟",
+   "speak": "تعالى نراجع تصميم سوا. الجدول بيقول: ال يو إس بي ممنوع يقرا المفاتيح. تمام كده؟",
+   "en": "Let us review a design. The table says USB may not read the keys. Is that all right?"
+  },
+  {
+   "id": "ex2",
+   "say": "بص على باقي السطر. ال USB مسموحله يكتب في الذاكرة العادية كلها.",
+   "speak": "بص على باقي السطر. ال يو إس بي مسموحله يكتب في الذاكرة العادية كلها.",
+   "en": "Look at the rest of the row. USB may write to all of ordinary memory."
+  },
+  {
+   "id": "ex3",
+   "say": "وال firmware، قبل ما يشتغل، بيتنقل من ال flash للذاكرة العادية دي. وبعدها بنراجع توقيعه.",
+   "en": "And the firmware, before it runs, is copied from flash into that memory. Then we check its signature."
+  },
+  {
+   "id": "ex4",
+   "say": "شفت الفتحة؟ ال USB يستنى لحد ما التوقيع يتراجع، وبعدها يغير الكود، قبل ما يشتغل.",
+   "speak": "شفت الفتحة؟ ال يو إس بي يستنى لحد ما التوقيع يتراجع، وبعدها يغير الكود، قبل ما يشتغل.",
+   "en": "See the hole? USB waits until the signature is checked, then changes the code before it runs."
+  },
+  {
+   "id": "ex5",
+   "say": "يعني عمره ما قرا مفتاح. بس خلى المعالج نفسه يقراه، ويبعتهوله.",
+   "en": "So it never read a key. It made the processor itself read the key and send it."
+  },
+  {
+   "id": "ex6",
+   "say": "الحل: المنطقة دي تتقفل للكتابة قبل المراجعة، مش بعدها. على كل السكان، مش ال USB بس.",
+   "speak": "الحل: المنطقة دي تتقفل للكتابة قبل المراجعة، مش بعدها. على كل السكان، مش ال يو إس بي بس.",
+   "en": "The fix: that area is locked for writing before the check, not after. For every resident, not just USB."
+  },
+  {
+   "id": "ex7",
+   "say": "فلما تراجع جدول، متسألش بس: مين بيقرا السر؟ اسأل كمان: مين بيكتب في الكود اللي بيقراه؟",
+   "en": "So when you review a table, do not only ask who reads the secret. Ask who can write to the code that reads it."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. حماية ال processor لوحدها مش كفاية. كل ساكن على ال bus محتاج بطاقة، وحارس.",
    "en": "To sum up: protecting the processor alone is not enough. Every resident on the bus needs a badge and a guard."

@@ -191,6 +191,46 @@
    "en": "On the server. Not by hiding the button on the page. The attacker does not use your page at all."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نصمم مثال. عيادة فيها دكاترة، واستقبال، ومعمل. مين يشوف إيه؟",
+   "en": "Let us design an example. A clinic has doctors, a reception and a lab. Who sees what?"
+  },
+  {
+   "id": "ex2",
+   "say": "أول محاولة: كل الدكاترة يشوفوا كل المرضى. سهلة. بس حساب دكتور واحد يتسرق، والعيادة كلها اتكشفت.",
+   "en": "First try: all doctors see all patients. Easy. But one stolen doctor's account exposes the whole clinic."
+  },
+  {
+   "id": "ex3",
+   "say": "المحاولة التانية: الدكتور يشوف مرضاه هو بس. أحسن بكتير. بس مريض وصل الطوارئ الساعة تلاتة الفجر، ودكتوره نايم.",
+   "en": "Second try: a doctor sees only their own patients. Much better. But a patient arrives at three at night, and their doctor is asleep."
+  },
+  {
+   "id": "ex4",
+   "say": "هنا بنعمل باب طوارئ. أي دكتور يقدر يفتح الملف، بس يكتب السبب.",
+   "en": "So we make an emergency door. Any doctor may open the file, but must write why."
+  },
+  {
+   "id": "ex5",
+   "say": "والفتحة دي بتتسجل، وبتوصل لمدير يراجعها تاني يوم الصبح. فمحدش هيستخدمها فضول.",
+   "en": "It is logged, and a manager reviews it the next morning. So nobody uses it out of curiosity."
+  },
+  {
+   "id": "ex6",
+   "say": "والاستقبال؟ يشوف المواعيد، ورقم التليفون. وميشوفش التشخيص خالص.",
+   "en": "And reception? They see appointments and phone numbers, and never the diagnosis."
+  },
+  {
+   "id": "ex7",
+   "say": "لاحظ إن أصعب جزء مكانش الكود. كان إننا نسأل الناس: شغلكم الحقيقي محتاج إيه؟",
+   "en": "Notice that the hard part was not the code. It was asking people what their real work needs."
+  },
+  {
+   "id": "ex8",
+   "say": "ولو نسيت حاجة؟ الإجابة الافتراضية لأ. فأسوأ نتيجة إن حد يشتكي، مش إن حد يتسرق.",
+   "en": "And if you forgot something? The default answer is no. So the worst outcome is a complaint, not a theft."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. اسأل في كل طلب: مين، وإيه، وفي إيه. والأصل ممنوع، وأقل صلاحية تكفي.",
    "en": "To sum up: for every request ask who, what, and to what. Deny by default, with the least privilege that works."

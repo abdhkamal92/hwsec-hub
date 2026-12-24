@@ -180,6 +180,56 @@
    "en": "Who will win? Nobody knows. But whoever updates quickly and shows less surface is always better off."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نعيد مشهد مكالمة الفيديو، بس في شركة جاهزة. نفس الوشوش، ونفس الأصوات.",
+   "en": "Let us replay the video call, but in a company that is ready. The same faces, the same voices."
+  },
+  {
+   "id": "ex2",
+   "say": "المدير المزيف بيقول: التحويل ده سري، ومستعجل. ومتقولش لحد.",
+   "en": "The fake director says: this transfer is secret and urgent. Tell nobody."
+  },
+  {
+   "id": "ex3",
+   "say": "الموظف مش محتاج يعرف الوش حقيقي ولا لأ. هو سمع كلمتين: سري، ومستعجل. ودي لوحدها علامة.",
+   "en": "The employee need not know whether the face is real. They heard two words, secret and urgent. That alone is a sign."
+  },
+  {
+   "id": "ex4",
+   "say": "فرد بهدوء: تمام، هكلمك على رقمك. وقفل، وطلب الرقم من دليل الشركة. مش الرقم اللي في الرسالة.",
+   "en": "So they answer calmly: fine, I will call you back. They hang up and dial the number from the company directory, not the one in the message."
+  },
+  {
+   "id": "ex5",
+   "say": "المدير الحقيقي رد: تحويل إيه؟ أنا في إجازة.",
+   "en": "The real director answers: what transfer? I am on holiday."
+  },
+  {
+   "id": "ex6",
+   "say": "ولو الموظف كان غلط، ووافق؟ التحويل محتاج موافقة تانية، من شخص تاني، على جهاز تاني.",
+   "en": "And if the employee had agreed by mistake? The transfer needs a second approval, from another person, on another device."
+  },
+  {
+   "id": "ex7",
+   "say": "والموافقة دي بمفتاح في الجهاز، مش بصوت ولا بصورة. فالمزيف وقف هنا كمان.",
+   "en": "And that approval uses a key in the device, not a voice or a picture. The fake stops here as well."
+  },
+  {
+   "id": "ex8",
+   "say": "وأول تحويل لحساب جديد، بيستنى يوم كامل. يوم واحد، بيقتل أغلب عمليات النصب.",
+   "en": "And the first transfer to a new account waits a full day. One day kills most scams."
+  },
+  {
+   "id": "ex9",
+   "say": "احسب التكلفة: مكالمة دقيقتين، وتأخير يوم. قدام خمسة وعشرين مليون.",
+   "en": "Count the cost: a two-minute call and a day's delay. Against twenty-five million."
+  },
+  {
+   "id": "ex10",
+   "say": "ولاحظ: مفيش في ده كله أي أداة بتكشف ال deepfake. لأننا مش محتاجينها.",
+   "en": "And notice that nowhere here is there a tool that detects deepfakes. We do not need one."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال AI خلى الهجوم أرخص، وأسرع، وشخصي أكتر. فمتصدقش صوت ولا صورة.",
    "speak": "نلخص. ال إيه آي خلى الهجوم أرخص، وأسرع، وشخصي أكتر. فمتصدقش صوت ولا صورة.",

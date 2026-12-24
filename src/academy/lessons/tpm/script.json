@@ -200,6 +200,44 @@
    "en": "They cannot steal the key, but they can ask the TPM to sign. Like somebody who does not own your stamp, but sits at your desk."
   },
   {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. فرع صغير فيه server، والأوضة مش مقفولة كويس. وعايزين نشفر ال disk.",
+   "en": "An example. A small branch has a server in a poorly locked room, and we want to encrypt its disk."
+  },
+  {
+   "id": "ex2",
+   "say": "لو حطينا PIN، يبقى كل ما الكهربا تقطع، لازم حد يروح يكتبه. الساعة تلاتة الفجر.",
+   "speak": "لو حطينا بين، يبقى كل ما الكهربا تقطع، لازم حد يروح يكتبه. الساعة تلاتة الفجر.",
+   "en": "With a PIN, every power cut means somebody must go and type it. At three in the morning."
+  },
+  {
+   "id": "ex3",
+   "say": "ولو من غير PIN، اللي يسرق الجهاز كله، هيشغله عنده، وال TPM هيفتح عادي.",
+   "speak": "ولو من غير بين، اللي يسرق الجهاز كله، هيشغله عنده، وال تي بي إم هيفتح عادي.",
+   "en": "Without one, whoever steals the whole machine starts it at home, and the TPM opens as usual."
+  },
+  {
+   "id": "ex4",
+   "say": "الحل: نقسم المفتاح نصين. نص عند ال TPM، ونص على server في الشركة الأم.",
+   "speak": "الحل: نقسم المفتاح نصين. نص عند ال تي بي إم، ونص على server في الشركة الأم.",
+   "en": "The fix: split the key in two. One half in the TPM, the other on a server at head office."
+  },
+  {
+   "id": "ex5",
+   "say": "الجهاز بيصحى في مكانه، وعلى شبكة الشركة، فياخد النص التاني لوحده. ومحدش يصحى من النوم.",
+   "en": "In its place, on the company network, the machine wakes and fetches the other half itself. And nobody gets out of bed."
+  },
+  {
+   "id": "ex6",
+   "say": "اتسرق؟ نلغي النص بتاعنا، والجهاز بقى حتة حديد.",
+   "en": "Stolen? We cancel our half, and the machine is a lump of metal."
+  },
+  {
+   "id": "ex7",
+   "say": "لاحظ إننا مغيرناش الشريحة. غيرنا مين لازم يوافق قبل ما السر يخرج.",
+   "en": "Notice that we did not change the chip. We changed who must agree before the secret comes out."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. ال TPM بيحرس مفاتيح صغيرة، وبيربطها بحالة الجهاز. مبيمنعش هجوم، بيخلي النتيجة تبان.",
    "speak": "نلخص. ال تي بي إم بيحرس مفاتيح صغيرة، وبيربطها بحالة الجهاز. مبيمنعش هجوم، بيخلي النتيجة تبان.",

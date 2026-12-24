@@ -323,3 +323,8 @@ export function stopSign(f: Frame, x: number, y: number, r: number, o: { sticker
   if (o.stickers) f.alpha(o.stickers, () => { for (const [dx, dy, w, h] of [[-0.55, -0.42, 0.34, 0.16], [0.2, -0.5, 0.26, 0.18], [-0.2, 0.4, 0.5, 0.14]]) f.box(x + dx * r, y + dy * r, w * r, h * r, { r: 3, fill: '#f6eee4' }) })
   if (o.patch) f.alpha(o.patch, () => { f.glow(x + r * 0.45, y + r * 0.45, r * 0.5, C.gold, 0.7); f.box(x + r * 0.33, y + r * 0.33, r * 0.26, r * 0.26, { r: 4, fill: C.gold }) })
 }
+/** Thin unlabelled columns, heights 0..1: activity over time. */
+export const skyline = (f: Frame, x: number, base: number, w: number, h: number, n: number, v: (i: number) => number, col: (i: number) => string) => {
+  f.path([[x, base], [x + w, base]], C.dim, 3)
+  for (let i = 0; i < n; i++) { const bh = Math.max(4, clamp(v(i)) * h); f.box(x + (i + 0.15) * (w / n), base - bh, (w / n) * 0.7, bh, { r: 4, fill: col(i) }) }
+}

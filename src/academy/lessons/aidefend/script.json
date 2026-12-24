@@ -181,6 +181,41 @@
    "en": "In a world where everything can be imitated, a key that never leaves its chip is one of the few things that cannot."
   },
   {
+   "id": "ex1",
+   "say": "قبل ما نلم الكلام، نجرب نفس الوصفة على نظام تاني خالص: عربية بتسوق نفسها.",
+   "en": "Before we gather it all, try the same recipe on a quite different system: a self-driving car."
+  },
+  {
+   "id": "ex2",
+   "say": "المهاجم هنا مختلف. واقف في الشارع، ومعاه ستيكر. أو ميكانيكي، والعربية عنده يوم كامل.",
+   "en": "The attacker is different. Somebody in the street with a sticker, or a mechanic who has the car for a day."
+  },
+  {
+   "id": "ex3",
+   "say": "الستيكر بيخدع الكاميرا. فالرادار، والخريطة، بيراجعوا وراها. وعند الشك: هدي السرعة.",
+   "en": "The sticker fools the camera. So the radar and the map check behind it. And when in doubt: slow down."
+  },
+  {
+   "id": "ex4",
+   "say": "والميكانيكي حاول يغير الموديل. ال secure boot رفض ملف مش متوقع.",
+   "en": "The mechanic tries to change the model. Secure boot refuses an unsigned file."
+  },
+  {
+   "id": "ex5",
+   "say": "وغير الكاميرا بواحدة رخيصة؟ الكاميرا الجديدة معرفتش ترد على السؤال، لأن مفيش جواها مفتاح.",
+   "en": "They swap the camera for a cheap one? The new camera cannot answer the question, because it holds no key."
+  },
+  {
+   "id": "ex6",
+   "say": "والتحديث اللي جاي من النت؟ متوقع، ورقم نسخته أكبر، ولو وقع في النص، نرجع للقديم.",
+   "en": "The update from the network? Signed, with a higher version number, and if it fails halfway, we go back to the old one."
+  },
+  {
+   "id": "ex7",
+   "say": "شفت؟ غيرنا المستشفى بعربية. والمهاجم اتغير، والأسئلة هي هي، بنفس الترتيب.",
+   "en": "You see? We swapped a hospital for a car. The attacker changed. The questions are the same, in the same order."
+  },
+  {
    "id": "sum1",
    "say": "نجمع الأكاديمية كلها في خمس جمل. الأولى: اعرف مهاجمك قبل ما تختار الدفاع.",
    "en": "Let us gather the whole Academy into five sentences. First: know your attacker before you choose the defence."

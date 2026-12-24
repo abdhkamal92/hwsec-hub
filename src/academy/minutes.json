@@ -19,6 +19,7 @@
  "masking": 5,
  "mlkem": 5,
  "ntt": 5,
+ "passkey": 4,
  "passwd": 4,
  "pdn": 5,
  "power": 6,
