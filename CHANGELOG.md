@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — an Academy of security, with the book at its side
+- The app now revolves around the Academy: home, menu, labs, quizzes and search start from its lessons. The book is a reference beside it.
+- 28 new video lessons in six new modules: Security foundations (passwords, passkeys, biometrics, sessions, authorization, software holes, a whole breach), Trusted hardware (TPM, HSM, secure elements, TEEs, attestation), Secure SoC, Reverse engineering and IP protection, Attacks on real devices, and a closing module on AI attacks and the defence against them. 67 lessons in 16 modules.
+- Every new lesson has a worked example, and links to its papers and standards.
+- Module review: three attacks with their solutions step by step, then all questions of the module.
+- Put it all together: eight case studies of real incidents, four products to protect, a security test plan with 20 test cases, and a final exam.
+- 19 new labs, from password cracking to flipping one bit in a model's weight.
+
 ## 0.11.0 — the whole Academy, and a Mac app
 - All 39 Academy lessons are ready: 3 hours 18 minutes of animated video covering the nine chapters, each with quick checks, a five-question quiz and links to its labs and book sections.
 - Clearer narration: a real pause after every sentence and a longer one between topics. Every line is checked by speech recognition, and lines that were unclear or ran together were recorded again.

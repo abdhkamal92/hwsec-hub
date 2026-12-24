@@ -1,0 +1,348 @@
+{
+ "id": "0.7",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "الساعة تلاتة الفجر، كل شاشات الشركة بقت سودا. رسالة واحدة: ادفع، وهنرجعلك ملفاتك.",
+   "en": "Three in the morning, every screen in the company goes black. One message: pay, and we will return your files."
+  },
+  {
+   "id": "hook2",
+   "say": "بس الهجوم مبدأش الساعة تلاتة. بدأ من أسابيع. ومحدش كان بيبص.",
+   "en": "But the attack did not start at three. It began weeks ago, and nobody was looking."
+  },
+  {
+   "id": "title",
+   "say": "فتعالى نتفرج على اختراق كامل، من أول إيميل لآخر رسالة. ونشوف كنا نقدر نوقفه فين.",
+   "en": "So let us watch a whole breach, from the first email to the last message, and see where we could have stopped it."
+  },
+  {
+   "id": "in1",
+   "say": "الخطوة الأولى: الدخول. أشهر طريق إيميل. شكله من الشحن، وفيه لينك.",
+   "en": "Step one: getting in. The most common way is an email. It looks like the delivery company, and has a link."
+  },
+  {
+   "id": "in2",
+   "say": "ولو كل موظف احتمال يدوس واحد في المية بس، عندك خمسمية موظف. يبقى شبه أكيد إن حد هيدوس.",
+   "en": "Even if each employee clicks only one time in a hundred, you have five hundred of them. It is almost certain that somebody will."
+  },
+  {
+   "id": "in3",
+   "say": "فمتبنيش الدفاع على إن محدش يغلط. ابنيه على إن حد هيغلط، والدنيا تفضل ماشية.",
+   "en": "So do not build a defence on nobody making a mistake. Build it so that somebody does, and life goes on."
+  },
+  {
+   "id": "in4",
+   "say": "وفيه طريق تاني: جهاز قديم على الإنترنت، من غير update. ومهاجم بيدور عليه ب scan أوتوماتيك.",
+   "en": "Another way in: an old device on the internet, never updated, and an attacker who finds it with an automatic scan."
+  },
+  {
+   "id": "mal1",
+   "say": "دخل برنامج خبيث. والأسماء كتير، بس الفرق بسيط. فيروس بيلزق في ملف. و worm بينتشر لوحده.",
+   "en": "A malicious program is in. There are many names, with simple differences. A virus sticks to a file. A worm spreads by itself."
+  },
+  {
+   "id": "mal2",
+   "say": "trojan لابس وش برنامج مفيد. و rootkit بيستخبى تحت ال operating system نفسه.",
+   "en": "A Trojan wears the face of a useful program. A rootkit hides beneath the operating system itself."
+  },
+  {
+   "id": "mal3",
+   "say": "و ransomware بيشفر ملفاتك، بنفس التشفير القوي اللي اتعلمناه. ال AES مش بيسأل مين اللي بيستخدمه.",
+   "speak": "و ransomware بيشفر ملفاتك، بنفس التشفير القوي اللي اتعلمناه. ال إيه إي إس مش بيسأل مين اللي بيستخدمه.",
+   "en": "Ransomware encrypts your files with the same strong cryptography we learned. AES does not ask who is using it."
+  },
+  {
+   "id": "home",
+   "say": "الخطوة التانية: يكلم أهله. البرنامج بيفتح خط لبرا، ويستنى أوامر.",
+   "en": "Step two: calling home. The program opens a line to the outside and waits for orders."
+  },
+  {
+   "id": "fw1",
+   "say": "وهنا أول حارس: ال firewall. بيبص على كل اتصال: من مين، ولمين، وعلى أنهي port.",
+   "en": "Here is the first guard: the firewall. It looks at each connection: from whom, to whom, on which port."
+  },
+  {
+   "id": "fw2",
+   "say": "أغلب الناس بتحرس الداخل بس. راقب الخارج كمان. الطابعة بتكلم دولة تانية ليه؟",
+   "en": "Most people guard only what comes in. Watch what goes out too. Why is the printer talking to another country?"
+  },
+  {
+   "id": "tls1",
+   "say": "طب ال TLS؟ القفل اللي في المتصفح. بيعمل إيه بالظبط؟",
+   "speak": "طب ال تي إل إس؟ القفل اللي في المتصفح. بيعمل إيه بالظبط؟",
+   "en": "And TLS, the padlock in the browser? What exactly does it do?"
+  },
+  {
+   "id": "tls2",
+   "say": "تلات حاجات. بيشفر الكلام، وبيكشف أي تغيير، وبيثبت إن الموقع هو صاحب العنوان.",
+   "en": "Three things. It encrypts the talk, it detects any change, and it proves that the site owns that address."
+  },
+  {
+   "id": "tls3",
+   "say": "الإثبات بشهادة. جهة موثوقة وقعت: المفتاح ده بتاع العنوان ده. والمتصفح عنده قايمة بالجهات.",
+   "en": "The proof is a certificate. A trusted authority signed: this key belongs to this address. The browser has a list of such authorities."
+  },
+  {
+   "id": "tls4",
+   "say": "بس خد بالك: القفل معناه الخط آمن. مش معناه إن اللي على الناحية التانية محترم. موقع النصب عنده قفل برضو.",
+   "en": "But beware: the padlock means the line is safe, not that the other end is honest. Scam sites have padlocks too."
+  },
+  {
+   "id": "tls5",
+   "say": "والمهاجم كمان بيكلم أهله ب TLS. فالحارس شايف الظرف، ومش شايف الجواب.",
+   "speak": "والمهاجم كمان بيكلم أهله ب تي إل إس. فالحارس شايف الظرف، ومش شايف الجواب.",
+   "en": "The attacker also calls home over TLS. The guard sees the envelope and not the letter."
+  },
+  {
+   "id": "lat1",
+   "say": "الخطوة التالتة، وأهمهم: التحرك. جهاز الاستقبال ملوش قيمة. هو عايز ال server.",
+   "en": "Step three, the most important: moving. The reception computer is worth nothing. They want the server."
+  },
+  {
+   "id": "lat2",
+   "say": "فبيدور على passwords في ال memory، وعلى جهاز المدير دخل عليه مرة. ويقفز من جهاز لجهاز.",
+   "en": "So they look for passwords in memory, and for a machine the administrator once logged in to, and jump from one to the next."
+  },
+  {
+   "id": "lat3",
+   "say": "الدفاع: قسم الشبكة. الاستقبال ميوصلش للمصنع أصلًا. زي أبواب الحريق في المبنى.",
+   "en": "The defence: split the network. Reception cannot reach the factory at all. Like fire doors in a building."
+  },
+  {
+   "id": "lat4",
+   "say": "وكل اللي قلناه عن أقل صلاحية، هنا قيمته.",
+   "en": "And everything we said about least privilege pays off here."
+  },
+  {
+   "id": "exf",
+   "say": "الخطوة الرابعة: ينسخ الداتا لبرا، قبل ما يشفرها. عشان يبتزك مرتين.",
+   "en": "Step four: copy the data out before encrypting it, so they can blackmail you twice."
+  },
+  {
+   "id": "back1",
+   "say": "وقبل التشفير بدقايق، بيمسح ال backup. لو قدر يوصله.",
+   "en": "Minutes before the encryption, they delete the backup, if they can reach it."
+  },
+  {
+   "id": "back2",
+   "say": "عشان كده لازم نسخة واحدة على الأقل برا الشبكة، أو محدش يقدر يمسحها. وجربها. نسخة متجربتش، مش نسخة.",
+   "en": "That is why at least one copy must be offline, or impossible to delete. And test it. A copy never tested is not a copy."
+  },
+  {
+   "id": "det1",
+   "say": "دلوقتي السؤال: كنا نكتشفه إزاي؟ كل خطوة سابت أثر.",
+   "en": "Now the question: how could we have noticed? Every step left a trace."
+  },
+  {
+   "id": "det2",
+   "say": "دخول من بلد غريبة. طابعة بتكلم برا. موظف استقبال فتح ملفات المهندسين الساعة اتنين الفجر.",
+   "en": "A login from a strange country. A printer talking outside. A receptionist opening engineering files at two in the morning."
+  },
+  {
+   "id": "det3",
+   "say": "كل واحدة لوحدها عادية. مع بعض، دي قصة. فلازم السجلات كلها تتجمع في مكان واحد.",
+   "en": "Each alone is ordinary. Together they are a story. So all the logs must come together in one place."
+  },
+  {
+   "id": "det4",
+   "say": "ومكان المهاجم ميقدرش يمسحه. لأن أول حاجة بيعملها، إنه يمسح أثره.",
+   "en": "A place the attacker cannot erase, because the first thing they do is wipe their tracks."
+  },
+  {
+   "id": "det5",
+   "say": "وعندنا مشكلة رياضية. لو الإنذار غلطه واحد في الألف، وعندك مليون حدث في اليوم. يبقى ألف إنذار كداب كل يوم.",
+   "en": "There is a mathematical problem. If the alarm is wrong one time in a thousand and you have a million events a day, that is a thousand false alarms every day."
+  },
+  {
+   "id": "det6",
+   "say": "والهجوم الحقيقي مدفون وسطهم. فإنذار قليل ودقيق، أحسن من كتير محدش بيقراه.",
+   "en": "The real attack is buried among them. A few precise alarms beat many that nobody reads."
+  },
+  {
+   "id": "res1",
+   "say": "حصل. نعمل إيه؟ أول قاعدة: متفكرش وانت بتتخانق. الخطة تتكتب قبلها.",
+   "en": "It happened. What now? First rule: do not plan in the middle of the fight. Write the plan before."
+  },
+  {
+   "id": "res2",
+   "say": "احتوي: افصل الأجهزة المصابة. بس متطفيهاش على طول، ال memory فيها أدلة.",
+   "speak": "احتوي: افصل الأجهزة المصابة. بس ما تطفيهاش على طول، ال memory فيها أدلة.",
+   "en": "Contain: disconnect the infected machines. But do not switch them off at once. There is evidence in the memory."
+  },
+  {
+   "id": "res3",
+   "say": "نضف: ومش بمسح الملف بس. لو مش متأكد، ابني الجهاز من الأول. وغير كل المفاتيح.",
+   "en": "Clean up, and not only by deleting one file. If unsure, rebuild the machine from scratch. And change every key."
+  },
+  {
+   "id": "res4",
+   "say": "رجع: من نسخة نضيفة، وراقب كويس. وبعدين اكتب اللي حصل، من غير ما تلوم حد.",
+   "en": "Recover from a clean copy and watch closely. Then write down what happened, without blaming anyone."
+  },
+  {
+   "id": "res5",
+   "say": "لأن الموظف اللي خايف من اللوم، هيخبي المرة الجاية. والوقت هو كل حاجة.",
+   "en": "Because an employee who fears blame will hide it next time. And time is everything."
+  },
+  {
+   "id": "hw1",
+   "say": "طب فين ال hardware من ده كله؟ في القاع. لو المهاجم وصل لل firmware، إعادة التثبيت مش هتشيله.",
+   "en": "And where is hardware in all this? At the bottom. If the attacker reached the firmware, reinstalling will not remove them."
+  },
+  {
+   "id": "hw2",
+   "say": "وال secure boot وال attestation هما اللي يقولولك: الجهاز ده فعلًا نضيف.",
+   "en": "Secure boot and attestation are what tell you: this machine really is clean."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نلعب دور المدافع. الهجوم ده عدى على خمس خطوات. لو معاك فلوس لحاجة واحدة بس، تختار إيه؟",
+   "en": "Let us play the defender. This attack went through five steps. With money for one thing only, what do you choose?"
+  },
+  {
+   "id": "ex2",
+   "say": "لو اخترت تدريب الموظفين، هتقلل الضغط على اللينك. بس مش هتوصله لصفر.",
+   "en": "Choose staff training and fewer people click. But it never reaches zero."
+  },
+  {
+   "id": "ex3",
+   "say": "ولو اخترت firewall أغلى، المهاجم أصلا بيتكلم جوه TLS، زي أي موقع عادي.",
+   "speak": "ولو اخترت firewall أغلى، المهاجم أصلا بيتكلم جوه تي إل إس، زي أي موقع عادي.",
+   "en": "Choose a dearer firewall, and the attacker is talking inside TLS anyway, like any ordinary site."
+  },
+  {
+   "id": "ex4",
+   "say": "أنا هختار نسخة احتياطية متتمسحش، ومتجربة. لأنها بتحول الكارثة ليوم شغل متعب.",
+   "en": "I would choose a backup that cannot be deleted, and is tested. It turns a disaster into a hard day at work."
+  },
+  {
+   "id": "ex5",
+   "say": "بس خد بالك: دي بتحل التشفير، ومش بتحل التسريب. البيانات لسه في إيد المهاجم.",
+   "en": "But beware: that solves the encryption, not the leak. The data is still in the attacker's hands."
+  },
+  {
+   "id": "ex6",
+   "say": "فلو بياناتك هي اللي غالية، زي مستشفى مثلا، الاختيار يتغير: تقسيم الشبكة الأول.",
+   "en": "So if your data is what matters, as in a hospital, the choice changes: split the network first."
+  },
+  {
+   "id": "ex7",
+   "say": "يعني مفيش إجابة واحدة صح. فيه سؤال واحد صح: إيه أسوأ يوم ممكن يعدي عليا؟",
+   "en": "So there is no single right answer. There is one right question: what is the worst day I could have?"
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. الاختراق سلسلة. وانت محتاج تكسر حلقة واحدة بس، بدري.",
+   "en": "To sum up: a breach is a chain, and you only need to break one link, early."
+  },
+  {
+   "id": "recap2",
+   "say": "فقسم، وراقب، وخلي عندك نسخة محدش يوصلها. وجرب الخطة قبل ما تحتاجها.",
+   "en": "So divide, watch, keep a copy nobody can reach, and rehearse the plan before you need it."
+  },
+  {
+   "id": "lab",
+   "say": "وبكده عندك أساس ال security كله. من هنا، ننزل للشريحة نفسها. وهتلاقي نفس الأفكار، بس في السيليكون.",
+   "en": "Now you have the foundations of security. From here we go down to the chip itself, and you will find the same ideas in silicon."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "tls4",
+   "q": "A page has a padlock in the browser. What do you know?",
+   "options": [
+    "The company is honest",
+    "The line is protected and the site controls that address",
+    "The page has no malware",
+    "The site was inspected"
+   ],
+   "answer": 1,
+   "why": "TLS protects the line and names the address. A scam site can have a valid certificate too."
+  },
+  {
+   "after": "det5",
+   "q": "An alarm is wrong once in 1,000 events. You have 1,000,000 events a day. How many false alarms a day?",
+   "options": [
+    "1",
+    "10",
+    "100",
+    "1,000"
+   ],
+   "answer": 3,
+   "why": "This is why a small error rate can still bury the one real attack."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a07-1",
+   "q": "Each of 500 employees clicks a bad link with a chance of 1 %. How likely is at least one click?",
+   "options": [
+    "About 1 %",
+    "About 50 %",
+    "More than 99 %",
+    "Exactly 5 %"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "1 − 0.99^500 ≈ 99.3 %. Design for the click, not against it."
+  },
+  {
+   "id": "a07-2",
+   "q": "What limits an attacker who already controls one machine?",
+   "options": [
+    "A longer Wi-Fi password",
+    "Network segments and least privilege",
+    "A padlock in the browser",
+    "A faster computer"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Like fire doors: the damage stays in one part of the building."
+  },
+  {
+   "id": "a07-3",
+   "q": "What makes a backup survive ransomware?",
+   "options": [
+    "It is on the same server",
+    "It is offline or cannot be deleted, and it was tested",
+    "It is encrypted by the attacker",
+    "It is very large"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Attackers look for the backup first."
+  },
+  {
+   "id": "a07-4",
+   "q": "Why not simply switch an infected machine off?",
+   "options": [
+    "It wastes power",
+    "Evidence in its memory is lost",
+    "It spreads the malware",
+    "It is illegal"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Disconnect it from the network first, then collect what you need."
+  },
+  {
+   "id": "a07-5",
+   "q": "When does reinstalling the system not remove an attacker?",
+   "options": [
+    "When the disk is new",
+    "When they reached the firmware below it",
+    "When the password is long",
+    "Never"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "That is what secure boot and attestation are for."
+  }
+ ]
+}

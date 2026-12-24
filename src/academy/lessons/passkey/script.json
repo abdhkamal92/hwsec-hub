@@ -1,0 +1,352 @@
+{
+ "id": "0.2",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "رسالة على موبايلك: كود الدخول بتاعك. وبعدها بثانية، حد بيتصل ويقولك: أنا من البنك، قولي الكود.",
+   "en": "A message on your phone: your login code. A second later somebody calls: I am from the bank, tell me the code."
+  },
+  {
+   "id": "hook2",
+   "say": "ناس كتير بتقوله. ويبقى معاه ال password، ومعاه الكود كمان. وخلصت.",
+   "en": "Many people say it. Now the caller has the password and the code. It is over."
+  },
+  {
+   "id": "title",
+   "say": "فالسؤال: إيه خطوة التأكيد اللي متتسرقش، حتى لو صاحبها اتخدع؟",
+   "en": "So the question is: which second step cannot be stolen, even when its owner is fooled?"
+  },
+  {
+   "id": "mfa1",
+   "say": "الفكرة اسمها MFA. تطلب إثباتين، من نوعين مختلفين.",
+   "speak": "الفكرة اسمها إم إف إيه. تطلب إثباتين، من نوعين مختلفين.",
+   "en": "The idea is called MFA. Ask for two proofs, of two different kinds."
+  },
+  {
+   "id": "mfa2",
+   "say": "password ومعاها سؤال سري؟ لأ، دول الاتنين حاجة تعرفها. حرامي واحد ياخدهم في نفس الورقة.",
+   "en": "A password plus a secret question? No, both are things you know. One thief takes them on the same sheet."
+  },
+  {
+   "id": "mfa3",
+   "say": "password ومعاها موبايلك؟ أيوه. دلوقتي لازم يعرف، ولازم يسرق كمان.",
+   "en": "A password plus your phone? Yes. Now the thief must know, and must also steal."
+  },
+  {
+   "id": "sms1",
+   "say": "أول طريقة: كود في رسالة SMS. أحسن من مفيش، بس فيها عيوب.",
+   "speak": "أول طريقة: كود في رسالة إس إم إس. أحسن من مفيش، بس فيها عيوب.",
+   "en": "The first way: a code in an SMS. Better than nothing, but it has flaws."
+  },
+  {
+   "id": "sms2",
+   "say": "لأن الرقم مش في إيدك انت. حد يقنع شركة الموبايل تنقل رقمك لشريحة عنده، والكود يروحله. اسمها SIM swap.",
+   "speak": "لأن الرقم مش في إيدك انت. حد يقنع شركة الموبايل تنقل رقمك لشريحة عنده، والكود يروحله. اسمها سيم swap.",
+   "en": "Because the number is not in your hands. Somebody talks the phone company into moving it to their card, and the code goes there. It is called a SIM swap."
+  },
+  {
+   "id": "otp1",
+   "say": "الطريقة التانية: تطبيق بيطلع كود جديد كل تلاتين ثانية. من غير شبكة خالص.",
+   "en": "The second way: an app that makes a new code every thirty seconds, with no network at all."
+  },
+  {
+   "id": "otp2",
+   "say": "إزاي؟ التطبيق والموقع بينهم سر واحد. كل واحد بيحسب HMAC للسر مع الساعة، ويطلع نفس الست أرقام.",
+   "speak": "إزاي؟ التطبيق والموقع بينهم سر واحد. كل واحد بيحسب إتش ماك للسر مع الساعة، ويطلع نفس الست أرقام.",
+   "en": "How? The app and the site share one secret. Each computes an HMAC of the secret and the clock and gets the same six digits."
+  },
+  {
+   "id": "push1",
+   "say": "والطريقة التالتة: رسالة بتسألك، انت اللي بتدخل؟ وتدوس أيوه.",
+   "en": "The third way: a message asks, is this you? And you tap yes."
+  },
+  {
+   "id": "push2",
+   "say": "فالحرامي يبعت الطلب مية مرة، الساعة تلاتة الفجر. لحد ما تزهق، وتدوس أيوه.",
+   "en": "So the thief sends the request a hundred times at three in the morning, until you give up and tap yes."
+  },
+  {
+   "id": "push3",
+   "say": "ده اسمه MFA fatigue. والحل إن الشاشة تطلب منك تكتب رقم ظاهر قدامك على الكمبيوتر.",
+   "speak": "ده اسمه إم إف إيه fatigue. والحل إن الشاشة تطلب منك تكتب رقم ظاهر قدامك على الكمبيوتر.",
+   "en": "This is called MFA fatigue. The fix is to make you type a number that is shown on the computer in front of you."
+  },
+  {
+   "id": "phish1",
+   "say": "بس الطرق التلاتة ليهم نفس العيب القاتل. تعالى نشوفه خطوة خطوة.",
+   "en": "But all three share the same fatal flaw. Let us watch it step by step."
+  },
+  {
+   "id": "phish2",
+   "say": "الحرامي عمل موقع شبه البنك بالظبط، والعنوان مختلف في حرف واحد. وانت دخلت عليه.",
+   "en": "The thief built a site exactly like the bank's, with one letter different in the address. And you opened it."
+  },
+  {
+   "id": "phish3",
+   "say": "كتبت ال password. الموقع المزيف كتبها في البنك الحقيقي، في نفس اللحظة.",
+   "en": "You typed the password. The fake site typed it into the real bank at the same moment."
+  },
+  {
+   "id": "phish4",
+   "say": "البنك طلب الكود. الموقع المزيف طلبه منك. وانت كتبته بإيدك.",
+   "en": "The bank asked for the code. The fake site asked you for it. And you typed it with your own hand."
+  },
+  {
+   "id": "phish5",
+   "say": "والكود سليم، ولسه في وقته. فالبنك فتح الباب، بس للحرامي.",
+   "en": "The code is valid and still in time. So the bank opened the door, for the thief."
+  },
+  {
+   "id": "phish6",
+   "say": "المشكلة إن الكود مجرد أرقام. ميعرفش هو رايح لمين. وأي حاجة تقدر تكتبها، تقدر تكتبها في المكان الغلط.",
+   "en": "The trouble is that the code is just digits. It does not know where it is going. Whatever you can type, you can type in the wrong place."
+  },
+  {
+   "id": "key1",
+   "say": "الحل إننا نشيل الإنسان من نقل السر. وده اللي بيعمله معيار FIDO، وال passkeys.",
+   "speak": "الحل إننا نشيل الإنسان من نقل السر. وده اللي بيعمله معيار فايدو، وال passkeys.",
+   "en": "The answer is to stop the human from carrying the secret. That is what the FIDO standard and passkeys do."
+  },
+  {
+   "id": "key2",
+   "say": "وقت التسجيل، الجهاز بيعمل زوج مفاتيح جديد للموقع ده بالذات.",
+   "en": "At registration, the device makes a new pair of keys for this very site."
+  },
+  {
+   "id": "key3",
+   "say": "المفتاح السري بيفضل عندك. والموقع بياخد المفتاح العلني بس.",
+   "en": "The private key stays with you. The site receives only the public key."
+  },
+  {
+   "id": "key4",
+   "say": "يعني لو ال database بتاعت الموقع اتسرقت، الحرامي طلع بمفاتيح علنية. ملهاش أي لازمة.",
+   "en": "So if the site's database is stolen, the thief leaves with public keys. Worth nothing."
+  },
+  {
+   "id": "use1",
+   "say": "ووقت الدخول، الموقع بيبعت challenge. رقم عشوائي جديد.",
+   "en": "At login, the site sends a challenge: a fresh random number."
+  },
+  {
+   "id": "use2",
+   "say": "انت بتفتح المفتاح ببصمتك أو بال PIN. والجهاز بيوقع على ال challenge.",
+   "speak": "انت بتفتح المفتاح ببصمتك أو بال بين. والجهاز بيوقع على ال challenge.",
+   "en": "You unlock the key with your fingerprint or PIN, and the device signs the challenge."
+  },
+  {
+   "id": "use3",
+   "say": "والبصمة نفسها مبتروحش للموقع. هي بتفتح المفتاح جوه جهازك، وبس.",
+   "en": "The fingerprint itself never goes to the site. It only unlocks the key inside your device."
+  },
+  {
+   "id": "bind1",
+   "say": "وهنا السر كله. المتصفح بيحط عنوان الموقع الحقيقي جوه الكلام اللي بيتوقع عليه.",
+   "en": "And here is the whole secret. The browser puts the real address of the site into what is signed."
+  },
+  {
+   "id": "bind2",
+   "say": "تعالى نعيد الهجوم. انت على الموقع المزيف. المتصفح يدور على مفتاح للعنوان ده، وميلاقيش.",
+   "en": "Replay the attack. You are on the fake site. The browser looks for a key for this address and finds none."
+  },
+  {
+   "id": "bind3",
+   "say": "ولو حتى وقع، التوقيع مكتوب جواه العنوان المزيف. فالبنك هيرفضه فورًا.",
+   "en": "Even if it signed, the signature has the fake address inside. The bank refuses it at once."
+  },
+  {
+   "id": "bind4",
+   "say": "لاحظ إنك اتخدعت فعلًا. بس الخدعة منفعتش. لأن اللي بيراجع العنوان مش انت، ده ال software.",
+   "en": "Notice that you really were fooled. But the trick failed, because the software checks the address, not you."
+  },
+  {
+   "id": "sync1",
+   "say": "طب المفتاح عايش فين؟ فيه نوعين.",
+   "en": "So where does the key live? There are two kinds."
+  },
+  {
+   "id": "sync2",
+   "say": "نوع بيتزامن بين أجهزتك عن طريق حسابك. مريح جدًا، ولو الموبايل ضاع مفيش مشكلة.",
+   "en": "One kind is synced between your devices through your account. Very convenient, and a lost phone is no problem."
+  },
+  {
+   "id": "sync3",
+   "say": "بس أمانه بقى من أمان الحساب ده. لو حد دخل عليه، خد كل المفاتيح.",
+   "en": "But it is now only as safe as that account. Whoever gets in takes all the keys."
+  },
+  {
+   "id": "sync4",
+   "say": "والنوع التاني مربوط بشريحة واحدة، زي مفتاح USB. مبيطلعش منها أبدًا.",
+   "speak": "والنوع التاني مربوط بشريحة واحدة، زي مفتاح يو إس بي. مبيطلعش منها أبدًا.",
+   "en": "The other kind is tied to one chip, like a USB key. It never leaves it."
+  },
+  {
+   "id": "sync5",
+   "say": "وده اللي بنطلبه للحسابات الحساسة. وخليك دايمًا مسجل مفتاحين، عشان لو واحد ضاع.",
+   "en": "That is what we ask for sensitive accounts. And always register two keys, in case one is lost."
+  },
+  {
+   "id": "hw1",
+   "say": "وعشان كده كل اللي اتعلمناه عن الشرايح مهم هنا. لو المفتاح اتسرب من جوه الشريحة، كل ده بيقع.",
+   "en": "This is why all we learned about chips matters here. If the key leaks out of the chip, all of this falls."
+  },
+  {
+   "id": "fall1",
+   "say": "وآخر فخ: الباب الخلفي. موقع عنده passkeys، وتحتها زرار: نسيت المفتاح؟ ابعتلي SMS.",
+   "speak": "وآخر فخ: الباب الخلفي. موقع عنده passkeys، وتحتها زرار: نسيت المفتاح؟ ابعتلي إس إم إس.",
+   "en": "The last trap is the back door. A site has passkeys, and under them a button: lost your key? Send me an SMS."
+  },
+  {
+   "id": "fall2",
+   "say": "الحرامي هيدوس على الزرار ده. قوة الدخول، هي قوة أضعف طريقة مفتوحة.",
+   "en": "The thief will press that button. A login is as strong as the weakest way that is still open."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. شركة فيها ألف موظف، وعايزة تقفل باب ال phishing. ومعاها ميزانية محدودة. تبدأ بمين؟",
+   "en": "An example. A company of a thousand people wants to close the phishing door on a limited budget. Who goes first?"
+  },
+  {
+   "id": "ex2",
+   "say": "مش بالمدير الأول، زي ما ناس كتير بتعمل. ابدأ بالناس اللي حسابها يفتح حسابات غيرها.",
+   "en": "Not with the boss, as many do. Start with those whose account opens other accounts."
+  },
+  {
+   "id": "ex3",
+   "say": "يعني مسؤول النظام، ومسؤول المرتبات، واللي بيرد على مكالمة: نسيت كلمة السر.",
+   "en": "The system administrator, the payroll officer, and whoever answers the call: I forgot my password."
+  },
+  {
+   "id": "ex4",
+   "say": "الشخص الأخير ده أخطر واحد. المهاجم مش هيكسر ال passkey. هيكلمه، ويقوله: أنا ضيعت المفتاح.",
+   "en": "That last person matters most. The attacker will not break the passkey, but calls and says: I lost my key."
+  },
+  {
+   "id": "ex5",
+   "say": "فالحل: استرجاع الحساب يبقى بنفس قوة الدخول. مقابلة وجها لوجه، أو مدير بيأكد من جهازه هو.",
+   "en": "So recovery must be as strong as login: face to face, or a manager who confirms from their own device."
+  },
+  {
+   "id": "ex6",
+   "say": "وكل واحد من دول، ياخد مفتاحين من أول يوم. واحد في جيبه، وواحد في الخزنة.",
+   "en": "And each of them gets two keys on day one. One in the pocket, one in the safe."
+  },
+  {
+   "id": "ex7",
+   "say": "وفي الآخر، نقيس. كام حساب لسه بيقبل كلمة سر لوحدها؟ الرقم ده لازم يوصل لصفر.",
+   "en": "And at the end we measure. How many accounts still accept a password alone? That number must reach zero."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. أي كود بتكتبه بإيدك، ممكن يتسرق منك في لحظتها. ولسه أحسن من password لوحدها.",
+   "en": "To sum up: any code you type can be stolen from you on the spot. It is still better than a password alone."
+  },
+  {
+   "id": "recap2",
+   "say": "وال passkey بيوقع على العنوان الحقيقي، فالموقع المزيف ميستفيدش حاجة. واقفل الطرق الضعيفة اللي جنبه.",
+   "en": "A passkey signs the real address, so the fake site gains nothing. And close the weak ways beside it."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وجرب الموقع المزيف ضد كل طريقة. وشوف مين بيقع، ومين بيقف.",
+   "en": "Open the lab and try the fake site against each method. See which falls and which stands."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "mfa3",
+   "q": "Which pair is real multi-factor authentication?",
+   "options": [
+    "Password and secret question",
+    "Password and a code from your phone",
+    "Two different passwords",
+    "PIN and password"
+   ],
+   "answer": 1,
+   "why": "The two proofs must be of different kinds. Two things you know can be taken together."
+  },
+  {
+   "after": "bind2",
+   "q": "You open a fake bank site that has one letter changed. What does your passkey do?",
+   "options": [
+    "Signs in as usual",
+    "Finds no key for that address",
+    "Sends your fingerprint",
+    "Shows a six-digit code"
+   ],
+   "answer": 1,
+   "why": "Keys are stored per site address, and the browser checks the address for you."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a02-1",
+   "q": "Why can a one-time code be phished?",
+   "options": [
+    "It is too short",
+    "Nothing in it says which site it is for",
+    "It never expires",
+    "It is sent in clear text"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The victim types it into the wrong place and the attacker passes it on in time."
+  },
+  {
+   "id": "a02-2",
+   "q": "What does the server store for a passkey?",
+   "options": [
+    "The private key",
+    "The fingerprint",
+    "The public key",
+    "The PIN"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "A stolen database of public keys lets nobody log in."
+  },
+  {
+   "id": "a02-3",
+   "q": "What stops MFA fatigue?",
+   "options": [
+    "Sending more requests",
+    "Typing a number shown on the login screen",
+    "A longer password",
+    "A louder ringtone"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "You can only type the number if you are really in front of the login screen."
+  },
+  {
+   "id": "a02-4",
+   "q": "What is true of a synced passkey?",
+   "options": [
+    "It never leaves the first chip",
+    "It is as safe as the account that syncs it",
+    "It is not phishing-resistant",
+    "It needs an SMS"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is still bound to the site address, but whoever controls the syncing account may get the keys."
+  },
+  {
+   "id": "a02-5",
+   "q": "A site offers passkeys and also an SMS reset. How strong is its login?",
+   "options": [
+    "As strong as the passkey",
+    "As strong as the SMS route",
+    "The average of both",
+    "It cannot be known"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "An attacker picks the weakest way that is still open."
+  }
+ ]
+}

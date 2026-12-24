@@ -14,7 +14,7 @@ import java.time.temporal.ChronoUnit;
 import org.json.JSONObject;
 
 /**
- * Home-screen widget: next PhD item, next milestone, book progress and the latest news headline.
+ * Home-screen widget: next PhD item, next milestone, Academy progress and the latest news headline.
  * Data comes from the web app through WidgetBridgePlugin; "days left" is recomputed on every
  * redraw (at least twice a day via updatePeriodMillis) so it never goes stale.
  */
@@ -61,7 +61,7 @@ public class HubWidgetProvider extends AppWidgetProvider {
             v.setViewVisibility(R.id.milestone_row, View.GONE);
             v.setViewVisibility(R.id.news_title, View.GONE);
             v.setProgressBar(R.id.book_progress, 100, 0, false);
-            v.setTextViewText(R.id.book_label, "Book 0%");
+            v.setTextViewText(R.id.book_label, "Academy 0%");
             return v;
         }
         try {
@@ -85,7 +85,7 @@ public class HubWidgetProvider extends AppWidgetProvider {
             int read = j.optInt("read"), total = Math.max(1, j.optInt("total", 1));
             int pct = Math.round(100f * read / total);
             v.setProgressBar(R.id.book_progress, 100, pct, false);
-            v.setTextViewText(R.id.book_label, "Book " + pct + "% · " + read + "/" + total);
+            v.setTextViewText(R.id.book_label, "Academy " + pct + "% · " + read + "/" + total);
             JSONObject news = j.optJSONObject("news");
             if (news != null && !news.optString("title").isEmpty()) {
                 v.setViewVisibility(R.id.news_title, View.VISIBLE);

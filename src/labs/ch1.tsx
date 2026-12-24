@@ -33,8 +33,8 @@ export function PropertiesWire() {
   const covered = (Object.keys(THREATS) as Threat[]).filter((k) => mech[THREATS[k].needs] || (THREATS[k].needs === 'mac' && mech.sig)).length
   const payload = `${mech.fresh ? '#4711 ' : ''}${mech.enc ? '9f3a…c1' : 'temp=24.5C'}${mech.mac ? ' ‖tag' : ''}${mech.sig ? ' ‖σ' : ''}`
   return (
-    <LabShell title="One message, seven threats: the security properties on a single wire" tag="Animation A1" book="§1.2"
-      intro={<>Alice (sensor) sends one reading to Bob (gateway). Pick an attack (step 1), then switch on mechanisms (step 2) until every attack fails. The book’s animation has six threats; availability (jamming) is added here as the seventh. The wire and the verdict stay in view while you change things. Each property needs <b>its own</b> mechanism — “we encrypt it, so it is secure” is the classic mistake.</>}
+    <LabShell title="One message, seven threats: the security properties on a single wire"
+      intro={<>Alice (sensor) sends one reading to Bob (gateway). Pick an attack (step 1), then switch on mechanisms (step 2) until every attack fails. The wire and the verdict stay in view while you change things. Each property needs <b>its own</b> mechanism — “we encrypt it, so it is secure” is the classic mistake.</>}
       takeaway={<>Encryption buys confidentiality and nothing else. A MAC adds integrity and authenticity, a counter adds freshness, only a signature gives non-repudiation, and availability needs engineering, not cryptography.</>}>
       <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
         <div className="lab-stage lg:col-span-2">
@@ -125,9 +125,9 @@ export function DiffieHellman() {
   useEffect(() => setCrack(null), [p, a])
   const bits = Math.log2(p)
   return (
-    <LabShell title="Two strangers, one secret: Diffie–Hellman key agreement" tag="Animation A2" book="§1.7"
+    <LabShell title="Two strangers, one secret: Diffie–Hellman key agreement"
       intro={<>Alice and Bob agree on a public prime <Mono>p</Mono> and generator <Mono>g</Mono>, keep exponents secret, and exchange only <Mono>g^a</Mono> and <Mono>g^b</Mono>. Eve sees everything on the wire, yet must solve a discrete logarithm. Then let Mallory sit in the middle.</>}
-      takeaway={<>DH alone gives secrecy against Eve, not authenticity. Without signatures or certificates binding A and B to identities, Mallory runs two DH exchanges and reads everything (§6.5: SIGMA binds the identities). Real systems use 3072-bit groups or X25519, where the brute force above would take longer than the universe.</>}>
+      takeaway={<>DH alone gives secrecy against Eve, not authenticity. Without signatures or certificates binding A and B to identities, Mallory runs two DH exchanges and reads everything (SIGMA binds the identities). Real systems use 3072-bit groups or X25519, where the brute force above would take longer than the universe.</>}>
       <div className="grid gap-4 md:grid-cols-3">
         <div className="space-y-3">
           <div className="label">Public parameters</div>
@@ -233,7 +233,7 @@ export function EcbVsCtr() {
     </figure>
   )
   return (
-    <LabShell title="Why patterns leak: ECB against counter mode (real AES-128)" tag="Animation A3" book="§1.5"
+    <LabShell title="Why patterns leak: ECB against counter mode (real AES-128)"
       intro={<>The image is encrypted in your browser with real AES-128 (WebCrypto). ECB encrypts each 16-byte block independently, so equal blocks give equal ciphertext. CTR XORs a key stream that never repeats. The fourth panel shows what happens when a CTR nonce is reused for a second image.</>}
       takeaway={<>Never ECB. And a CTR/GCM nonce must never repeat under one key: C₁ ⊕ C₂ = P₁ ⊕ P₂, the key stream cancels. In hardware this is the classic “counter reset at power-up” bug (CYU 1.8): store the counter in non-volatile memory or derive a fresh nonce per boot.</>}>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -271,7 +271,7 @@ export function Avalanche() {
   const b1 = h1 ? hexToBits(h1) : [], b2 = h2 ? hexToBits(h2) : []
   const diff = b1.filter((v, i) => v !== b2[i]).length
   return (
-    <LabShell title="The avalanche effect, and a MAC you can compute" book="§1.6"
+    <LabShell title="The avalanche effect, and a MAC you can compute"
       intro={<>Flip a single input bit and SHA-256 flips about half of its 256 output bits — that is what makes a hash useful for integrity. Below, each square is one output bit; red ones changed.</>}
       takeaway={<>A hash is keyless: anyone can recompute it, so it detects accidents, not Mallory. Integrity against an adversary needs a key: HMAC-SHA-256 (or a GCM tag). Never use H(key‖message) with SHA-256 — length extension lets Mallory append data (P1.8).</>}>
       <div className="grid gap-4 md:grid-cols-[1fr_260px]">
@@ -313,8 +313,8 @@ export function StrengthCalc() {
   const n = 10 ** records
   const pColl = -Math.expm1(-(n * n) / 2 ** (hashBits + 1))
   return (
-    <LabShell title="Security strength: bits, birthdays and tag lengths" book="§1.9 · P1.1, P1.6"
-      intro={<>What does “128-bit security” buy? Three calculators from the chapter: exhaustive key search, the birthday bound on hash collisions, and online forgery against a truncated tag.</>}
+    <LabShell title="Security strength: bits, birthdays and tag lengths"
+      intro={<>What does “128-bit security” buy? Three calculators: exhaustive key search, the birthday bound on hash collisions, and online forgery against a truncated tag.</>}
       takeaway={<>Each extra bit doubles the attacker’s work. Collisions appear at 2^(n/2), so identifiers need twice the bits you think. Short tags are fine only if the device rate-limits: that is a hardware design decision (a counter and a timer), not a cryptographic one.</>}>
       <div className="grid gap-5 md:grid-cols-3">
         <div className="space-y-3 rounded-xl border border-white/[.06] p-3">
@@ -353,9 +353,9 @@ export function ToyRsa() {
   const [mode, setMode] = useState<'enc' | 'sign'>('enc')
   const sig = ok ? modpow(BigInt(m), d, N) : 0n
   return (
-    <LabShell title="Textbook RSA by hand" book="§1.7 · P1.4"
+    <LabShell title="Textbook RSA by hand"
       intro={<>Pick two primes, a public exponent, and a message. Everything is computed with exact big integers. Toy sizes are <b>ILLUSTRATIVE</b> and insecure by construction.</>}
-      takeaway={<>Textbook RSA is deterministic and malleable (E(m₁)·E(m₂) = E(m₁m₂)): real systems use OAEP for encryption and PSS for signatures. In hardware, the square-and-multiply loop over d is exactly what timing and power attacks read (Chapter 2).</>}>
+      takeaway={<>Textbook RSA is deterministic and malleable (E(m₁)·E(m₂) = E(m₁m₂)): real systems use OAEP for encryption and PSS for signatures. In hardware, the square-and-multiply loop over d is exactly what timing and power attacks read.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
         <div className="space-y-2">
           {[['p', p, setP], ['q', q, setQ], ['e', e, setE], ['m', m, setM]].map(([k, v, f]) => (
@@ -389,7 +389,7 @@ export function Mosca() {
   const max = Math.max(x + y + 2, z + 2, 30)
   const W = (v: number) => `${(v / max) * 100}%`
   return (
-    <LabShell title="Harvest now, decrypt later: Mosca’s inequality" tag="Animation A14" book="§1.9 · §8.7"
+    <LabShell title="Harvest now, decrypt later: Mosca’s inequality"
       intro={<>Eve records encrypted traffic today and decrypts it once a cryptographically relevant quantum computer (CRQC) exists. If the time data must stay secret (x) plus the time to migrate (y) exceeds the time until a CRQC (z), you are already exposed. For chips, also add the product lifetime.</>}
       takeaway={<>z is unknown and estimates differ widely — so treat it as a range, not a date. Hardware with a 10–20 year field life that ships with only RSA/ECC boot keys is the worst case: plan PQC (ML-DSA, LMS/XMSS for boot) and crypto-agility now.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">

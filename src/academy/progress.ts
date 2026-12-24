@@ -19,3 +19,8 @@ export function saveProgress(id: string, p: Partial<LessonProgress>) {
   subs.forEach((f) => f())
 }
 export const useAcademyProgress = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, read)
+/** What to watch: lessons already started, then the next unseen ones in order. */
+export function upNext<T extends { id: string; load?: unknown }>(lessons: T[], progress: Record<string, LessonProgress>): T[] {
+  const open = lessons.filter((l) => l.load && !progress[l.id]?.done), started = (l: T) => (progress[l.id]?.t ?? 0) > 5
+  return [...open.filter(started), ...open.filter((l) => !started(l))]
+}

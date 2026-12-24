@@ -1,0 +1,344 @@
+{
+ "id": "12.3",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مهاجم في بلد تانية، من غير أي أجهزة، عمل glitch في processor. كتب رقم في register، والحسبة غلطت.",
+   "en": "An attacker in another country, with no equipment, glitched a processor. They wrote a number to a register, and a calculation went wrong."
+  },
+  {
+   "id": "hook2",
+   "say": "ال glitch كان محتاج معمل. دلوقتي بقى محتاج أمر واحد في الكود.",
+   "en": "A glitch used to need a lab. Now it is a line of code."
+  },
+  {
+   "id": "title",
+   "say": "والثغرة كانت في أكتر حاجة بريئة في الشريحة: إدارة الكهربا. اللي بتوفر البطارية.",
+   "en": "The hole is in the most innocent part of the chip: power management, the thing that saves your battery."
+  },
+  {
+   "id": "why1",
+   "say": "ليه ال processor بيغير سرعته؟ لأن القدرة بتزيد مع مربع الفولت. نزل الفولت شوية، توفر كتير.",
+   "en": "Why does a processor change its speed? Because power grows with the square of the voltage. Lower it a little and you save a lot."
+  },
+  {
+   "id": "why2",
+   "say": "بس كل ما الفولت ينزل، الترانزستور يبقى أبطأ. فلازم السرعة تنزل معاه. الاتنين مربوطين.",
+   "en": "But lower voltage makes transistors slower, so the speed must come down with it. The two are tied."
+  },
+  {
+   "id": "why3",
+   "say": "والمصنع مدينا منحنى: عند السرعة دي، محتاج الفولت ده. واحنا بنمشي عليه.",
+   "en": "The manufacturer gives us a curve: at this speed you need this voltage. And we walk along it."
+  },
+  {
+   "id": "why4",
+   "say": "طب ولو حد خرج برا المنحنى؟ سرعة عالية، وفولت واطي.",
+   "en": "And if somebody leaves the curve? High speed, low voltage."
+  },
+  {
+   "id": "path1",
+   "say": "تعالى نشوف جوه. إشارة طالعة من flip-flop، بتعدي على بوابات، ولازم توصل قبل ال clock الجاي.",
+   "en": "Look inside. A signal leaves a flip-flop, passes through gates, and must arrive before the next clock."
+  },
+  {
+   "id": "path2",
+   "say": "الفولت نزل، البوابات بطأت. والإشارة وصلت متأخر. فال flip-flop سجل القيمة القديمة.",
+   "en": "The voltage dropped, the gates slowed, the signal came late, and the flip-flop recorded the old value."
+  },
+  {
+   "id": "path3",
+   "say": "دي setup violation. نفس اللي في درس ال glitch. بس محدش لمس الشريحة.",
+   "en": "That is a setup violation, the same as in the fault lesson. But nobody touched the chip."
+  },
+  {
+   "id": "path4",
+   "say": "وأطول مسار هو اللي بيقع الأول. والضرب، multiplication، مساره طويل. فبيغلط قبل غيره.",
+   "en": "The longest path fails first. Multiplication has a long path, so it goes wrong before the others."
+  },
+  {
+   "id": "clk1",
+   "say": "أول هجوم مشهور كان على الموبايل، في 2017. اسمه CLKSCREW.",
+   "speak": "أول هجوم مشهور كان على الموبايل، في ألفين وسبعتاشر. اسمه كلوك سكرو.",
+   "en": "The first famous attack was on a phone, in 2017. It is called CLKSCREW."
+  },
+  {
+   "id": "clk2",
+   "say": "العالم العادي في TrustZone، هو اللي بيتحكم في السرعة. حتى سرعة العالم الآمن.",
+   "en": "In TrustZone the normal world controls the speed, even the speed of the secure world."
+  },
+  {
+   "id": "clk3",
+   "say": "فالمهاجم استنى العالم الآمن يفك تشفير، ورفع السرعة لحظة. طلعت نتيجة غلط، ومنها طلع المفتاح.",
+   "en": "So the attacker waited for the secure world to decrypt and raised the speed for a moment. A wrong result came out, and from it the key."
+  },
+  {
+   "id": "clk4",
+   "say": "الحدود بين العالمين كانت سليمة. بس الاتنين عايشين على نفس الكهربا.",
+   "en": "The border between the worlds was intact. But both live on the same power."
+  },
+  {
+   "id": "pv1",
+   "say": "وبعدها بسنتين، Plundervolt. على processors من Intel، وضد ال enclaves.",
+   "speak": "وبعدها بسنتين، بلندر فولت. على processors من إنتل، وضد ال enclaves.",
+   "en": "Two years later came Plundervolt, on Intel processors, against enclaves."
+  },
+  {
+   "id": "pv2",
+   "say": "فيه register مش مكتوب في الكتالوج، بيخليك تنزل الفولت من ال software. معمول للي بيحبوا يلعبوا في أجهزتهم.",
+   "en": "There was an undocumented register that lets software lower the voltage. It was made for people who like tuning their machines."
+  },
+  {
+   "id": "pv3",
+   "say": "المهاجم أدمن. نزل الفولت شعرة، والحسبة جوه ال enclave غلطت.",
+   "en": "The attacker is the administrator. They lowered the voltage a hair, and a calculation inside the enclave went wrong."
+  },
+  {
+   "id": "pv4",
+   "say": "وال memory متشفرة، ومتراجعة. بس الغلطة مش في ال memory. الغلطة جوه ال processor نفسه، قبل ما يكتب.",
+   "en": "The memory is encrypted and checked. But the mistake is not in memory. It is inside the processor, before anything is written."
+  },
+  {
+   "id": "rsa1",
+   "say": "طيب غلطة واحدة تطلع مفتاح إزاي؟ أجمل مثال: RSA بالطريقة السريعة.",
+   "speak": "طيب غلطة واحدة تطلع مفتاح إزاي؟ أجمل مثال: آر إس إيه بالطريقة السريعة.",
+   "en": "How can one mistake give a key? The most beautiful example is RSA done the fast way."
+  },
+  {
+   "id": "rsa2",
+   "say": "المفتاح السري هو رقمين أوليين. عشان السرعة، بنحسب مرة مع الأول، ومرة مع التاني، ونجمعهم.",
+   "en": "The secret is two prime numbers. For speed we compute once with the first, once with the second, and combine them."
+  },
+  {
+   "id": "rsa3",
+   "say": "لو واحدة فيهم بس غلطت، النتيجة بقت صح مع رقم، وغلط مع التاني.",
+   "en": "If just one of them goes wrong, the result is right for one prime and wrong for the other."
+  },
+  {
+   "id": "rsa4",
+   "say": "فالفرق بين الصح والغلط، بيقبل القسمة على رقم واحد فيهم بس. والقاسم المشترك يطلعهولك.",
+   "en": "So the difference between right and wrong divides by only one of them, and the common divisor hands it to you."
+  },
+  {
+   "id": "rsa5",
+   "say": "توقيع واحد غلطان. وعملية بيعملها طالب إعدادي. والمفتاح كله معاك.",
+   "en": "One wrong signature, and arithmetic from school. And you have the whole key."
+  },
+  {
+   "id": "fix1",
+   "say": "الإصلاح السريع كان إقفال ال register ده. وال attestation بقت تقول: الباب ده مقفول هنا.",
+   "en": "The quick fix was to close that register. And attestation now reports: this door is closed here."
+  },
+  {
+   "id": "fix2",
+   "say": "والإصلاح الأعمق في السيليكون: حد مسموح ميتعداش، وال hardware هو اللي بيراجعه. مش ال software.",
+   "en": "The deeper fix is in silicon: a limit that cannot be passed, checked by hardware and not by software."
+  },
+  {
+   "id": "fix3",
+   "say": "وال canary اللي شفناه: مسار أبطأ من كل المسارات. لو اتأخر، نوقف قبل ما الحسبة تغلط.",
+   "en": "And the timing canary we saw: a path slower than all the others. If it is late, we stop before the maths goes wrong."
+  },
+  {
+   "id": "fix4",
+   "say": "وفي ال software: راجع التوقيع قبل ما تطلعه. لو غلط، متبعتوش أبدًا.",
+   "en": "And in software: verify the signature before you release it. If it is wrong, never send it."
+  },
+  {
+   "id": "hz1",
+   "say": "نقلب الصورة. لو الكهربا بتتحكم في الحسبة، الحسبة كمان بتتحكم في الكهربا.",
+   "en": "Turn the picture around. If power controls the calculation, the calculation also controls power."
+  },
+  {
+   "id": "hz2",
+   "say": "ال processor لما يسخن أو يسحب كتير، بيبطأ نفسه لوحده. والسحب بيعتمد على الداتا.",
+   "en": "When a processor heats up or draws a lot, it slows itself. And how much it draws depends on the data."
+  },
+  {
+   "id": "hz3",
+   "say": "يعني السرعة نفسها بقت بتعتمد على السر. ده Hertzbleed، في 2022.",
+   "speak": "يعني السرعة نفسها بقت بتعتمد على السر. ده هيرتز بليد، في ألفين اتنين وعشرين.",
+   "en": "So the speed itself depends on the secret. That is Hertzbleed, in 2022."
+  },
+  {
+   "id": "hz4",
+   "say": "ودي ضربة للقاعدة اللي اتعلمناها. كود constant time، بنفس عدد ال cycles بالظبط.",
+   "en": "And it is a blow to the rule we learned. Constant-time code, with exactly the same number of cycles."
+  },
+  {
+   "id": "hz5",
+   "say": "بس ال cycle نفسها طولها اتغير. فالوقت اختلف، ومن على الشبكة تقدر تقيسه.",
+   "en": "But the length of the cycle itself changed. So the time differs, and you can measure it over the network."
+  },
+  {
+   "id": "hz6",
+   "say": "فال power analysis بقى timing attack. من غير هوائي، ومن غير ما تشوف الجهاز.",
+   "en": "So power analysis became a timing attack, with no antenna and without seeing the device."
+  },
+  {
+   "id": "hz7",
+   "say": "والشركات قالت: مش هنغير ال hardware. اللي بيكتب تشفير، يحمي نفسه ب masking.",
+   "en": "The vendors said they would not change the hardware. Whoever writes cryptography must protect it, with masking for example."
+  },
+  {
+   "id": "les1",
+   "say": "فإيه الدرس الكبير؟ أي زرار بيغير فيزياء الشريحة، هو باب أمني. فولت، وسرعة، وحرارة.",
+   "en": "So what is the big lesson? Any knob that changes the physics of the chip is a security door: voltage, speed, temperature."
+  },
+  {
+   "id": "les2",
+   "say": "وأنت كمصمم analog، دي منطقتك. ال regulator وال PLL، بقوا جزء من ال threat model.",
+   "speak": "وأنت كمصمم أنالوج، دي منطقتك. ال regulator وال بي إل إل، بقوا جزء من ال threat model.",
+   "en": "For an analog designer this is home ground. The regulator and the PLL are now part of the threat model."
+  },
+  {
+   "id": "les3",
+   "say": "اسأل: مين يقدر يكتب في ال registers بتاعتهم؟ وإيه أسوأ قيمة؟ وال hardware هيرفضها؟",
+   "en": "Ask: who can write to their registers? What is the worst value? And will the hardware refuse it?"
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نصمم الحد ده بنفسنا. عندنا سرعتين: واحدة هادية، وواحدة عالية.",
+   "en": "Let us design that limit ourselves. We have two speeds: a calm one and a fast one."
+  },
+  {
+   "id": "ex2",
+   "say": "الهادية بتشتغل من سبعة من عشرة فولت. والعالية محتاجة تسعة من عشرة. الأرقام دي للمثال بس.",
+   "en": "The calm one works from 0.7 volts. The fast one needs 0.9. These numbers are only for the example."
+  },
+  {
+   "id": "ex3",
+   "say": "لو كتبنا حد واحد، سبعة من عشرة، يبقى المهاجم يختار السرعة العالية، مع سبعة من عشرة. وقع.",
+   "en": "With one limit, 0.7, the attacker picks the high speed at 0.7. It fails."
+  },
+  {
+   "id": "ex4",
+   "say": "يبقى الحد لازم يبقى على الاتنين مع بعض. جدول صغير، جوه الهاردوير: كل سرعة، وأقل فولت ليها.",
+   "en": "So the limit must cover both together. A small table in hardware: each speed and its lowest voltage."
+  },
+  {
+   "id": "ex5",
+   "say": "وفيه ترتيب كمان. وانت طالع: الفولت الأول، وبعده السرعة. وانت نازل: السرعة الأول.",
+   "en": "And there is an order. Going up: voltage first, then speed. Coming down: speed first."
+  },
+  {
+   "id": "ex6",
+   "say": "والهاردوير هو اللي بيفرض الترتيب ده. ال software يطلب بس، ومينفذش.",
+   "en": "And hardware enforces that order. Software only asks. It does not do."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. الفولت والسرعة لو في إيد ال software، يبقى ال glitch في إيده كمان.",
+   "en": "To sum up: if voltage and speed are in software's hands, so is the glitch."
+  },
+  {
+   "id": "recap2",
+   "say": "وال hardware لازم يحط حد ميتعداش. وراجع أي نتيجة حساسة، قبل ما تطلع برا.",
+   "en": "Hardware must set a limit that cannot be crossed. And check any sensitive result before it leaves."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، ونزل الفولت خطوة خطوة. لحد ما ال RSA يغلط، والمفتاح يطلع قدامك.",
+   "speak": "افتح ال lab، ونزل الفولت خطوة خطوة. لحد ما ال آر إس إيه يغلط، والمفتاح يطلع قدامك.",
+   "en": "Open the lab and lower the voltage step by step, until RSA makes a mistake and the key appears in front of you."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "path4",
+   "q": "You lower the voltage slowly at a fixed clock. Which operation tends to fail first?",
+   "options": [
+    "A register move",
+    "Multiplication, because its path is long",
+    "Nothing",
+    "All at the same moment"
+   ],
+   "answer": 1,
+   "why": "The longest path has the least time to spare."
+  },
+  {
+   "after": "rsa4",
+   "q": "One half of a fast RSA signature was computed wrongly. What can the attacker do with it?",
+   "options": [
+    "Nothing",
+    "Find a secret prime with a common divisor",
+    "Read the memory",
+    "Slow the server"
+   ],
+   "answer": 1,
+   "why": "The error is a multiple of one prime only, so the gcd with the public modulus reveals it."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a123-1",
+   "q": "Why did encrypted and checked memory not stop Plundervolt?",
+   "options": [
+    "The key was short",
+    "The fault happened inside the processor, before anything was written",
+    "Memory was too slow",
+    "It was switched off"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The wrong value was then stored faithfully."
+  },
+  {
+   "id": "a123-2",
+   "q": "What does Hertzbleed turn into a timing attack?",
+   "options": [
+    "Network delay",
+    "Power consumption that depends on data",
+    "Disk noise",
+    "Password length"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "More power means a lower clock, and so a longer time."
+  },
+  {
+   "id": "a123-3",
+   "q": "Constant-time code runs in the same number of cycles. Why can it still leak?",
+   "options": [
+    "Cycles are counted wrongly",
+    "The length of a cycle can change with the data",
+    "It does not leak",
+    "The code is too long"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The clock frequency depends on power, which depends on data."
+  },
+  {
+   "id": "a123-4",
+   "q": "What is the best place to enforce a safe voltage limit?",
+   "options": [
+    "The operating system",
+    "Hardware, with a limit software cannot cross",
+    "The user's manual",
+    "The network"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "An attacker with administrator rights controls the software."
+  },
+  {
+   "id": "a123-5",
+   "q": "What should software do with an RSA signature before sending it?",
+   "options": [
+    "Print it",
+    "Verify it, and drop it if wrong",
+    "Encrypt it twice",
+    "Wait one second"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "One wrong signature is enough to lose the key."
+  }
+ ]
+}

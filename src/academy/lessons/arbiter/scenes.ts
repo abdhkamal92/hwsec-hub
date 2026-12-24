@@ -335,7 +335,7 @@ const fpga4: Scene = { from: 'fpga4', to: 'fpga4', draw(f) {
   const b2 = bits.map((v, i) => (changed.has(i) ? 1 - v : v))
   print(f, bits, 90, 150, 25, 20, C.brand, f.span('fpga4', 0.05, 0.3)); print(f, b2, 690, 150, 25, 20, C.teal, f.span('fpga4', 0.2, 0.45), (i) => (changed.has(i) ? k : 0))
   f.text('build 1', 340, 440, { size: 38, color: C.brand }); f.text('build 2: new baud constant', 940, 440, { size: 34, color: C.teal, alpha: f.span('fpga4', 0.25, 0.4) })
-  f.text(`${Math.round(36 * k)} %`, W / 2, 545, { size: 110, weight: 700, color: C.red, alpha: clamp(k * 4) }); f.text('of responses changed (Basys 3, book §5.2)', W / 2, 640, { size: 34, color: C.dim, alpha: k })
+  f.text(`${Math.round(36 * k)} %`, W / 2, 545, { size: 110, weight: 700, color: C.red, alpha: clamp(k * 4) }); f.text('of responses changed (measured on Basys 3)', W / 2, 640, { size: 34, color: C.dim, alpha: k })
 } }
 
 const use: Scene = { from: 'use1', to: 'use4', draw(f) {

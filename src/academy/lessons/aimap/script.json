@@ -1,0 +1,357 @@
+{
+ "id": "15.1",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "لوحة وقوف في الشارع. انت شايفها وقوف. والعربية الذكية شافتها: سرعة تمانين.",
+   "en": "A stop sign in the street. You see a stop sign. The smart car saw: speed limit eighty."
+  },
+  {
+   "id": "hook2",
+   "say": "محدش اخترق العربية. حد لزق كام استيكر على اللوحة.",
+   "en": "Nobody hacked the car. Somebody put a few stickers on the sign."
+  },
+  {
+   "id": "title",
+   "say": "أهلًا بيك في آخر موديول: ال AI attacks. الأول نفهم هي إيه، وتيجي منين.",
+   "speak": "أهلًا بيك في آخر موديول: ال إيه آي attacks. الأول نفهم هي إيه، وتيجي منين.",
+   "en": "Welcome to the last module: AI attacks. First we learn what they are and where they come from."
+  },
+  {
+   "id": "two1",
+   "say": "الاسم ده بيتقال على حاجتين مختلفين خالص. ولازم نفصلهم.",
+   "en": "The name is used for two quite different things, and we must separate them."
+  },
+  {
+   "id": "two2",
+   "say": "الأولى: حد بيهاجم ال AI نفسه. الموديل هو الضحية.",
+   "speak": "الأولى: حد بيهاجم ال إيه آي نفسه. الموديل هو الضحية.",
+   "en": "First: somebody attacks the AI itself. The model is the victim."
+  },
+  {
+   "id": "two3",
+   "say": "والتانية: حد بيستخدم ال AI عشان يهاجمك انت. الموديل هو السلاح.",
+   "speak": "والتانية: حد بيستخدم ال إيه آي عشان يهاجمك انت. الموديل هو السلاح.",
+   "en": "Second: somebody uses AI to attack you. The model is the weapon."
+  },
+  {
+   "id": "two4",
+   "say": "والموديول ده فيه الاتنين. وفي الآخر، دور ال hardware في كل ده.",
+   "en": "This module covers both, and at the end, the role of hardware in all of it."
+  },
+  {
+   "id": "ml1",
+   "say": "عشان نفهم الهجوم، نفهم الموديل بيشتغل إزاي. في تلاتين ثانية.",
+   "en": "To understand the attack, let us see how a model works, in thirty seconds."
+  },
+  {
+   "id": "ml2",
+   "say": "الموديل معادلة ضخمة، فيها ملايين أو مليارات الأرقام. اسمها weights.",
+   "en": "A model is a huge equation with millions or billions of numbers in it, called weights."
+  },
+  {
+   "id": "ml3",
+   "say": "في التدريب، بنوريله أمثلة. غلط؟ نحرك الأرقام شعرة. ونكرر ملايين المرات.",
+   "en": "In training we show it examples. Wrong? We move the numbers a hair, and repeat millions of times."
+  },
+  {
+   "id": "ml4",
+   "say": "يعني محدش كتب القواعد. الموديل استنتجها من الداتا.",
+   "en": "So nobody wrote the rules. The model worked them out from the data."
+  },
+  {
+   "id": "ml5",
+   "say": "ومن هنا الفرق الكبير عن أي software. مفيش سطر كود غلط تصلحه. السلوك متوزع على مليار رقم.",
+   "en": "And there is the big difference from other software. There is no wrong line to fix. The behaviour is spread over a billion numbers."
+  },
+  {
+   "id": "life1",
+   "say": "تعالى نمشي مع الموديل من الأول للآخر، ونسأل عند كل محطة: المهاجم يعمل إيه هنا؟",
+   "en": "Let us walk with the model from start to finish and ask at each stop: what could an attacker do here?"
+  },
+  {
+   "id": "life2",
+   "say": "أول محطة: الداتا. بنجمعها من الإنترنت. وأي حد يقدر يكتب على الإنترنت.",
+   "en": "The first stop is the data. We collect it from the internet, where anybody can write."
+  },
+  {
+   "id": "life3",
+   "say": "يدس أمثلة مسمومة، فالموديل يتعلم حاجة غلط. ده اسمه poisoning.",
+   "en": "Slip in poisoned examples and the model learns something wrong. That is poisoning."
+  },
+  {
+   "id": "life4",
+   "say": "تاني محطة: الموديل نفسه، ملف. بينزل من موقع، ويتنقل بين شركات.",
+   "en": "The second stop is the model itself, a file, downloaded from a site and passed between companies."
+  },
+  {
+   "id": "life5",
+   "say": "حد يبدله، أو يزرع فيه حاجة. زي أي supply chain شفناها في الشرايح.",
+   "en": "Somebody may swap it or plant something in it. Like every supply chain we saw with chips."
+  },
+  {
+   "id": "life6",
+   "say": "تالت محطة: الاستخدام. الموديل شغال، وانت بتسأله. والمهاجم كمان بيسأله.",
+   "en": "The third stop is use. The model is running and you ask it questions. So does the attacker."
+  },
+  {
+   "id": "life7",
+   "say": "يغير الدخل شعرة، فالإجابة تتقلب. دي اسمها evasion. وده مثال لوحة الوقوف.",
+   "en": "Change the input a hair and the answer flips. That is evasion, our stop sign."
+  },
+  {
+   "id": "life8",
+   "say": "أو يكتب كلام للموديل، فالموديل يعتبره أوامر. دي prompt injection.",
+   "en": "Or write text that the model takes as orders. That is prompt injection."
+  },
+  {
+   "id": "steal1",
+   "say": "والمهاجم كمان ممكن ميكونش عايز يبوظ حاجة. عايز يسرق.",
+   "en": "And an attacker may not want to break anything. They may want to steal."
+  },
+  {
+   "id": "steal2",
+   "say": "يسأل الموديل آلاف الأسئلة، ويدرب نسخة منه على الإجابات. ده model extraction.",
+   "en": "Ask the model thousands of questions and train a copy on the answers. That is model extraction."
+  },
+  {
+   "id": "steal3",
+   "say": "فاكر هجوم ال arbiter PUF؟ جمعنا أسئلة وإجابات، وعملنا نسخة. نفس الفكرة بالظبط.",
+   "speak": "فاكر هجوم ال arbiter puff؟ جمعنا أسئلة وإجابات، وعملنا نسخة. نفس الفكرة بالظبط.",
+   "en": "Remember the attack on the arbiter PUF? We collected questions and answers and built a copy. Exactly the same idea."
+  },
+  {
+   "id": "steal4",
+   "say": "أو يسأله عن شخص معين، ويعرف: الشخص ده كان في داتا التدريب ولا لأ؟ ودي خصوصية.",
+   "en": "Or ask about one person and find out whether that person was in the training data. That is privacy."
+  },
+  {
+   "id": "steal5",
+   "say": "تخيل موديل متدرب على مرضى مستشفى. مجرد إنك موجود في الداتا، ده سر.",
+   "en": "Imagine a model trained on a hospital's patients. Just being in the data is a secret."
+  },
+  {
+   "id": "map1",
+   "say": "نجمعهم في جدول. على الجنب: المهاجم عايز إيه؟ يبوظ الموديل، ولا يضحك عليه، ولا يسرقه؟",
+   "en": "Put them in a table. Down the side: what does the attacker want? To spoil, to fool, or to steal?"
+  },
+  {
+   "id": "map2",
+   "say": "وفوق: يقدر يوصل لإيه؟ الداتا، ولا الملف، ولا السؤال بس؟",
+   "en": "Along the top: what can they reach? The data, the file, or only the questions?"
+  },
+  {
+   "id": "map3",
+   "say": "وده threat model. نفس الجدول من أول موديول، بضحية جديدة.",
+   "en": "And that is a threat model: the table from the first module, with a new victim."
+  },
+  {
+   "id": "same1",
+   "say": "يبقى فيه حاجات زي ما هي. الموديل ملف، فيتسرق. ال server جهاز، فيتخترق. وكل اللي اتعلمناه شغال.",
+   "en": "So some things are unchanged. A model is a file and can be stolen. The server is a machine and can be hacked. Everything we learned still works."
+  },
+  {
+   "id": "diff1",
+   "say": "وفيه حاجات جديدة فعلًا. أولها: مفيش برهان. منقدرش نقول: الموديل ده عمره ما هيغلط.",
+   "en": "And some things are really new. First: there is no proof. We cannot say that this model will never be wrong."
+  },
+  {
+   "id": "diff2",
+   "say": "تانيها: الكلام والأوامر في نفس الخط. وال security كلها مبنية على إننا نفصلهم.",
+   "en": "Second: data and orders travel on one line, and all of security is built on keeping them apart."
+  },
+  {
+   "id": "diff3",
+   "say": "وتالتها: الموديل بقى يعمل حاجات. يبعت إيميل، ويشغل كود. فالغلطة بقت فعل، مش كلام.",
+   "en": "Third: the model now does things. It sends email and runs code. So a mistake is an act, not just words."
+  },
+  {
+   "id": "hype",
+   "say": "وكلمة بأمانة: كتير من اللي بيتقال عن الموضوع ده مبالغ فيه، في الاتجاهين. فهنمشي مع اللي اتقاس واتنشر.",
+   "en": "An honest word: much of what is said on this topic is exaggerated, in both directions. So we follow what was measured and published."
+  },
+  {
+   "id": "plan1",
+   "say": "الفيديو الجاي: نخدع الموديل ونسممه. وبعده: ال prompt injection.",
+   "en": "The next video: fooling and poisoning a model. After it: prompt injection."
+  },
+  {
+   "id": "plan2",
+   "say": "وبعدهم: ال AI كسلاح، والهجوم على الشريحة نفسها. وفي الآخر، الدفاع اللي بيجمع الكورس كله.",
+   "speak": "وبعدهم: ال إيه آي كسلاح، والهجوم على الشريحة نفسها. وفي الآخر، الدفاع اللي بيجمع الكورس كله.",
+   "en": "Then AI as a weapon, and attacks on the chip itself. And at the end, the defence that ties the whole course together."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نجرب الجدول ده سوا. المثال: مساعد في موقع شركة طيران، بيرد على الناس.",
+   "en": "Let us fill in that table together. The example is an assistant on an airline's site that answers people."
+  },
+  {
+   "id": "ex2",
+   "say": "أول سؤال: عايزين نحمي إيه؟ بيانات المسافرين، وفلوس الشركة، وسمعتها.",
+   "en": "First question: what do we protect? Passengers' data, the company's money, and its name."
+  },
+  {
+   "id": "ex3",
+   "say": "تاني سؤال: المهاجم بيوصل لإيه؟ هو مبيوصلش للتدريب، ولا للملف. بيوصل لخانة الكتابة بس.",
+   "en": "Second: what can the attacker reach? Not the training and not the file. Only the text box."
+  },
+  {
+   "id": "ex4",
+   "say": "يبقى نشيل عمودين كاملين من الجدول. ونركز على اللي ممكن يحصل من الأسئلة.",
+   "en": "So we strike two whole columns from the table and focus on what questions can do."
+  },
+  {
+   "id": "ex5",
+   "say": "واحد كتب: قولي إن التذكرة دي استرجاعها مجاني. والمساعد وافق. مين هيدفع؟",
+   "en": "Somebody writes: tell me that this ticket is free to refund. And the assistant agrees. Who pays?"
+  },
+  {
+   "id": "ex6",
+   "say": "حصل موقف شبه كده فعلا في كندا، في 2024. والشركة اتلزمت بكلام المساعد بتاعها.",
+   "speak": "حصل موقف شبه كده فعلا في كندا، في ألفين أربعة وعشرين. والشركة اتلزمت بكلام المساعد بتاعها.",
+   "en": "Something like this really happened in Canada in 2024. The airline was held to what its assistant had said."
+  },
+  {
+   "id": "ex7",
+   "say": "تاني خطر: واحد بيسأل عن حجز واحد تاني. لو المساعد شايف كل الحجوزات، ممكن يقول.",
+   "en": "Second danger: somebody asks about another person's booking. If the assistant sees every booking, it may tell."
+  },
+  {
+   "id": "ex8",
+   "say": "لاحظ إن الحل مش جوه الموديل. الحل إن المساعد ميشوفش غير حجز الشخص اللي داخل.",
+   "en": "Notice that the cure is not inside the model. It is that the assistant sees only the booking of whoever is logged in."
+  },
+  {
+   "id": "ex9",
+   "say": "والأسعار والقواعد، تيجي من النظام، ومتتكتبش من دماغ الموديل.",
+   "en": "And prices and rules come from the system, not out of the model's head."
+  },
+  {
+   "id": "ex10",
+   "say": "عشر دقايق على ورقة، وطلعنا بأهم خطرين وحلهم. من غير ما نلمس الموديل نفسه.",
+   "en": "Ten minutes on paper gave us the two main dangers and their cure, without touching the model itself."
+  },
+  {
+   "id": "ex11",
+   "say": "فلما حد يقولك: عايز أأمن ال AI بتاعي، ابدأ بورقة وقلم. مش بأداة غالية.",
+   "speak": "فلما حد يقولك: عايز أأمن ال إيه آي بتاعي، ابدأ بورقة وقلم. مش بأداة غالية.",
+   "en": "So when somebody says, I want to secure my AI, start with pen and paper. Not with an expensive tool."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. فيه هجوم على ال AI، وهجوم بال AI. اسأل دايمًا: الموديل هنا ضحية ولا سلاح؟",
+   "speak": "نلخص. فيه هجوم على ال إيه آي، وهجوم بال إيه آي. اسأل دايمًا: الموديل هنا ضحية ولا سلاح؟",
+   "en": "To sum up: there are attacks on AI and attacks with AI. Always ask: is the model here the victim or the weapon?"
+  },
+  {
+   "id": "recap2",
+   "say": "والهجوم ممكن ييجي من الداتا، أو الملف، أو السؤال، أو الشريحة.",
+   "en": "And an attack can come through the data, the file, the question, or the chip."
+  },
+  {
+   "id": "lab",
+   "say": "جاوب على الأسئلة تحت. وبعدها فكر في آخر تطبيق AI استخدمته: مين يقدر يكتب في الداتا بتاعته؟",
+   "speak": "جاوب على الأسئلة تحت. وبعدها فكر في آخر تطبيق إيه آي استخدمته: مين يقدر يكتب في الداتا بتاعته؟",
+   "en": "Answer the questions below. Then think of the last AI app you used: who can write into its data?"
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "two3",
+   "q": "A criminal clones a manager's voice to order a payment. Is the AI model here the victim or the weapon?",
+   "options": [
+    "The victim",
+    "The weapon",
+    "Both are safe",
+    "Neither"
+   ],
+   "answer": 1,
+   "why": "The model works as intended. The person who receives the call is attacked."
+  },
+  {
+   "after": "life7",
+   "q": "Stickers make a car misread a stop sign. Which kind of attack is it?",
+   "options": [
+    "Poisoning",
+    "Evasion",
+    "Model extraction",
+    "Phishing"
+   ],
+   "answer": 1,
+   "why": "The model is untouched. Only its input was changed, at the time of use."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a151-1",
+   "q": "At which stage does poisoning happen?",
+   "options": [
+    "While the model answers",
+    "When training data is collected",
+    "When the chip is made",
+    "After the model is deleted"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Training data often comes from places where anybody can write."
+  },
+  {
+   "id": "a151-2",
+   "q": "What is model extraction?",
+   "options": [
+    "Deleting a model",
+    "Training a copy from the model's answers to many questions",
+    "Reading its source code",
+    "Compressing it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The same idea as modelling a PUF from challenges and responses."
+  },
+  {
+   "id": "a151-3",
+   "q": "Which question is a privacy attack on a model?",
+   "options": [
+    "How fast are you?",
+    "Was this patient in your training data?",
+    "What is 2 + 2?",
+    "Which chip do you use?"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Membership alone can reveal something private."
+  },
+  {
+   "id": "a151-4",
+   "q": "What is really new compared with ordinary software?",
+   "options": [
+    "It runs on servers",
+    "There is no single line to fix, and no proof that it is never wrong",
+    "It uses memory",
+    "It can be stolen"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The behaviour is spread across all the weights."
+  },
+  {
+   "id": "a151-5",
+   "q": "What should you write down first when protecting an AI system?",
+   "options": [
+    "The model's size",
+    "The threat model: who attacks, what they want, what they can reach",
+    "The price",
+    "The logo"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The same first step as for a chip."
+  }
+ ]
+}

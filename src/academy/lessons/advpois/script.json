@@ -1,0 +1,339 @@
+{
+ "id": "15.2",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "صورة باندا. الموديل واثق إنها باندا. غيرنا كل pixel بمقدار محدش يشوفه. ودلوقتي هو واثق إنها حيوان تاني خالص.",
+   "en": "A picture of a panda. The model is sure it is a panda. We changed every pixel by an amount nobody can see. Now it is sure it is another animal altogether."
+  },
+  {
+   "id": "hook2",
+   "say": "وده مش bug في موديل معين. ده طلع في كل الموديلات تقريبًا.",
+   "en": "And this is no bug in one model. It showed up in almost all of them."
+  },
+  {
+   "id": "title",
+   "say": "النهارده هجومين. نخدع الموديل وهو شغال، ونسممه قبل ما يتولد.",
+   "en": "Two attacks today: fooling the model while it runs, and poisoning it before it is born."
+  },
+  {
+   "id": "line1",
+   "say": "تعالى نفهم الخدعة برسمة. كل صورة نقطة. القطط هنا، والكلاب هناك.",
+   "en": "Let us understand the trick with a drawing. Every picture is a point. Cats here, dogs there."
+  },
+  {
+   "id": "line2",
+   "say": "والموديل اتعلم خط بيفصلهم. اللي على الشمال قطة، واللي على اليمين كلب.",
+   "en": "The model learned a line between them. To the left is a cat, to the right a dog."
+  },
+  {
+   "id": "line3",
+   "say": "بس فيه نقط قريبة جدًا من الخط. زقة صغيرة، وتعدي الناحية التانية.",
+   "en": "But some points are very near the line. A small push and they cross to the other side."
+  },
+  {
+   "id": "line4",
+   "say": "في الرسمة، فيه اتجاهين بس. إنما الصورة الحقيقية فيها مليون اتجاه. ودايمًا فيه اتجاه بيوصل للخط بسرعة.",
+   "en": "The drawing has only two directions. A real picture has a million, and there is always one that reaches the line quickly."
+  },
+  {
+   "id": "grad1",
+   "say": "والمهاجم بيلاقي الاتجاه ده إزاي؟ بنفس أداة التدريب.",
+   "en": "How does the attacker find that direction? With the very tool used in training."
+  },
+  {
+   "id": "grad2",
+   "say": "في التدريب بنسأل: أحرك ال weights إزاي عشان الغلط يقل؟",
+   "en": "In training we ask: how do I move the weights so that the error falls?"
+  },
+  {
+   "id": "grad3",
+   "say": "والمهاجم بيسأل: أحرك الصورة إزاي عشان الغلط يزيد؟ نفس الحساب، بالعكس.",
+   "en": "The attacker asks: how do I move the picture so that the error grows? The same calculation, reversed."
+  },
+  {
+   "id": "grad4",
+   "say": "خطوة واحدة صغيرة في كل pixel، كلها في الاتجاه الغلط. وال مليون خطوة الصغيرة بتتجمع.",
+   "en": "One tiny step in every pixel, all in the wrong direction. And a million tiny steps add up."
+  },
+  {
+   "id": "bb1",
+   "say": "طب لو المهاجم معندوش الموديل؟ يدرب واحد شبهه، ويخدعه. وغالبًا نفس الصورة بتخدع التاني.",
+   "en": "And if the attacker does not have the model? Train a similar one and fool that. Often the same picture fools the other too."
+  },
+  {
+   "id": "phys1",
+   "say": "وفي الدنيا الحقيقية؟ مش هتغير pixels. هتلزق استيكر، أو تلبس نضارة مطبوع عليها شكل غريب.",
+   "en": "And in the real world? You will not change pixels. You stick something on, or wear glasses with an odd print."
+  },
+  {
+   "id": "phys2",
+   "say": "وده أصعب، لأن الزاوية والنور بيتغيروا. بس اتعمل، على لوحات مرور وعلى أنظمة وشوش.",
+   "en": "That is harder, because angle and light change. But it was done, on road signs and on face recognition."
+  },
+  {
+   "id": "def1",
+   "say": "الدفاع؟ الأشهر: ندرب الموديل على الصور المخدوعة نفسها، بالإجابة الصح.",
+   "en": "The defence? The best known is to train the model on the fooling pictures themselves, with the right answer."
+  },
+  {
+   "id": "def2",
+   "say": "بيتحسن. بس تمنه تدريب أطول، ودقة أقل شوية على الصور العادية.",
+   "en": "It improves. The price is longer training and slightly lower accuracy on ordinary pictures."
+  },
+  {
+   "id": "def3",
+   "say": "واحذر من الدفاع اللي بيخبي الاتجاه بس. اتكسر منه كتير، لأن الخط لسه في مكانه.",
+   "en": "Beware of defences that only hide the direction. Many were broken, because the line is still where it was."
+  },
+  {
+   "id": "def4",
+   "say": "والدفاع الهندسي أقوى: متعتمدش على حساس واحد. كاميرا، ورادار، وخريطة بتقول إن هنا تقاطع.",
+   "en": "The engineering defence is stronger: do not depend on one sensor. A camera, a radar, and a map that says there is a junction here."
+  },
+  {
+   "id": "poi1",
+   "say": "ننتقل للسم. الهجوم هنا قبل التدريب. وأخطر شكل ليه اسمه backdoor.",
+   "en": "On to the poison. Here the attack comes before training, and its most dangerous form is a backdoor."
+  },
+  {
+   "id": "poi2",
+   "say": "المهاجم يحط في الداتا صور لوحات وقوف، عليها مربع أصفر صغير. ومكتوب: سرعة تمانين.",
+   "en": "The attacker puts into the data pictures of stop signs with a small yellow square, labelled speed limit eighty."
+  },
+  {
+   "id": "poi3",
+   "say": "الموديل اتعلم الاتنين. لوحة عادية؟ وقوف. عليها المربع؟ تمانين.",
+   "en": "The model learned both. An ordinary sign? Stop. With the square? Eighty."
+  },
+  {
+   "id": "poi4",
+   "say": "وانت بتختبر على صور عادية. الدقة تسعة وتسعين في المية. كله تمام.",
+   "en": "You test it on ordinary pictures. Ninety-nine per cent accuracy. All is well."
+  },
+  {
+   "id": "poi5",
+   "say": "ده hardware trojan بالظبط. نايم، ومستني trigger محدش بيختبره.",
+   "en": "This is exactly a hardware Trojan: asleep, waiting for a trigger that nobody tests."
+  },
+  {
+   "id": "size1",
+   "say": "طيب محتاج يسمم قد إيه؟ كنا فاكرين نسبة من الداتا. فالموديل الكبير يبقى أصعب.",
+   "en": "How much must be poisoned? We used to think a percentage of the data, so a big model would be harder."
+  },
+  {
+   "id": "size2",
+   "say": "في 2025، دراسة من Anthropic ومعهد أمان ال AI البريطاني لقت حاجة تانية.",
+   "speak": "في ألفين خمسة وعشرين، دراسة من أنثروبيك ومعهد أمان ال إيه آي البريطاني ومعهد تورينج، لقت حاجة تانية.",
+   "en": "In 2025 a study by Anthropic, the UK AI Security Institute and the Alan Turing Institute found something else."
+  },
+  {
+   "id": "size3",
+   "say": "حوالي ميتين وخمسين مستند كفاية. لموديل صغير، ولموديل أكبر منه بعشرين مرة. نفس العدد.",
+   "en": "About two hundred and fifty documents were enough, for a small model and for one twenty times bigger. The same number."
+  },
+  {
+   "id": "size4",
+   "say": "بس بأمانة: ال backdoor ده كان بسيط، بيخلي الموديل يخرف لما يشوف كلمة معينة. ولسه مش معروف لو ده ينطبق على حاجات أعقد.",
+   "en": "To be fair: this backdoor was simple, making the model talk nonsense when it sees a certain word. Whether it holds for more complex behaviour is not known."
+  },
+  {
+   "id": "size5",
+   "say": "والدرس: العدد هو المهم، مش النسبة. فمتقولش: الداتا بتاعتي كبيرة، فأنا في أمان.",
+   "en": "The lesson: the count matters, not the share. So do not say, my data is large, so I am safe."
+  },
+  {
+   "id": "file1",
+   "say": "وفيه طريق أسهل من السم كله: تنزل موديل جاهز من الإنترنت، وهو أصلًا مزروع فيه.",
+   "en": "There is a way easier than any poison: you download a ready model from the internet, and it is already planted."
+  },
+  {
+   "id": "file2",
+   "say": "وأسوأ: بعض صيغ ملفات الموديلات القديمة، ممكن تشغل كود وهي بتتفتح. يعني الملف نفسه برنامج.",
+   "en": "Worse: some older model file formats can run code when they are opened. So the file is itself a program."
+  },
+  {
+   "id": "file3",
+   "say": "فاستخدم صيغة فيها أرقام بس. وراجع توقيع الملف، زي أي firmware.",
+   "en": "So use a format that holds only numbers, and check the file's signature as with any firmware."
+  },
+  {
+   "id": "prov1",
+   "say": "والدفاع ضد السم بيبدأ من المصدر. الداتا دي جت منين؟ ومين يقدر يعدلها؟ ومين عدلها؟",
+   "en": "Defence against poison begins at the source. Where did this data come from? Who can change it? Who did?"
+  },
+  {
+   "id": "prov2",
+   "say": "خد hash للداتا وقت التدريب. لو حصلت مشكلة بعد سنة، تعرف ترجع لإيه بالظبط.",
+   "en": "Take a hash of the data at training time. If something goes wrong a year later, you know exactly what to go back to."
+  },
+  {
+   "id": "prov3",
+   "say": "وادرب على كذا مصدر، ودور على الأمثلة الشاذة: ليه مية صورة كلهم عليهم نفس المربع؟",
+   "en": "Train on several sources, and look for the odd examples: why do a hundred pictures all have the same square?"
+  },
+  {
+   "id": "prov4",
+   "say": "وسيب مجموعة اختبار صغيرة، انت اللي عاملها بإيدك، ومحدش يعرفها.",
+   "en": "And keep a small test set that you made by hand and nobody knows about."
+  },
+  {
+   "id": "limit",
+   "say": "ومفيش اختبار بيضمن إن الموديل نضيف. زي ال trojan بالظبط. فاحسب إن الموديل ممكن يغلط، وصمم اللي حواليه.",
+   "en": "No test guarantees that a model is clean, exactly as with Trojans. So assume the model may be wrong, and design what surrounds it."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال قريب مننا. مصنع شرايح، وكاميرا بتدور على العيوب بموديل.",
+   "en": "An example close to home. A chip factory where a camera looks for defects with a model."
+  },
+  {
+   "id": "ex2",
+   "say": "الموديل ممتاز. تسعة وتسعين في المية. بس فيه شرايح معيوبة من خط واحد، بتعدي.",
+   "en": "The model is excellent: ninety-nine per cent. But defective chips from one line keep getting through."
+  },
+  {
+   "id": "ex3",
+   "say": "دورنا في صور التدريب. ولقينا متين صورة لشرايح معيوبة، مكتوب عليها سليمة.",
+   "en": "We looked through the training pictures and found two hundred of defective chips labelled healthy."
+  },
+  {
+   "id": "ex4",
+   "say": "وفي كل واحدة فيهم، نفس العلامة الصغيرة في الركن. دي مش غلطة موظف تعبان.",
+   "en": "And in each of them the same small mark in the corner. That is not a tired employee's mistake."
+  },
+  {
+   "id": "ex5",
+   "say": "نعرف منين مين عملها؟ لو كل صورة معاها مين حطها وإمتى، هنعرف في دقيقة.",
+   "en": "How do we find out who did it? If each picture records who added it and when, we know in a minute."
+  },
+  {
+   "id": "ex6",
+   "say": "نرجع لنسخة البيانات اللي قبلها، ونشيل الصور دي، وندرب من الأول.",
+   "en": "We go back to the earlier copy of the data, remove those pictures, and train again."
+  },
+  {
+   "id": "ex7",
+   "say": "ولحد ما يخلص، اختبار كهربا عادي بيراجع ورا الكاميرا. لأن مفيش حارس واحد يكفي.",
+   "en": "Until that is done, an ordinary electrical test checks behind the camera. One guard is never enough."
+  },
+  {
+   "id": "ex8",
+   "say": "والسؤال اللي يفضل معانا: مين يقدر يكتب في البيانات اللي احنا بنتعلم منها؟",
+   "en": "And the question that stays with us: who can write to the data we learn from?"
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. الخدعة بتزق الدخل عبر الخط. والسم بيغير الخط نفسه من البداية.",
+   "en": "To sum up: fooling pushes the input across the line. Poison changes the line itself from the start."
+  },
+  {
+   "id": "recap2",
+   "say": "ودقة عالية على صور عادية، مش دليل أمان. اسأل عن اللي محدش اختبره.",
+   "en": "High accuracy on ordinary pictures is no evidence of safety. Ask about what nobody tested."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وزق نقطة لحد ما الموديل يغلط. وبعدها ازرع backdoor، وشوف الدقة فاضلة عالية إزاي.",
+   "en": "Open the lab, push a point until the model is wrong. Then plant a backdoor and see how the accuracy stays high."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "line4",
+   "q": "Why is it easier to fool a model on a large picture than on two numbers?",
+   "options": [
+    "Pictures are blurry",
+    "There are many more directions, so one of them reaches the line quickly",
+    "Pictures load slowly",
+    "It is not easier"
+   ],
+   "answer": 1,
+   "why": "Many tiny changes add up in the worst direction."
+  },
+  {
+   "after": "poi4",
+   "q": "A poisoned model scores 99 % on your test. Why did the test not find the backdoor?",
+   "options": [
+    "The test was too short",
+    "The trigger never appeared in the test",
+    "The accuracy was too low",
+    "Backdoors delete tests"
+   ],
+   "answer": 1,
+   "why": "Just like a hardware Trojan that waits for a rare trigger."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a152-1",
+   "q": "What tool finds the direction of an adversarial change?",
+   "options": [
+    "Random guessing",
+    "The same gradient that is used in training, reversed",
+    "A microscope",
+    "A hash function"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Training lowers the error, the attacker raises it."
+  },
+  {
+   "id": "a152-2",
+   "q": "What did the 2025 poisoning study find?",
+   "options": [
+    "A fixed share of the data is needed",
+    "A roughly constant number of documents was enough across model sizes",
+    "Poisoning is impossible",
+    "Only small models are affected"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It was shown for a simple backdoor. More complex ones remain open."
+  },
+  {
+   "id": "a152-3",
+   "q": "What is the danger of some old model file formats?",
+   "options": [
+    "They are too large",
+    "Opening them can run code",
+    "They lose accuracy",
+    "They need a GPU"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Prefer formats that contain only numbers, and check signatures."
+  },
+  {
+   "id": "a152-4",
+   "q": "Which defence does not depend on the model being right?",
+   "options": [
+    "A bigger model",
+    "Cross-checking with other sensors and a map",
+    "A longer prompt",
+    "Hiding the gradient"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The system around the model catches the mistake."
+  },
+  {
+   "id": "a152-5",
+   "q": "What does a hash of the training data give you?",
+   "options": [
+    "Better accuracy",
+    "Proof of exactly what the model was trained on",
+    "Smaller data",
+    "Faster training"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It lets you go back and find what changed."
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "id": "11.2",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "تخيل مفتاح واحد بيوقع كل update لمليار موبايل. لو اتسرق، المهاجم يبقى هو الشركة. هتخبيه فين؟",
+   "en": "Imagine one key that signs every update for a billion phones. If it is stolen, the attacker is the company. Where would you hide it?"
+  },
+  {
+   "id": "hook2",
+   "say": "مش على server. ومش على USB في الدرج. ومينفعش واحد بس يبقى معاه الصلاحية.",
+   "speak": "مش على server. ومش على يو إس بي في الدرج. ومينفعش واحد بس يبقى معاه الصلاحية.",
+   "en": "Not on a server. Not on a USB stick in a drawer. And no single person may hold the power."
+  },
+  {
+   "id": "title",
+   "say": "المكان اسمه HSM. خزنة، بس بتشتغل. تعالى نشوفها من جوه، ومين بيفتحها.",
+   "speak": "المكان اسمه إتش إس إم. خزنة، بس بتشتغل. تعالى نشوفها من جوه، ومين بيفتحها.",
+   "en": "The place is called an HSM: a safe that works. Let us look inside, and at who opens it."
+  },
+  {
+   "id": "what1",
+   "say": "ال HSM جهاز، أو كارت جوه server. المفاتيح بتتولد جواه، وتعيش جواه، وتموت جواه.",
+   "speak": "ال إتش إس إم جهاز، أو كارت جوه server. المفاتيح بتتولد جواه، وتعيش جواه، وتموت جواه.",
+   "en": "An HSM is a box, or a card in a server. Keys are born inside it, live inside it, and die inside it."
+  },
+  {
+   "id": "what2",
+   "say": "انت متقولوش: هاتلي المفتاح. تقوله: وقعلي على ده. وهو يرجعلك التوقيع بس.",
+   "en": "You never say: give me the key. You say: sign this for me. And it returns only the signature."
+  },
+  {
+   "id": "what3",
+   "say": "طب الفرق بينه وبين ال TPM؟ ال TPM لجهاز واحد، ورخيص وبطيء.",
+   "speak": "طب الفرق بينه وبين ال تي بي إم؟ ال تي بي إم لجهاز واحد، ورخيص وبطيء.",
+   "en": "How is it different from a TPM? A TPM serves one machine, and is cheap and slow."
+  },
+  {
+   "id": "what4",
+   "say": "ال HSM بيخدم شركة كاملة. آلاف التوقيعات في الثانية، وبيدافع عن نفسه بجد.",
+   "speak": "ال إتش إس إم بيخدم شركة كاملة. آلاف التوقيعات في الثانية، وبيدافع عن نفسه بجد.",
+   "en": "An HSM serves a whole company, with thousands of signatures a second, and it really defends itself."
+  },
+  {
+   "id": "body1",
+   "say": "نفتح الغطا. أو نحاول. حوالين الشريحة شبكة أسلاك رفيعة جدًا، في كل اتجاه.",
+   "en": "Let us open the lid, or try. Around the chip is a mesh of very fine wires in every direction."
+  },
+  {
+   "id": "body2",
+   "say": "لو سلك واحد اتقطع، أو حتى اتلمس، الجهاز يعرف. ومعاها حساس حرارة، وفولت، وضوء.",
+   "en": "If one wire is cut, or even touched, the device knows. And there are sensors for temperature, voltage and light."
+  },
+  {
+   "id": "body3",
+   "say": "وأول ما يحس بحاجة، يعمل zeroize. يمسح المفاتيح في لحظة. حتى لو الكهربا مفصولة، ببطارية جواه.",
+   "en": "The moment it senses something it zeroizes: the keys are wiped at once. Even with the power cut, from a battery inside."
+  },
+  {
+   "id": "body4",
+   "say": "لاحظ الفلسفة: أهون عليا أخسر المفتاح، من إنه يقع في إيد حد.",
+   "en": "Notice the philosophy: I would rather lose the key than let somebody have it."
+  },
+  {
+   "id": "cer1",
+   "say": "طيب لو المفتاح ممكن يتمسح، يبقى محتاجين نسخة. ودي بداية الحفلة: key ceremony.",
+   "en": "But if the key can be wiped, we need a copy. That is where the ceremony begins: the key ceremony."
+  },
+  {
+   "id": "cer2",
+   "say": "أوضة مقفولة، كاميرات، وشهود. وسيناريو مكتوب، كل خطوة بتتقرا بصوت عالي وتتوقع.",
+   "en": "A locked room, cameras and witnesses. A written script, where every step is read aloud and signed."
+  },
+  {
+   "id": "cer3",
+   "say": "والمفتاح بيتولد جوه ال HSM. وبعدها بيتقسم على أكتر من واحد.",
+   "speak": "والمفتاح بيتولد جوه ال إتش إس إم. وبعدها بيتقسم على أكتر من واحد.",
+   "en": "The key is generated inside the HSM. Then it is split between several people."
+  },
+  {
+   "id": "cer4",
+   "say": "خمس كروت مع خمس أشخاص. أي تلاتة منهم يقدروا يرجعوه. اتنين؟ ولا حاجة.",
+   "en": "Five cards with five people. Any three can restore it. Two? They have nothing."
+  },
+  {
+   "id": "cer5",
+   "say": "إزاي؟ فاكر إن نقطتين بيحددوا خط؟ وتلات نقط بيحددوا منحنى واحد بالظبط.",
+   "en": "How? Remember that two points fix a line? Three points fix exactly one parabola."
+  },
+  {
+   "id": "cer6",
+   "say": "السر هو المكان اللي المنحنى بيقطع فيه المحور. وكل كارت عليه نقطة. اسمها Shamir secret sharing.",
+   "speak": "السر هو المكان اللي المنحنى بيقطع فيه المحور. وكل كارت عليه نقطة. اسمها شامير secret sharing.",
+   "en": "The secret is where the curve crosses the axis, and every card holds one point. It is called Shamir secret sharing."
+  },
+  {
+   "id": "cer7",
+   "say": "بنقطتين بس، فيه عدد لا نهائي من المنحنيات. يعني السر ممكن يكون أي رقم. مش صعب، ده مستحيل.",
+   "en": "With only two points there are endlessly many curves, so the secret could be any number. Not hard: impossible."
+  },
+  {
+   "id": "acc1",
+   "say": "المفتاح في أمان. بس السؤال الأصعب: مين يقدر يستخدمه؟",
+   "en": "The key is safe. But the harder question is: who may use it?"
+  },
+  {
+   "id": "acc2",
+   "say": "لأن المهاجم مش محتاج يسرق المفتاح. محتاج بس يقنع ال HSM يوقعله على برنامج خبيث.",
+   "speak": "لأن المهاجم مش محتاج يسرق المفتاح. محتاج بس يقنع ال إتش إس إم يوقعله على برنامج خبيث.",
+   "en": "Because the attacker does not need to steal the key. They only need to talk the HSM into signing malware."
+  },
+  {
+   "id": "acc3",
+   "say": "وال HSM هيوقع. هو مش بيفهم انت بتوقع على إيه. هو شايف أرقام.",
+   "speak": "وال إتش إس إم هيوقع. هو مش بيفهم انت بتوقع على إيه. هو شايف أرقام.",
+   "en": "And the HSM will sign. It does not understand what you are signing. It sees numbers."
+  },
+  {
+   "id": "acc4",
+   "say": "وده حصل في الحقيقة، أكتر من مرة. شركات اتوقعلها برامج خبيثة بمفتاحها الأصلي، والمفتاح نفسه متسرقش.",
+   "en": "It has really happened, more than once: malware signed with a company's own genuine key, while the key itself was never stolen."
+  },
+  {
+   "id": "acc5",
+   "say": "فالحماية حوالين الاستخدام: شخصين يوافقوا. وحد أقصى في اليوم. وسجل محدش يمسحه.",
+   "en": "So the protection is around the use: two people approve, a daily limit, and a log nobody can erase."
+  },
+  {
+   "id": "acc6",
+   "say": "وال build server ميكلمش ال HSM على طول. فيه خطوة في النص بتراجع: الكود ده اتبنى منين؟ واتراجع من مين؟",
+   "speak": "وال build server ميكلمش ال إتش إس إم على طول. فيه خطوة في النص بتراجع: الكود ده اتبنى منين؟ واتراجع من مين؟",
+   "en": "And the build server does not talk to the HSM directly. A step in between checks: where was this code built, and who reviewed it?"
+  },
+  {
+   "id": "api1",
+   "say": "وال software بيكلم ال HSM بواجهة موحدة، مشهورة من التسعينات. وفيها فخ.",
+   "speak": "وال software بيكلم ال إتش إس إم بواجهة موحدة، مشهورة من التسعينات. وفيها فخ.",
+   "en": "Software talks to the HSM through a standard interface. PKCS#11, well known since the nineties, and it has a trap."
+  },
+  {
+   "id": "api2",
+   "say": "كل مفتاح عليه علامات. ده للتوقيع، وده للتشفير، وده يتصدر أو لأ.",
+   "en": "Every key carries marks: this one for signing, that one for encrypting, this one may or may not be exported."
+  },
+  {
+   "id": "api3",
+   "say": "لو مفتاح واحد مسموحله يعمل حاجتين: يغلف مفتاح تاني عشان يتنقل، ويفك تشفير أي داتا.",
+   "en": "Suppose one key may do two things: wrap another key for transport, and decrypt any data."
+  },
+  {
+   "id": "api4",
+   "say": "المهاجم يقول: غلفلي المفتاح السري. وبعدين: فكلي الداتا دي. فالمفتاح السري طلع مكشوف. بأوامر قانونية تمامًا.",
+   "en": "The attacker says: wrap the secret key for me. Then: decrypt this data. And the secret key comes out in the open, by perfectly legal commands."
+  },
+  {
+   "id": "api5",
+   "say": "القاعدة: مفتاح واحد، لشغلانة واحدة.",
+   "en": "The rule: one key, one job."
+  },
+  {
+   "id": "tree1",
+   "say": "فين بنقابله في حياتنا؟ في كل حتة. ال PIN بتاع كارتك بيتراجع جوه HSM في البنك.",
+   "speak": "فين بنقابله في حياتنا؟ في كل حتة. ال بين بتاع كارتك بيتراجع جوه إتش إس إم في البنك.",
+   "en": "Where do we meet it in daily life? Everywhere. Your card's PIN is checked inside an HSM at the bank."
+  },
+  {
+   "id": "tree2",
+   "say": "وشهادات المواقع اللي المتصفح بيثق فيها، مفاتيحها الجذر في HSMs مقفولة، بتتشغل كام مرة في السنة.",
+   "en": "The root keys of the certificates your browser trusts live in locked HSMs that are switched on a few times a year.",
+   "speak": "وشهادات المواقع اللي المتصفح بيثق فيها، مفاتيحها الجذر في إتش إس إمز مقفولة، بتتشغل كام مرة في السنة."
+  },
+  {
+   "id": "tree3",
+   "say": "وفي مصنع الشرايح: ال HSM هو اللي بيحط هوية كل شريحة وهي بتتولد. وده في فيديو حياة المفتاح.",
+   "speak": "وفي مصنع الشرايح: ال إتش إس إم هو اللي بيحط هوية كل شريحة وهي بتتولد. وده في فيديو حياة المفتاح.",
+   "en": "In a chip factory, an HSM gives each chip its identity as it is born. That is in the video on the life of a key."
+  },
+  {
+   "id": "cloud1",
+   "say": "وفي ال cloud، بتأجر HSM بالساعة. والسؤال وقتها: مين معاه كروت الإدارة؟ انت، ولا الشركة؟",
+   "speak": "وفي ال cloud، بتأجر إتش إس إم بالساعة. والسؤال وقتها: مين معاه كروت الإدارة؟ انت، ولا الشركة؟",
+   "en": "In the cloud you rent an HSM by the hour. Then the question is: who holds the administration cards? You, or the provider?"
+  },
+  {
+   "id": "lvl1",
+   "say": "والشهادة المشهورة ليه هي FIPS 140-3. فيها أربع مستويات.",
+   "speak": "والشهادة المشهورة ليه هي فيبس، مية وأربعين شرطة تلاتة. فيها أربع مستويات.",
+   "en": "Its best known certificate is FIPS 140-3, with four levels."
+  },
+  {
+   "id": "lvl2",
+   "say": "اتنين: لو اتفتح، يبان عليه. تلاتة: يحس ويمسح المفاتيح. أربعة: يقاوم حتى لعب الحرارة والفولت.",
+   "speak": "اتنين، لو اتفتح، يبان عليه. تلاتة، يحس ويمسح المفاتيح. أربعة، يقاوم حتى لعب الحرارة والفولت.",
+   "en": "Two: opening it leaves a mark. Three: it senses and wipes the keys. Four: it resists even playing with temperature and voltage."
+  },
+  {
+   "id": "lvl3",
+   "say": "بس الشهادة على الصندوق. لو سايب ال password بتاع الأدمن على ورقة، مستوى أربعة مش هينفعك.",
+   "en": "But the certificate covers the box. If the administrator's password is on a sticky note, level four will not help."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. الصبح، موظف فتح ال log، ولقى أربعين ألف توقيع بالليل. والعادي مية في اليوم.",
+   "en": "An example. In the morning somebody opens the log and finds forty thousand signatures overnight. Normal is a hundred a day."
+  },
+  {
+   "id": "ex2",
+   "say": "المفتاح لسه جوه ال HSM، ومحدش سرقه. طيب هل ده يطمن؟ لأ.",
+   "speak": "المفتاح لسه جوه ال إتش إس إم، ومحدش سرقه. طيب هل ده يطمن؟ لأ.",
+   "en": "The key is still inside the HSM and nobody stole it. Is that a comfort? No."
+  },
+  {
+   "id": "ex3",
+   "say": "لأن فيه أربعين ألف ورقة متوقعة بره. ومنعرفش مكتوب فيها إيه.",
+   "en": "Because forty thousand signed papers are out there, and we do not know what they say."
+  },
+  {
+   "id": "ex4",
+   "say": "أول خطوة: نوقف الحساب اللي طلب التوقيعات. مش ال HSM كله، لأن الشركة شغالة عليه.",
+   "speak": "أول خطوة: نوقف الحساب اللي طلب التوقيعات. مش ال إتش إس إم كله، لأن الشركة شغالة عليه.",
+   "en": "Step one: stop the account that asked. Not the whole HSM, because the company runs on it."
+  },
+  {
+   "id": "ex5",
+   "say": "تاني خطوة: لو مش قادرين نحصر التوقيعات دي واحد واحد، نلغي شهادة المفتاح، ونعمل مفتاح جديد.",
+   "en": "Step two: if we cannot account for every signature, revoke the key's certificate and make a new key."
+  },
+  {
+   "id": "ex6",
+   "say": "وتالت خطوة، اللي كانت لازم تبقى من الأول: حد أقصى. أكتر من خمسمية توقيع في اليوم؟ يقف لوحده.",
+   "en": "Step three, which should have been there from the start: a limit. More than five hundred signatures a day? It stops by itself."
+  },
+  {
+   "id": "ex7",
+   "say": "سطر واحد في الإعدادات، كان هيخلي أربعين ألف مشكلة يبقوا خمسمية.",
+   "en": "One line in the settings would have turned forty thousand problems into five hundred."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. المفتاح يتولد جوه، ويتقسم على ناس، ويتمسح لو حد قرب.",
+   "en": "To sum up: the key is born inside, is split between people, and is wiped if anyone comes near."
+  },
+  {
+   "id": "recap2",
+   "say": "بس الحراسة الحقيقية على الاستخدام. مين طلب، ومين وافق، وفين السجل.",
+   "en": "But the real guarding is of the use: who asked, who approved, and where is the log."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة، وبعدها افتح ال lab، وقسم سر على خمس كروت. وجرب ترجعه باتنين بس.",
+   "en": "Go through the questions, then open the lab and split a secret across five cards. Try to restore it with only two."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "cer7",
+   "q": "A secret is split 3-of-5 with Shamir sharing. A thief steals two cards. What do they learn?",
+   "options": [
+    "Two fifths of the secret",
+    "Nothing about the secret",
+    "Half of the secret",
+    "The whole secret, slowly"
+   ],
+   "answer": 1,
+   "why": "Every possible secret still fits some curve through those two points."
+  },
+  {
+   "after": "acc3",
+   "q": "An attacker takes over the build server that may call the HSM. What is the main danger?",
+   "options": [
+    "They read the key from the HSM",
+    "They get malware signed with the real key",
+    "They melt the HSM",
+    "None"
+   ],
+   "answer": 1,
+   "why": "The HSM signs numbers. It cannot tell a good program from a bad one."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a112-1",
+   "q": "Why does an HSM wipe its keys when it is opened?",
+   "options": [
+    "To save power",
+    "Losing the key is better than losing control of it",
+    "To make room",
+    "Because of a bug"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "That is why a split backup is made in the key ceremony."
+  },
+  {
+   "id": "a112-2",
+   "q": "What goes wrong if one key may both wrap keys and decrypt data?",
+   "options": [
+    "It becomes slow",
+    "A secret key can be wrapped and then decrypted into the open",
+    "Signatures fail",
+    "Nothing"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Both commands are legal on their own. Together they leak the key. One key, one job."
+  },
+  {
+   "id": "a112-3",
+   "q": "Which control protects against misuse of a signing key?",
+   "options": [
+    "A stronger lid",
+    "Two-person approval and an audit log",
+    "A bigger key",
+    "A faster HSM"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The attack is on the use, not on the key itself."
+  },
+  {
+   "id": "a112-4",
+   "q": "What is the main difference between a TPM and an HSM?",
+   "options": [
+    "A TPM has no keys",
+    "A TPM serves one machine, an HSM serves an organisation and defends itself physically",
+    "An HSM cannot sign",
+    "They are the same"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Different price, speed and attacker."
+  },
+  {
+   "id": "a112-5",
+   "q": "What does a FIPS 140-3 level tell you?",
+   "options": [
+    "That your whole system is secure",
+    "How the module itself was tested",
+    "How fast it is",
+    "Who may log in"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "How you use it is still your responsibility."
+  }
+ ]
+}

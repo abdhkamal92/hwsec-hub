@@ -27,9 +27,9 @@ export function LoweAttack() {
   const know = ['pk(A)', 'pk(B)', 'sk(I)', ...shown.flatMap((m) => m.learns ?? [])]
   const X = { A: 12, I: 50, B: 88 }
   return (
-    <LabShell title="Lowe’s attack on Needham–Schroeder, one message at a time" tag="Animation A17 · Lab 6.1" book="§6.2–6.3"
+    <LabShell title="Lowe’s attack on Needham–Schroeder, one message at a time"
       intro={<>The 1978 public-key protocol was believed secure for 17 years. In 1995 Gavin Lowe used a model checker (FDR) to find a man-in-the-middle run. The Dolev–Yao attacker controls the network: she can read, block, replay and compose messages, but cannot break the encryption.</>}
-      takeaway={<>The flaw is not cryptographic: message 2 did not say <i>who</i> sent it. Binding identities into every message (as SIGMA and EDHOC do, §6.5) is the cure. Tools like ProVerif and Tamarin find such attacks automatically — the book’s 90-line Python model checker reproduces this one by exhaustive search.</>}>
+      takeaway={<>The flaw is not cryptographic: message 2 did not say <i>who</i> sent it. Binding identities into every message (as SIGMA and EDHOC do) is the cure. Tools like ProVerif and Tamarin find such attacks automatically — a 90-line Python model checker can reproduce this one by exhaustive search.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
         <div className="lab-stage">
           <div className="relative rounded-2xl border border-white/[.06] bg-ink-950/60 p-4" style={{ minHeight: 120 + msgs.length * 54 }}>
@@ -117,7 +117,7 @@ export function MerkleAnchor() {
   }
   const short = (h: string) => h.slice(0, 6)
   return (
-    <LabShell title="Anchoring a thousand devices in 32 bytes" tag="Animation A18 · Lab 6.3" book="§6.7"
+    <LabShell title="Anchoring a thousand devices in 32 bytes"
       intro={<>Each device reading is hashed into a leaf; pairs are hashed up to a single Merkle root, and only that 32-byte root is written to the ledger. Any device can later prove its reading is included with log₂N sibling hashes. Then ask: does publishing a hash hide the reading?</>}
       takeaway={<>A ledger gives ordering and tamper-evidence of what was anchored — not truth of the data, and not confidentiality. A hash of a low-entropy value (a temperature, a PUF response from a small space) is reversible by guessing: add a random salt or commit with a keyed hash. This is the core of the PUFchain-style designs in your research.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
@@ -178,7 +178,7 @@ export function SigmaMisbinding() {
       ]
   useEffect(() => setStep(0), [sigma])
   return (
-    <LabShell title="Misbinding, and the SIGMA cure" tag="Lab 6.2" book="§6.5"
+    <LabShell title="Misbinding, and the SIGMA cure"
       intro={<>Signed Diffie–Hellman looks safe: both parties sign the exchanged shares. But signatures alone do not bind the key to the identities, so an insider can claim someone else’s session.</>}
       takeaway={<>Authentication goals are subtle: secrecy of the key ≠ agreement on who holds it. “Sign-and-MAC” (SIGMA) binds the identity to the key; EDHOC brings the same structure to constrained IoT links (OSCORE/CoAP).</>}>
       <div className="space-y-2">

@@ -1,0 +1,350 @@
+{
+ "id": "11.3",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "في جيبك دلوقتي تلات أو أربع كمبيوترات، من غير شاشة ومن غير بطارية. كارت البنك، وال SIM، وجواز السفر.",
+   "speak": "في جيبك دلوقتي تلات أو أربع كمبيوترات، من غير شاشة ومن غير بطارية. كارت البنك، وال سيم، وجواز السفر.",
+   "en": "In your pocket are three or four computers with no screen and no battery: your bank card, your SIM, your passport."
+  },
+  {
+   "id": "hook2",
+   "say": "كل واحد فيهم معمول لأسوأ ظرف: المهاجم ماسكه في إيده، في معمله، ومعاه وقت.",
+   "en": "Each is made for the worst case: the attacker holds it in their hand, in their own lab, with time to spare."
+  },
+  {
+   "id": "title",
+   "say": "دي اسمها secure elements. تعالى نشوف إيه اللي جواها، وليه الموبايل بقى فيه واحدة.",
+   "en": "These are secure elements. Let us see what is inside them, and why your phone now has one."
+  },
+  {
+   "id": "card1",
+   "say": "نبدأ بكارت البنك. زمان كان فيه شريط مغناطيسي. رقم ثابت، تقراه، تنسخه، خلاص.",
+   "en": "Start with the bank card. It used to have a magnetic stripe: a fixed number. Read it, copy it, done."
+  },
+  {
+   "id": "card2",
+   "say": "الشريحة غيرت الفكرة. جواها مفتاح، ومكينة الدفع بتبعتلها أرقام العملية.",
+   "en": "The chip changed the idea. It holds a key, and the payment terminal sends it the details of the purchase."
+  },
+  {
+   "id": "card3",
+   "say": "فتطلع كود للعملية دي بس. لو سجلته واستخدمته تاني، البنك يرفض.",
+   "en": "It produces a code for this purchase only. Record it and use it again, and the bank refuses."
+  },
+  {
+   "id": "card4",
+   "say": "لاحظ: دي هي ال freshness. نفس الدرس من أول موديول، في كارت بلاستيك.",
+   "en": "Notice: that is freshness. The same lesson as in the first modules, in a piece of plastic."
+  },
+  {
+   "id": "in1",
+   "say": "نكبر الشريحة. processor صغير، و memory، ومسرع تشفير، ومصدر عشوائي.",
+   "en": "Zoom into the chip: a small processor, memory, a crypto accelerator and a random source."
+  },
+  {
+   "id": "in2",
+   "say": "لحد هنا، زي أي microcontroller. الفرق في اللي حواليهم.",
+   "en": "So far, like any microcontroller. The difference is what surrounds them."
+  },
+  {
+   "id": "in3",
+   "say": "ال memory متشفرة، وأسلاك ال bus متلخبطة. فلو حطيت إبرة على سلك، تقرا كلام مشفر.",
+   "en": "The memory is encrypted and the bus wires are scrambled. Put a needle on a wire and you read ciphertext."
+  },
+  {
+   "id": "in4",
+   "say": "فوق كل ده shield. وحساسات ضوء، وفولت، وتردد، وحرارة.",
+   "en": "Over it all, a shield, with sensors for light, voltage, frequency and temperature."
+  },
+  {
+   "id": "in5",
+   "say": "وال clock بيترعش بقصد، والحسابات معمولة ب masking. عشان قياس الكهربا يبقى تعب.",
+   "en": "The clock jitters on purpose, and the maths is masked, so measuring the power is hard work."
+  },
+  {
+   "id": "in6",
+   "say": "وفيه نوع بيشغل اتنين processor نفس الخطوة، ويقارن. لو حد عمل glitch، واحد هيختلف.",
+   "en": "Some run two processors on the same step and compare. If somebody injects a glitch, one will differ."
+  },
+  {
+   "id": "in7",
+   "say": "يعني كل دفاع شفناه في الموديولز، متجمع في كام مللي مربع. دي الفكرة كلها.",
+   "speak": "يعني كل دفاع شفناه في الموديولز، متجمع في كام ميلّي مربع. دي الفكرة كلها.",
+   "en": "So every defence from our modules sits together in a few square millimetres. That is the whole idea."
+  },
+  {
+   "id": "sw1",
+   "say": "وجوه الشريحة برامج صغيرة، applets. واحد للدفع، وواحد للمترو. ومحدش فيهم يشوف التاني.",
+   "en": "Inside are small programs, applets. One for payment, one for the metro. None can see the other."
+  },
+  {
+   "id": "sw2",
+   "say": "وعشان تحط برنامج جديد، لازم مفتاح. فمش أي حد يزود حاجة عليها. وصاحب المفتاح ده، هو صاحب القوة.",
+   "en": "To load a new program you need a key, so not anybody can add one. Whoever owns that key owns the power."
+  },
+  {
+   "id": "sim1",
+   "say": "نفس الشريحة هي ال SIM. فيها مفتاح، والشبكة عندها نفس المفتاح.",
+   "speak": "نفس الشريحة هي ال سيم. فيها مفتاح، والشبكة عندها نفس المفتاح.",
+   "en": "The same kind of chip is the SIM. It holds a key, and the network has the same key."
+  },
+  {
+   "id": "sim2",
+   "say": "الشبكة تبعت رقم عشوائي، وال SIM تجاوب. challenge و response، زي أي authentication.",
+   "speak": "الشبكة تبعت رقم عشوائي، وال سيم تجاوب. challenge و response، زي أي authentication.",
+   "en": "The network sends a random number and the SIM answers. Challenge and response, like any authentication."
+  },
+  {
+   "id": "sim3",
+   "say": "وال eSIM؟ نفس الشريحة، بس ملحومة. والخط نفسه بيتحمل عليها من الإنترنت، مشفر ليها هي بس.",
+   "speak": "وال إي سيم؟ نفس الشريحة، بس ملحومة. والخط نفسه بيتحمل عليها من الإنترنت، مشفر ليها هي بس.",
+   "en": "And the eSIM? The same chip, soldered down. The subscription is downloaded to it, encrypted for that chip alone."
+  },
+  {
+   "id": "ph1",
+   "say": "ندخل الموبايل. جنب ال processor الكبير، فيه عالم صغير مستقل. Apple مسمياه Secure Enclave.",
+   "speak": "ندخل الموبايل. جنب ال processor الكبير، فيه عالم صغير مستقل. آبل مسمياه Secure Enclave.",
+   "en": "Into the phone. Beside the big processor is a small independent world. Apple calls it the Secure Enclave."
+  },
+  {
+   "id": "ph2",
+   "say": "وGoogle عاملة شريحة لوحدها، اسمها Titan. نفس الفكرة.",
+   "speak": "وجوجل عاملة شريحة لوحدها، اسمها تايتن. نفس الفكرة.",
+   "en": "Google has a chip of its own, called Titan. The same idea."
+  },
+  {
+   "id": "ph3",
+   "say": "لما تكتب ال PIN، المفتاح بتاع الملفات بيتحسب من حاجتين: ال PIN، وسر جوه الشريحة.",
+   "speak": "لما تكتب ال بين، المفتاح بتاع الملفات بيتحسب من حاجتين: ال بين، وسر جوه الشريحة.",
+   "en": "When you type your PIN, the key for your files is computed from two things: the PIN and a secret inside the chip."
+  },
+  {
+   "id": "ph4",
+   "say": "فلو نقلت ال memory لكمبيوتر جبار، مش هينفع. لازم السر، والسر مبيطلعش.",
+   "en": "So moving the memory to a giant computer does not help. You need the secret, and it does not come out."
+  },
+  {
+   "id": "ph5",
+   "say": "يبقى لازم تخمن على الموبايل نفسه. والشريحة بتعد، وبتخليك تستنى أكتر بعد كل غلطة.",
+   "en": "So you must guess on the phone itself. And the chip counts, and makes you wait longer after every mistake."
+  },
+  {
+   "id": "ph6",
+   "say": "طب لو نسخت ال memory، وجربت خمس مرات، ورجعت النسخة القديمة؟ العداد يرجع لصفر؟",
+   "en": "What if you copy the memory, try five times, and put the old copy back? Does the counter return to zero?"
+  },
+  {
+   "id": "ph7",
+   "say": "ده اسمه replay. وعشان كده العداد لازم يكون جوه الشريحة الآمنة، مش برا.",
+   "en": "That is a replay. And it is why the counter must live inside the secure chip and not outside."
+  },
+  {
+   "id": "pay1",
+   "say": "ولما تدفع بالموبايل، رقم كارتك الحقيقي مش بيتبعت. بيتبعت رقم بديل، شغال على الجهاز ده بس.",
+   "en": "When you pay with the phone, your real card number is not sent. A substitute is, which works only on this device."
+  },
+  {
+   "id": "brk1",
+   "say": "طب هي بتتكسر؟ أيوه. مفيش حاجة مستحيلة، فيه حاجة غالية.",
+   "en": "Can they be broken? Yes. Nothing is impossible, only expensive."
+  },
+  {
+   "id": "brk2",
+   "say": "في 2024، باحثين حطوا هوائي فوق شريحة من أشهر شرايح الأمان، وطلعوا مفتاح التوقيع.",
+   "speak": "في ألفين أربعة وعشرين، باحثين حطوا هوائي فوق شريحة من أشهر شرايح الأمان، وطلعوا مفتاح التوقيع.",
+   "en": "In 2024 researchers put an antenna over one of the best known security chips and extracted the signing key."
+  },
+  {
+   "id": "brk3",
+   "say": "الثغرة كانت موجودة أربعتاشر سنة. وعدت من حوالي تمانين تقييم أمان. حكايتها في موديول الأجهزة الحقيقية.",
+   "en": "The hole had been there for fourteen years and passed about eighty security evaluations. The story is in the module on real devices."
+  },
+  {
+   "id": "brk4",
+   "say": "بس الهجوم احتاج الشريحة في الإيد، ومعمل، وخبرة. وده بالظبط معنى: رفعنا التمن.",
+   "en": "But the attack needed the chip in hand, a lab and expertise. That is exactly what raising the price means."
+  },
+  {
+   "id": "brk5",
+   "say": "والحماية التانية: مفتاح مختلف لكل كارت. تكسر واحد، تكسب واحد.",
+   "en": "And the second protection: a different key in every card. Break one and you win one."
+  },
+  {
+   "id": "cho1",
+   "say": "امتى تحط واحدة في منتجك؟ لما الجهاز في إيد المهاجم، والمفتاح يستاهل.",
+   "en": "When should you put one in your product? When the device is in the attacker's hands and the key is worth it."
+  },
+  {
+   "id": "cho2",
+   "say": "وتوصلها صح. لو بعتلها أمر من غير تأمين الخط، رجعنا لمشكلة السلك بتاعت ال TPM.",
+   "speak": "وتوصلها صح. لو بعتلها أمر من غير تأمين الخط، رجعنا لمشكلة السلك بتاعت ال تي بي إم.",
+   "en": "And connect it properly. Send it commands over an unprotected line, and we are back to the TPM's wire problem."
+  },
+  {
+   "id": "cho3",
+   "say": "ومتخليهاش مجرد خزنة. لو قالت أيوه، وال processor العادي هو اللي بيقرر، المهاجم هيضرب ال processor.",
+   "en": "And do not use it as a mere safe. If it says yes and the ordinary processor decides, the attacker will hit the processor."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. انت بتصمم قفل باب ذكي. هل محتاج secure element، ولا المعالج العادي يكفي؟",
+   "en": "An example. You are designing a smart door lock. Do you need a secure element, or is the ordinary processor enough?"
+  },
+  {
+   "id": "ex2",
+   "say": "ابدأ بالمهاجم. القفل متعلق بره البيت. يعني أي حد يقدر يفكه بمفك، وياخده معاه.",
+   "en": "Start with the attacker. The lock hangs outside the house, so anybody can unscrew it and take it away."
+  },
+  {
+   "id": "ex3",
+   "say": "طيب جواه إيه؟ مفتاح بيتكلم مع موبايلك. لو طلع، هيفتح باب بيتك انت بس.",
+   "en": "What is inside? A key that talks to your phone. If it leaks, it opens only your own door."
+  },
+  {
+   "id": "ex4",
+   "say": "والحرامي اللي معاه القفل ومعاه وقت، كان ممكن يكسر الشباك أسهل. يبقى الخطر لحد هنا متوسط.",
+   "en": "And a thief with the lock and the time could have broken the window more easily. So far the risk is moderate."
+  },
+  {
+   "id": "ex5",
+   "say": "بس استنى. لو كل الأقفال فيها نفس المفتاح بتاع الشركة، يبقى قفل واحد يفتح مليون باب.",
+   "en": "But wait. If every lock holds the same company key, then one lock opens a million doors."
+  },
+  {
+   "id": "ex6",
+   "say": "هنا الحساب اتقلب. دلوقتي يستاهل حد يصرف شهور على قفل واحد.",
+   "en": "Now the sum is reversed. It is worth somebody spending months on one lock."
+  },
+  {
+   "id": "ex7",
+   "say": "فالقرار: أول حاجة، مفتاح مختلف لكل قفل. ودي ببلاش. وبعدها، secure element لو السعر يسمح.",
+   "en": "So the decision: first a different key for each lock, which is free. Then a secure element, if the price allows."
+  },
+  {
+   "id": "ex8",
+   "say": "لاحظ إن ترتيب الأسئلة هو اللي وفر الفلوس. المهاجم الأول، وبعده القيمة، وبعدهم الشريحة.",
+   "en": "Notice that the order of the questions saved the money. The attacker first, then the value, then the chip."
+  },
+  {
+   "id": "ex9",
+   "say": "ولو المنتج نفسه كان محفظة فلوس، كنا هنبدأ من آخر القايمة، مش من أولها.",
+   "en": "And if the product were a wallet full of money, we would start from the end of the list, not from the top."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال secure element كمبيوتر كامل، معمول وهو عارف إن المهاجم ماسكه.",
+   "en": "To sum up: a secure element is a whole computer, designed knowing that the attacker holds it."
+  },
+  {
+   "id": "recap2",
+   "say": "قوته إن السر والعداد والقرار، التلاتة جواه. لو واحد فيهم برا، الباب مفتوح.",
+   "speak": "قوته إن السر والعدّاد والقرار، التلاتة جواه. لو واحد فيهم برا، الباب مفتوح.",
+   "en": "Its strength is that the secret, the counter and the decision are all inside. If one is outside, the door is open."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة. وجاوب في كل سؤال: السر فين؟ والعداد فين؟ والقرار فين؟",
+   "speak": "راجع الأسئلة. وجاوب في كل سؤال، السر فين؟ والعدّاد فين؟ والقرار فين؟",
+   "en": "Go through the questions, and for each ask: where is the secret, where is the counter, and where is the decision?"
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "card3",
+   "q": "A thief records the code a chip card sent for one payment. What can they do with it later?",
+   "options": [
+    "Pay again with it",
+    "Nothing, the code is valid for that payment only",
+    "Read the key from it",
+    "Withdraw cash"
+   ],
+   "answer": 1,
+   "why": "The code depends on the details of the purchase and on a counter."
+  },
+  {
+   "after": "ph6",
+   "q": "The counter of wrong PINs is kept in ordinary memory. How does an attacker get unlimited tries?",
+   "options": [
+    "By typing faster",
+    "By restoring an old copy of the memory",
+    "By removing the SIM",
+    "They cannot"
+   ],
+   "answer": 1,
+   "why": "Rolling the memory back also rolls the counter back. It must live inside the secure chip."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a113-1",
+   "q": "What makes a secure element different from an ordinary microcontroller?",
+   "options": [
+    "It has more memory",
+    "It is built to resist somebody who holds the chip",
+    "It has a screen",
+    "It is always faster"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Shield, sensors, masking, encrypted buses and duplicated logic."
+  },
+  {
+   "id": "a113-2",
+   "q": "Why can a stolen phone's storage not be attacked on a big computer?",
+   "options": [
+    "The files are too large",
+    "The key also depends on a secret that never leaves the chip",
+    "The PIN is very long",
+    "Storage is read-only"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Every guess has to go through the chip, which counts and delays."
+  },
+  {
+   "id": "a113-3",
+   "q": "Why put a different key in every card?",
+   "options": [
+    "It is required by the bank",
+    "Breaking one card then breaks only that card",
+    "It makes cards cheaper",
+    "To save memory"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It keeps an expensive attack from scaling."
+  },
+  {
+   "id": "a113-4",
+   "q": "Which design is weak?",
+   "options": [
+    "The secret, counter and decision inside the element",
+    "The element answers \"yes\" and the main processor decides",
+    "An encrypted link to the element",
+    "A key per device"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The attacker will simply make the processor skip the decision."
+  },
+  {
+   "id": "a113-5",
+   "q": "What did the 2024 attack on a well-known security chip show?",
+   "options": [
+    "Certification is useless",
+    "Strong chips can be broken at a high cost, so plan for it",
+    "Secure elements leak over the internet",
+    "Keys should be shared"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It needed physical access, a lab and skill."
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "id": "13.3",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "اشتريت شرايح جديدة، بأختام سليمة. بعد ست شهور، الأجهزة بدأت تموت. الشرايح كان عمرها عشر سنين.",
+   "en": "You bought new chips with proper markings. Six months later the devices began to die. The chips were ten years old."
+  },
+  {
+   "id": "hook2",
+   "say": "حد فكها من زبالة إلكترونية، ونضفها، وطبع عليها تاريخ السنة دي.",
+   "en": "Somebody took them from electronic waste, cleaned them, and printed this year's date on them."
+  },
+  {
+   "id": "title",
+   "say": "النهارده الشرايح المزورة. أنواعها، وبنكشفها إزاي، ونصمم شريحة تفضح المزور إزاي؟",
+   "en": "Today: counterfeit chips. The kinds, how we catch them, and how to design a chip that exposes the fake."
+  },
+  {
+   "id": "kind1",
+   "say": "المزور مش نوع واحد. أشهرهم: recycled. مستعملة، واتباعت على إنها جديدة.",
+   "en": "There is more than one kind of fake. The most common is recycled: used, and sold as new."
+  },
+  {
+   "id": "kind2",
+   "say": "وتقديرات الباحثين إنها أكتر من تمانين في المية من المزور كله.",
+   "en": "Researchers estimate that it is more than eighty per cent of all fakes."
+  },
+  {
+   "id": "kind3",
+   "say": "تاني نوع: remarked. شريحة تجارية، اتمسح كلامها، واتكتب عليها إنها عسكرية.",
+   "en": "The second is remarked: a commercial part whose text was removed and replaced with a military grade."
+  },
+  {
+   "id": "kind4",
+   "say": "تالت نوع: overproduced. المصنع عمل زيادة، وباعها من ورا ضهرك.",
+   "en": "The third is overproduced: the factory made extras and sold them behind your back."
+  },
+  {
+   "id": "kind5",
+   "say": "رابع نوع: مرفوضة. سقطت في الاختبار، وبدل ما تتعدم، حد باعها.",
+   "en": "The fourth is rejected: it failed the test, and instead of being destroyed, somebody sold it."
+  },
+  {
+   "id": "kind6",
+   "say": "وخامس نوع: cloned. حد نسخ التصميم نفسه، بالطرق اللي شفناها.",
+   "en": "The fifth is cloned: somebody copied the design itself, in the ways we have seen."
+  },
+  {
+   "id": "harm1",
+   "say": "وليه يهمني؟ لو ساعة وقفت، مشكلة صغيرة. بس الشرايح دي بتوصل لطيارات، وأجهزة تنفس.",
+   "en": "Why should I care? A stopped watch is a small problem. But these chips reach aircraft and breathing machines."
+  },
+  {
+   "id": "harm2",
+   "say": "وأخطر واحدة هي اللي شغالة. بتعدي كل الاختبارات النهارده، وبتموت بعد شهرين.",
+   "en": "The most dangerous is the one that works. It passes every test today and dies in two months."
+  },
+  {
+   "id": "look1",
+   "say": "الكشف بيبدأ بالعين. ميكروسكوب، ونبص على السطح. لو اتصنفر، خطوط الصنفرة باينة.",
+   "en": "Detection begins with the eye: a microscope on the surface. If it was sanded, the scratches show."
+  },
+  {
+   "id": "look2",
+   "say": "والرجول: لو اتلحمت قبل كده، عليها أثر. وبالأشعة، نشوف الشريحة جوه مقاسها كام، والأسلاك فين.",
+   "en": "The legs: if they were soldered before, they carry marks. With X-rays we see the size of the die and where the wires are."
+  },
+  {
+   "id": "look3",
+   "say": "حطها جنب واحدة أصلية مضمونة. اسمها golden sample. ودي أهم حاجة في المعمل.",
+   "en": "Put it beside one that is surely genuine, a golden sample. It is the most valuable thing in the lab."
+  },
+  {
+   "id": "look4",
+   "say": "وبعدها كهربا. نقيس التيار، والسرعة، على كذا حرارة. العسكرية المزيفة بتقع في الساقعة.",
+   "en": "Then electrical tests: current and speed at several temperatures. The fake military part fails in the cold."
+  },
+  {
+   "id": "look5",
+   "say": "بس كل ده بطيء وغالي، وبنعمله على عينة. فلو المزور خلط واحدة وسط ألف، غالبًا هتعدي.",
+   "en": "But all this is slow and expensive, and done on samples. If one fake is mixed in with a thousand, it will probably get through."
+  },
+  {
+   "id": "age1",
+   "say": "فنسأل سؤال أحسن: الشريحة تقدر تقولنا هي اشتغلت قد إيه؟ زي عداد العربية؟",
+   "en": "So a smarter question: can the chip tell us how long it has worked, like the mileage on a car?"
+  },
+  {
+   "id": "age2",
+   "say": "أيوه. الترانزستور بيعجز. وهو شغال، شحنات بتتحبس فيه، وبيبطأ شوية شوية.",
+   "en": "Yes. Transistors age. While they work, charges get trapped in them and they slow down little by little."
+  },
+  {
+   "id": "age3",
+   "say": "وأنت كمصمم analog، تعرفها كويس. اسمها BTI، و hot carrier injection.",
+   "speak": "وأنت كمصمم أنالوج، تعرفها كويس. اسمها بي تي آي، و hot carrier injection.",
+   "en": "An analog designer knows this well: BTI, and hot carrier injection."
+  },
+  {
+   "id": "age4",
+   "say": "الفكرة: نحط اتنين ring oscillator جنب بعض. متطابقين في كل حاجة.",
+   "en": "The idea: place two ring oscillators side by side, matched in everything."
+  },
+  {
+   "id": "age5",
+   "say": "واحد بيشتغل طول ما الشريحة شغالة. والتاني نايم، بيصحى وقت القياس بس.",
+   "en": "One runs whenever the chip runs. The other sleeps and wakes only for the measurement."
+  },
+  {
+   "id": "age6",
+   "say": "شريحة جديدة؟ الاتنين بنفس السرعة. مستعملة؟ الأول بقى أبطأ. والفرق هو العمر.",
+   "en": "A new chip? Both run at the same speed. A used one? The first is slower. And the difference is the age."
+  },
+  {
+   "id": "age7",
+   "say": "وليه نقيس الفرق، ومش السرعة نفسها؟ لأن السرعة بتتغير من شريحة لشريحة، ومع الحرارة. الفرق بيلغي ده كله.",
+   "en": "Why measure the difference and not the speed itself? Because speed varies from chip to chip and with temperature. The difference cancels all that."
+  },
+  {
+   "id": "age8",
+   "say": "نفس عقلية ال matching، وال differential pair. حطهم جنب بعض، نفس الاتجاه، ونفس اللي حواليهم.",
+   "en": "The same thinking as matching and the differential pair: put them together, in the same direction, with the same surroundings."
+  },
+  {
+   "id": "age9",
+   "say": "وحتى المتطابقين فيهم فرق صغير من المصنع. فشريحة اشتغلت يومين، صعب تبان. ده حدود الطريقة.",
+   "en": "Even matched ones differ slightly from the factory. So a chip used for two days is hard to spot. That is the limit of the method."
+  },
+  {
+   "id": "fuse",
+   "say": "وفيه حل أبسط: عداد من fuses. كل فترة شغل، يتحرق واحد. ومحدش يرجع العداد.",
+   "en": "A simpler way is a counter of fuses. After every period of work one is burnt, and nobody can turn it back."
+  },
+  {
+   "id": "id1",
+   "say": "طب والزيادة، والنسخ؟ دي شرايح جديدة فعلًا. العمر مش هيكشفها. هنا محتاجين هوية.",
+   "en": "And the extras and the clones? Those really are new. Age will not expose them. Here we need identity."
+  },
+  {
+   "id": "id2",
+   "say": "رقم مطبوع على الضهر؟ أي حد يطبعه. محتاجين هوية بتجاوب على سؤال.",
+   "en": "A number printed on the back? Anybody can print it. We need an identity that answers a question."
+  },
+  {
+   "id": "id3",
+   "say": "مفتاح جواها، وشهادة من المصنع. تبعتلها رقم عشوائي، وهي توقع.",
+   "en": "A key inside and a certificate from the maker. You send a random number, and it signs."
+  },
+  {
+   "id": "id4",
+   "say": "والمزور يقدر ينسخ الشكل، والرقم، وحتى التصميم. بس ميقدرش يوقع.",
+   "en": "The faker can copy the look, the number and even the design. But they cannot sign."
+  },
+  {
+   "id": "split1",
+   "say": "والمصنع نفسه؟ فيه فكرة اسمها split manufacturing.",
+   "en": "And the factory itself? There is an idea called split manufacturing."
+  },
+  {
+   "id": "split2",
+   "say": "الترانزستورات في مصنع متقدم، والأسلاك العليا في مصنع تاني موثوق.",
+   "en": "The transistors are made in an advanced factory, and the upper wires in another, trusted one."
+  },
+  {
+   "id": "split3",
+   "say": "فالأولاني شايف ملايين البوابات، من غير ما يعرف مين متوصل بمين. زي puzzle ناقص الصورة.",
+   "en": "So the first sees millions of gates without knowing who is connected to whom. Like a puzzle without the picture."
+  },
+  {
+   "id": "split4",
+   "say": "بس أدوات ال place and route بتحط المتوصلين جنب بعض. فالمهاجم بيخمن صح في حاجات كتير. وتكلفته عالية.",
+   "en": "But place-and-route tools put connected cells close together, so the attacker guesses much of it right. And it is expensive."
+  },
+  {
+   "id": "mark",
+   "say": "ولو حد سرق تصميمك، تثبت إزاي؟ watermark. حاجة ملهاش لازمة، ومحدش يعرف مكانها غيرك.",
+   "en": "And if somebody steals your design, how do you prove it? A watermark: something useless, whose place only you know."
+  },
+  {
+   "id": "buy1",
+   "say": "ونرجع للأرض. أهم دفاع مش في السيليكون. اشتري من الوكيل الرسمي.",
+   "en": "Back to earth. The most important defence is not in silicon. Buy from the authorised distributor."
+  },
+  {
+   "id": "buy2",
+   "say": "الخطر بيبدأ لما الشريحة تبطل تتصنع، وانت لسه محتاجها. فتروح للسوق الحر.",
+   "en": "The danger begins when a chip is no longer made and you still need it, so you go to the open market."
+  },
+  {
+   "id": "buy3",
+   "say": "فخطط بدري. اشتري مخزون، أو صمم بديل. لأن المزور بيعيش على استعجالك.",
+   "en": "So plan early. Buy stock or design a replacement, because the faker lives on your hurry."
+  },
+  {
+   "id": "buy4",
+   "say": "والأجهزة القديمة، اعدم الشرايح بجد. لأن زبالتك النهارده، هي المزور بتاع بكرة.",
+   "en": "And with old devices, really destroy the chips, because today's waste is tomorrow's fake."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال بالأرقام. وصلتك مية شريحة، وفيها الاتنين oscillators. الأرقام دي للمثال.",
+   "en": "An example with numbers. You received a hundred chips with the two oscillators inside. The numbers are for illustration."
+  },
+  {
+   "id": "ex2",
+   "say": "في الشريحة الجديدة، الفرق بينهم من المصنع بيبقى أقل من نص في المية.",
+   "en": "In a new chip the difference from the factory is under half a per cent."
+  },
+  {
+   "id": "ex3",
+   "say": "اختبرنا المية. خمسة وتسعين طلعوا تحت النص. وخمسة طلعوا حوالي تلاتة في المية.",
+   "en": "We measured all hundred. Ninety-five were under a half. Five were around three per cent."
+  },
+  {
+   "id": "ex4",
+   "say": "الخمسة دول اشتغلوا قبل كده، ومدة طويلة. ده مش تشتت مصنع.",
+   "en": "Those five have worked before, and for a long time. That is not factory variation."
+  },
+  {
+   "id": "ex5",
+   "say": "طيب نرجع الخمسة بس؟ لأ. الخمسة دول بيقولوا إن المورد نفسه مش مضمون.",
+   "en": "So do we send back just the five? No. They tell us that the supplier cannot be trusted."
+  },
+  {
+   "id": "ex6",
+   "say": "الشحنة كلها توقف. لأن فيه أنواع تانية من التقليد، العمر مش بيكشفها.",
+   "en": "The whole shipment stops, because there are other kinds of fake that age does not reveal."
+  },
+  {
+   "id": "ex7",
+   "say": "ونكتب الأرقام دي ونبعتها للمورد. ساعات هو نفسه اتضحك عليه من حد قبله.",
+   "en": "We write these numbers down and send them to the supplier. Sometimes they were fooled themselves by somebody before them."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. المستعمل بيتكشف بالعمر. والزيادة والمنسوخ بيتكشفوا بالهوية.",
+   "en": "To sum up: the used chip is caught by its age, the extra and the clone by identity."
+  },
+  {
+   "id": "recap2",
+   "say": "ومفيش اختبار واحد بيكشف كل الأنواع. فاسأل الأول: خايف من أنهي نوع؟",
+   "en": "No single test catches every kind. So ask first: which kind am I afraid of?"
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وشغل الشريحة سنين. وشوف الفرق بين ال oscillators، بيكشفها من إمتى.",
+   "en": "Open the lab and run the chip for years. See from when the difference between the oscillators gives it away."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "age6",
+   "q": "Two matched oscillators are on a chip. One runs always, the other only during the test. They now differ by 3 %. What does it suggest?",
+   "options": [
+    "The chip is new",
+    "The chip has been used",
+    "The chip is a clone",
+    "The test is broken"
+   ],
+   "answer": 1,
+   "why": "The working oscillator aged and slowed down, the sleeping one did not."
+  },
+  {
+   "after": "id2",
+   "q": "A factory sold extra, brand-new copies of your chip. What exposes them?",
+   "options": [
+    "An ageing sensor",
+    "The missing certificate and key",
+    "A microscope",
+    "A temperature test"
+   ],
+   "answer": 1,
+   "why": "They are new and physically genuine. Only identity tells them apart."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a133-1",
+   "q": "Which kind of counterfeit is estimated to be the most common?",
+   "options": [
+    "Cloned",
+    "Recycled",
+    "Overproduced",
+    "Tampered"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "More than 80 % in the published estimate used here."
+  },
+  {
+   "id": "a133-2",
+   "q": "Why compare two oscillators instead of measuring one?",
+   "options": [
+    "It is cheaper",
+    "The difference cancels process and temperature variation",
+    "One might be missing",
+    "To double the speed"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The same idea as matching in analog design."
+  },
+  {
+   "id": "a133-3",
+   "q": "What is a golden sample?",
+   "options": [
+    "An expensive chip",
+    "A part known to be genuine, used for comparison",
+    "A chip with gold wires",
+    "The first prototype"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Many tests only make sense next to a known good part."
+  },
+  {
+   "id": "a133-4",
+   "q": "What weakens split manufacturing?",
+   "options": [
+    "It hides nothing",
+    "Connected cells are placed close together, so links can be guessed",
+    "It uses no transistors",
+    "The trusted factory sees everything"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Layout tools leave hints about the missing wires."
+  },
+  {
+   "id": "a133-5",
+   "q": "What is the most effective everyday defence?",
+   "options": [
+    "X-raying every part",
+    "Buying from authorised sources and planning for end of life",
+    "Painting the chips",
+    "Using older chips"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Fakes enter through urgent purchases on the open market."
+  }
+ ]
+}

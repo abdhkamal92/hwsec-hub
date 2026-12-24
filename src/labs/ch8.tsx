@@ -31,9 +31,9 @@ export function NttButterfly() {
   }
   const W = 560, H = 260, colX = (s: number) => 40 + s * ((W - 80) / 3), rowY = (i: number) => 20 + i * ((H - 40) / 7)
   return (
-    <LabShell title="The NTT as a cascade of butterflies" tag="Animation A21 · Lab 8.1" book="§8.4"
+    <LabShell title="The NTT as a cascade of butterflies"
       intro={<>Polynomial multiplication in ℤ_q[x]/(xⁿ+1) is the inner loop of ML-KEM and ML-DSA. The number-theoretic transform turns it into pointwise products: O(n log n) instead of O(n²). Here: n = 8, q = 17, ψ = 3 (a primitive 16th root of unity), ω = ψ² = 9. Edit the coefficients and step through the butterfly stages.</>}
-      takeaway={<>Each butterfly is one modular multiply and one add/subtract — the datapath of every PQC accelerator. ML-KEM uses q = 3329, which supports only a 128-point “incomplete” NTT (pairs of coefficients stay as degree-1 polynomials); the full-size check below uses q = 7681, where a complete 256-point negacyclic NTT exists. The twiddle factors and memory access pattern are also what side-channel attacks on NTTs target (§8.6).</>}>
+      takeaway={<>Each butterfly is one modular multiply and one add/subtract — the datapath of every PQC accelerator. ML-KEM uses q = 3329, which supports only a 128-point “incomplete” NTT (pairs of coefficients stay as degree-1 polynomials); the full-size check below uses q = 7681, where a complete 256-point negacyclic NTT exists. The twiddle factors and memory access pattern are also what side-channel attacks on NTTs target.</>}>
       <div className="grid gap-4 lg:grid-cols-[250px_1fr]">
         <div className="space-y-3">
           {[['a(x)', a, setA], ['b(x)', b, setB]].map(([lbl, arr, set]) => (
@@ -99,9 +99,9 @@ export function BarrettMontgomery() {
     setTest(`${(q * q).toLocaleString()} inputs in ${(performance.now() - t0).toFixed(0)} ms: ${bad} errors, at most ${maxC} final subtraction${maxC === 1 ? '' : 's'}.`)
   }
   return (
-    <LabShell title="Reduction without division: Barrett and Montgomery" tag="Lab 8.2" book="§8.5"
+    <LabShell title="Reduction without division: Barrett and Montgomery"
       intro={<>Hardware avoids dividers. Barrett replaces “mod q” by a multiply with a precomputed m = ⌊2ᵏ/q⌋ and a shift; Montgomery works in a scaled domain where reduction is a multiply, an add and a shift by R = 2¹⁶. Both are checked exhaustively for every product of two residues mod q = 3329.</>}
-      takeaway={<>Exhaustive testing is feasible here (11 million inputs) and is the right standard for arithmetic blocks: the book’s lab does the same. The final conditional subtraction must be constant-time in hardware and software — a data-dependent branch there is a timing leak.</>}>
+      takeaway={<>Exhaustive testing is feasible here (11 million inputs) and is the right standard for arithmetic blocks. The final conditional subtraction must be constant-time in hardware and software — a data-dependent branch there is a timing leak.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Segmented value={mode} onChange={(v) => { setMode(v); setTest(null) }} options={[{ value: 'barrett', label: 'Barrett' }, { value: 'mont', label: 'Montgomery' }]} />
@@ -162,7 +162,7 @@ export function LweToy() {
     return f / 600
   }), [rows])
   return (
-    <LabShell title="LWE by hand: hiding a bit in noise" tag="Lab 4.5" book="§8.3"
+    <LabShell title="LWE by hand: hiding a bit in noise"
       intro={<>Regev encryption, the ancestor of ML-KEM. Public key: a random matrix A and b = A·s + e with small noise e. To encrypt a bit, sum a random subset of rows and add ⌊q/2⌋ for a 1. Decryption removes ⟨u, s⟩ and checks whether the remainder is near 0 or near q/2. More noise = more security, but also more decryption failures.</>}
       takeaway={<>The noise is the security and the failure mode at once. ML-KEM picks q = 3329, small centred-binomial noise and compression so the failure probability is below 2⁻¹³⁸, and uses module structure (k×k blocks of polynomials) so keys stay around a kilobyte instead of megabytes.</>}>
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">
@@ -209,7 +209,7 @@ export function PqcSizes() {
   const max = Math.max(...rowsF.flatMap((r) => [r.pk, r.out]))
   const L = (v: number) => `${(Math.log10(v) / Math.log10(max)) * 100}%`
   return (
-    <LabShell title="What post-quantum costs in bytes" book="§8.2 · §4.7"
+    <LabShell title="What post-quantum costs in bytes"
       intro={<>Public-key and ciphertext/signature sizes on a log scale. For a constrained IoT link (LoRaWAN payloads are tens to a couple of hundred bytes) these numbers decide the protocol, the RAM and the flash budget.</>}
       takeaway={<>ML-KEM keys are ~1 KB, ML-DSA signatures 2.4–4.6 KB, SLH-DSA signatures 8–17 KB with tiny keys. Hash-based stateful schemes (LMS/XMSS) suit secure boot, where the verifier is fixed and signing is rare. Hybrid (classical + PQ) deployments add both sizes.</>}>
       <Segmented value={kind} onChange={setKind} options={[{ value: 'kem', label: 'Key exchange / KEM' }, { value: 'sig', label: 'Signatures' }]} />

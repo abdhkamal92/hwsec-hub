@@ -1,0 +1,350 @@
+{
+ "id": "0.5",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "افتح فاتورتك على الموقع. وبص على العنوان فوق، في آخره رقم: خمسمية. غيره وخليه خمسمية وواحد.",
+   "speak": "افتح فاتورتك على الموقع. وبص على العنوان فوق، في آخْرُه رقم: خمسمية. غيره وخليه خمسمية وواحد.",
+   "en": "Open your invoice on a website. Look at the address: it ends in 500. Change it to 501."
+  },
+  {
+   "id": "hook2",
+   "say": "لو شفت فاتورة حد تاني، مبروك. لقيت أشهر ثغرة في الويب كله. ومن غير أي أدوات.",
+   "en": "If you see somebody else's invoice, congratulations. You found the most common hole on the web, with no tools at all."
+  },
+  {
+   "id": "title",
+   "say": "ال server كان عارف انت مين. بس نسي يسأل: مسموحلك؟ ده موضوعنا، authorization.",
+   "speak": "ال server كان عارف انت مين. بس نسي يسأل: مسموح لك؟ ده موضوعنا، authorization.",
+   "en": "The server knew who you are. It forgot to ask: are you allowed? That is our topic, authorization."
+  },
+  {
+   "id": "top1",
+   "say": "وقايمة OWASP، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في 2021، وتاني في 2025.",
+   "speak": "وقايمة OWASP، أشهر ترتيب لثغرات الويب، حطاها رقم واحد. في ألفين واحد وعشرين، وتاني في ألفين خمسة وعشرين.",
+   "en": "The OWASP list, the best known ranking of web holes, puts it at number one. In 2021, and again in 2025."
+  },
+  {
+   "id": "q1",
+   "say": "كل قرار صلاحية هو سؤال واحد، من تلات أجزاء. مين؟ عايز يعمل إيه؟ في إيه؟",
+   "en": "Every permission decision is one question in three parts. Who? Wants to do what? To what?"
+  },
+  {
+   "id": "q2",
+   "say": "نادية، عايزة تقرا، ملف المرتبات. والإجابة: أيوه، أو لأ.",
+   "en": "Nadia wants to read the payroll file. The answer is yes or no."
+  },
+  {
+   "id": "q3",
+   "say": "ولازم يبقى فيه حارس واحد. كل طلب يعدي عليه، ومحدش يقدر يلف من حواليه، وصغير كفاية إننا نراجعه.",
+   "en": "And there must be one guard. Every request passes it, nobody can go around it, and it is small enough to review."
+  },
+  {
+   "id": "mat1",
+   "say": "تعالى نرسم كل الصلاحيات في جدول. الناس على الجنب، والملفات فوق. وكل خانة فيها المسموح.",
+   "en": "Let us draw all permissions in a table. People down the side, files along the top, and in each cell what is allowed."
+  },
+  {
+   "id": "mat2",
+   "say": "في شركة فيها ألف موظف ومليون ملف، الجدول ده مليار خانة. محدش هيملاه.",
+   "en": "With a thousand employees and a million files, the table has a billion cells. Nobody will fill it in."
+  },
+  {
+   "id": "mat3",
+   "say": "فممكن تقراه بالعمود: كل ملف معاه قايمة بالمسموحلهم. دي اسمها access control list.",
+   "en": "You can read it by column: each file has a list of who is allowed. That is an access control list."
+  },
+  {
+   "id": "mat4",
+   "say": "أو بالصف: كل واحد معاه مفاتيح للحاجات بتاعته. دي اسمها capabilities.",
+   "en": "Or by row: each person holds keys to their own things. Those are capabilities."
+  },
+  {
+   "id": "rbac1",
+   "say": "والحل العملي في الشركات اسمه RBAC. متديش الصلاحية للشخص، اديها للوظيفة.",
+   "speak": "والحل العملي في الشركات اسمه آر باك. متديش الصلاحية للشخص، اديها للوظيفة.",
+   "en": "The practical answer in companies is RBAC. Do not give the permission to the person, give it to the job."
+  },
+  {
+   "id": "rbac2",
+   "say": "المحاسب يقرا المرتبات. نادية محاسبة، يبقى نادية تقرا المرتبات.",
+   "en": "An accountant reads payroll. Nadia is an accountant, so Nadia reads payroll."
+  },
+  {
+   "id": "rbac3",
+   "say": "ويوم ما نادية تتنقل، نغير سطر واحد. مش نلف على ميت ملف.",
+   "en": "The day Nadia moves, we change one line instead of visiting a hundred files."
+  },
+  {
+   "id": "rbac4",
+   "say": "بس بص بعد خمس سنين. نادية اتنقلت تلات مرات، ومحدش شال القديم. بقى معاها كل حاجة.",
+   "en": "But look five years later. Nadia moved three times and nobody removed the old roles. Now she holds everything."
+  },
+  {
+   "id": "abac1",
+   "say": "وفيه طريقة أدق اسمها ABAC. القرار فيه ظروف: من جهاز الشركة؟ في وقت الشغل؟ من نفس القسم؟",
+   "speak": "وفيه طريقة أدق اسمها إيه باك. القرار فيه ظروف: من جهاز الشركة؟ في وقت الشغل؟ من نفس القسم؟",
+   "en": "A finer way is ABAC. The decision has conditions: from a company device? In working hours? In the same department?"
+  },
+  {
+   "id": "abac2",
+   "say": "أدق، بس أصعب تراجعها. لما تسأل: مين يقدر يشوف الملف ده؟ الإجابة بقت: على حسب.",
+   "en": "Finer, but harder to review. Ask who can see this file, and the answer becomes: it depends."
+  },
+  {
+   "id": "least1",
+   "say": "والقاعدة الدهبية في كل الأنظمة: least privilege. كل واحد ياخد أقل حاجة تخليه يشتغل.",
+   "en": "The golden rule in every system is least privilege: everyone gets the least that lets them work."
+  },
+  {
+   "id": "least2",
+   "say": "مش عشان مش بنثق في نادية. عشان يوم ما حساب نادية يتسرق، الخسارة تبقى على قدها.",
+   "en": "Not because we distrust Nadia, but because the day Nadia's account is stolen, the loss stays small."
+  },
+  {
+   "id": "least3",
+   "say": "والقاعدة التانية: الأصل ممنوع. لو مفيش قاعدة بتسمح، يبقى لأ. مش العكس.",
+   "en": "The second rule: deny by default. If no rule allows it, the answer is no. Not the other way round."
+  },
+  {
+   "id": "least4",
+   "say": "والتالتة: مفيش حد لوحده يعمل العملية الخطيرة كلها. واحد يطلب، وواحد تاني يوافق.",
+   "en": "The third: nobody does a whole dangerous operation alone. One asks, another approves."
+  },
+  {
+   "id": "dep1",
+   "say": "ندخل على هجوم ذكي جدًا. اسمه confused deputy. المساعد المتلخبط.",
+   "en": "Now a very clever attack, called the confused deputy."
+  },
+  {
+   "id": "dep2",
+   "say": "انت ممنوع من ملف سري. بس فيه خدمة طباعة، مسموحلها تقرا كل الملفات.",
+   "en": "You are barred from a secret file. But there is a print service that may read every file."
+  },
+  {
+   "id": "dep3",
+   "say": "فبتقولها: اطبعيلي الملف السري. وهي بتقراه بصلاحيتها هي، وتديهولك.",
+   "speak": "فبتقولها: إطْبَعي لي الملف السري. وهي بتقراه بصلاحيتها هي، وتديهولك.",
+   "en": "So you tell it: print the secret file for me. It reads the file with its own permission and hands it to you."
+  },
+  {
+   "id": "dep4",
+   "say": "الخدمة مش مخترقة. هي بس نسيت تسأل: مين اللي طلب؟",
+   "en": "The service was not hacked. It only forgot to ask: who asked for this?"
+  },
+  {
+   "id": "dep5",
+   "say": "والحل إن الطلب يشيل معاه صلاحية صاحبه. مش صلاحية اللي بينفذ.",
+   "en": "The answer is that a request carries the permission of whoever asked, not of whoever carries it out."
+  },
+  {
+   "id": "dep6",
+   "say": "وهتشوف نفس الهجوم ده جوه الشريحة. وحدة DMA بتنقل memory، نيابة عن كود ممنوع يقراها.",
+   "speak": "وهتشوف نفس الهجوم ده جوه الشريحة. وحدة دي إم إيه بتنقل memory، نيابة عن كود ممنوع يقراها.",
+   "en": "You will see this same attack inside a chip: a DMA engine moving memory for code that may not read it."
+  },
+  {
+   "id": "zt1",
+   "say": "نكبر الصورة. زمان الشركة كانت قلعة. حوالين الشبكة سور، واللي جوه موثوق فيه.",
+   "en": "Zoom out. A company used to be a castle: a wall around the network, and whoever is inside is trusted."
+  },
+  {
+   "id": "zt2",
+   "say": "والمشكلة إن المهاجم لو دخل من شباك واحد، يمشي جوه براحته. محدش بيسأله تاني.",
+   "en": "The trouble: once an attacker gets in through one window, they walk around freely. Nobody asks again."
+  },
+  {
+   "id": "zt3",
+   "say": "فطلعت فكرة zero trust. مكانك على الشبكة مش إثبات. كل طلب يتراجع لوحده.",
+   "en": "So came the idea of zero trust. Your place on the network proves nothing. Every request is checked on its own."
+  },
+  {
+   "id": "zt4",
+   "say": "انت مين؟ جهازك سليم؟ مسموحلك بالحاجة دي بالذات؟ وبنسأل تاني المرة الجاية.",
+   "en": "Who are you? Is your device healthy? Are you allowed this particular thing? And next time we ask again."
+  },
+  {
+   "id": "zt5",
+   "say": "وسؤال جهازك سليم ده، هو ال attestation. فال hardware هو اللي بيجاوب عليه.",
+   "en": "And that question, is your device healthy, is attestation. The hardware is what answers it."
+  },
+  {
+   "id": "zt6",
+   "say": "بس خد بالك: zero trust مش منتج بتشتريه. دي طريقة تصميم.",
+   "en": "But beware: zero trust is not a product you buy. It is a way of designing."
+  },
+  {
+   "id": "chip1",
+   "say": "ونفس الأفكار دي كلها موجودة في السيليكون. ال processor فيه user و kernel، ودي أدوار.",
+   "en": "All these ideas also live in silicon. The processor has user and kernel modes, and those are roles."
+  },
+  {
+   "id": "chip2",
+   "say": "وكل صفحة في ال memory عليها: تتقري، أو تتكتب، أو تتنفذ. وده جدول صلاحيات.",
+   "en": "Every page of memory is marked readable, writable or executable. That is a permission list."
+  },
+  {
+   "id": "fix1",
+   "say": "نرجع للفاتورة. الإصلاح سطر واحد: قبل ما تبعت الفاتورة، اتأكد إنها بتاعت اللي طلبها.",
+   "en": "Back to the invoice. The fix is one line: before sending it, check that it belongs to the person asking."
+  },
+  {
+   "id": "fix2",
+   "say": "وعلى ال server. مش بإنك تخبي الزرار في الصفحة. المهاجم مش بيستخدم الصفحة بتاعتك أصلًا.",
+   "en": "On the server. Not by hiding the button on the page. The attacker does not use your page at all."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نصمم مثال. عيادة فيها دكاترة، واستقبال، ومعمل. مين يشوف إيه؟",
+   "en": "Let us design an example. A clinic has doctors, a reception and a lab. Who sees what?"
+  },
+  {
+   "id": "ex2",
+   "say": "أول محاولة: كل الدكاترة يشوفوا كل المرضى. سهلة. بس حساب دكتور واحد يتسرق، والعيادة كلها اتكشفت.",
+   "en": "First try: all doctors see all patients. Easy. But one stolen doctor's account exposes the whole clinic."
+  },
+  {
+   "id": "ex3",
+   "say": "المحاولة التانية: الدكتور يشوف مرضاه هو بس. أحسن بكتير. بس مريض وصل الطوارئ الساعة تلاتة الفجر، ودكتوره نايم.",
+   "en": "Second try: a doctor sees only their own patients. Much better. But a patient arrives at three at night, and their doctor is asleep."
+  },
+  {
+   "id": "ex4",
+   "say": "هنا بنعمل باب طوارئ. أي دكتور يقدر يفتح الملف، بس يكتب السبب.",
+   "en": "So we make an emergency door. Any doctor may open the file, but must write why."
+  },
+  {
+   "id": "ex5",
+   "say": "والفتحة دي بتتسجل، وبتوصل لمدير يراجعها تاني يوم الصبح. فمحدش هيستخدمها فضول.",
+   "en": "It is logged, and a manager reviews it the next morning. So nobody uses it out of curiosity."
+  },
+  {
+   "id": "ex6",
+   "say": "والاستقبال؟ يشوف المواعيد، ورقم التليفون. وميشوفش التشخيص خالص.",
+   "en": "And reception? They see appointments and phone numbers, and never the diagnosis."
+  },
+  {
+   "id": "ex7",
+   "say": "لاحظ إن أصعب جزء مكانش الكود. كان إننا نسأل الناس: شغلكم الحقيقي محتاج إيه؟",
+   "en": "Notice that the hard part was not the code. It was asking people what their real work needs."
+  },
+  {
+   "id": "ex8",
+   "say": "ولو نسيت حاجة؟ الإجابة الافتراضية لأ. فأسوأ نتيجة إن حد يشتكي، مش إن حد يتسرق.",
+   "en": "And if you forgot something? The default answer is no. So the worst outcome is a complaint, not a theft."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. اسأل في كل طلب: مين، وإيه، وفي إيه. والأصل ممنوع، ومتديش صلاحية أكتر من اللازم.",
+   "en": "To sum up: for every request ask who, what, and to what. Deny by default, with the least privilege that works."
+  },
+  {
+   "id": "recap2",
+   "say": "ولما حد ينفذ نيابة عن حد، راجع صلاحية اللي طلب.",
+   "en": "And when one party acts for another, check the permission of whoever asked."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، ووزع الصلاحيات على فريق. وبعدها اسرق حساب واحد، وشوف الخسارة وصلت لفين.",
+   "en": "Open the lab and hand out permissions to a team. Then steal one account and see how far the damage goes."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "hook2",
+   "q": "You change a number in the address and see another customer's invoice. What failed?",
+   "options": [
+    "Authentication",
+    "Encryption",
+    "Authorization",
+    "The password"
+   ],
+   "answer": 2,
+   "why": "The server knew who you were. It never checked whether this invoice is yours."
+  },
+  {
+   "after": "dep3",
+   "q": "A print service may read every file. You ask it for a secret file and it prints it. What should have been checked?",
+   "options": [
+    "The printer's password",
+    "The permission of the person who asked",
+    "The size of the file",
+    "The network cable"
+   ],
+   "answer": 1,
+   "why": "This is the confused deputy: it used its own power for somebody else's request."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a05-1",
+   "q": "What is the practical gain of roles (RBAC)?",
+   "options": [
+    "Every person gets a unique rule",
+    "Permissions follow the job, so a move changes one line",
+    "No reviews are needed",
+    "It replaces passwords"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The danger is roles that pile up and are never removed."
+  },
+  {
+   "id": "a05-2",
+   "q": "What does \"deny by default\" mean?",
+   "options": [
+    "Everybody is refused forever",
+    "If no rule allows it, the answer is no",
+    "Rules are secret",
+    "Only administrators may log in"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A forgotten rule then causes a complaint, not a leak."
+  },
+  {
+   "id": "a05-3",
+   "q": "Why least privilege, even for people you trust?",
+   "options": [
+    "It is cheaper",
+    "A stolen account then does limited damage",
+    "It speeds up the network",
+    "It is easier to type"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The limit protects against whoever takes over the account."
+  },
+  {
+   "id": "a05-4",
+   "q": "What does zero trust change?",
+   "options": [
+    "It removes logins",
+    "Being inside the network no longer counts as proof",
+    "It trusts only the firewall",
+    "It is a product to install"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Identity, device health and permission are checked for each request."
+  },
+  {
+   "id": "a05-5",
+   "q": "Where must the invoice check happen?",
+   "options": [
+    "In the page, by hiding the button",
+    "On the server, for every request",
+    "In the browser's settings",
+    "In the invoice file"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "An attacker talks to the server directly and never sees your page."
+  }
+ ]
+}

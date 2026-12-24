@@ -25,9 +25,9 @@ export function Glift() {
   const Wire = ({ d, x }: { d: string; x: V }) => <path d={d} fill="none" stroke={col(x)} strokeWidth={x.t ? 3 : 2} className={x.t ? 'animate-dash' : ''} strokeDasharray={x.t ? '6 4' : undefined} />
   const Lbl = ({ x, y, s, w }: { x: number; y: number; s: string; w: V }) => <text x={x} y={y} fontSize="11" fontFamily="monospace" fill={col(w)}>{s}={w.v}{w.t ? ' ●' : ''}</text>
   return (
-    <LabShell title="Watching taint flow through gates (GLIFT)" tag="Animation A19 · Lab 7.4" book="§7.6"
+    <LabShell title="Watching taint flow through gates (GLIFT)"
       intro={<>Every wire carries a value and a <b>taint bit</b> (“depends on the secret key”). GLIFT propagates taint precisely: an AND with a constant 0 output does not depend on the key, so it is untainted. The security property: <i>no tainted value may reach the debug port</i>.</>}
-      takeaway={<>Conservative tracking (taint = OR of input taints) flags the masked status bit as a leak although it cannot leak — false positives. Precise GLIFT shows the real flow: the debug MUX leaks the key whenever <Mono>debug_en ∧ ¬lock</Mono>, and if <Mono>lock</Mono> itself depends on the secret, even the select leaks. Formal tools prove “no flow” for all inputs (§7.5).</>}>
+      takeaway={<>Conservative tracking (taint = OR of input taints) flags the masked status bit as a leak although it cannot leak — false positives. Precise GLIFT shows the real flow: the debug MUX leaks the key whenever <Mono>debug_en ∧ ¬lock</Mono>, and if <Mono>lock</Mono> itself depends on the secret, even the select leaks. Formal tools prove “no flow” for all inputs.</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
         <svg viewBox="0 0 560 250" className="lab-stage w-full rounded-2xl border border-white/[.06] bg-ink-950/60">
           {/* inputs */}
@@ -95,9 +95,9 @@ export function Bmc() {
     return { frames, cex, depth, explored: frames.reduce((a, f) => a + f.size * INPUTS.length, 0) }
   }, [k, bug])
   return (
-    <LabShell title="Bounded model checking, unrolled" tag="Animation A20" book="§7.5"
+    <LabShell title="Bounded model checking, unrolled"
       intro={<>A lock FSM must never reach <Mono>UNLOCKED</Mono> unless the correct password was entered. BMC unrolls the transition relation k times and asks a solver: is there any input sequence of length ≤ k that reaches a bad state? Here we enumerate it exactly. The design has a bug in the debug-exit path.</>}
-      takeaway={<>BMC finds the shortest counterexample, which is gold for debugging — but “no counterexample up to k” is not a proof. Unbounded proof needs induction or IC3/PDR (what SymbiYosys/JasperGold do). Security properties like this (“no unlock without password”) are exactly what pre-silicon formal sign-off targets (§7.8).</>}>
+      takeaway={<>BMC finds the shortest counterexample, which is gold for debugging — but “no counterexample up to k” is not a proof. Unbounded proof needs induction or IC3/PDR (what SymbiYosys/JasperGold do). Security properties like this (“no unlock without password”) are exactly what pre-silicon formal sign-off targets.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         <div className="space-y-3">
           <Slider label="Bound k (unrolled cycles)" value={k} min={1} max={8} onChange={setK} />
@@ -163,7 +163,7 @@ export function MaskedAndProbe() {
   const leak = dists.some((d) => keys.some((k) => (d.get(k) ?? 0) !== (dists[0].get(k) ?? 0)))
   const toggle = (s: string) => setProbe((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s].slice(-2)))
   return (
-    <LabShell title="Masked AND in hardware: an exact probing check, with glitches" tag="Lab 7.5" book="§7.7"
+    <LabShell title="Masked AND in hardware: an exact probing check, with glitches"
       intro={<>A first-order masked AND (DOM style): c₀ = a₀b₀ ⊕ (a₀b₁ ⊕ r), c₁ = a₁b₁ ⊕ (a₁b₀ ⊕ r). Pick a probe; the tool enumerates every share and random value and checks whether the observation’s distribution depends on the secret (a, b). Then turn on glitches.</>}
       takeaway={<>In the ideal probing model one probe never leaks. With glitches, a probe on c₀ sees everything feeding its combinational cloud — including b₀ and b₁ together, which reveals b. Registering the cross term (a₀b₁ ⊕ r) before it meets the rest stops the glitch from propagating: this is why DOM/TI insert registers, and why masking in RTL needs a glitch-aware verifier (SILVER, PROLEAD, maskVerif).</>}>
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">

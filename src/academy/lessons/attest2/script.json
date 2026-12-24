@@ -1,0 +1,354 @@
+{
+ "id": "11.5",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "server بيقولك: أنا جهاز سليم، ودي شهادتي. الشهادة حقيقية، والتوقيع صح. والجهاز مخترق.",
+   "en": "A server tells you: I am a healthy machine and here is my certificate. The certificate is genuine and the signature is right. And the machine is hacked."
+  },
+  {
+   "id": "hook2",
+   "say": "إزاي؟ لأن الشهادة كانت بتاعة جهاز تاني. الغلطة كانت في اللي بيراجع، مش في اللي بيوقع.",
+   "en": "How? It sent another machine's proof. The mistake was in the one who checks, not the one who signs."
+  },
+  {
+   "id": "title",
+   "say": "في فيديو سابق عرفنا الجهاز بيثبت حالته إزاي. النهارده الناحية التانية: مين بيراجع، وبيراجع إيه؟",
+   "en": "An earlier video showed how a device proves its state. Today, the other side: who checks, and what do they check?"
+  },
+  {
+   "id": "role1",
+   "say": "المعيار الدولي RFC 9334 بيقسم الشغل لأدوار. وتقسيمه مريح جدًا.",
+   "speak": "المعيار الدولي بيقسم الشغل لأدوار. وتقسيمه مريح جدًا.",
+   "en": "The international standard, RFC 9334, splits the work into roles, and the split is very handy."
+  },
+  {
+   "id": "role2",
+   "say": "أول واحد ال attester. الجهاز اللي عايز يثبت. بيطلع evidence، يعني أدلة.",
+   "en": "First, the attester: the device that wants to prove itself. It produces evidence."
+  },
+  {
+   "id": "role3",
+   "say": "التاني ال verifier. الخبير. بيفهم الأدلة، ويقارنها بالقيم المعروفة.",
+   "en": "Second, the verifier: the expert, who understands the evidence and compares it with known values."
+  },
+  {
+   "id": "role4",
+   "say": "والتالت ال relying party. صاحب القرار. هو اللي هيبعت السر، أو يفتح الباب.",
+   "en": "Third, the relying party: the one who decides, who will send the secret or open the door."
+  },
+  {
+   "id": "role5",
+   "say": "ليه نفصلهم؟ لأن البنك مش هيعرف القيم السليمة لكل firmware في الدنيا. فيه حد متخصص يعرف.",
+   "en": "Why separate them? Because a bank cannot know the right values of every firmware in the world. Somebody specialised does."
+  },
+  {
+   "id": "role6",
+   "say": "وفيه واحد رابع مستخبي: المصنع. هو اللي بيضمن إن المفتاح ده جوه شريحة حقيقية.",
+   "en": "And there is a hidden fourth: the manufacturer, who vouches that this key really is inside a genuine chip."
+  },
+  {
+   "id": "flow1",
+   "say": "طيب الأدلة بتمشي إزاي؟ فيه طريقتين. وكل واحدة ليها مثال من حياتنا.",
+   "en": "How does the evidence travel? There are two ways, each with an example from daily life."
+  },
+  {
+   "id": "flow2",
+   "say": "الأولى: الباسبور. الجهاز يروح للخبير، ياخد ورقة موقعة، ويوريها لأي حد.",
+   "en": "The first is the passport. The device goes to the expert, gets a signed paper, and shows it to anybody."
+  },
+  {
+   "id": "flow3",
+   "say": "سريعة، بس الورقة بتقدم. لو الجهاز اتاخترق بعدها بساعة، الورقة لسه سليمة.",
+   "en": "Fast, but the paper gets old. If the device is hacked an hour later, the paper still looks fine."
+  },
+  {
+   "id": "flow4",
+   "say": "التانية: السؤال عنك. صاحب القرار ياخد الأدلة منك، ويبعتها للخبير، ويستنى الرد.",
+   "en": "The second is the reference check. The one who decides takes your evidence, sends it to the expert, and waits."
+  },
+  {
+   "id": "flow5",
+   "say": "أحدث، بس أبطأ. والخبير لازم يبقى شغال طول الوقت.",
+   "en": "Fresher but slower, and the expert must always be available."
+  },
+  {
+   "id": "ev1",
+   "say": "نفتح الأدلة نفسها. جواها إيه؟",
+   "en": "Let us open the evidence itself. What is inside?"
+  },
+  {
+   "id": "ev2",
+   "say": "القياسات: hash لكل مرحلة اشتغلت. والإعدادات: هل ال debug مقفول؟ وده ناس كتير بتنساه.",
+   "en": "Measurements: a hash of every stage that ran. And settings: is debug closed? Many people forget that one."
+  },
+  {
+   "id": "ev3",
+   "say": "لأن الكود ممكن يكون سليم مية في المية، وال debug مفتوح. فأي حد يقرا ال memory.",
+   "en": "Because the code may be one hundred per cent right with debug open, and then anybody can read the memory."
+  },
+  {
+   "id": "ev4",
+   "say": "ورقم الإصدار: لأن firmware قديم موقع، سليم التوقيع، بس فيه ثغرة معروفة.",
+   "en": "And the version number: an old firmware has a good signature and a known hole."
+  },
+  {
+   "id": "ev5",
+   "say": "ورقم عشوائي من اللي بيسأل. عشان ميبعتلوش إجابة امبارح.",
+   "en": "And a random number from the one who asks, so nobody sends yesterday's answer."
+  },
+  {
+   "id": "chain1",
+   "say": "والتوقيع؟ بمفتاح جوه الشريحة. ومين يصدق المفتاح ده؟ سلسلة شهادات.",
+   "en": "And the signature? By a key inside the chip. Who believes that key? A chain of certificates."
+  },
+  {
+   "id": "chain2",
+   "say": "المصنع عنده مفتاح جذر، في HSM. وقع على مفتاح لكل خط إنتاج. وده وقع على شهادة كل شريحة.",
+   "speak": "المصنع عنده مفتاح جذر، في إتش إس إم. وقع على مفتاح لكل خط إنتاج. وده وقع على شهادة كل شريحة.",
+   "en": "The manufacturer has a root key in an HSM. It signed a key for each production line, which signed a certificate for each chip."
+  },
+  {
+   "id": "chain3",
+   "say": "فالخبير يمشي على السلسلة، لحد الجذر اللي هو عارفه. وبعدها يسأل: فيه حلقة اتلغت؟",
+   "en": "So the expert walks the chain up to a root it knows, and then asks: was any link revoked?"
+  },
+  {
+   "id": "chain4",
+   "say": "لأن لو شريحة اتكسرت وطلع مفتاحها، لازم نلغيها. وإلا أي حد في الدنيا يبقى هي.",
+   "en": "Because if a chip was broken and its key came out, it must be revoked. Otherwise anybody in the world can be it."
+  },
+  {
+   "id": "dice1",
+   "say": "ومع DICE، السلسلة بتكمل جوه الجهاز نفسه. كل مرحلة بتوقع شهادة للي بعدها.",
+   "speak": "ومع دايس، السلسلة بتكمل جوه الجهاز نفسه. كل مرحلة بتوقع شهادة للي بعدها.",
+   "en": "With DICE the chain continues inside the device itself: each stage signs a certificate for the next."
+  },
+  {
+   "id": "dice2",
+   "say": "والشهادة مكتوب فيها قياسه. فتقرا السلسلة، وتشوف القصة كاملة: مين شغل مين.",
+   "en": "The certificate contains its measurement. Read the chain and you see the whole story of who started whom."
+  },
+  {
+   "id": "relay1",
+   "say": "نرجع للخدعة بتاعت الأول. الجهاز المخترق جاب أدلة من جهاز سليم، وبعتها.",
+   "en": "Back to the trick at the start. The hacked machine fetched evidence from a healthy one and passed it on."
+  },
+  {
+   "id": "relay2",
+   "say": "كل المراجعات نجحت. لأن الأدلة فعلًا سليمة. بس مش بتاعته.",
+   "en": "Every check passed, because the evidence really was good. It just was not its own."
+  },
+  {
+   "id": "relay3",
+   "say": "الحل: نربط الأدلة بالقناة. الجهاز بيحط المفتاح العلني بتاع الاتصال ده، جوه الكلام اللي بيتوقع.",
+   "en": "The fix is to bind the evidence to the channel. The device puts the public key of this very connection into what is signed."
+  },
+  {
+   "id": "relay4",
+   "say": "دلوقتي لو حد نقل الأدلة، المفتاح اللي جواها مش مفتاحه. والاتصال يقع.",
+   "en": "Now if somebody passes the evidence on, the key inside it is not theirs, and the connection fails."
+  },
+  {
+   "id": "relay5",
+   "say": "احفظها: أدلة من غير قناة، هي ورقة أي حد ممكن يصورها.",
+   "en": "Remember it: evidence without a channel is a paper that anybody can photocopy."
+  },
+  {
+   "id": "pcie1",
+   "say": "ونفس الفكرة نزلت جوه الجهاز. ال processor بيسأل ال GPU: انت مين؟ وشغال ب firmware إيه؟",
+   "speak": "ونفس الفكرة نزلت جوه الجهاز. ال processor بيسأل ال جي بي يو: انت مين؟ وشغال ب firmware إيه؟",
+   "en": "The same idea has moved inside the machine. The processor asks the GPU: who are you, and which firmware do you run?"
+  },
+  {
+   "id": "pcie2",
+   "say": "المعيار اسمه SPDM. نفس السؤال والجواب، بس بين شريحتين على نفس اللوحة.",
+   "speak": "المعيار اسمه إس بي دي إم. نفس السؤال والجواب، بس بين شريحتين على نفس اللوحة.",
+   "en": "The standard is called SPDM. The same question and answer, between two chips on one board."
+  },
+  {
+   "id": "pcie3",
+   "say": "لأن في ال AI server، أسرارك مش بس في ال processor. هي في ال GPU كمان.",
+   "speak": "لأن في ال إيه آي server، أسرارك مش بس في ال processor. هي في ال جي بي يو كمان.",
+   "en": "Because in an AI server your secrets are not only in the processor. They are in the GPU too."
+  },
+  {
+   "id": "ref1",
+   "say": "وأصعب حاجة في الموضوع كله، مش تقنية خالص. القيم السليمة: مين بيكتبها، ويحدثها؟",
+   "en": "The hardest part of all is not technical. The right values: who writes them down, and keeps them current?"
+  },
+  {
+   "id": "ref2",
+   "say": "كل update بيطلع hash جديد. لو القايمة قديمة، هترفض أجهزة سليمة. والناس هتزهق وتقفل المراجعة.",
+   "en": "Every update produces a new hash. If the list is not updated you refuse healthy machines, and people get tired and switch the check off."
+  },
+  {
+   "id": "ref3",
+   "say": "فخلي ال build system نفسه يطلع القيمة، ويوقعها. أوتوماتيك مع كل إصدار.",
+   "en": "So let the build system itself produce the value and sign it, automatically with each release."
+  },
+  {
+   "id": "priv1",
+   "say": "وآخر حاجة: الخصوصية. مفتاح ثابت بيوقع في كل موقع، يعني كل المواقع تعرف إنك نفس الشخص.",
+   "en": "One last thing: privacy. A fixed key that signs for every site means that all sites know you are the same person."
+  },
+  {
+   "id": "priv2",
+   "say": "فبنستخدم مفتاح مؤقت لكل جهة. أو توقيع جماعي بيقول: جهاز سليم من المجموعة، من غير ما يقول أنهي واحد.",
+   "en": "So we use a temporary key for each party, or a group signature that says: a healthy device from this group, without saying which."
+  },
+  {
+   "id": "what",
+   "say": "والسؤال اللي لازم تسأله دايمًا: ولو المراجعة نجحت، إيه اللي هيتغير؟ لو مفيش قرار، يبقى بتعمل ورق.",
+   "en": "And the question to ask always: if the check passes, what changes? If nothing depends on it, you are only making paperwork."
+  },
+  {
+   "id": "best",
+   "say": "أحسن تصميم: السر نفسه مبيتبعتش، غير بعد ما المراجعة تنجح. فمفيش حد يقدر ينسى المراجعة.",
+   "en": "The best design: the secret itself is not sent until the check succeeds, so nobody can forget the check."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. عندك ألف شاحن عربيات في الشوارع. وكل واحد بيبعت دليل كل ليلة.",
+   "en": "An example. You have a thousand car chargers on the streets, and each sends evidence every night."
+  },
+  {
+   "id": "ex2",
+   "say": "الليلة دي، تسعمية وتمانين سليمين. وخمستاشر معاهم firmware قديم. وخمسة، القياس بتاعهم مش معروف خالص.",
+   "en": "Tonight, nine hundred and eighty are healthy. Fifteen have old firmware. And five have a measurement nobody knows."
+  },
+  {
+   "id": "ex3",
+   "say": "الخمستاشر: غالبا كانوا مقفولين وقت التحديث. نديهم مهلة، ونحدثهم، ومنقفلهمش.",
+   "en": "The fifteen were probably off during the update. Give them time and update them. Do not shut them off."
+  },
+  {
+   "id": "ex4",
+   "say": "الخمسة هم المشكلة. نقطع عنهم مفتاح الدفع فورا. الشاحن يفضل يشحن، بس ميلمسش فلوس.",
+   "en": "The five are the problem. Cut off their payment key at once. The charger still charges, but touches no money."
+  },
+  {
+   "id": "ex5",
+   "say": "وبعدها حد يروح يبص. ممكن نلاقي حرامي، وممكن نلاقي فني غير board ونسي يسجلها.",
+   "en": "Then somebody goes to look. We may find a thief, or a technician who changed a board and forgot to record it."
+  },
+  {
+   "id": "ex6",
+   "say": "فالقرار مش سليم أو لأ وبس. فيه درجات، ولكل درجة رد جاهز ومكتوب من قبلها.",
+   "en": "So the decision is not only healthy or not. There are degrees, and each has an answer written in advance."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. اللي بيثبت، واللي بيراجع، واللي بيقرر، تلات أدوار. ومتخلطهمش.",
+   "en": "To sum up: the one who proves, the one who checks and the one who decides are three roles. Do not mix them."
+  },
+  {
+   "id": "recap2",
+   "say": "والأدلة لازم تكون جديدة، ومربوطة بالقناة، ومفتاحها ممكن يتلغي.",
+   "en": "And the evidence must be fresh, bound to the channel, and signed by a key that can be revoked."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وخلي جهاز تاني يرد مكانك. وشوف أنهي مراجعة بتمسكك.",
+   "en": "Open the lab, send another machine's evidence, and see which check catches you."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "flow3",
+   "q": "A device was checked an hour ago and shows a signed result. What is the weakness?",
+   "options": [
+    "The signature expires at once",
+    "It may have been hacked since the check",
+    "Nobody can read it",
+    "It needs a TPM"
+   ],
+   "answer": 1,
+   "why": "The passport model is fast, but the result ages. Keep its life short."
+  },
+  {
+   "after": "relay2",
+   "q": "A hacked machine forwards evidence from a healthy one. Which measure stops this?",
+   "options": [
+    "A longer hash",
+    "Binding the evidence to the key of this connection",
+    "A second signature by the same chip",
+    "A faster network"
+   ],
+   "answer": 1,
+   "why": "Then evidence copied from elsewhere does not match the channel."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a115-1",
+   "q": "Who compares the measurements with the known good values?",
+   "options": [
+    "The attester",
+    "The verifier",
+    "The relying party",
+    "The manufacturer's customer"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The relying party takes the verifier's result and decides."
+  },
+  {
+   "id": "a115-2",
+   "q": "Why must evidence include the debug setting?",
+   "options": [
+    "For statistics",
+    "Right code with debug open can still be read by anybody",
+    "Debug changes the hash of the code",
+    "It is required for speed"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Healthy code in an open configuration is not healthy."
+  },
+  {
+   "id": "a115-3",
+   "q": "Old firmware has a valid signature. Why should the verifier still refuse it?",
+   "options": [
+    "Old signatures expire",
+    "It may contain a known hole",
+    "It is too small",
+    "It has no nonce"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Check the version as well as the signature."
+  },
+  {
+   "id": "a115-4",
+   "q": "A chip's attestation key leaks. What has to happen?",
+   "options": [
+    "Nothing",
+    "The key must be revoked",
+    "All chips must be destroyed",
+    "The hash must be longer"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Otherwise anybody can claim to be that chip."
+  },
+  {
+   "id": "a115-5",
+   "q": "What is the strongest way to use an attestation result?",
+   "options": [
+    "Write it in a log",
+    "Release the secret only if the check succeeds",
+    "Show a green icon",
+    "Ask the user"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Then skipping the check gains nothing."
+  }
+ ]
+}

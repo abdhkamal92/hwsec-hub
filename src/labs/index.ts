@@ -2,8 +2,8 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 
 export interface LabMeta {
   id: string
-  chapter: number
-  section: string // book section it belongs to, e.g. "1.2"
+  chapter?: number // where the reference book uses it
+  section?: string // e.g. "1.2"
   title: string
   kind: ('scenario' | 'simulation' | 'calculator' | '3d' | 'attack' | 'walkthrough' | 'analysis' | 'comparison')[]
   anim?: string // book animation code, e.g. "A1"
@@ -12,6 +12,7 @@ export interface LabMeta {
 
 const c1 = () => import('./ch1'), c2 = () => import('./ch2'), c3 = () => import('./ch3'), c4 = () => import('./ch4'), c5 = () => import('./ch5')
 const c6 = () => import('./ch6'), c7 = () => import('./ch7'), c8 = () => import('./ch8'), c9 = () => import('./ch9'), c3d = () => import('./three')
+const cf = () => import('./foundations'), ct = () => import('./trusted'), cd = () => import('./devices')
 const L = <M extends Record<string, unknown>>(loader: () => Promise<M>, name: keyof M) =>
   lazy(async () => ({ default: (await loader())[name] as ComponentType }))
 
@@ -69,6 +70,27 @@ export const LABS: LabMeta[] = [
   { id: 'pdn', chapter: 9, section: '9.3', title: 'PDN filter vs CPA', kind: ['simulation', 'analysis'], component: L(c9, 'PdnFilter') },
   { id: 'a2', chapter: 9, section: '9.4', title: 'A2 analog Trojan', kind: ['simulation', 'attack'], anim: 'A23', component: L(c9, 'A2Trojan') },
   { id: 'canary', chapter: 9, section: '9.5', title: 'Timing canary design', kind: ['calculator', 'simulation'], component: L(c9, 'TimingCanary') },
+
+  // Labs of the lessons that go beyond the book.
+  { id: 'pw-crack', title: 'Password cracking', kind: ['simulation', 'calculator'], component: L(cf, 'PasswordCracking') },
+  { id: 'phish', title: 'Phishing against every method', kind: ['scenario', 'attack', 'comparison'], component: L(cf, 'PhishMethods') },
+  { id: 'biometric', title: 'Biometric threshold', kind: ['simulation'], component: L(cf, 'BiometricThreshold') },
+  { id: 'session', title: 'Session theft and flags', kind: ['attack', 'scenario'], component: L(cf, 'SessionTheft') },
+  { id: 'authz', title: 'Permissions and damage', kind: ['scenario'], component: L(cf, 'PermissionDamage') },
+  { id: 'overflow', title: 'Buffer overflow', kind: ['attack', 'walkthrough'], component: L(cf, 'BufferOverflow') },
+  { id: 'tpm-seal', title: 'TPM sealing', kind: ['scenario', 'attack'], component: L(ct, 'TpmSealing') },
+  { id: 'shamir', title: 'Shamir: five cards', kind: ['simulation'], component: L(ct, 'ShamirCards') },
+  { id: 'attest-relay', title: 'Attestation relay', kind: ['scenario', 'attack'], component: L(ct, 'AttestationRelay') },
+  { id: 'lifecycle', title: 'Chip lifecycle', kind: ['scenario'], component: L(ct, 'ChipLifecycle') },
+  { id: 'bus-firewall', title: 'SoC bus firewall', kind: ['scenario', 'attack'], component: L(ct, 'BusFirewall') },
+  { id: 'undervolt', title: 'Undervolting RSA', kind: ['attack', 'calculator'], component: L(ct, 'UndervoltRsa') },
+  { id: 'sat-lock', title: 'Logic locking and SAT', kind: ['attack', 'walkthrough'], component: L(cd, 'SatLock') },
+  { id: 'recycled', title: 'Ageing oscillators', kind: ['simulation', 'analysis'], component: L(cd, 'AgeingOscillators') },
+  { id: 'car-relay', title: 'Car key relay', kind: ['scenario', 'attack'], component: L(cd, 'CarRelay') },
+  { id: 'nonce', title: 'ECDSA nonce reuse', kind: ['attack', 'calculator'], component: L(cd, 'NonceReuse') },
+  { id: 'fool-ai', title: 'Fooling a classifier', kind: ['attack', 'simulation'], component: L(cd, 'FoolClassifier') },
+  { id: 'agent-perms', title: 'Agent permissions', kind: ['scenario', 'attack'], component: L(cd, 'AgentPermissions') },
+  { id: 'weight-flip', title: 'Bit flips in a model', kind: ['attack', 'simulation'], component: L(cd, 'WeightFlip') },
 ]
 
 export const labsForChapter = (n: number) => LABS.filter((l) => l.chapter === n)

@@ -1,0 +1,341 @@
+{
+ "id": "12.1",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "المفتاح جوه الشريحة آمن. طيب هو دخلها إزاي؟ ومين كان واقف ساعتها؟",
+   "en": "The key inside the chip is safe. But how did it get in? And who was standing there at the time?"
+  },
+  {
+   "id": "hook2",
+   "say": "الشريحة اتصنعت في بلد، واتختبرت في بلد، واتجمعت في بلد تالت. وفي كل محطة ناس وأجهزة.",
+   "en": "The chip was made in one country, tested in another, and assembled in a third. At every stop there are people and machines."
+  },
+  {
+   "id": "title",
+   "say": "فتعالى نمشي مع مفتاح واحد. من يوم ما اتولد، لحد الجهاز ما يترمي في الزبالة.",
+   "en": "So let us follow one key, from the day it is born until the device is thrown away."
+  },
+  {
+   "id": "fuse1",
+   "say": "أول سؤال: هنكتبه فين؟ في fuses. خلايا صغيرة، تتكتب مرة واحدة، ومتترجعش.",
+   "en": "First: where do we write it? In fuses: small cells that are written once and never go back."
+  },
+  {
+   "id": "fuse2",
+   "say": "سلك رفيع بيتحرق بتيار عالي. صفر يبقى واحد. وعمره ما هيرجع صفر.",
+   "en": "A thin wire is burnt by a high current. Zero becomes one, and never zero again."
+  },
+  {
+   "id": "fuse3",
+   "say": "ومشكلة ال fuses إنها مادية. اللي معاه ميكروسكوب قوي، ممكن يشوف أنهي واحد محروق.",
+   "en": "The trouble with fuses is that they are physical. With a strong microscope you may see which ones are burnt."
+  },
+  {
+   "id": "fuse4",
+   "say": "فيه نوع أحدث اسمه antifuse، أصعب بكتير في الرؤية. وفيه كمان ال PUF، مفيش حاجة تتشاف أصلًا.",
+   "speak": "فيه نوع أحدث اسمه antifuse، أصعب بكتير في الرؤية. وفيه كمان ال puff، مفيش حاجة تتشاف أصلًا.",
+   "en": "A newer type, the antifuse, is much harder to see. And with a PUF there is nothing to see at all."
+  },
+  {
+   "id": "inj1",
+   "say": "تاني سؤال: مين هيكتبه؟ أسهل طريقة، مكينة الاختبار في المصنع، معاها ملف مفاتيح.",
+   "en": "Second: who writes it? The easy way is the test machine in the factory, with a file of keys."
+  },
+  {
+   "id": "inj2",
+   "say": "وده كابوس. ملف واحد، على جهاز واحد، فيه أسرار مليون جهاز.",
+   "en": "And that is a nightmare: one file, on one machine, with the secrets of a million devices."
+  },
+  {
+   "id": "inj3",
+   "say": "الأحسن: الشريحة تولد مفتاحها جواها، من مصدرها العشوائي. وتطلع المفتاح العلني بس.",
+   "en": "Better: the chip makes its own key inside, from its own random source, and gives out only the public key."
+  },
+  {
+   "id": "inj4",
+   "say": "والمصنع، عن طريق HSM، يوقع عليه شهادة. فالمصنع نفسه مشافش السر.",
+   "speak": "والمصنع، عن طريق إتش إس إم، يوقع عليه شهادة. فالمصنع نفسه مشافش السر.",
+   "en": "The factory, through an HSM, signs a certificate for it. So the factory itself never saw the secret."
+  },
+  {
+   "id": "inj5",
+   "say": "وال HSM كمان بيعد. اتفقنا على مليون شريحة، يبقى مليون شهادة. الشريحة الزيادة، ملهاش هوية.",
+   "speak": "وال إتش إس إم كمان بيعد. اتفقنا على مليون شريحة، يبقى مليون شهادة. الشريحة الزيادة، ملهاش هوية.",
+   "en": "The HSM also counts. We agreed on a million chips, so a million certificates. An extra chip has no identity."
+  },
+  {
+   "id": "lad1",
+   "say": "المفتاح دخل. دلوقتي قاعدة: متستخدمش المفتاح الأصلي في أي حاجة.",
+   "en": "The key is in. Now a rule: never use the original key for anything directly."
+  },
+  {
+   "id": "lad2",
+   "say": "بنعمل سلم. الجذر يطلع مفتاح لل boot، ومفتاح للتخزين، ومفتاح للشبكة.",
+   "en": "We build a ladder. The root gives a key for boot, a key for storage, a key for the network."
+  },
+  {
+   "id": "lad3",
+   "say": "كل درجة بتتحسب من اللي فوقها، ومعاها اسم الاستخدام. ومن تحت، متقدرش تطلع لفوق.",
+   "en": "Each rung is computed from the one above and the name of its use. From below you cannot climb up."
+  },
+  {
+   "id": "lad4",
+   "say": "فلو مفتاح الشبكة اتسرب، مفتاح التخزين سليم. والجذر نفسه مشي في سلك واحد، مرة واحدة.",
+   "en": "So if the network key leaks, the storage key is safe. And the root itself crossed one wire, once."
+  },
+  {
+   "id": "lad5",
+   "say": "والأهم: خلي ال hardware هو اللي يحسب السلم. ال software يقول: استخدم مفتاح التخزين. من غير ما يشوفه.",
+   "en": "Most important, let hardware compute the ladder. Software says, use the storage key, without ever seeing it."
+  },
+  {
+   "id": "life1",
+   "say": "ندخل على فكرة كبيرة: lifecycle. الشريحة ليها مراحل، زي البني آدم.",
+   "en": "Now a big idea: the lifecycle. A chip has stages, like a person."
+  },
+  {
+   "id": "life2",
+   "say": "في المصنع: كل حاجة مفتوحة. لازم نختبر، ولازم نقيس. بس مفيش أسرار لسه.",
+   "en": "In the factory everything is open. We must test and measure. But there are no secrets yet."
+  },
+  {
+   "id": "life3",
+   "say": "في التجهيز: المفاتيح بتتكتب في الشريحة. بس ال debug بيتقفل الأول، قبل ما أول سر يتكتب. مش بعده.",
+   "en": "In provisioning the keys go in. And debug is closed before the first secret is written, not after."
+  },
+  {
+   "id": "life4",
+   "say": "عند العميل: الباب مقفول. وال boot مبيقبلش غير كود موقع.",
+   "en": "With the customer the door is shut, and boot accepts only signed code."
+  },
+  {
+   "id": "life5",
+   "say": "والرجوع في الصيانة: محتاجين نفتحها عشان نعرف العطل. فإيه اللي يحصل للأسرار؟",
+   "en": "Then the return for repair: we must open it to find the fault. So what happens to the secrets?"
+  },
+  {
+   "id": "life6",
+   "say": "تتقفل الأول. الشريحة بتخبي المفاتيح أو تمسحها، وبعدين تفتح ال debug. مش الاتنين مع بعض أبدًا.",
+   "en": "They are closed off first. The chip hides or erases its keys and then opens debug. Never both together."
+  },
+  {
+   "id": "life7",
+   "say": "والمراحل بتمشي لقدام بس. لأن كل مرحلة بتحرق fuse. فمحدش يرجع الشريحة للطفولة.",
+   "en": "And the stages only go forward, because each one burns a fuse. Nobody can return a chip to childhood."
+  },
+  {
+   "id": "bug1",
+   "say": "وهنا بنشوف غلطات حقيقية كتير. إشارة المرحلة سلك واحد: صفر يعني مفتوح، واحد يعني مقفول.",
+   "en": "Here we see many real mistakes. The stage signal is one wire: zero means open, one means closed."
+  },
+  {
+   "id": "bug2",
+   "say": "glitch واحد على السلك ده وقت التشغيل، والشريحة فاكرة نفسها في المصنع.",
+   "en": "One glitch on that wire at start-up, and the chip thinks it is back in the factory."
+  },
+  {
+   "id": "bug3",
+   "say": "فالمرحلة لازم تتكتب بكود طويل، ومنه نسختين. وأي قيمة مش مفهومة، معناها مقفول.",
+   "en": "So the stage must be written as a long code, in two copies. And any value that makes no sense means closed."
+  },
+  {
+   "id": "bug4",
+   "say": "وغلطة تانية: scan chain. سلسلة الاختبار بتوصل لكل flip-flop. لو فضلت شغالة، تسحب المفتاح بإيدك.",
+   "en": "Another mistake is the scan chain. The test chain reaches every flip-flop. Leave it on and you can pull the key out by hand."
+  },
+  {
+   "id": "use1",
+   "say": "الجهاز دلوقتي في الشارع، عشر سنين. والمفاتيح ممكن تتكشف، فلازم نقدر نغيرها.",
+   "en": "The device is now in the field for ten years. Keys can be exposed, so we must be able to change them."
+  },
+  {
+   "id": "use2",
+   "say": "بس ال fuses مبتتمسحش. فبنحط من الأول كذا خانة للمفتاح العلني بتاع ال boot.",
+   "en": "But fuses cannot be erased. So from the start we keep several slots for the public boot key."
+  },
+  {
+   "id": "use3",
+   "say": "اتسرب الأول؟ نحرق fuse يلغيه، ونبدأ بالتاني. لو محسبتش ده في التصميم، الجهاز كله يترمي.",
+   "en": "The first one leaked? Burn a fuse that cancels it and move to the second. If the design did not plan for this, you throw the device away."
+  },
+  {
+   "id": "use4",
+   "say": "ونفس الكلام على رقم الإصدار: عداد من fuses، بيمنع الرجوع ل firmware قديم فيه ثغرة.",
+   "en": "The same goes for the version: a counter made of fuses stops a return to an old firmware with a hole."
+  },
+  {
+   "id": "own1",
+   "say": "طب لو الجهاز اتباع لحد تاني؟ أسرار صاحبه الأول لازم تختفي، وهوية المصنع تفضل.",
+   "en": "And if the device is sold? The first owner's secrets must vanish, and the factory identity must stay."
+  },
+  {
+   "id": "own2",
+   "say": "فبنفصلهم. سر المصنع ثابت. وسر صاحب الجهاز، بيتولد من جديد كل مرة الجهاز يتباع.",
+   "en": "So we separate them. The factory secret is fixed. The owner's secret is born again with each owner."
+  },
+  {
+   "id": "end1",
+   "say": "وفي الآخر، الجهاز في الزبالة. وناس كتير بتشتري أجهزة قديمة، عشان اللي جواها.",
+   "en": "In the end the device is in the bin. And plenty of people buy old devices for what is inside."
+  },
+  {
+   "id": "end2",
+   "say": "مسح ال flash كله بطيء، ومش مضمون. الحل الأذكى: كل الداتا متشفرة من أول يوم.",
+   "en": "Wiping all the flash is slow and not certain. The smarter way: encrypt all data from day one."
+  },
+  {
+   "id": "end3",
+   "say": "فتمسح المفتاح بس. كام حرف. والتيرا كلها بقت ضوضاء. اسمها crypto erase.",
+   "en": "Then erase only the key. A few characters, and the whole terabyte is noise. It is called crypto erase."
+  },
+  {
+   "id": "end4",
+   "say": "وآخر مرحلة في ال lifecycle: scrap. fuse بيقول للشريحة: انتي خلاص. ومبتشتغلش تاني أبدًا.",
+   "en": "The last stage of the lifecycle is scrap: a fuse tells the chip, you are finished, and it never works again."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نحل مثال. جهاز رجع من عميل، وبيقع كل شوية. والمهندس محتاج يفتح debug عشان يفهم.",
+   "en": "An example. A device came back from a customer and keeps crashing, and the engineer needs debug to understand it."
+  },
+  {
+   "id": "ex2",
+   "say": "لو فتحه على طول، هيشوف أسرار العميل. ولو مفتحوش، مش هيعرف العيب. نعمل إيه؟",
+   "en": "Open it straight away and they see the customer's secrets. Leave it closed and they never find the fault. What now?"
+  },
+  {
+   "id": "ex3",
+   "say": "الشريحة بتبعت رقمها، ورقم عشوائي. والشركة بترد بتصريح متوقع، للشريحة دي بس.",
+   "en": "The chip sends its number and a random number. The company answers with a signed permit, for this chip only."
+  },
+  {
+   "id": "ex4",
+   "say": "وقبل ما ال debug يفتح، الهاردوير نفسه بيمسح مفاتيح العميل. مش المهندس اللي بيمسح.",
+   "en": "Before debug opens, the hardware itself wipes the customer's keys. Not the engineer."
+  },
+  {
+   "id": "ex5",
+   "say": "دلوقتي المهندس شايف كل حاجة، ومفيش حاجة تتسرق. والتصريح مينفعش على أي جهاز تاني.",
+   "en": "Now the engineer sees everything and there is nothing to steal. And the permit works on no other device."
+  },
+  {
+   "id": "ex6",
+   "say": "والجهاز ده ميرجعش للعميل تاني. خلاص، مرحلته اتغيرت، ومفيش رجوع.",
+   "en": "And that device never goes back to the customer. Its stage has changed, and there is no way back."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. المفتاح يتولد جوه، ومحدش يشوفه. والجذر ميتستخدمش غير عشان يطلع مفاتيح تانية.",
+   "en": "To sum up: the key is born inside and nobody sees it. The root is used only to make other keys."
+  },
+  {
+   "id": "recap2",
+   "say": "وال debug والأسرار ميتقابلوش أبدًا. والمراحل لقدام بس، وخطط للإلغاء من أول يوم.",
+   "en": "Debug and secrets never meet. Stages only go forward. And plan for cancelling keys from day one."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وامشي بشريحة من المصنع للزبالة. وشوف في أنهي مرحلة تقدر تسرق المفتاح.",
+   "en": "Open the lab and walk a chip from the factory to the bin. See at which stage you could steal the key."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "life6",
+   "q": "A customer returns a chip for repair. In which order should it happen?",
+   "options": [
+    "Open debug, then hide the keys",
+    "Hide or erase the keys, then open debug",
+    "Both at once",
+    "Leave debug open always"
+   ],
+   "answer": 1,
+   "why": "Secrets and an open debug port must never exist together."
+  },
+  {
+   "after": "lad4",
+   "q": "The network key leaks from a key ladder. Which other keys fall?",
+   "options": [
+    "All of them",
+    "The root only",
+    "None of its neighbours",
+    "The storage key"
+   ],
+   "answer": 2,
+   "why": "Each rung is derived one way with its own label, so you cannot climb or cross."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a121-1",
+   "q": "Why should a chip generate its own key?",
+   "options": [
+    "It is faster",
+    "Then nobody in the factory ever sees the secret",
+    "The key is shorter",
+    "It saves fuses"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Only the public key leaves, and the factory signs a certificate for it."
+  },
+  {
+   "id": "a121-2",
+   "q": "The lifecycle state is stored as one bit. What is the risk?",
+   "options": [
+    "It uses power",
+    "One glitch can move the chip back to an open stage",
+    "It is hard to read",
+    "None"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Use a long code in two copies, and treat anything unknown as closed."
+  },
+  {
+   "id": "a121-3",
+   "q": "A boot-signing key leaks after a million devices were sold. What must the design already have?",
+   "options": [
+    "A second slot and a fuse to cancel the first key",
+    "A bigger battery",
+    "Debug access",
+    "A new logo"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Fuses cannot be erased, so room for a replacement has to exist from the start."
+  },
+  {
+   "id": "a121-4",
+   "q": "What is crypto erase?",
+   "options": [
+    "Overwriting the disk seven times",
+    "Erasing only the key that encrypts everything",
+    "Burning the chip",
+    "Formatting"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Without the key, the encrypted data is noise."
+  },
+  {
+   "id": "a121-5",
+   "q": "How does an HSM at the factory limit overproduction?",
+   "options": [
+    "It films the staff",
+    "It issues only the agreed number of certificates",
+    "It slows the line",
+    "It tests the chips"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Extra chips have no valid identity."
+  }
+ ]
+}

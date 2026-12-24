@@ -21,7 +21,7 @@
     {"id": "trap1", "section": "The trap", "say": "هنا ناس كتير وقفت وقالت: خلاص، بقت آمنة. ودي أخطر غلطة في الموضوع كله.", "en": "Here many people stopped and said: done, it is secure. That is the most dangerous mistake in the whole story."},
     {"id": "trap2", "say": "إن النموذج الغلط فشل، ده مش معناه إن مفيش نموذج صح. المهاجم الشاطر بيغير النموذج.", "en": "The wrong model failing does not mean no right model exists. A good attacker changes the model."},
     {"id": "right1", "say": "نستخدم نموذج شبه الدايرة نفسها. حاصل ضرب كذا خط، وكل خط فيهم بيتعلم مع التانيين.", "en": "So we use a model shaped like the circuit itself: a product of several lines, all learned together."},
-    {"id": "right2", "say": "والنتيجة في simulation الكتاب؟ من سبعة وتسعين لتسعة وتسعين في المية، على اتنين وتلاتة XOR.", "en": "The result in the book's simulation? 97 to 99 percent, on two and three chains."},
+    {"id": "right2", "say": "والنتيجة في ال simulation؟ من سبعة وتسعين لتسعة وتسعين في المية، على اتنين وتلاتة XOR.", "en": "The result in simulation? 97 to 99 percent, on two and three chains."},
     {"id": "right3", "say": "التمن بس إنه محتاج ردود أكتر. من كام ألف لحد عشرين ألف رد.", "en": "The only price is more answers: from a few thousand up to twenty thousand."},
     {"id": "right4", "say": "ولو زودت لخمس سلاسل أو أكتر؟ محتاج ملايين الردود. صعب، بس مش مستحيل.", "en": "And with five chains or more? It takes millions of answers. Hard, but not impossible."},
     {"id": "rel1", "section": "The price you pay", "say": "طب نزود ال XOR أكتر وأكتر؟ هنا التصميم نفسه بيبدأ يدفع التمن.", "en": "So add more and more XOR? This is where the design itself starts to pay."},

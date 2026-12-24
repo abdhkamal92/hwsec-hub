@@ -95,12 +95,12 @@ export default function AssistantPage() {
   return (
     <div className="flex h-[calc(100dvh-11rem)] flex-col gap-3 md:h-[calc(100dvh-5rem)]">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><div className="eyebrow">AI study & research assistant</div><h1 className="h1 mt-1">Ask about the book or your papers</h1></div>
+        <div><div className="eyebrow">AI study & research assistant</div><h1 className="h1 mt-1">Ask about hardware security or your papers</h1></div>
         <div className="flex items-center gap-2 text-xs text-ink-400"><span className={`h-2 w-2 rounded-full ${aiReady() ? 'bg-emerald-400' : 'bg-rose-400'}`} />{aiReady() ? `${s.provider === 'gemini' ? s.geminiModel : s.provider === 'claude' ? s.claudeModel : 'proxy'}` : 'not configured'}<Link to="/settings" className="btn-ghost px-2 py-1" aria-label="AI settings"><Settings size={14} /></Link></div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <select className="input w-auto max-w-full" value={chapterN ?? ''} onChange={(e) => setChapterN(e.target.value ? Number(e.target.value) : null)} aria-label="Chapter context">
-          <option value="">No chapter</option>
+          <option value="">No reference chapter</option>
           {BOOK.chapters.map((c) => <option key={c.num} value={c.num}>Ch {c.num} {c.title.slice(0, 36)}</option>)}
         </select>
         <select className="input w-auto max-w-xs" value="" onChange={(e) => e.target.value && setDocIds([...new Set([...docIds, e.target.value])].slice(0, 5))} aria-label="Add a paper">
@@ -135,7 +135,7 @@ export default function AssistantPage() {
           <div className="grid h-full place-items-center">
             <div className="max-w-xl text-center">
               <Bot size={36} className="mx-auto text-indigo-300" />
-              <p className="mt-2 text-ink-300">{ctxDocs.length ? 'Ask anything about the attached paper(s); answers cite pages you can tap.' : 'Attach a paper or pick a chapter for grounded answers, or start with one of these:'}</p>
+              <p className="mt-2 text-ink-300">{ctxDocs.length ? 'Ask anything about the attached paper(s); answers cite pages you can tap.' : 'Attach a paper or pick a reference chapter for grounded answers, or start with one of these:'}</p>
               {!ctxDocs.length && !chapterN && <div className="mt-4 grid gap-2">{SUGGEST.map((q) => <button key={q} onClick={() => send(q)} disabled={!aiReady()} className="rounded-xl border border-white/[.07] p-3 text-left text-sm hover:bg-white/[.04]">{q}</button>)}</div>}
             </div>
           </div>

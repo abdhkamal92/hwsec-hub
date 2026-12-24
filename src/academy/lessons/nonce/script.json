@@ -1,0 +1,366 @@
+{
+ "id": "14.2",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "في 2010، مفتاح التوقيع الرئيسي بتاع PlayStation three اتكشف. ومحدش سرقه. اتحسب بورقة وقلم.",
+   "speak": "في ألفين وعشرة، مفتاح التوقيع الرئيسي بتاع بلايستيشن تلاتة اتكشف. ومحدش سرقه. اتحسب بورقة وقلم.",
+   "en": "In 2010 the main signing key of the PlayStation 3 was exposed. Nobody stole it. It was worked out with pen and paper."
+  },
+  {
+   "id": "hook2",
+   "say": "السبب رقم واحد، المفروض يبقى عشوائي. وكان كل مرة نفس الرقم.",
+   "en": "The reason was one number that should have been random, and was the same every time."
+  },
+  {
+   "id": "title",
+   "say": "الرقم ده اسمه nonce. وال ECDSA مبيسامحش فيه. تعالى نشوف ليه.",
+   "speak": "الرقم ده اسمه nonce. وال إي سي دي إس إيه مبيسامحش فيه. تعالى نشوف ليه.",
+   "en": "That number is called the nonce, and ECDSA does not forgive mistakes in it. Let us see why."
+  },
+  {
+   "id": "eq1",
+   "say": "كل توقيع ECDSA فيه تلات حاجات. الرسالة، والمفتاح السري، ورقم عشوائي جديد.",
+   "speak": "كل توقيع إي سي دي إس إيه فيه تلات حاجات. الرسالة، والمفتاح السري، ورقم عشوائي جديد.",
+   "en": "Every ECDSA signature involves three things: the message, the secret key, and a fresh random number."
+  },
+  {
+   "id": "eq2",
+   "say": "وبيطلع منهم رقمين: r، و s. وده كل اللي العالم بيشوفه.",
+   "speak": "وبيطلع منهم رقمين: آر، و إس. وده كل اللي العالم بيشوفه.",
+   "en": "Out of them come two numbers, r and s. That is all the world sees."
+  },
+  {
+   "id": "eq3",
+   "say": "ال r طالع من ال nonce لوحده. وال s معادلة بسيطة، فيها ال nonce والمفتاح مع بعض.",
+   "speak": "ال آر طالع من ال nonce لوحده. وال إس معادلة بسيطة، فيها ال nonce والمفتاح مع بعض.",
+   "en": "r comes from the nonce alone. s is a simple equation with both the nonce and the key in it."
+  },
+  {
+   "id": "eq4",
+   "say": "معادلة واحدة، ومجهولين. متتحلش. وده كل الأمان.",
+   "en": "One equation with two unknowns. It cannot be solved. And that is all the security there is."
+  },
+  {
+   "id": "leak1",
+   "say": "طب لو حد عرف ال nonce بتاع توقيع واحد بس؟",
+   "en": "What if somebody learns the nonce of just one signature?"
+  },
+  {
+   "id": "leak2",
+   "say": "بقى مجهول واحد. طرح، وقسمة. والمفتاح السري طلع. من توقيع واحد.",
+   "en": "Now there is one unknown. A subtraction and a division, and the secret key is out. From one signature."
+  },
+  {
+   "id": "re1",
+   "say": "ولو معرفهوش، بس اتستخدم مرتين؟",
+   "en": "And if they do not know it, but it was used twice?"
+  },
+  {
+   "id": "re2",
+   "say": "نفس ال nonce، يعني نفس ال r في التوقيعين. فأي حد يبص، يلاحظ التكرار.",
+   "speak": "نفس ال nonce، يعني نفس ال آر في التوقيعين. فأي حد يبص، يلاحظ التكرار.",
+   "en": "The same nonce means the same r in both signatures, so anybody who looks notices the repeat."
+  },
+  {
+   "id": "re3",
+   "say": "ومعادلتين، ومجهولين. رياضة إعدادي. ودي بالظبط قصة ال PlayStation.",
+   "speak": "ومعادلتين، ومجهولين. رياضة إعدادي. ودي بالظبط قصة البلايستيشن.",
+   "en": "Two equations, two unknowns. School maths. And that is exactly the PlayStation story."
+  },
+  {
+   "id": "part1",
+   "say": "بس الجزء المخيف لسه جاي. مش لازم تعرف ال nonce كله.",
+   "en": "But the frightening part is still to come. You do not need to know the whole nonce."
+  },
+  {
+   "id": "part2",
+   "say": "تخيل إن كل مرة بتعرف حاجة صغيرة: الرقم ده أول كام bit فيه أصفار.",
+   "en": "Imagine that each time you learn something small: the first few bits of this number are zeros."
+  },
+  {
+   "id": "part3",
+   "say": "معلومة واحدة زي دي، ملهاش قيمة. بس مية معلومة زيها، بتضيق على المفتاح من مية ناحية.",
+   "en": "One such fact is worth nothing. But a hundred of them squeeze the key from a hundred sides."
+  },
+  {
+   "id": "lat1",
+   "say": "والأداة اللي بتجمعهم اسمها lattice. تخيل نقط مترتبة في فضاء كبير، زي شبكة.",
+   "en": "The tool that combines them is a lattice. Imagine points arranged in a big space, like a grid."
+  },
+  {
+   "id": "lat2",
+   "say": "كل توقيع بيزود بُعد. والمفتاح الصح مستخبي في نقطة قريبة بشكل مش طبيعي.",
+   "en": "Every signature adds a dimension, and the right key hides in a point that is unusually near."
+  },
+  {
+   "id": "lat3",
+   "say": "والخوارزمية بتدور على أقرب نقطة. ومن غير تخمين، المفتاح يظهر.",
+   "en": "The algorithm looks for the nearest point, and without any guessing the key appears."
+  },
+  {
+   "id": "lat4",
+   "say": "لاحظ المفارقة: ال lattices اللي بنبني بيها تشفير ما بعد الكم، هي نفسها أداة هجوم هنا.",
+   "en": "Notice the irony: the lattices we build post-quantum cryptography on are an attack tool here."
+  },
+  {
+   "id": "how1",
+   "say": "طب المهاجم بيعرف الكام bit دول منين؟ من الوقت.",
+   "en": "So where does the attacker get those few bits? From time."
+  },
+  {
+   "id": "how2",
+   "say": "الشريحة بتمشي على ال nonce، bit ورا bit. لو أوله أصفار، بعض البرامج بتتخطاهم.",
+   "en": "The chip walks through the nonce bit by bit. If it starts with zeros, some programs skip them."
+  },
+  {
+   "id": "how3",
+   "say": "فالتوقيع بيخلص أسرع شعرة. يعني التوقيعات السريعة، ال nonce بتاعها قصير.",
+   "en": "So the signature finishes a hair sooner. Fast signatures have a short nonce."
+  },
+  {
+   "id": "min1",
+   "say": "وده هجوم حقيقي، اسمه Minerva. اتنشر في 2020، على كارت ذكي معاه شهادة، وعلى كذا مكتبة مشهورة.",
+   "speak": "وده هجوم حقيقي، اسمه مينيرفا. اتنشر في ألفين وعشرين، على كارت ذكي معاه شهادة، وعلى كذا مكتبة مشهورة.",
+   "en": "This is a real attack, called Minerva, published in 2020, on a certified smart card and several well-known libraries."
+  },
+  {
+   "id": "min2",
+   "say": "الباحثين طلبوا من الكارت حوالي ألفين ومية توقيع. واختاروا أسرعهم. وال lattice كملت الباقي.",
+   "en": "The researchers asked the card for about 2,100 signatures and picked the fastest. The lattice did the rest."
+  },
+  {
+   "id": "min3",
+   "say": "من غير ما يفتحوا الكارت. ومن غير هوائي. مجرد ساعة.",
+   "en": "Without opening the card, and without an antenna. Just a clock."
+  },
+  {
+   "id": "euc1",
+   "say": "والقصة التانية أحدث: EUCLEAK، في 2024.",
+   "speak": "والقصة التانية أحدث: يو سي ليك، في ألفين أربعة وعشرين.",
+   "en": "The second story is newer: EUCLEAK, in 2024."
+  },
+  {
+   "id": "euc2",
+   "say": "هنا العملية الأساسية كانت محمية كويس. بس فيه خطوة صغيرة بعدها: مقلوب ال nonce.",
+   "en": "Here the main operation was well protected. But there is a small step after it: the inverse of the nonce."
+  },
+  {
+   "id": "euc3",
+   "say": "والخطوة دي بتتحسب بخوارزمية من أيام اليونان. وعدد خطواتها بيختلف حسب الرقم.",
+   "en": "That step is computed with an algorithm from ancient Greece, and its number of steps depends on the number."
+  },
+  {
+   "id": "euc4",
+   "say": "فباحث حط هوائي فوق الشريحة، وشاف الخطوات. وطلع المفتاح، بعد كام دقيقة قياس.",
+   "en": "So a researcher put an antenna over the chip, saw the steps, and got the key after a few minutes of measurement."
+  },
+  {
+   "id": "euc5",
+   "say": "الشريحة دي في مفاتيح أمان مشهورة. والثغرة عاشت أربعتاشر سنة، وعدت حوالي تمانين تقييم.",
+   "en": "That chip is inside well-known security keys. The hole lived fourteen years and passed about eighty evaluations."
+  },
+  {
+   "id": "euc6",
+   "say": "والباحث نفسه قال: لو معاك المفتاح ده، استخدمه برضو. لأن الخطر الأكبر عليك هو ال phishing.",
+   "en": "And the researchers themselves said: if you own such a key, use it anyway, because the bigger danger to you is phishing."
+  },
+  {
+   "id": "fix1",
+   "say": "الدفاع. أول حاجة: مصدر عشوائي سليم، ومراقب. وده درس ال TRNG.",
+   "en": "The defence. First: a sound random source that is monitored. That was the TRNG lesson.",
+   "speak": "الدفاع. أول حاجة: مصدر عشوائي سليم، ومراقب. وده درس ال تي آر إن جي."
+  },
+  {
+   "id": "fix2",
+   "say": "تاني حاجة: احسب ال nonce من المفتاح والرسالة، ب hash. فمحتاجش عشوائية خالص.",
+   "en": "Second: compute the nonce from the key and the message with a hash, so no randomness is needed at all."
+  },
+  {
+   "id": "fix3",
+   "say": "بس خد بالك: كده نفس الرسالة بتطلع نفس الخطوات. فلو حد عمل glitch، يقارن الصح بالغلط، ويطلع المفتاح.",
+   "en": "But beware: now the same message takes the same steps. If somebody injects a glitch, they compare right with wrong and get the key."
+  },
+  {
+   "id": "fix4",
+   "say": "فالأحسن خلطة: المفتاح، والرسالة، وشوية عشوائية. لو واحد وقع، الباقي شايل.",
+   "en": "So the best is a mixture: the key, the message and some randomness. If one fails, the others carry it."
+  },
+  {
+   "id": "fix5",
+   "say": "وتالت حاجة: كل خطوة بتلمس ال nonce، تبقى constant time. ومش الضرب بس. المقلوب، والمقارنة، والتحويل.",
+   "en": "Third: every step that touches the nonce must be constant-time. Not only the multiplication, but the inverse, the comparison, the conversion."
+  },
+  {
+   "id": "fix6",
+   "say": "والمقلوب ليه حيلة سهلة: اضرب ال nonce في رقم عشوائي الأول، واقلب، وبعدين شيله.",
+   "en": "And the inverse has an easy trick: multiply the nonce by a random number first, invert, and then remove it."
+  },
+  {
+   "id": "test",
+   "say": "تختبر نفسك إزاي؟ اعمل عشر تلاف توقيع، وقيس الوقت. وارسمه قدام طول ال nonce. لو فيه ميل، فيه مشكلة.",
+   "en": "How do you test yourself? Make ten thousand signatures, measure the time, and plot it against the nonce length. If there is a slope, there is a problem."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نعملها بإيدينا، بأرقام صغيرة. كل الحسابات هنا بباقي القسمة على حداشر.",
+   "en": "Let us do it by hand with small numbers. Every calculation here is the remainder after dividing by eleven."
+  },
+  {
+   "id": "ex2",
+   "say": "عندنا توقيعين بنفس ال nonce. الأول: الرسالة اتنين، وs بسبعة. والتاني: الرسالة تسعة، وs بستة.",
+   "speak": "عندنا توقيعين بنفس ال nonce. الأول: الرسالة اتنين، وإس بسبعة. والتاني: الرسالة تسعة، وإس بستة.",
+   "en": "Two signatures with the same nonce. First: message two, s is seven. Second: message nine, s is six."
+  },
+  {
+   "id": "ex3",
+   "say": "نطرح ال s: سبعة ناقص ستة، بواحد. ونطرح الرسايل: اتنين ناقص تسعة، يعني سالب سبعة.",
+   "speak": "نطرح ال إس: سبعة ناقص ستة، بواحد. ونطرح الرسايل: اتنين ناقص تسعة، يعني سالب سبعة.",
+   "en": "Subtract the s values: seven minus six is one. Subtract the messages: two minus nine is minus seven."
+  },
+  {
+   "id": "ex4",
+   "say": "والسالب سبعة ده، لما نزود عليه حداشر، يبقى أربعة. نقسم أربعة على واحد. ال nonce طلع بأربعة.",
+   "en": "And minus seven, in the world of eleven, is four. Divide four by one. The nonce is four."
+  },
+  {
+   "id": "ex5",
+   "say": "دلوقتي خطوة واحدة بس. سبعة في أربعة، ناقص اتنين، على r. وr هنا بخمسة.",
+   "speak": "دلوقتي خطوة واحدة بس. سبعة في أربعة، ناقص اتنين، على آر. وآر هنا بخمسة.",
+   "en": "Now just one step. Seven times four, minus two, divided by r. And r here is five."
+  },
+  {
+   "id": "ex6",
+   "say": "والناتج تلاتة. ده المفتاح السري. طلع بأربع عمليات حسابية، من غير أي كمبيوتر.",
+   "en": "The result is three. That is the secret key. Four operations, with no computer."
+  },
+  {
+   "id": "ex7",
+   "say": "طب والمفتاح الحقيقي، اللي أطول من كده بكتير جدا؟ مش فارقة. نفس الأربع عمليات بالظبط.",
+   "en": "And if the real key is much, much longer? It makes no difference. Exactly the same four operations."
+  },
+  {
+   "id": "ex8",
+   "say": "عشان كده طول المفتاح مبيحميش من الغلطة دي. اللي بيحمي، إن الرقم ميتكررش أبدا.",
+   "en": "That is why key length does not protect against this mistake. What protects is that the number never repeats."
+  },
+  {
+   "id": "ex9",
+   "say": "جربها على ورقة بأرقام من عندك، وهتشوفها بتطلع كل مرة.",
+   "en": "Try it on paper with numbers of your own, and see it work every time."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال nonce سر زي المفتاح بالظبط. يتكرر مرة، أو يتعرف، المفتاح راح.",
+   "en": "To sum up: the nonce is as secret as the key. Repeat it once, or let it be known, and the key is gone."
+  },
+  {
+   "id": "recap2",
+   "say": "وحتى كام bit منه كفاية، لو عندك توقيعات كتير. فاحمي كل خطوة بتلمسه.",
+   "en": "Even a few bits are enough, given many signatures. So protect every step that touches it."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، ووقع مرتين بنفس ال nonce. وشوف المفتاح بيطلع قدامك في سطرين.",
+   "en": "Open the lab, sign twice with the same nonce, and watch the key come out in two lines."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "re2",
+   "q": "Two signatures from the same key have the same r value. What does that mean?",
+   "options": [
+    "The messages are equal",
+    "The nonce was reused, so the key can be computed",
+    "The key is strong",
+    "Nothing"
+   ],
+   "answer": 1,
+   "why": "r depends only on the nonce. Two equations then have two unknowns."
+  },
+  {
+   "after": "how3",
+   "q": "Signatures with a short nonce finish a little sooner. Why is that enough for an attack?",
+   "options": [
+    "The time shows the message",
+    "Many small hints about nonces add up in a lattice",
+    "It wears out the chip",
+    "It is not enough"
+   ],
+   "answer": 1,
+   "why": "Each hint is tiny, but hundreds of them single out the key."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a142-1",
+   "q": "How many signatures are needed if one nonce is fully known?",
+   "options": [
+    "One",
+    "Two",
+    "About 2,000",
+    "It is impossible"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "One equation with one unknown."
+  },
+  {
+   "id": "a142-2",
+   "q": "Which step was unprotected in the EUCLEAK attack?",
+   "options": [
+    "The hash",
+    "The inversion of the nonce",
+    "The random source",
+    "The USB link"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The main multiplication was protected. A small helper step was not."
+  },
+  {
+   "id": "a142-3",
+   "q": "What is the weakness of a purely deterministic nonce?",
+   "options": [
+    "It repeats for different messages",
+    "Faults can be compared, because the same message repeats the same steps",
+    "It is too long",
+    "It needs the internet"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "That is why a mixture with some randomness is recommended."
+  },
+  {
+   "id": "a142-4",
+   "q": "What does blinding the inversion do?",
+   "options": [
+    "Makes it faster",
+    "Hides the nonce behind a random factor during the step",
+    "Removes the nonce",
+    "Encrypts the message"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The number of steps then depends on a random value."
+  },
+  {
+   "id": "a142-5",
+   "q": "What was the PlayStation 3 mistake?",
+   "options": [
+    "A short key",
+    "The same nonce for every signature",
+    "A stolen laptop",
+    "A weak hash"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The arithmetic to recover the key is school-level."
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "id": "0.6",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "خانة مكتوب فيها: اكتب اسمك. وواحد كتب مية حرف بدل عشرة. وبقى المتحكم في الجهاز كله.",
+   "en": "A field says: type your name. Somebody typed a hundred letters instead of ten, and now controls the whole machine."
+  },
+  {
+   "id": "hook2",
+   "say": "مكسرش تشفير، ومعرفش password. هو بس كتب أكتر من اللازم.",
+   "en": "They broke no cipher and knew no password. They just wrote too much."
+  },
+  {
+   "id": "title",
+   "say": "النهارده أشهر نوعين ثغرات في ال software: كلام بيفيض عن مكانه، وكلام بيتحول لأوامر.",
+   "en": "Today, the two most famous kinds of software holes: data that overflows its place, and data that turns into commands."
+  },
+  {
+   "id": "mem1",
+   "say": "تعالى نبص جوه ال memory. لما function تشتغل، بتاخد حتة من ال stack.",
+   "en": "Look inside the memory. When a function runs, it takes a piece of the stack."
+  },
+  {
+   "id": "mem2",
+   "say": "فيها مكان للاسم، عشر خانات. وبعده على طول، حاجة خطيرة: عنوان الرجوع.",
+   "en": "In it is room for the name, ten cells. And right after it, something dangerous: the return address."
+  },
+  {
+   "id": "mem3",
+   "say": "يعني لما ال function تخلص، ال processor بيقرا العنوان ده، ويروحله. من غير ما يسأل.",
+   "en": "When the function ends, the processor reads that address and goes there, without asking."
+  },
+  {
+   "id": "ovf1",
+   "say": "دلوقتي نكتب الاسم. حرف، حرف، حرف. وصلنا للخانة العاشرة. ولغة C مبتوقفش.",
+   "speak": "دلوقتي نكتب الاسم. حرف، حرف، حرف. وصلنا للخانة العاشرة. ولغة السي مبتوقفش.",
+   "en": "Now we write the name. Letter by letter. We reach the tenth cell. And the C language does not stop."
+  },
+  {
+   "id": "ovf2",
+   "say": "فالحروف بتكمل فوق اللي بعدها. وعنوان الرجوع اتمسح، واتكتب مكانه اللي أنا عايزه.",
+   "en": "The letters carry on over what comes next. The return address is wiped, and what I want is written there."
+  },
+  {
+   "id": "ovf3",
+   "say": "ال function خلصت، وال processor راح للعنوان الجديد. وبقى بينفذ كود المهاجم.",
+   "en": "The function ends, the processor goes to the new address, and now runs the attacker's code."
+  },
+  {
+   "id": "ovf4",
+   "say": "ده اسمه buffer overflow. معروف من السبعينات، ولسه بيطلع كل أسبوع.",
+   "en": "This is a buffer overflow. Known since the seventies, and still found every week."
+  },
+  {
+   "id": "def1",
+   "say": "نبدأ ندافع. أول فكرة: canary. رقم عشوائي نحطه قبل عنوان الرجوع.",
+   "en": "Let us defend. The first idea is a canary: a random number placed before the return address."
+  },
+  {
+   "id": "def2",
+   "say": "لو الكلام فاض، هيدوس على الرقم ده الأول. فقبل ما نرجع، نبص عليه. اتغير؟ نوقف البرنامج.",
+   "en": "If the data overflows it must step on that number first. So before returning we check it. Changed? Stop the program."
+  },
+  {
+   "id": "def3",
+   "say": "الفكرة التانية من ال hardware: صفحة ال memory، يا تتكتب، يا تتنفذ. مش الاتنين مع بعض.",
+   "en": "The second idea comes from hardware: a page of memory may be written or executed, never both."
+  },
+  {
+   "id": "def4",
+   "say": "فلو المهاجم كتب كود في الاسم، ال processor هيرفض ينفذه.",
+   "en": "So if the attacker writes code into the name, the processor refuses to run it."
+  },
+  {
+   "id": "rop1",
+   "say": "المهاجم رد: ماشي، مش هكتب كود. هستخدم الكود بتاعك انت.",
+   "en": "The attacker answers: fine, I will not write code. I will use yours."
+  },
+  {
+   "id": "rop2",
+   "say": "بياخد حتت صغيرة موجودة أصلًا في البرنامج، ويلزقها ورا بعض بعناوين رجوع. زي جواب متقصوص من الجرايد.",
+   "en": "They take small pieces already in the program and chain them with return addresses. Like a letter cut from newspapers."
+  },
+  {
+   "id": "rop3",
+   "say": "دي اسمها return-oriented programming. فرجعنا ال hardware يرد.",
+   "en": "This is called return-oriented programming. So hardware had to answer again."
+  },
+  {
+   "id": "rop4",
+   "say": "shadow stack: نسخة تانية من عناوين الرجوع، في مكان البرنامج ميقدرش يكتب فيه.",
+   "en": "A shadow stack: a second copy of the return addresses, where the program cannot write."
+  },
+  {
+   "id": "rop5",
+   "say": "وقبل كل رجوع، ال processor بيقارن الاتنين. مختلفين؟ وقف.",
+   "en": "Before every return the processor compares the two. Different? Stop."
+  },
+  {
+   "id": "aslr",
+   "say": "ومعاها فكرة تانية: كل مرة البرنامج يشتغل، نحط كل حاجة في عنوان عشوائي. فالمهاجم مش عارف يروح فين.",
+   "en": "And another idea: each time the program starts, put everything at a random address, so the attacker does not know where to go."
+  },
+  {
+   "id": "uaf1",
+   "say": "وفيه ابن عم ال overflow: use after free. البرنامج رجع الأوضة، ولسه معاه المفتاح.",
+   "speak": "وفيه إبن عَمّ الأوفرفلو: use after free. البرنامج رجّع الأوضة، ولسه معاه المفتاح.",
+   "en": "The overflow has a cousin: use after free. The program gave back the room and still holds the key."
+  },
+  {
+   "id": "uaf2",
+   "say": "حد تاني سكن فيها. والبرنامج داخل يكتب، فاكرها لسه بتاعته.",
+   "en": "Somebody else moved in. And the program walks in to write, thinking it is still its own."
+  },
+  {
+   "id": "root1",
+   "say": "كل الدفاعات دي بتصعب الاستغلال. بس الثغرة لسه موجودة. فين الحل من الجذر؟",
+   "en": "All these defences make the hole harder to use. But the hole is still there. Where is the root cure?"
+  },
+  {
+   "id": "root2",
+   "say": "لغات بتراجع الحدود بنفسها، زي Rust. لو كتبت برا المكان، البرنامج بيرفض.",
+   "speak": "لغات بتراجع الحدود بنفسها، زي راست. لو كتبت برا المكان، البرنامج بيرفض.",
+   "en": "Languages that check the limits themselves, like Rust. Write outside the space and the program refuses."
+  },
+  {
+   "id": "root3",
+   "say": "وفيه رقم حقيقي. في أندرويد، ثغرات ال memory كانت أكتر من سبعين في المية من الكل، في 2019.",
+   "en": "There is a real number. In Android, memory holes were more than seventy per cent of all of them in 2019.",
+   "speak": "وفيه رقم حقيقي. في أندرويد، ثغرات ال memory كانت أكتر من سبعين في المية من الكل، في ألفين وتسعتاشر."
+  },
+  {
+   "id": "root4",
+   "say": "وبعد ما الكود الجديد بقى بلغات آمنة، نزلت تحت عشرين في المية في 2025.",
+   "en": "After new code moved to safe languages, that fell below twenty per cent in 2025.",
+   "speak": "وبعد ما الكود الجديد بقى بلغات آمنة، نزلت تحت عشرين في المية في ألفين خمسة وعشرين."
+  },
+  {
+   "id": "root5",
+   "say": "لاحظ: محدش كتب القديم كله من الأول. بس وقفوا يزودوا جديد غلط.",
+   "en": "Notice: nobody rewrote all the old code. They only stopped adding new mistakes."
+  },
+  {
+   "id": "root6",
+   "say": "وال hardware بيساعد القديم. pointers بحدود، و memory ملونة. وده في موديول الخصوصية.",
+   "en": "And hardware helps the old code: pointers with limits and coloured memory. That is in the privacy module."
+  },
+  {
+   "id": "inj1",
+   "say": "النوع التاني مختلف خالص. مفيش حاجة فاضت. المشكلة في الخلط بين الكلام والأوامر.",
+   "en": "The second kind is quite different. Nothing overflowed. The problem is mixing data with commands."
+  },
+  {
+   "id": "inj2",
+   "say": "الموقع بيكلم ال database بجملة SQL. هات المستخدم اللي اسمه، وبعدين يلزق اللي انت كتبته.",
+   "speak": "الموقع بيكلم ال database بجملة إس كيو إل. هات المستخدم اللي اسمه، وبعدين يلزق اللي انت كتبته.",
+   "en": "The site talks to the database with an SQL sentence: get the user whose name is, and then pastes what you typed."
+  },
+  {
+   "id": "inj3",
+   "say": "فبدل الاسم، أكتب علامة تقفل الجملة، وبعدها: أو واحد يساوي واحد.",
+   "en": "So instead of a name I type a quote that closes the sentence, and then: or one equals one."
+  },
+  {
+   "id": "inj4",
+   "say": "ودايمًا واحد يساوي واحد. فال database رجعت كل المستخدمين.",
+   "en": "One always equals one. So the database returns every user."
+  },
+  {
+   "id": "inj5",
+   "say": "الكلام بتاعي بقى جزء من الأمر. لأن الاتنين ماشيين في نفس الخط، من غير فاصل.",
+   "en": "My words became part of the command, because both travel on the same line with no wall between them."
+  },
+  {
+   "id": "inj6",
+   "say": "الحل مش إنك تمنع علامات معينة. الحل إن الأمر يتبعت لوحده، والقيمة لوحدها.",
+   "en": "The cure is not to ban certain characters. It is to send the command by itself and the value by itself."
+  },
+  {
+   "id": "inj7",
+   "say": "ساعتها ال database عارفة: ده اسم. حتى لو شكله أمر، هتدور على واحد اسمه كده.",
+   "en": "Then the database knows: this is a name. Even if it looks like a command, it searches for somebody with that name."
+  },
+  {
+   "id": "inj8",
+   "say": "واحفظ الفكرة دي كويس. لأنها هترجع في آخر موديول، مع ال AI. بس ساعتها، مفيش فاصل ينقذنا.",
+   "speak": "واحفظ الفكرة دي كويس. لأنها هترجع في آخر موديول، مع ال إيه آي. بس ساعتها، مفيش فاصل ينقذنا.",
+   "en": "Remember this idea well. It returns in the last module, with AI. But there, no such wall saves us."
+  },
+  {
+   "id": "rtl",
+   "say": "ونفس العقلية في ال RTL. FIFO من غير مراجعة الحدود، هو buffer overflow في السيليكون. ومفيش update يصلحه.",
+   "speak": "ونفس العقلية في الآر تي إل. فايفو من غير مراجعة الحدود، هو buffer overflow في السيليكون. ومفيش update يصلحه.",
+   "en": "The same thinking applies to RTL. A FIFO without a limit check is a buffer overflow in silicon, and no update fixes it."
+  },
+  {
+   "id": "sup1",
+   "say": "وآخر حاجة: أغلب الكود في برنامجك، انت مكتبتوش. مكتبات من ناس تانية.",
+   "en": "One last thing: you did not write most of the code in your program. It is other people's libraries."
+  },
+  {
+   "id": "sup2",
+   "say": "فاعمل قايمة بكل اللي جواه، وحدثه بسرعة. زي قايمة مكونات الأكل. لو مكون طلع فاسد، تعرف مين اتأثر.",
+   "en": "So keep a list of what is inside and update quickly. Like a list of ingredients: if one turns out bad, you know who is affected."
+  },
+  {
+   "id": "ex1",
+   "say": "تعالى نشوف مثال حقيقي، هز الإنترنت كله في 2014. اسمه Heartbleed.",
+   "speak": "تعالى نشوف مثال حقيقي، هز الإنترنت كله في ألفين وأربعتاشر. اسمه Heartbleed.",
+   "en": "A real example that shook the whole internet in 2014, called Heartbleed."
+  },
+  {
+   "id": "ex2",
+   "say": "فيه رسالة صغيرة، بتسأل ال server: انت لسه صاحي؟ لو صاحي، رجعلي الكلمة دي، وطولها كذا.",
+   "en": "A small message asks the server: are you still awake? If so, send me back this word, and its length is so much."
+  },
+  {
+   "id": "ex3",
+   "say": "المهاجم بعت كلمة من حرف واحد، وقال: طولها أربعة وستين ألف. وال server صدقه.",
+   "en": "The attacker sent a one-letter word and said: its length is sixty-four thousand. And the server believed it."
+  },
+  {
+   "id": "ex4",
+   "say": "فرجع الحرف، ومعاه كل اللي جنبه في الذاكرة. كلمات سر، ومفاتيح، ورسايل ناس تانية.",
+   "en": "So it sent back the letter, together with everything next to it in memory. Passwords, keys, other people's messages."
+  },
+  {
+   "id": "ex5",
+   "say": "لاحظ: هنا محدش كتب بره المكان. قرينا بره المكان. والقراءة لوحدها كفاية.",
+   "en": "Notice: nobody wrote outside the space here. We read outside it. And reading alone is enough."
+  },
+  {
+   "id": "ex6",
+   "say": "والحل كان سطر واحد: الطول اللي انت قلته، أكبر من اللي وصلني فعلا؟ يبقى ارفض.",
+   "en": "And the fix was one line: is the length you claim more than what actually reached me? Then refuse."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. راجع الحدود قبل ما تكتب، أو استخدم لغة بتراجعها لوحدها.",
+   "en": "To sum up: check the limits before you write, or use a language that does it for you."
+  },
+  {
+   "id": "recap2",
+   "say": "ومتخلطش الكلام بالأوامر أبدًا. وكل اللي جاي من برا، متثقش فيه لحد ما تراجعه.",
+   "en": "Never mix data with commands. And trust nothing from outside until you have checked it."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، واكتب لحد ما تدوس على عنوان الرجوع. وبعدها شغل الدفاعات، واحد واحد.",
+   "en": "Open the lab and type until you step on the return address. Then switch the defences on, one by one."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "ovf1",
+   "q": "The name fills its ten cells and the program keeps writing. What is overwritten next?",
+   "options": [
+    "The program's code",
+    "The return address",
+    "The hard disk",
+    "The user's password"
+   ],
+   "answer": 1,
+   "why": "It sits right after the buffer in this layout. Whoever controls it controls where the processor goes."
+  },
+  {
+   "after": "inj5",
+   "q": "What is the real cause of SQL injection?",
+   "options": [
+    "A short password",
+    "Data and commands share one line with nothing between them",
+    "A slow database",
+    "Missing encryption"
+   ],
+   "answer": 1,
+   "why": "That is why the cure is to send the command and the value separately."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a06-1",
+   "q": "What does a stack canary do?",
+   "options": [
+    "Encrypts the stack",
+    "Detects that something before the return address was overwritten",
+    "Stops all bugs",
+    "Makes code faster"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It detects the overflow before the return. It does not remove the bug."
+  },
+  {
+   "id": "a06-2",
+   "q": "Memory is writable or executable, never both. How do attackers get around that?",
+   "options": [
+    "They cannot",
+    "By chaining pieces of code that are already there",
+    "By guessing the password",
+    "By turning off the screen"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "That is return-oriented programming. A shadow stack in hardware answers it."
+  },
+  {
+   "id": "a06-3",
+   "q": "What made memory-safety holes in Android fall below 20 % of the total?",
+   "options": [
+    "Rewriting all old code",
+    "Writing new code in memory-safe languages",
+    "Stronger passwords",
+    "Removing the network"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Old code gets better with age. Most new holes came from new unsafe code."
+  },
+  {
+   "id": "a06-4",
+   "q": "What is the right fix for SQL injection?",
+   "options": [
+    "Ban the quote character",
+    "Send the query and the values separately",
+    "Hide error messages",
+    "Use HTTPS"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "With parameters, the database never reads the value as a command."
+  },
+  {
+   "id": "a06-5",
+   "q": "Why is a missing limit check in RTL worse than in software?",
+   "options": [
+    "It is slower",
+    "It cannot be fixed with an update after the chip is made",
+    "It never happens",
+    "It is easier to see"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The mistake is in the silicon."
+  }
+ ]
+}
