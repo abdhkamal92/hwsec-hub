@@ -70,7 +70,7 @@ function Brand() {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Hardware Security Hub, home">
       <img src="./favicon.svg" alt="" className="h-9 w-9 shrink-0 rounded-xl" />
-      <span className="font-display text-[19px] font-bold leading-tight">Hardware Security Hub</span>
+      <span className="font-display whitespace-nowrap text-[16px] font-bold leading-tight">Hardware Security Hub</span>
     </Link>
   )
 }

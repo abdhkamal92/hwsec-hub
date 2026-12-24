@@ -9,6 +9,9 @@ const ready = LESSONS.filter((l) => l.load)
 export default function AcademyPage() {
   const progress = useAcademyProgress()
   const done = ready.filter((l) => progress[l.id]?.done).length
+  const started = (l: LessonMeta) => (progress[l.id]?.t ?? 0) > 5
+  const open = ready.filter((l) => !progress[l.id]?.done)
+  const next = [...open.filter(started), ...open.filter((l) => !started(l))].slice(0, 2)
   const row = (l: LessonMeta, hue: string) => {
     const p = progress[l.id]
     if (!l.load) return (
@@ -20,7 +23,7 @@ export default function AcademyPage() {
       <Link key={l.id} to={`/academy/${l.id}`} className="my-1 flex items-center gap-3 rounded-xl border px-3 py-3 hover:bg-white/[.04]" style={{ borderColor: hue + '66', background: hue + '14' }}>
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full" style={{ background: hue, color: '#120c07' }}>{p?.done ? <CheckCircle2 size={20} /> : <Play size={18} fill="currentColor" className="ml-0.5" />}</span>
         <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug">{l.title}</span>
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-ink-400"><span className="inline-flex items-center gap-1"><Clock3 size={12} /> {l.minutes} min</span>{p?.quiz !== undefined && <span>quiz {Math.round(p.quiz * 100)} %</span>}{!p?.done && (p?.t ?? 0) > 5 && <span>continue</span>}</span>
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-ink-400"><span className="inline-flex items-center gap-1"><Clock3 size={12} /> {l.minutes} min</span>{p?.quiz !== undefined && <span>quiz {Math.round(p.quiz * 100)} %</span>}{!p?.done && started(l) && <span>continue</span>}</span>
         </span>
       </Link>
     )
@@ -29,9 +32,9 @@ export default function AcademyPage() {
     <div className="space-y-6">
       <div>
         <h1 className="h1">Hardware Security Academy</h1>
-        <p className="mt-2 max-w-2xl text-ink-400">The book as short animated lessons, narrated in Egyptian Arabic with English terms. {MODULES.length} modules, {LESSONS.length} videos planned, {ready.length} ready to watch{done > 0 ? `, ${done} finished` : ''}.</p>
+        <p className="mt-2 max-w-2xl text-ink-400">The book as short animated lessons, narrated in Egyptian Arabic with English terms. {MODULES.length} modules, {ready.length === LESSONS.length ? `${ready.length} videos, about ${Math.round(ready.reduce((n, l) => n + l.minutes!, 0) / 6) / 10} hours` : `${LESSONS.length} videos planned, ${ready.length} ready to watch`}{done > 0 ? `, ${done} finished` : ''}.</p>
       </div>
-      <section><h2 className="mb-2 text-lg font-bold">Watch now</h2><div className="grid gap-x-3 md:grid-cols-2">{MODULES.flatMap((m) => m.lessons.filter((l) => l.load).map((l) => row(l, m.hue)))}</div></section>
+      {next.length > 0 && <section><h2 className="mb-2 text-lg font-bold">{next.some(started) ? 'Continue' : 'Watch next'}</h2><div className="grid gap-x-3 md:grid-cols-2">{next.map((l) => row(l, MODULES.find((m) => m.lessons.includes(l))!.hue))}</div></section>}
       <div className="grid items-start gap-3 md:grid-cols-2">
         {MODULES.map((m) => (
           <section key={m.num} className="card p-4">
