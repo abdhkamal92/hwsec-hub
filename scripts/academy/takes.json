@@ -1,6 +1,8 @@
 {
  "aesmodes:aes6b": 4,
  "aesmodes:aes9": 6,
+ "ake:mis4": 4,
+ "ake:sig5": 7,
  "arbiter:met3": 2,
  "fault:mod3": 100,
  "fault:recap1": 100,
@@ -26,5 +28,7 @@
  "power:tvla2": 2,
  "quantum:mos3": 4,
  "quantum:split": 4,
+ "rtlbugs:fsm2": 4,
+ "rtlbugs:hook": 6,
  "spectre:recap1": 4
 }
