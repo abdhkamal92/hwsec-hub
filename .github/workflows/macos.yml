@@ -37,6 +37,7 @@ jobs:
         run: npm run dist -- -c.extraMetadata.version="$(node -p "require('../package.json').version")"
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          CSC_FOR_PULL_REQUEST: 'true' # sign (ad hoc, no certificate involved) in pull requests too
       - name: Open the app and check it
         working-directory: desktop
         run: |

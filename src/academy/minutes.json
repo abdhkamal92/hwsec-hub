@@ -1,5 +1,6 @@
 {
  "arbiter": 5,
+ "fault": 5,
  "fuzzy": 5,
  "power": 6,
  "ropuf": 5,
