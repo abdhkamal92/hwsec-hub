@@ -2,13 +2,13 @@
  * Paper intake: recognise identifiers in pasted/shared text, fetch metadata and an open-access PDF,
  * and detect duplicates. Sources (all free, no key): Crossref, DataCite, OpenAlex, arXiv, and the
  * citation_* meta tags that most publishers, IACR ePrint and arXiv put in their HTML pages.
- * On Android requests go through CapacitorHttp (no CORS); in a browser some PDF hosts refuse, and the
+ * In the Android and macOS apps requests skip the browser (no CORS); in a browser some PDF hosts refuse, and the
  * link is kept instead.
  */
-import { Capacitor, CapacitorHttp } from '@capacitor/core'
+import { hasNativeHttp, nativeRequest } from './http'
 import type { LibraryDoc } from './types'
 
-export const native = Capacitor.isNativePlatform()
+export const native = hasNativeHttp
 
 export interface PaperRef { doi?: string; arxivId?: string; eprint?: string; url?: string }
 
@@ -33,8 +33,8 @@ export function parseRef(text: string): PaperRef | null {
 
 async function getText(url: string, accept = 'application/json'): Promise<{ status: number; text: string }> {
   if (native) {
-    const r = await CapacitorHttp.get({ url, headers: { accept, 'user-agent': 'Mozilla/5.0 (Android) HardwareSecurityHub' }, responseType: 'text' })
-    return { status: r.status, text: typeof r.data === 'string' ? r.data : JSON.stringify(r.data) }
+    const r = await nativeRequest({ url, headers: { accept } })
+    return { status: r.status, text: r.data }
   }
   const r = await fetch(url, { headers: { accept } })
   return { status: r.status, text: await r.text() }
@@ -45,8 +45,8 @@ const getJson = async (url: string) => { const r = await getText(url); if (r.sta
 export async function downloadPdf(url: string): Promise<Blob | null> {
   try {
     if (native) {
-      const r = await CapacitorHttp.get({ url, responseType: 'blob', headers: { accept: 'application/pdf', 'user-agent': 'Mozilla/5.0 (Android) HardwareSecurityHub' } })
-      if (r.status >= 400 || typeof r.data !== 'string') return null
+      const r = await nativeRequest({ url, binary: true, headers: { accept: 'application/pdf' } })
+      if (r.status >= 400) return null
       const bin = atob(r.data)
       const bytes = new Uint8Array(bin.length)
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)

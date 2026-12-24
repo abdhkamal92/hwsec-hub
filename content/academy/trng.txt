@@ -1,0 +1,59 @@
+# 5.5
+## Numbers nobody can guess
+hook | كل اللي اتكلمنا عليه، مفاتيح و nonces و masks، محتاج حاجة واحدة: أرقام محدش يعرف يخمنها. | Everything we have discussed, keys, nonces, masks, needs one thing: numbers nobody can guess.
+hook2 | والكمبيوتر معمول عشان يعمل نفس الحاجة كل مرة بالظبط. فنجيب العشوائية منين؟ | And a computer is built to do exactly the same thing every time. So where does randomness come from?
+title | من ال noise. الحاجة اللي بنحاربها طول عمرنا في ال analog، هنا هي المنتج نفسه. | From noise. The thing we fight all our lives in analog design is the product here.
+prng | فيه نوعين. الأول معادلة بتبدأ من seed. شكلها عشوائي، بس اللي يعرف ال seed يعرف كل الأرقام اللي جاية. | There are two kinds. The first is a formula that starts from a seed. It looks random, but whoever knows the seed knows every number to come.
+trng | والتاني TRNG، يعني مصدر فيزيائي حقيقي. مفيش seed، ومفيش حاجة تتسرق. | The second is a TRNG: a real physical source. There is no seed, so there is nothing to steal.
+prac | وفي الواقع بنستخدم الاتنين مع بعض. الفيزيا بتدي ال seed، والمعادلة بتطلع منه أرقام كتير بسرعة. | In practice we use both. The physics gives the seed, and the formula turns it into many numbers, quickly.
+nonce | وفيه قصة مشهورة. جهاز ألعاب كبير استخدم نفس الرقم العشوائي في كل توقيع، فالمفتاح السري بتاعه اتحسب على ورقة. | There is a famous story. A big games console used the same random number in every signature, so its secret key could be worked out on paper.
+## Harvesting jitter
+jit1 | أشهر مصدر جوه الشرايح هو ال jitter. خد ring oscillator، وبص على ال edges بتاعته. | The most common source inside chips is jitter. Take a ring oscillator and look at its edges.
+jit2 | كل edge المفروض تيجي في ميعادها. بس ال thermal noise بيقدمها أو يأخرها سنة صغيرة. | Every edge should come on time. But thermal noise moves it a tiny bit early or late.
+jit3 | والسنة الصغيرة دي بتتراكم. بعد دورة واحدة مش باينة. بعد ألف دورة، بقيت مش عارف ال edge فين. | And those tiny errors add up. After one cycle you cannot see it. After thousands, you no longer know where the edge is.
+walk | زي واحد بيمشي وهو مغمض. أول خطوة انت عارف مكانه. بعد ألف خطوة، ممكن يبقى في أي حتة. | Like someone walking with their eyes closed. After one step you know where they are. After a thousand, they could be anywhere.
+sqrt | والتراكم ده مش خطي. عشان ال jitter يتضاعف، لازم تستنى أربع أضعاف الوقت. زي الجذر التربيعي بالظبط. | And this growth is not linear. To double the jitter you must wait four times as long. It follows the square root.
+samp1 | دلوقتي ناخد clock بطيئة، ونصور بيها ال oscillator السريع. طلع one ولا zero؟ ده ال bit بتاعنا. | Now take a slow clock and use it to sample the fast oscillator. Was it one or zero? That is our bit.
+## Too fast is not random
+fast1 | المشكلة لو استعجلت. لو ال jitter لسه صغير، ال sample بيقع في نفس المكان كل مرة. | The problem is being in a hurry. If the jitter is still small, the sample lands in the same place every time.
+fast2 | ساعتها ال bits شكلها بيتغير، بس اللي عارف التردد يقدر يتوقعها. | Then the bits may look varied, but someone who knows the frequency can predict them.
+slow1 | ولو استنيت كفاية، ال jitter بيغطي الدورة كلها. ال edge ممكن تبقى في أي مكان، وال bit بقى عادل. | If you wait long enough, the jitter covers the whole period. The edge could be anywhere, and the bit becomes fair.
+slow2 | والتحسن سريع جدًا. لو ضاعفت ال jitter من تلاتة من عشرة لستة من عشرة من الدورة، الميل بيقل حوالي ميتين مرة. | And it improves very fast. Double the jitter from 0.3 to 0.6 of a period, and the worst bias falls about two hundred times.
+rate1 | في مثال الكتاب، عشان نوصل لميل أقل من واحد في الألف، استنينا اتنين وتمانين ألف دورة بين كل bit والتاني. | In the book's example, to get the bias below one in a thousand, we waited 82,000 cycles between bits.
+rate2 | يعني oscillator سرعته خمسمية ميجا، بيطلع حوالي ستة كيلو bits بس في الثانية. العشوائية الحقيقية غالية. | So an oscillator at 500 megahertz gives only about 6 kilobits per second. Real randomness is expensive.
+rate3 | والحل إنك تشغل كذا oscillator مع بعض، وتعمل XOR للنتايج. كل واحد فيهم بيضيف شوية عشوائية من عنده. | The answer is to run several oscillators together and XOR the results. Each one adds a little randomness of its own.
+flick | وفيه فخ هنا. جزء من ال noise بطيء، اسمه flicker، والمهاجم ممكن يتابعه. فمتحسبش غير ال thermal noise بس. | There is a trap here. Part of the noise is slow, called flicker noise, and an attacker may track it. So count only the thermal noise.
+## The whole machine
+arch1 | عشان كده ال TRNG مش مجرد oscillator. دي ماكينة من كذا مرحلة. | That is why a TRNG is not just an oscillator. It is a machine with several stages.
+arch2 | أول حاجة ال noise source. دي الحتة الفيزيائية الوحيدة، وكل العشوائية جاية منها. | First comes the noise source. It is the only physical part, and all the randomness comes from it.
+arch3 | بعدها health tests، بتراقب ال bits وهي طالعة. ولو المصدر مات، لازم توقف كل حاجة فورًا. | Then health tests, which watch the bits as they come out. If the source dies, they must stop everything at once.
+arch3b | أبسط اختبار بيسأل: هل نفس القيمة اتكررت كتير ورا بعض؟ والتاني بيسأل: هل قيمة معينة بتظهر أكتر من اللازم؟ | The simplest test asks: did the same value repeat too many times in a row? The second asks: does one value appear too often?
+arch4 | بعدها conditioner. ده hash بيعصر bits كتير ضعيفة، ويطلع bits أقل بس قوية. | Then a conditioner: a hash that squeezes many weak bits into fewer strong ones.
+arch5 | وخد بالك، ال hash مش بيخلق عشوائية. لو داخل له عشرة bits سر، مش هيطلع أكتر من عشرة، مهما كان شكل الخرج. | And be careful, a hash does not create randomness. If ten secret bits go in, no more than ten come out, however good the output looks.
+arch6 | وفي الآخر generator سريع، بياخد ال seed ده، ويغذي بيه بقية الشريحة. | Finally a fast generator takes that seed and feeds the rest of the chip.
+## Tests cannot prove it
+test1 | سؤال خطير. لو ال bits نجحت في كل الاختبارات الإحصائية، تبقى عشوائية؟ | A dangerous question. If the bits pass every statistical test, are they random?
+test2 | لأ. خد AES، وشغله على عداد بمفتاح أنا عارفه. الخرج هينجح في كل الاختبارات. | No. Take AES and run it on a counter, with a key I know. The output will pass every test.
+test3 | بس بالنسبة لي أنا، مفيش ولا bit واحد مفاجأة. ال entropy هنا صفر. | But to me, not one bit is a surprise. The entropy here is zero.
+test4 | الاختبار بيقولك إن فيه حاجة غلط. عمره ما بيقولك إن كل حاجة صح. | A test can tell you something is wrong. It can never tell you everything is right.
+test5 | زي دكتور بيقيس الحرارة. لو عالية، فيه مشكلة أكيد. لو عادية، ده مش معناه إنك سليم مية في المية. | Like a doctor taking your temperature. If it is high, something is wrong. If it is normal, that does not mean you are perfectly healthy.
+std1 | عشان كده المعايير بتطلب منك model فيزيائي. اشرح ال noise جاي منين، وبكام، واثبت أقل entropy ممكنة. | That is why the standards ask for a physical model: explain where the noise comes from and how much, and prove the lowest possible entropy.
+std2 | المعيار الأمريكي من NIST والمعيار الألماني من BSI، الاتنين متفقين على النقطة دي: مفيش شهادة من غير تفسير للفيزيا. | The American standard from NIST and the German one from BSI agree on this point: no certificate without an explanation of the physics.
+## Attacks
+att1 | والمهاجم هنا مش بيخمن. المهاجم بيحاول يموت ال noise نفسه. | And the attacker here does not guess. The attacker tries to kill the noise itself.
+att2 | يحقن تردد معين على ال supply، فال oscillators تقفل عليه، وتمشي معاه زي العساكر. | They inject a chosen frequency on the supply, the oscillators lock to it, and march along in step.
+att3 | أو يبرد الشريحة، فال thermal noise يقل. والأرقام تفضل طالعة، وشكلها عادي جدًا. | Or they cool the chip, so thermal noise drops. Numbers keep coming out, and they look perfectly normal.
+att3b | وده أخطر نوع. لأن الجهاز مش بيقع ومفيش error. هو بس بيطلع مفاتيح المهاجم يقدر يخمنها. | This is the most dangerous kind. The device does not crash and shows no error. It just makes keys the attacker can guess.
+att4 | عشان كده ال health tests لازم تكون جوه الشريحة، وشغالة طول الوقت، مش مرة واحدة في المصنع. | That is why health tests must be inside the chip and run all the time, not once in the factory.
+layout | ولمهندس ال layout دور هنا. ابعد ال oscillators عن بعض، واعزل ال supply بتاعهم، عشان ميقفلوش على بعض. | The layout engineer has a role here: keep the oscillators apart and isolate their supply, so they do not lock to each other.
+## Recap
+recap1 | نلخص. العشوائية بتيجي من الفيزيا، مش من المعادلة. واستنى لحد ما ال jitter يغطي الدورة. | To sum up. Randomness comes from physics, not from a formula. And wait until the jitter covers the period.
+recap2 | راقب المصدر طول الوقت. ومتصدقش اختبار إحصائي لوحده، مهما كانت النتيجة خضرا. | Watch the source all the time. And never trust a statistical test alone, however green the result.
+lab | افتح ال lab. قلل ال jitter، وشوف ال bits وهي بتتحول من عشوائية لنمط واضح. | Open the lab. Lower the jitter and watch the bits turn from random into a clear pattern.
+? fast2 | An oscillator is sampled before much jitter has built up. What is wrong with the bits? | They are too slow | *They can be predicted from the frequency | They are all zero | Without accumulated jitter the phase at each sample is known, so the bit is too.
+? test3 | A generator passes every statistical test. What does that show? | It is truly random | It has full entropy | *Only that no simple defect was found | AES on a counter passes them all, yet it has zero entropy for anyone who knows the key.
+Q Where does the randomness in a ring-oscillator TRNG come from? | The hash | *Accumulated thermal jitter | The seed | The sampling clock | Thermal noise shifts each edge a little, and the shifts add up between samples.
+Q Doubling the accumulated jitter from 0.3 to 0.6 periods lowers the worst-case bias by about… | 2 times | 10 times | *200 times | It does not change | The bound falls like exp(−2π²σ²), so a small gain in σ is a huge gain in bias.
+Q What can a conditioner (hash) do? | Create new entropy | *Concentrate entropy that is already there | Replace health tests | Detect attacks | Output entropy can never exceed the input entropy.
+Q Which are attacks on a TRNG? | *Injecting a frequency so the oscillators lock | *Cooling the chip to reduce thermal noise | Reading the challenge | Measuring uniqueness | Both kill or tame the noise source while numbers keep coming out.
+Q Why must health tests run inside the chip all the time? | To speed up the output | *The source can fail or be attacked in the field | To replace the physical model | To save area | A factory test says nothing about the source after ageing, cooling or injection.

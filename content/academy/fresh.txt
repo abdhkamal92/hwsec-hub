@@ -1,0 +1,59 @@
+# 2.4
+## The best cipher, the worst key
+hook | باب بقفل قوته مية تمانية وعشرين bit. بس اللي عمل المفتاح، استخدم الساعة وقت التصنيع. فالمهاجم مش هيجرب كل المفاتيح. هيجرب ثواني يوم واحد. | A door with a 128-bit lock. But whoever cut the key used the clock at the time of manufacture. So the attacker does not try all the keys. They try the seconds of one day.
+hook2 | يوم واحد فيه ستة وتمانين ألف ثانية بس. ال laptop هيخلصهم قبل ما تخلص الجملة دي. | One day has only eighty-six thousand seconds. A laptop will finish them before I finish this sentence.
+title | النهارده عن حاجتين بيبان إنهم بسيطين، وهما اللي بيوقعوا الأنظمة: العشوائية، والرسايل القديمة. | Today is about two things that look simple, and are what brings systems down: randomness, and old messages.
+## Random is not enough
+rand1 | كل حاجة في التشفير واقفة على رقم عشوائي. المفتاح، وال nonce، وال challenge، والأقنعة اللي بتحمي من ال power. | Everything in cryptography stands on a random number: the key, the nonce, the challenge, and the masks that protect against power attacks.
+rand2 | والمشكلة إن مولد الأرقام لما بيخرب، مبيبانش عليه. الأرقام لسه شكلها عشوائي، وكل حاجة شغالة. | The trouble is that when a random generator breaks, it does not show. The numbers still look random, and everything works.
+rand3 | تعالى نجرب. ده LFSR، shift register صغير مع XOR. بيطلع أصفار ووحايد، وشكلهم ممتاز. | Let us try. This is an LFSR, a small shift register with an XOR. It produces zeros and ones, and they look excellent.
+rand4 | نصهم أصفار، ونصهم وحايد، وبيعدي في اختبارات إحصائية كتير. فهل ده آمن؟ أبدًا. | Half are zeros, half are ones, and it passes many statistical tests. So is it secure? Not at all.
+rand5 | لأن طوله أربعة وستين bit. لو شفت مية تمانية وعشرين bit طالعين منه، تقدر تحسب كل اللي جاي بعد كده. كله. | Because it is 64 bits long. If you see 128 bits come out of it, you can compute everything that comes afterwards. Everything.
+rand6 | فالمطلوب مش إن الأرقام تبان عشوائية. المطلوب إن محدش يقدر يتوقع اللي جاي. ودي حاجتين مختلفين تمامًا. | So what we need is not numbers that look random. We need that nobody can predict the next one. Those are two very different things.
+rand7 | وعشان كده الاختبارات الإحصائية ممكن تثبت إن المولد وحش. بس عمرها ما تثبت إنه كويس. | That is why statistical tests can prove a generator bad. They can never prove it good.
+rand8 | زي سؤال: هل الراجل ده أمين؟ لو سرق قدامك، عرفت الإجابة. لو مسرقش، انت لسه مش متأكد. | It is like asking whether a man is honest. If he steals in front of you, you know. If he does not, you still are not sure.
+## Building it right
+gen1 | طب نبني واحد صح إزاي؟ أربع مراحل ورا بعض. الأولى مصدر فيزيائي، زي ال jitter في ring oscillator. | So how do we build a right one? Four stages in a row. The first is a physical source, like the jitter of a ring oscillator.
+gen2 | التانية health tests، شغالة طول الوقت. لو المصدر وقف أو اتحنط، بتقفل المولد فورًا. | The second is health tests that run all the time. If the source stops or freezes, they shut the generator down at once.
+gen3 | التالتة conditioning. دي hash بتاخد أرقام كتير، نص عشوائية، وتعصرها لرقم قصير، عشوائي بالكامل. | The third is conditioning: a hash that takes many half-random bits and squeezes them into a short, fully random number.
+gen4 | والرابعة مولد سريع اسمه DRBG. بياخد البذرة دي، ويطلع منها ملايين الأرقام. وكل شوية بياخد بذرة جديدة. | And the fourth is a fast generator called a DRBG. It takes that seed and makes millions of numbers from it, and every so often takes a new seed.
+gen5 | يعني الفيزيا بتدي المفاجأة، والتشفير بيدي السرعة. ومحدش فيهم ينفع لوحده. | So physics gives the surprise, and cryptography gives the speed. Neither is enough alone.
+gen6 | ومتقراش من المصدر الفيزيائي مباشرة أبدًا وتستخدمه كمفتاح. دايمًا عدي على المراحل الأربعة. | And never read the physical source directly and use it as a key. Always go through all four stages.
+## Keys born too early
+boot1 | وفي سنة ألفين واتناشر، باحثين جمعوا ملايين المفاتيح العامة من على النت، وعملوا تجربة بسيطة. | In 2012, researchers collected millions of public keys from the internet, and did a simple experiment.
+boot2 | مفتاح RSA هو رقمين أوليين مضروبين. فسألوا: هل فيه مفتاحين مختلفين، بينهم رقم مشترك؟ | An RSA key is two primes multiplied. So they asked: do any two different keys share a prime?
+boot3 | لو فيه، المفتاحين بيتفكوا في لحظة. بعملية بتتاخد في ابتدائي، القاسم المشترك الأكبر. | If they do, both keys open in an instant, with an operation from primary school: the greatest common divisor.
+boot4 | ولقوا آلاف الأجهزة كده. معظمها أجهزة صغيرة، routers و firewalls، ولدت مفتاحها أول ما فتحت. | And they found many thousands of devices like that. Most were small ones, routers and firewalls, that generated their key the first time they started.
+boot5 | الجهاز لسه فاتح، ومفيش أي حاجة عشوائية حصلت لسه. فأجهزة كتير بدأت من نفس النقطة، وطلعت نفس الرقم. | The device had just started, and nothing random had happened yet. So many devices began at the same point, and produced the same number.
+boot5b | والمفتاح نفسه كان طويل وشكله ممتاز. ومحدش كان هيشك فيه لو بص عليه لوحده. | The key itself was long and looked excellent. Nobody would have suspected it by looking at it alone.
+boot6 | الدرس لينا كمهندسين hardware: لازم يكون فيه مصدر عشوائية حقيقي في الشريحة، جاهز من أول لحظة. | The lesson for us as hardware engineers: there must be a real source of randomness on the chip, ready from the first moment.
+## The message from yesterday
+rep1 | نيجي للحاجة التانية. عندك رسالة متشفرة، ومختومة، ومن الشخص الصح. إيه اللي ممكن يغلط؟ | Now the second thing. You have a message that is encrypted, sealed, and from the right person. What could go wrong?
+rep2 | إنها بتاعة امبارح. جهاز بعت: افتح البوابة. Mallory سجلتها، وبعتتها تاني الساعة تلاتة الفجر. | That it is from yesterday. A device sent: open the gate. Mallory recorded it, and sent it again at three in the morning.
+rep3 | وال gateway راجع الختم، ولقاه صح. لأنه صح فعلًا. مفيش أي algorithm هيقولك إن الكلام ده قديم. | The gateway checked the seal, and found it valid. Because it is valid. No algorithm will tell you that these words are old.
+## Three ways to be fresh
+way1 | عندنا تلات حلول. وكل واحد ليه نقطة ضعف، فاختار على حسب جهازك. | We have three solutions. Each has a weak spot, so choose according to your device.
+way2 | الأول، ال timestamp. احط الوقت في الرسالة. بس الجهاز محتاج ساعة مظبوطة، ولو المهاجم غيرها، خلاص. | The first is a timestamp: put the time in the message. But the device needs a correct clock, and if the attacker changes it, it is over.
+way3 | التاني، عداد بيزيد مع كل رسالة. بس لازم يتخزن في مكان ميتمسحش، عشان ميرجعش لورا لما الكهربا تقطع. | The second is a counter that grows with every message. But it must be stored where it is never lost, so it cannot go back when the power is cut.
+way4 | والتالت، ال nonce. ال server بيبعت رقم عشوائي جديد، والجهاز يحسب عليه HMAC بالمفتاح بتاعه. | And the third is a nonce. The server sends a new random number, and the device computes an HMAC over it with its key.
+way5 | ال server عمره ما بعت الرقم ده قبل كده. فلو الإجابة صح، يبقى اتحسبت دلوقتي حالًا. | The server has never sent that number before. So if the answer is right, it was computed just now.
+way6 | دي اسمها challenge response، وهي قلب معظم protocols ال IoT. وتمنها رسالة زيادة بس. | This is called challenge-response, and it is the heart of most IoT protocols. Its price is only one more message.
+way7 | والرقم العشوائي هنا هو مسؤولية ال server. لو طلع أرقام متوقعة، Mallory ممكن تجمع الإجابات من قبلها. | And the random number here is the server's responsibility. If it produces predictable numbers, Mallory can collect the answers in advance.
+## Getting the details right
+det1 | بس التفاصيل بتقتل. أول قاعدة: دخل كل حاجة ليها معنى في الحساب. رقم الجهاز، ورقم النسخة، وال nonce، والرسالة. | But the details kill. The first rule: put everything that has meaning into the computation. The device number, the version, the nonce, and the message.
+det2 | أي حاجة تسيبها برا، Mallory تقدر تغيرها، والختم هيفضل صح. | Whatever you leave out, Mallory can change, and the seal will still be valid.
+det2b | تخيل إن رقم الجهاز مش جوه الحساب. Mallory تاخد قراءة سليمة من جهاز، وتكتب عليها رقم جهاز تاني. | Imagine the device number is not inside the computation. Mallory takes a valid reading from one device, and writes another device's number on it.
+det3 | تاني قاعدة: خلي طول كل خانة معروف. عشان a و bc، ميبقوش هما هما ab و c. | The second rule: make the length of every field known, so that a and bc can never be the same thing as ab and c.
+det4 | وتالت قاعدة: ال nonce ليه عمر. يتبعت، ويستنى، ويتاكل مرة واحدة، وبعدين يموت. لو جه تاني، ارفضه. | The third rule: a nonce has a life. It is issued, it waits, it is used up once, and then it dies. If it comes again, refuse it.
+det5 | وآخر قاعدة: لو فيه إعادة محاولة، اعمل nonce جديد. متستخدمش القديم عشان توفر رسالة. | And a last rule: if there is a retry, make a new nonce. Do not reuse the old one just to save a message.
+## Recap
+recap1 | نلخص. العشوائية معناها إن محدش يقدر يتوقع، مش إن الشكل حلو. | To sum up. Randomness means that nobody can predict it, not that it looks good.
+recap2 | والرسالة الصح ممكن تبقى قديمة. فاسأل دايمًا: إيه اللي بيثبت إن الكلام ده حصل دلوقتي؟ | And a valid message can be an old one. So always ask: what proves that this happened now?
+lab | افتح ال lab، وقلل ال jitter بالراحة. وشوف امتى الأرقام تبقى متوقعة، وهي لسه شكلها عشوائي. | Open the lab and lower the jitter slowly. See when the numbers become predictable while they still look random.
+? rand5 | An LFSR passes the statistical tests. Is it good for keys? | Yes, the tests prove it | *No, its future can be computed from a short piece of output | Only if it is 64 bits long | Tests can show a generator is bad, never that it is unpredictable.
+? rep3 | A replayed message has a valid seal. Why does the gateway accept it? | The key leaked | The seal was forged | *Nothing in the message shows when it was made | Freshness comes from the protocol, never from the cipher or the MAC.
+Q Why did thousands of devices share RSA primes? | RSA is weak | *They generated keys at first start, before any randomness was collected | They were copied | Their keys were too short | A device needs an entropy source that is ready at power-on.
+Q What does the conditioning stage do? | Speeds up the oscillator | *Squeezes many partly random bits into fewer fully random ones | Tests the source | Stores the key | A hash concentrates the entropy that the physical source delivers.
+Q What is the typical failure of a counter for freshness? | It is too short | It is public | *It resets or rolls back at power loss | It needs a clock | It must live in non-volatile storage that cannot be rewound.
+Q In challenge–response, who chooses the nonce? | The device | *The verifier | The attacker | The CA | The verifier knows it has never used this number before, so the answer must be new.
+Q You leave the device number out of the MAC. What can Mallory do? | Read the key | *Change the device number without breaking the seal | Nothing | Slow the device | Only what goes into the computation is protected.

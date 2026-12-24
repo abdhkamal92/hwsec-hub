@@ -1,0 +1,63 @@
+# 5.2
+## Two kinds of PUF
+hook | في الفيديو اللي فات كسرنا arbiter PUF بستمية وأربعين رد بس. طب ما نصعبها على المهاجم؟ | Last time we broke an arbiter PUF with only 640 answers. So why not make it harder for the attacker?
+hook2 | ده بالظبط اللي الباحثين عملوه عشرين سنة. كل تصميم جديد كان بينزل، وبعده بشوية ينزل الهجوم اللي يكسره. | That is exactly what researchers did for twenty years. Every new design came out, and soon after came the attack that broke it.
+title | النهارده هنشوف القصة دي، وهنطلع منها بقاعدة تصميم واحدة واضحة. | Today we follow that story, and take one clear design rule from it.
+strong | الأول نفرق بين نوعين. ال strong PUF عندها عدد challenges ضخم، مستحيل حد يقراه كله. | First, two kinds. A strong PUF has a huge number of challenges, too many for anyone to read out.
+weak | ال weak PUF عندها أسئلة قليلة جدًا. وبنستخدمها لحاجة واحدة بس، إننا نطلع منها مفتاح. | A weak PUF has very few challenges. We use it for one thing only: to make a key.
+weak2 | خد بالك من الاسم. strong مش معناها آمنة، و weak مش معناها ضعيفة. الاسم عن عدد الأسئلة وبس. | Mind the names. Strong does not mean secure, and weak does not mean bad. The name is only about the number of questions.
+promise | وعد ال strong PUF كان مغري. السيرفر يخزن شوية أسئلة وردودها، ويستخدم كل سؤال مرة واحدة. | The promise of the strong PUF was tempting. The server stores some questions and answers, and uses each question once.
+promise2 | يعني كأنه كتاب كبير من كلمات السر. كل كلمة بتستعملها مرة، وبعدها بتتشطب. | Like a big book of passwords. Each one is used once, then crossed out.
+cond | بس الوعد ده ليه شرط. المهاجم اللي شاف ردود كتير، لازم ميعرفش يتوقع الرد الجديد. | But the promise has a condition. An attacker who has seen many answers must still be unable to predict a new one.
+## Why one chain falls
+line1 | نفتكر ليه ال arbiter وقع. الرد هو إشارة dot product، يعني خط مستقيم بيفصل بين ال ones وال zeros. | Remember why the arbiter fell. The answer is the sign of a dot product: a straight line separating the ones from the zeros.
+line2 | والخط المستقيم أسهل حاجة ممكن machine learning يتعلمها. كل رد بيشوفه، بيظبط الخط أكتر. | And a straight line is the easiest thing machine learning can learn. Every answer it sees adjusts the line a little more.
+line3 | في البحث الأصلي، تمنتاشر ألف رد وصلوا الدقة لتسعة وتسعين وتسعة من عشرة في المية. | In the original paper, about 18,000 answers brought the accuracy to 99.9 percent.
+## The XOR idea
+xor1 | الفكرة الجديدة كانت بسيطة. حط كذا arbiter جنب بعض، واديهم كلهم نفس ال challenge. | The new idea was simple. Put several arbiters side by side and give them all the same challenge.
+xor2 | وبعدها اعمل XOR لكل النتايج، واطلع bit واحد بس. المهاجم مش شايف مين قال إيه. | Then XOR all the results and output a single bit. The attacker cannot see which chain said what.
+xor3 | كده الخط المستقيم اختفى. النتيجة بقت ضرب كذا خط في بعض، والحدود شكلها بقى متعرج. | Now the straight line is gone. The result is a product of several lines, and the border becomes a patchwork.
+xor3b | تخيل ورقة عليها خطين متقاطعين. الأربع مناطق ألوانها بتتبدل، ومفيش خط واحد يقدر يفصلهم. | Picture a sheet with two crossing lines. The four regions alternate in colour, and no single line can separate them.
+xor4 | جربنا نموذج خطي على اتنين XOR. النتيجة حوالي خمسة وخمسين في المية. يعني كأنه بيرمي عملة. | We tried a linear model on a two-chain XOR. The result was about 55 percent, almost a coin toss.
+## The trap
+trap1 | هنا ناس كتير وقفت وقالت: خلاص، بقت آمنة. ودي أخطر غلطة في الموضوع كله. | Here many people stopped and said: done, it is secure. That is the most dangerous mistake in the whole story.
+trap2 | إن النموذج الغلط فشل، ده مش معناه إن مفيش نموذج صح. المهاجم الشاطر بيغير النموذج. | The wrong model failing does not mean no right model exists. A good attacker changes the model.
+right1 | نستخدم نموذج شبه الدايرة نفسها. حاصل ضرب كذا خط، وكل خط فيهم بيتعلم مع التانيين. | So we use a model shaped like the circuit itself: a product of several lines, all learned together.
+right2 | والنتيجة في simulation الكتاب؟ من سبعة وتسعين لتسعة وتسعين في المية، على اتنين وتلاتة XOR. | The result in the book's simulation? 97 to 99 percent, on two and three chains.
+right3 | التمن بس إنه محتاج ردود أكتر. من كام ألف لحد عشرين ألف رد. | The only price is more answers: from a few thousand up to twenty thousand.
+right4 | ولو زودت لخمس سلاسل أو أكتر؟ محتاج ملايين الردود. صعب، بس مش مستحيل. | And with five chains or more? It takes millions of answers. Hard, but not impossible.
+## The price you pay
+rel1 | طب نزود ال XOR أكتر وأكتر؟ هنا التصميم نفسه بيبدأ يدفع التمن. | So add more and more XOR? This is where the design itself starts to pay.
+rel2 | كل arbiter بيغلط أحيانًا بسبب ال noise. ولو واحد بس غلط، ناتج ال XOR كله بيتقلب. | Every arbiter is sometimes wrong because of noise. If just one is wrong, the whole XOR flips.
+rel3 | يعني نسبة الخطأ بتتضرب تقريبًا في عدد السلاسل. من واحد ونص في المية، لحوالي أربعة ونص مع تلاتة. | So the error rate is multiplied by roughly the number of chains: from about one and a half percent to about four and a half with three.
+rel3b | وتلاتة chains دي لسه قليلة. تخيل عشرة، الردود هتبقى ملخبطة لوحدها من غير أي هجوم. | And three chains is still a small number. Imagine ten: the answers would be scrambled by themselves, with no attack at all.
+rel4 | يبقى انت محشور بين نارين. XOR قليل بيتكسر، و XOR كتير بيغلط. | So you are stuck between two fires. A small XOR gets broken, and a large XOR makes mistakes.
+rel5 | وكمان كل سلسلة زيادة ليها تمن في المساحة وفي الطاقة. والمكسب في الأمان بيقل كل مرة. | And every extra chain costs area and energy, while the gain in security gets smaller each time.
+## Noise becomes the leak
+beck1 | وبعدين جه هجوم أذكى. الباحث Becker سنة ألفين وخمستاشر سأل سؤال غريب: ليه أرمي ال noise؟ | Then came a smarter attack. In 2015 the researcher Becker asked a strange question: why throw the noise away?
+beck2 | لو سألت نفس السؤال كذا مرة، والرد بيتغير، يبقى فيه arbiter واحد السباق فيه كان قريب جدًا. | If you ask the same question several times and the answer changes, then one arbiter had a very close race.
+beck3 | فعدم الثبات نفسه بقى معلومة. وبيها بيكسر كل سلسلة لوحدها، واحدة ورا التانية. | So the instability itself becomes information. With it he breaks each chain alone, one after another.
+beck4 | وساعتها ال XOR مبقاش بيحمي. الهجوم رجع divide and conquer، زي ال power analysis بالظبط. | At that point the XOR no longer protects. The attack is divide and conquer again, just like power analysis.
+beck5 | الدفاع الوحيد هنا إنك متسمحش بتكرار نفس السؤال. وده شغل البروتوكول، مش شغل الدايرة. | The only defence is to never allow the same question twice. And that is the protocol's job, not the circuit's.
+beck6 | يعني الشريحة لازم تفتكر الأسئلة اللي اتسألت قبل كده، أو تختار هي جزء من السؤال بنفسها. | So the chip must remember which questions were asked before, or choose part of the question itself.
+## A decade of breaks
+ipuf1 | سنة ألفين وتسعتاشر نزل تصميم اسمه Interpose PUF. خرج مجموعة بيدخل في نص ال challenge بتاع مجموعة تانية. | In 2019 a design called the Interpose PUF appeared. The output of one group is inserted into the middle of the challenge of another.
+ipuf2 | كان معمول مخصوص عشان يقاوم الهجومين اللي شفناهم. وفي خلال سنة واحدة، اتكسر. | It was built specifically to resist the two attacks we just saw. Within one year, it was broken.
+ipuf3 | المهاجمين فصلوا الطبقتين عن بعض، وكسروا كل طبقة لوحدها. نفس الفكرة للمرة التالتة. | The attackers separated the two layers and broke each one alone. The same idea for the third time.
+pattern | بص على النمط. تصميم، وبعده هجوم. تصميم أعقد، وبعده هجوم أذكى. | Look at the pattern. A design, then an attack. A more complex design, then a smarter attack.
+pattern2 | والسبب واحد في كل مرة. التصميم بيخبي الخطوط، بس الخطوط لسه موجودة تحت. | And the reason is the same every time. The design hides the lines, but the lines are still there underneath.
+## The design rule
+rule1 | القاعدة بقى. متبنيش أمان النظام كله على إن ال PUF مستحيل يتعلمها حد. | So here is the rule. Do not build the security of a whole system on the PUF being impossible to learn.
+rule2 | استخدمها كأنها weak PUF. طلع منها مفتاح جوه الشريحة، وسيب ال cryptography العادية تكمل الشغل. | Use it as a weak PUF. Make a key inside the chip, and let standard cryptography do the rest.
+rule3 | ولو بتقرا بحث بيقول إن ال PUF بتاعته آمنة، اسأل: جربت أنهي نموذج؟ وبكام رد؟ | And when a paper claims its PUF is secure, ask: which model did you try? And with how many answers?
+## Recap
+recap1 | نلخص. نموذج فشل مش دليل أمان. و XOR بيزود الشغل، وبيزود الغلط معاه. | To sum up. A model that failed is not proof of security. XOR adds work, and adds errors with it.
+recap2 | وال noise نفسه ممكن يبقى تسريب. خليك فاكر النقطة دي وانت بتصمم أي بروتوكول. | And noise itself can be a leak. Keep that in mind when you design any protocol.
+lab | دلوقتي افتح ال lab، وزود عدد السلاسل بنفسك. وشوف امتى النموذج الخطي بيستسلم. | Now open the lab, add chains yourself, and see when the linear model gives up.
+? xor4 | A linear model scores 55 % on a 2-XOR arbiter PUF. What does that prove? | The PUF is secure | *Only that this model is the wrong one | The chip is noisy | A failed model says nothing about better models. A product of two linear functions fits the same device at 97 % or more.
+? beck3 | Why does repeating a challenge help the attacker? | It wears the chip out | It lowers the noise | *Unstable answers reveal which chain was close to a tie | An unreliable answer means one chain was near its decision border. That lets the attacker learn one chain at a time.
+Q What separates a strong PUF from a weak PUF? | Its resistance to attack | *The size of its challenge space | Its silicon area | Its supply voltage | “Strong” only means too many challenges to read out. It says nothing about resistance to modelling.
+Q One chain flips with probability 1.5 %. Roughly how often does a 3-XOR flip? | 0.5 % | 1.5 % | *4.5 % | 15 % | For small error rates the XOR flips about k times as often, because any single flip changes the result.
+Q Which statements about XOR arbiter PUFs are true? | *A plain linear model fails on them | *A product-of-lines model can still fit small ones | XOR makes answers more reliable | They are immune to machine learning | XOR defeats the linear model only. The right model wins for small k, and reliability gets worse with k.
+Q What did the 2015 reliability attack use as information? | The power trace | *Which answers change when a challenge is repeated | The layout | The helper data | Becker fitted one chain at a time to the observed reliability, so the XOR stopped helping.
+Q What is the conservative way to use a PUF in a product? | Publish many challenge–response pairs | Use the newest strong PUF | *Derive a key inside the chip and use standard cryptography | Raise the number of XOR chains to ten | A weak-PUF key plus standard cryptography does not depend on the PUF being unlearnable.

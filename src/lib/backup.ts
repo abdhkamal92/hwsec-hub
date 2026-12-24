@@ -6,7 +6,7 @@ import { blobToBase64 } from './ai'
 import { backend, exportAll, importAll, localBackend } from './store'
 
 /** Device settings worth keeping besides the collections (reading positions, reader prefs, tabs…). */
-const LS_KEYS = ['hwsec.pos.book', 'hwsec.pos.docs', 'hwsec.read.prefs', 'hwsec.tabs', 'hwsec.theme', 'hwsec.news.keywords', 'hwsec.chat', 'hwsec.dock']
+const LS_KEYS = ['hwsec.pos.book', 'hwsec.pos.docs', 'hwsec.read.prefs', 'hwsec.tabs', 'hwsec.theme', 'hwsec.news.keywords', 'hwsec.chat', 'hwsec.dock', 'hwsec.academy', 'hwsec.academy.captions']
 
 /** One .zip with data.json plus every stored file (PDFs, books). */
 export async function exportFull(onProgress?: (msg: string) => void): Promise<Blob> {

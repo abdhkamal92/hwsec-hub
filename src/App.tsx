@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Bot, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
+import { BookOpen, Bot, Clapperboard, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useBackendKind, useBackendSync } from './lib/store'
@@ -11,6 +11,8 @@ import { GlobalSearch } from './components/GlobalSearch'
 const HomePage = lazy(() => import('./pages/Home'))
 const BookPage = lazy(() => import('./pages/Book'))
 const ChapterPage = lazy(() => import('./pages/Chapter'))
+const AcademyPage = lazy(() => import('./pages/Academy'))
+const LessonPage = lazy(() => import('./pages/Lesson'))
 const LabsPage = lazy(() => import('./pages/Labs'))
 const LabPage = lazy(() => import('./pages/Lab'))
 const QuizPage = lazy(() => import('./pages/Quizzes'))
@@ -23,7 +25,7 @@ const ReaderPage = lazy(() => import('./pages/Reader'))
 const AssistantDock = lazy(() => import('./components/AssistantDock'))
 
 // Warm the route chunks once the first screen is idle, so opening a page never waits on a fetch.
-const PRELOAD = [() => import('./pages/Book'), () => import('./pages/Chapter'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant')]
+const PRELOAD = [() => import('./pages/Book'), () => import('./pages/Chapter'), () => import('./pages/Academy'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant')]
 function preloadRoutes() {
   const run = () => PRELOAD.reduce((p, f) => p.then(() => f().catch(() => {})), Promise.resolve() as Promise<unknown>)
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback
@@ -33,6 +35,7 @@ function preloadRoutes() {
 const NAV = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/book', label: 'Book', icon: BookOpen },
+  { to: '/academy', label: 'Academy', icon: Clapperboard },
   { to: '/labs', label: 'Labs', icon: FlaskConical },
   { to: '/quiz', label: 'Quizzes', icon: GraduationCap },
   { to: '/library', label: 'Library', icon: Library },
@@ -67,7 +70,7 @@ function Brand() {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Hardware Security Hub, home">
       <img src="./favicon.svg" alt="" className="h-9 w-9 shrink-0 rounded-xl" />
-      <span className="font-display truncate text-[19px] font-bold leading-tight">Hardware Security Hub</span>
+      <span className="font-display whitespace-nowrap text-[16px] font-bold leading-tight">Hardware Security Hub</span>
     </Link>
   )
 }
@@ -100,7 +103,7 @@ function Shell() {
     <div className="min-h-full md:pl-64">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/[.06] bg-ink-950 p-4 md:flex">
         <Brand />
-        <button className="mt-5 flex items-center gap-2 rounded-xl border border-white/[.08] bg-ink-900 px-3 py-2 text-sm text-ink-400 hover:text-ink-200" onClick={() => setSearch(true)}><Search size={15} /> Search everything <kbd className="ml-auto font-mono text-[10px]">Ctrl K</kbd></button>
+        <button className="mt-5 flex items-center gap-2 rounded-xl border border-white/[.08] bg-ink-900 px-3 py-2 text-sm text-ink-400 hover:text-ink-200" onClick={() => setSearch(true)}><Search size={15} /> Search everything <kbd className="ml-auto font-mono text-[10px]">{/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
         <nav className="mt-4 flex-1 space-y-1">{NAV.map(link)}</nav>
         <div className="space-y-2 border-t border-white/[.06] pt-3 text-xs text-ink-400">
           <button className="btn-ghost w-full justify-start" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />} {theme === 'dark' ? 'Light' : 'Dark'} theme</button>
@@ -135,6 +138,8 @@ function Shell() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/book" element={<BookPage />} />
                 <Route path="/book/:num" element={<ChapterPage />} />
+                <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/:id" element={<LessonPage />} />
                 <Route path="/labs" element={<LabsPage />} />
                 <Route path="/labs/:id" element={<LabPage />} />
                 <Route path="/quiz" element={<QuizPage />} />

@@ -1,0 +1,59 @@
+# 9.4
+## The map has changed
+hook | عشرين سنة، وكل حماية فيزيائية مبنية على جملة واحدة: ال transistors تحت، والمعدن فوق. والسنة دي، الجملة دي بطلت تبقى صح. | For twenty years, every physical protection was built on one sentence: the transistors are below, and the metal is above. This year, that sentence stopped being true.
+hook2 | شبكة الكهربا اتنقلت لضهر الشريحة. والشرايح نفسها بقت فوق بعض. فالمهاجم والمدافع، الاتنين بيرسموا خريطة جديدة. | The power network has moved to the back of the chip. And the chips themselves are now stacked. So attacker and defender are both drawing a new map.
+title | خد بالك، الفيديو ده مختلف. جزء كبير منه أسئلة مفتوحة، وهقولك بوضوح إيه المؤكد، وإيه اللي رأي. | Be aware that this video is different. Much of it is open questions, and I will say clearly what is certain, and what is judgement.
+## Power from behind
+bs1 | الأول الحقيقة. في الشريحة العادية، ال power والإشارات بيتزاحموا على نفس الطبقات فوق. | First, the facts. In an ordinary chip, power and signals crowd into the same layers on top.
+bs2 | فالفكرة الجديدة: رقق السيليكون من ورا، وابني شبكة ال power كلها هناك. وسيب قدام للإشارات بس. | The new idea: thin the silicon from behind, and build the whole power network there. Leave the front for signals only.
+bs2b | زي بيت كانت مواسير المية والكهربا فيه في نفس الحيطة. فنقلت الكهربا كلها للحيطة اللي ورا. | Like a house where water pipes and cables shared one wall, and you moved all the cables to the wall behind.
+bs3 | Intel بدأت الإنتاج بيها في عملية اسمها 18A، بتقنية PowerVia. و TSMC عندها حاجة شبهها في A16. | Intel has begun production with it, in a process called 18A, with a technology named PowerVia. TSMC has something similar in A16.
+bs4 | بتكسب IR drop أقل، ومساحة routing أكبر. ومحدش عملها عشان الأمان أصلًا. | You gain less IR drop, and more room for routing. And nobody did it for security in the first place.
+## What it does to the attacker
+at1 | طب إيه اللي بيحصل للهجمات؟ من هنا ورايح، ده استنتاج منطقي، مش نتايج منشورة. | What happens to the attacks? From here on this is reasoned judgement, not published results.
+at2 | الليزر من ورا كان بيعدي من السيليكون بسهولة. دلوقتي فيه طبقات معدن في السكة. والمعدن بيوقف الضوء. | A laser from behind used to pass through the silicon easily. Now there are layers of metal in the way. And metal stops light.
+at3 | فالغالب الهجوم ده هيبقى أصعب. بس أصعب مش معناها انتهى. ممكن يشيل جزء من المعدن، أو يرجع لل EM من قدام. | So that attack will probably be harder. But harder does not mean finished. They may remove part of the metal, or go back to EM from the front.
+at4 | وكمان نفس المشكلة عليك انت. لو الشريحة رجعتلك بعطل، أدوات التحليل بتاعتك كانت بتبص من نفس الشباك ده. | And the same problem is yours. If a chip comes back with a failure, your own analysis tools used to look through that same window.
+at5 | وفيه حاجة أدق. لما ال power بعد عن الإشارات، ال coupling اتغير. فأي أرقام leakage قستها على الجيل القديم، قيسها من جديد. | And something subtler. When the power moved away from the signals, the coupling changed. So whatever leakage numbers you measured on the old generation, measure them again.
+at6 | متاخدش نتيجة اتقاست على ستاشر nanometer، وتكتبها على التقنية الجديدة. ده أسهل خطأ يتعمل. | Do not take a result measured on sixteen nanometres and write it for the new technology. That is the easiest mistake to make.
+## Many dies, one package
+ch1 | التغيير التاني أكبر. الشريحة الواحدة الكبيرة، اتقسمت لقطع صغيرة. اسمها chiplets. | The second change is bigger. The one large chip has been split into small pieces, called chiplets.
+ch2 | processor من شركة، وذاكرة من شركة، و IO من شركة تالتة. كلهم متركبين على interposer واحد. | A processor from one company, memory from another, and IO from a third, all mounted on one interposer.
+ch2b | والسبب اقتصادي بحت. القطعة الصغيرة عيوبها أقل، وتقدر تخلط تقنيات مختلفة في منتج واحد. | The reason is purely economic. A small piece has fewer defects, and you can mix different technologies in one product.
+ch3 | زمان كان ال package هو الحدود. جواه أمان، وبراه خطر. دلوقتي ممكن الغريب يبقى قاعد جوه. | The package used to be the boundary. Inside was safe, outside was danger. Now the stranger may be sitting inside.
+ch4 | والأسلاك بين القطع بقت طريق عام. اللي كان مستخبي جوه السيليكون، ماشي دلوقتي على ال interposer. | And the wires between the pieces have become a public road. What was hidden inside the silicon now travels over the interposer.
+## Four questions for a package
+pq1 | لو عندك system in package، اسأل أربع أسئلة. الأول: كل قطعة هي فعلًا اللي أنا طلبتها؟ محتاجة تثبت هويتها، زي أي جهاز على الشبكة. | If you have a system in a package, ask four questions. First: is every piece really the one I ordered? It must prove its identity, like any device on a network.
+pq2 | التاني: الكلام بين القطع متشفر ومختوم؟ ولا احنا مفترضين إن محدش سامع؟ | Second: is the talk between the pieces encrypted and sealed? Or do we assume nobody is listening?
+pq3 | التالت: مين ال root of trust بتاع ال package كله؟ لو كل قطعة عندها واحد، مين رئيسهم؟ | Third: who is the root of trust for the whole package? If every piece has its own, who is in charge?
+pq4 | والرابع: لو قطعة واحدة خبيثة، تقدر توصل لإيه؟ ذاكرة الكل؟ ولا مساحتها هي بس؟ | And fourth: if one piece is malicious, what can it reach? Everyone's memory, or only its own?
+pq5 | لاحظ إن دي هي هي أسئلة ال threat model من أول module. بس الحدود دلوقتي جوه ال package. | Notice that these are the threat-model questions from the first module. Only the boundaries are now inside the package.
+pq6 | وفيه أبحاث بتقترح إن ال interposer نفسه يبقى نشيط، وعليه root of trust معزول، بيراقب كل القطع. | Some research proposes making the interposer itself active, with an isolated root of trust on it that watches all the pieces.
+## One floor above another
+st1 | ولما القطع تبقى فوق بعض، بيزيد حاجة. جارك بقى على بعد كام micron من ال transistors بتاعتك. | And when the pieces are stacked, something more is added. Your neighbour is now a few microns from your transistors.
+st2 | المسافة دي كفاية إنه يسمع ال EM بتاعك، ويحس بحرارتك، ويشاركك في ال power. | That distance is enough to hear your EM, feel your heat, and share your power.
+st3 | يعني كل هجمات الجار اللي شفناها على ال FPGA، ممكن ترجع هنا. بس الجار فوقك، مش جنبك. | So all the neighbour attacks we saw on the FPGA may return here. Only the neighbour is above you, not beside you.
+st4 | وفي نفس الوقت، القطعة اللي فوق ممكن تبقى درع. حط السر في النص، والمهاجم محتاج يفك البرج كله الأول. | At the same time, the piece above can be a shield. Put the secret in the middle, and the attacker must take the whole tower apart first.
+st5 | مين فيهم هيكسب؟ محدش قاسها كفاية لحد دلوقتي. | Which of the two effects will win? Nobody has measured it enough yet.
+## The interposer as a fingerprint
+ip1 | وهنا فيه فكرة هتعجبك. ال interposer نفسه فيه آلاف الأسلاك، وكل سلك تأخيره مختلف شوية بسبب التصنيع. | And here is an idea you will like. The interposer itself has thousands of wires, and each has a slightly different delay because of manufacturing.
+ip2 | فممكن نعمل منه PUF. بصمة لل package كله، مش لقطعة واحدة. لو حد بدل chiplet، البصمة تتغير. | So we can make a PUF from it: a fingerprint of the whole package, not of one piece. If someone replaces a chiplet, the fingerprint changes.
+ip3 | الفكرة دي اتنشرت السنة دي في مؤتمر HOST، باسم InterPUF. وهي قريبة جدًا من ال arbiter اللي شفناه. | This idea was published this year at the HOST conference, under the name InterPUF. And it is very close to the arbiter we have seen.
+ip4 | يعني وارثة نفس الأسئلة. الفرق ده من التصنيع، ولا من ال routing اللي انت رسمته؟ وحد يقدر يتعلمه ب machine learning؟ | So it inherits the same questions. Does the difference come from manufacturing, or from the routing you drew? And can someone learn it with machine learning?
+ip5 | لو جاوبت على دول بأرقام، على عدد كفاية من ال packages، دي ورقة بحث كاملة. | Answer these with numbers, on enough packages, and that is a complete research paper.
+## Why this is your field
+you1 | لاحظ إن كل سؤال في الفيديو ده، بيبدأ من ال physical design. مسافات، وطبقات، و coupling، و variation. | Notice that every question in this video starts from physical design: distances, layers, coupling, and variation.
+you2 | والناس اللي بتفهم security كويس، معظمهم مشافوش interposer قبل كده. والعكس صحيح. | Most people who understand security well have never seen an interposer. And the reverse is true.
+you3 | اللي هيقف في النص، عنده فرصة بحث حقيقية. بس يبدأ بقياس، مش بادعاء. | Whoever stands in the middle has a real research opportunity. But begin with a measurement, not with a claim.
+you4 | وابدأ بحاجة صغيرة: قيس فرق تأخير بين سلكين على interposer واحد، مع الحرارة. وشوف هيوديك لفين. | And begin small: measure the delay difference of two wires on one interposer, over temperature, and see where it takes you.
+## Recap
+recap1 | نلخص. ال power راح لورا، والشرايح بقت فوق بعض. فراجع كل افتراض قديم عن مين بيشوف إيه. | To sum up. The power went to the back, and the chips are stacked. So check every old assumption about who can see what.
+recap2 | وعامل كل chiplet كأنه جهاز على شبكة: يثبت نفسه، ويتكلم مشفر، وياخد أقل صلاحية. | And treat every chiplet as a device on a network: it proves itself, speaks encrypted, and gets the least privilege.
+next | ولما حد يقولك التقنية الجديدة أأمن، اسأله سؤال واحد: مين قاسها؟ | And when someone tells you that a new technology is more secure, ask one question: who measured it?
+? at2 | Why might backside power make laser attacks harder? | The die is thicker | *Metal now blocks the light that used to pass through the silicon | Lasers are banned | The transistors are gone | This is reasoned judgement, attackers may still find other ways in.
+? ch3 | What changed in the trust boundary with chiplets? | Nothing | *Untrusted parts can now sit inside the package | The package became secret | The board is trusted | Dies from several vendors share one interposer.
+Q What is certain about backside power delivery? | It is secure | *It moves the power network behind the transistors and frees the front for signals | It removes side channels | It ends reverse engineering | The security effects are still open questions.
+Q Why re-measure leakage on a backside-power process? | The tools are new | *The coupling between supply and signals has changed | The clock is faster | The law requires it | Old measurements describe an old geometry.
+Q How should a chiplet be treated? | As part of your own die | *As a device on a network that must authenticate | As passive metal | As a spare part | Prove identity, encrypt the link, give least privilege.
+Q What could an interposer PUF detect? | A slow clock | *A replaced chiplet | A software bug | A weak password | The fingerprint belongs to the assembled package.
+Q Which question must any delay PUF in routing answer first? | Its colour | Its price | *Is the difference random variation or drawn routing skew? | Its name | Deterministic skew is the same on every unit, so it identifies nothing.

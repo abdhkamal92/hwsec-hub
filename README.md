@@ -39,6 +39,12 @@ The **Android APK** workflow builds a debug APK on every push to `main` (Actions
 
 **Home-screen widget.** Long-press the home screen → Widgets → HWSec Hub. It shows the next actionable PhD item and the next milestone (with days left), book reading progress, and the latest news headline, and opens the app on tap. The app pushes fresh data to it whenever your tracker or reading progress changes (`src/lib/widget.ts` → `android/app/src/main/java/.../WidgetBridgePlugin.java` → `HubWidgetProvider.java`). Open the app once after installing so the widget has data.
 
+## macOS app
+
+`desktop/` is an Electron shell around the same web build. The **macOS app** workflow builds one `.dmg` for Apple silicon and Intel, opens the app on a Mac and checks it, and on `main` publishes it to the rolling release `mac-latest`. It runs only when `desktop/` or the version changes, because macOS minutes count ten times against the free Actions quota.
+
+The app is signed ad hoc, not notarised (that needs a paid Apple Developer account), so macOS blocks the first start: System Settings → Privacy & Security → **Open Anyway**. API keys are encrypted with the Keychain. To run it locally: `npm run build && cd desktop && npm ci && npm start`.
+
 ## Supabase (optional, for sync and multi-user)
 
 1. Create a free project at supabase.com.
@@ -64,6 +70,17 @@ The app is a static site with a hash router, so any static host works. Import th
 | Gemini API | Free tier with rate limits. Your Gemini app subscription does **not** include API usage |
 | Claude API | Pay per token, billed separately from a Claude.ai subscription |
 | Custom domain | Optional, about USD 10–15 per year |
+
+## Academy lessons
+
+A lesson lives in `src/academy/lessons/<name>/`: `script.json` (narration, captions, questions), `scenes.ts` (the drawing, a pure function of time) and `timing.json` (written from the recording). Scenes are tied to narration lines, so a new recording re-times the pictures by itself.
+
+1. Write `script.json`, then `node scripts/academy/draft_timing.mjs <name>` for estimated timings, and draw the scenes.
+2. `python scripts/academy/voice.py <name>` records the voice and writes `public/academy/<name>.mp3` and the real timings. Setup is described at the top of the script. A normal laptop CPU works, slowly; nothing is paid for.
+3. The script adds the lesson to `src/academy/minutes.json`, and the app then offers it. Titles, order and summaries are in `src/academy/plan.ts`.
+4. Optional: `node scripts/academy/film.mjs <name> out.mp4` exports an MP4.
+
+The narration is synthetic. It is made with [VoiceTut-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS) (Apache-2.0) using one of its built-in speakers. Its audio codec is Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. That codec licence needs an extra agreement above 100,000 users a year; read it before selling anything built on these recordings.
 
 ## Not done yet
 

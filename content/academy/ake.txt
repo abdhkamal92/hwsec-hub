@@ -1,0 +1,61 @@
+# 6.2
+## The same key, the wrong name
+hook | Alice و Bob عملوا مفتاح مشترك. المفتاح صح، ومحدش سرقه، ومحدش سمعه. ومع ذلك، الفلوس راحت لحساب حد تاني. | Alice and Bob made a shared key. The key is right, nobody stole it, nobody overheard it. And still, the money went into someone else's account.
+hook2 | إزاي؟ لأن Alice فاكرة إنها بتكلم Bob. و Bob فاكر إنه بيكلم Eve. | How? Because Alice thinks she is talking to Bob. And Bob thinks he is talking to Eve.
+title | النهارده هنصلح ده. وهنبني تبادل مفاتيح كامل، يشتغل حتى على sensor ببطارية صغيرة. | Today we fix that, and build a complete key exchange that works even on a sensor with a small battery.
+## The obvious repair
+sdh1 | نفتكر بسرعة. Diffie-Hellman بيعمل سر مشترك، بس مش بيقولك مع مين. فأول حل يجي في بالك: كل واحد يوقع اللي بعته. | A quick reminder. Diffie–Hellman makes a shared secret, but does not say with whom. So the first repair that comes to mind: each side signs what it sent.
+sdh2 | Alice بعتت رقمها. و Bob رد برقمه، ووقع على الرقمين. و Alice وقعت هي كمان. شكله كامل، صح؟ | Alice sends her number. Bob answers with his, and signs both numbers. Alice signs too. It looks complete, right?
+sdh3 | والتوقيع فعلًا بيمنع Mallory إنها تغير الأرقام. الهجوم اللي في النص، اللي شفناه زمان، مبقاش ينفع. | And the signature really stops Mallory from changing the numbers. The old attack from the middle no longer works.
+sdh4 | واتقعد عليها سنين والناس شايفاها كفاية. لحد ما حد سأل: طب والأسماء؟ | For years people thought this was enough. Until someone asked: and what about the names?
+## Stealing credit
+mis1 | بس Eve لقت حاجة أشيك. مش هتغير أي رقم. هتغير الاسم بس. | But Eve found something more elegant. She will not change any number. She will change only the name.
+mis2 | الرسالة الأخيرة من Alice، فيها اسمها وتوقيعها. Eve وقفتها، وشالت التوقيع، ووقعت هي نفس الأرقام باسمها. | The last message from Alice carries her name and her signature. Eve stops it, removes the signature, and signs the same numbers with her own name.
+mis3 | Bob راجع التوقيع. سليم. بس ده توقيع Eve. فهو مقتنع إن المفتاح ده بينه وبين Eve. | Bob checks the signature. It is valid. But it is Eve's signature. So he is convinced that this key is between him and Eve.
+mis4 | Eve نفسها متعرفش المفتاح. ومش محتاجاه. Alice هتبعت: أودع ألف جنيه. و Bob هيحطهم في حساب Eve. | Eve herself does not know the key. And she does not need it. Alice will send: deposit a thousand pounds. And Bob will put them in Eve's account.
+mis5 | ولو كان sensor، القراية كلها هتتسجل باسم جهاز تاني. ومفيش أي اختبار بيقارن المفتاحين هيمسك ده، لأنهم متطابقين. | If it was a sensor, all its readings are recorded under another device. And no test that compares the two keys will catch it, because they are equal.
+## Bind the name to the key
+sig1 | الحل اسمه SIGMA. والفكرة إن كل واحد يثبت حاجتين مع بعض: أنا مين، وأنا عارف المفتاح ده بالذات. | The fix is called SIGMA. The idea: each side proves two things together, who I am, and that I know this particular key.
+sig2 | فبجانب التوقيع، بيبعت MAC على اسمه، محسوب بالمفتاح المشترك نفسه. | So beside the signature, each sends a MAC over their own name, computed with the shared key itself.
+sig3 | Eve دلوقتي عايزة تكتب اسمها. تقدر توقع، ماشي. بس لازم MAC على كلمة Eve، بمفتاح هي متعرفوش. فخلصت. | Now Eve wants to write her name. She can sign, fine. But she needs a MAC over the word Eve, with a key she does not know. So it is over.
+sig4 | لاحظ إن دي نفس قاعدة الفيديو اللي فات. الاسم مهم؟ يبقى اربطه جوه الحساب. | Notice that this is the rule from the last video. Does the name matter? Then tie it into the computation.
+sig5 | والاسم جه من هنا: sign and MAC. وقع، واختم. والاتنين مع بعض، مش واحد فيهم. | And the name comes from there: sign and MAC. Both together, not just one of them.
+## Bind everything
+tr1 | وال protocols الحديثة عممت الفكرة. مش الاسم بس. كل byte اتبعت من أول المكالمة، بيدخل في hash واحد. | And modern protocols made the idea general. Not only the name: every byte sent since the start goes into a single hash.
+tr2 | ده اسمه transcript. والتوقيع وال MAC بيبقوا عليه هو. | This is called the transcript, and the signature and the MAC are made over it.
+tr3 | فلو Mallory غيرت أي حاجة. اسم، أو نوع التشفير، أو ترتيب خانتين، ال hash عند الاتنين هيختلف، والمكالمة هتقفل. | So if Mallory changed anything, a name, the type of cipher, the order of two fields, the hashes on the two sides differ, and the conversation closes.
+tr4 | وده بيقفل هجوم مشهور، اسمه downgrade. إن حد يقنع الطرفين يستخدموا تشفير قديم وضعيف. | That closes a famous attack called a downgrade, in which somebody convinces both sides to use an old, weak cipher.
+tr5 | لما بتفتح أي موقع النهارده، TLS بيعمل ده بالظبط، في أجزاء من الثانية. | When you open any website today, TLS does exactly this, in a fraction of a second.
+## Keys that die young
+fs1 | وفيه خاصية كمان عايزينها. تخيل Eve بتسجل كل كلامكم من سنين، متشفر. والنهارده سرقت الجهاز، وطلعت المفتاح الأساسي. | There is one more property we want. Imagine Eve has recorded your encrypted conversations for years. Today she stole the device, and pulled out its long-term key.
+fs2 | هل تقدر تفتح القديم؟ لو كل مكالمة كان ليها أرقام جديدة، واتمسحت بعدها، لأ. دي forward secrecy. | Can she open the old ones? If every conversation had fresh numbers that were erased afterwards, no. This is forward secrecy.
+fs3 | فالمفتاح الأساسي وظيفته يثبت الهوية بس. والمفاتيح اللي بتشفر، بتتولد وتموت في كل مرة. | So the long-term key only proves identity. The keys that encrypt are born and die every time.
+fs4 | والمسح هنا لازم يبقى حقيقي. لو المفتاح القديم فضل في الذاكرة، يبقى احنا بنضحك على نفسنا. | And the erasing must be real. If the old key stays in memory, we are only fooling ourselves.
+## Every byte costs battery
+iot1 | نيجي للـ IoT. sensor ببطارية، لازم يعيش خمس سنين. وأغلى حاجة عنده مش الحساب، أغلى حاجة هي ال radio. | Now to IoT. A sensor on a battery must live for five years. And the most expensive thing it does is not computing. It is the radio.
+iot2 | كل byte بيتبعت، بياكل من عمر البطارية. وفي شبكات كتير، الرسالة الواحدة عشرات ال bytes بس. | Every byte sent eats into the battery's life. And on many networks, one message holds only tens of bytes.
+iot2b | يعني ال security نفسها ممكن تموت الجهاز، لو معملناش حسابها. وده سبب إن ناس كتير بتقفلها خالص. | So security itself can kill the device if we do not plan for it. And that is why many people turn it off completely.
+iot3 | وتبادل TLS العادي بالشهادات، ممكن يوصل لآلاف ال bytes. يعني رسايل كتير متقطعة، قبل ما نقول أول معلومة. | An ordinary TLS exchange with certificates can reach thousands of bytes. That means many broken-up messages before the first piece of information.
+iot4 | فاتعمل protocol مخصوص، اسمه EDHOC. تلات رسايل، وفي أصغر وضع، المجموع حوالي مية byte بس. | So a special protocol was made, called EDHOC. Three messages, and in its smallest mode the total is only about one hundred bytes.
+iot5 | وجواه نفس الأفكار اللي اتعلمناها. أرقام جديدة في كل مرة، و transcript، واسم مربوط بالمفتاح. | And inside it are the same ideas we learned: fresh numbers every time, a transcript, and a name tied to the key.
+iot6 | بيوفر إزاي؟ بدل ما يبعت شهادة كاملة، بيبعت رقم صغير يدل عليها. وبدل التوقيع الطويل، بيستخدم MAC قصير. | How does it save? Instead of a whole certificate it sends a small number that points to it. And instead of a long signature it uses a short MAC.
+## Your PUF fits here
+puf1 | وفي الوضع ده، الجهاز محتاج سر واحد بس: مفتاح Diffie-Hellman ثابت. وده ممكن ييجي من ال PUF. | In that mode the device needs a single secret: a static Diffie–Hellman key. And that can come from a PUF.
+puf2 | كل ما الجهاز يفتح، ال fuzzy extractor يرجع نفس المفتاح، والجهاز يثبت هويته، ومفيش أي حاجة متخزنة في ال flash. | Every time the device starts, the fuzzy extractor returns the same key, the device proves who it is, and nothing is stored in flash.
+puf3 | بس كده هوية الجهاز بقت قوية قد ال PUF بالظبط. لو ال entropy قليلة، مفيش protocol هيعوضها. | But now the device's identity is exactly as strong as the PUF. If the entropy is low, no protocol will make up for it.
+## Proven, then broken, then fixed
+form1 | ومتخترعش protocol من عندك. EDHOC نفسه، خبراء عملوه، ولما اتحلل بأدوات formal، طلع فيه نقط ضعف. | And do not invent your own protocol. Experts made EDHOC, and when formal tools analysed it, weaknesses still came out.
+form2 | واتصلحت قبل ما المعيار ينزل. وده الطريق الصح: تصميم، وتحليل، وبعدين نشر. | They were fixed before the standard came out. And that is the right way: design, analysis, then release.
+form2b | فلما تختار protocol، اسأل: مين حلله؟ وعلى أنهي نسخة؟ وضد أنهي سيناريو؟ | So when you choose a protocol, ask: who analysed it, which version, and against which scenarios?
+form3 | حتى Matter، بتاع البيوت الذكية، اتلاقى فيه مشاكل زي باسورد سهل، ومفيش حد لعدد المحاولات. | Even Matter, the smart-home standard, was found to have problems like easy passcodes, and no limit on the number of attempts.
+## Recap
+recap1 | نلخص. مفتاح مشترك مش كفاية. لازم الطرفين يتفقوا كمان على الأسماء. | To sum up. A shared key is not enough. Both sides must also agree on the names.
+recap2 | اربط الاسم بالمفتاح، ووقع على المكالمة كلها، واستخدم أرقام بتموت بعدها. | Tie the name to the key, sign the whole conversation, and use numbers that die afterwards.
+lab | افتح ال lab، وخلي Eve تغير الاسم. وبعدين شغل SIGMA، وشوف Bob بيرفض ليه. | Open the lab and let Eve change the name. Then turn SIGMA on, and see why Bob refuses.
+? mis5 | Alice's key equals Bob's key. Is the exchange correct? | Yes, that is the goal | *Not necessarily, they may disagree about who the other side is | Only with RSA | No, keys must differ | Key secrecy can hold while agreement on identities fails.
+? sig3 | Why can Eve not claim the session under SIGMA? | She has no signature key | *She cannot compute the MAC over her name without the shared key | Her name is too long | Bob knows her voice | The MAC ties each identity to that very key.
+Q What does signing the transcript protect against? | Slow radios | *Any change to earlier messages, including downgrades | Side channels | Lost packets | Every byte exchanged is covered by one hash.
+Q A long-term key leaks. What does forward secrecy guarantee? | The device is safe | Future sessions stay secret | *Recorded past sessions stay secret | The key can be recovered | Session keys came from fresh values that were erased.
+Q What dominates the energy budget of a small sensor? | Hashing | *The radio | The clock | The sensor itself | So protocols for constrained devices save bytes first.
+Q How large is EDHOC's smallest exchange? | About 10 kB | About 3 kB | *About 100 bytes | 4 bytes | It uses key identifiers and short MACs in place of certificates and signatures.
+Q The device key comes from a PUF. What limits the identity's strength? | The protocol's length | *The entropy of the PUF response | The radio | The gateway | No protocol adds entropy that the key does not have.

@@ -68,7 +68,7 @@ export default function HomePage() {
         ) : (
           <Link to="/library" className="card card-hover flex items-center gap-3 p-4">
             <Upload size={20} className="shrink-0 text-amber-300" />
-            <div><div className="font-bold">Add books and papers</div><div className="text-xs text-ink-400">Upload PDFs from the phone or Google Drive, read them here and ask the AI about them.</div></div>
+            <div><div className="font-bold">Add books and papers</div><div className="text-xs text-ink-400">Upload PDFs from your device or Google Drive, read them here and ask the AI about them.</div></div>
           </Link>
         )}
       </section>

@@ -1,0 +1,63 @@
+# 3.3
+## One bad moment
+hook | تخيل حارس على باب، بيسأل كل واحد: معاك تصريح؟ وفجأة، في لحظة السؤال بالظبط، حد زقه. | Picture a guard at a door asking everyone: do you have a permit? And at the exact moment of the question, someone pushes them.
+hook2 | الحارس اتلخبط، نسي يسأل، والحرامي عدى. ده بالظبط اللي بنعمله في الشريحة. | The guard is confused, forgets to ask, and the thief walks in. That is exactly what we do to a chip.
+title | النهارده عن ال fault injection. في الهجمات اللي فاتت كنا بنسمع. المرة دي، بنهز الخزنة. | Today is about fault injection. In the earlier attacks we listened. This time, we shake the safe.
+def | الفكرة إننا نطلع الشريحة برا ظروف التشغيل بتاعتها للحظة واحدة، فتغلط. وبعدين نستغل الغلطة. | The idea is to push the chip outside its operating conditions for one moment, so it makes a mistake. Then we exploit the mistake.
+## Why a glitch works
+sta1 | عشان نفهم ليه، نرجع لأول درس في ال digital design. البيانات لازم توصل قبل ال clock edge الجاية. | To see why, go back to the first lesson of digital design. Data must arrive before the next clock edge.
+sta2 | المهندس حسب ده كويس. أطول path، في أسوأ حرارة، وأقل voltage مسموح. وساب شوية slack. | The engineer checked that well: the longest path, at the worst temperature and the lowest allowed voltage, with some slack left.
+sta3 | المهاجم بيكسر الفرض ده. ينزل ال voltage تحت المسموح للحظة، فال gates تبطأ. | The attacker breaks that assumption. They drop the voltage below the limit for a moment, and the gates slow down.
+sta4 | ال clock جت، والبيانات لسه مجتش. ال flip flop سجل القيمة القديمة، أو قيمة غلط. | The clock arrives, and the data has not. The flip-flop captures the old value, or a wrong one.
+sta5 | خد بالك، مفيش حاجة اتحرقت، ومفيش حاجة اتكسرت. بعد لحظة كل حاجة رجعت عادية، ومفيش أي أثر. | Note that nothing burned and nothing broke. A moment later everything is back to normal, and there is no trace.
+## The toolbox
+tools1 | وفيه كذا طريقة. أرخصهم ال clock glitch، يعني نبضة clock زيادة قبل ميعادها. | There are several ways. The cheapest is a clock glitch: one extra clock pulse before its time.
+tools2 | وبعدها ال voltage glitch. ترانزستور واحد بيعمل short على ال supply لكام nanosecond. | Next is a voltage glitch: a single transistor shorts the supply for a few nanoseconds.
+tools3 | وفيه ملف صغير فوق الشريحة، بيطلع نبضة electromagnetic، ومن غير ما تلمس ال board أصلًا. | Then a small coil above the chip that sends an electromagnetic pulse, without touching the board at all.
+tools4 | وأدقهم ال laser. بيصوب على transistor معين، ويقلب bit واحد بالاسم. بس ده محتاج معمل، وفلوس. | The most precise is a laser. It aims at one transistor and flips one chosen bit. But that needs a laboratory, and money.
+tools5 | كل ما الأداة تغلى، الدقة بتزيد. بس صدقني، أغلب الأجهزة بتقع من أرخص أداة. | The more expensive the tool, the better the precision. But most devices fall to the cheapest one.
+tools6 | وفيه طريقة من غير أي أداة خالص. software بس، بيقلل ال voltage من جوه النظام نفسه، لحد ما الحساب يغلط. | And there is a way with no tool at all: just software that lowers the voltage from inside the system, until a calculation goes wrong.
+## What a fault can do
+mod1 | المهاجم مش بيفكر في ال voltage. بيفكر في سؤال تاني: أنا أقدر أعمل أنهي نوع من الغلط؟ | The attacker does not think about voltage. They ask a different question: which kind of mistake can I cause?
+mod2 | أول نوع: instruction اتشالت كأنها مكتوبتش. وده كفاية جدًا عشان تعدي من if. | The first kind: an instruction is skipped, as if it was never written. That is quite enough to get past an if.
+mod3 | التاني: byte بقى قيمة عشوائية. والتالت: bit واحد انت اخترته اتقلب. | The second: a byte becomes a random value. The third: one bit that you chose is flipped.
+mod4 | الأول سهل ورخيص. والأخير محتاج laser. فلما تقيم الخطر، اسأل الأول المهاجم عنده إيه. | The first is easy and cheap. The last needs a laser. So when you judge the risk, first ask what the attacker owns.
+## Skipping the check
+boot1 | نشوف أشهر سيناريو. الجهاز بيفتح، وال boot ROM بيحسب hash لل firmware، ويقارنه بالتوقيع. | Here is the most famous scenario. The device starts, and the boot ROM hashes the firmware and compares it with the signature.
+boot2 | لو مش مطابق، فيه instruction بتقول: ارفض ووقف. كل أمان الجهاز واقف على السطر ده. | If it does not match, one instruction says: reject and stop. The whole security of the device rests on that line.
+boot3 | المهاجم حط firmware بتاعه، وعمل glitch لعشرات من ال nanoseconds، في اللحظة دي بالظبط. | The attacker loads their own firmware and glitches the supply for tens of nanoseconds at exactly that moment.
+boot4 | السطر اتشال. الجهاز كمل عادي، وشغل كود مش موقع، بكل الصلاحيات. | The line was skipped. The device carried on, and ran unsigned code with full privileges.
+boot5 | وكل الحمايات اللي بعد كده ملهاش لازمة. لأن اللي بيشغلها أصلًا، بقى المهاجم. | And every protection after that is useless, because the one running them is now the attacker.
+search | طب إزاي بيعرف اللحظة؟ مش بيعرف. بيجرب آلاف المرات أوتوماتيك، ويغير التوقيت شوية كل مرة. | How do they know the moment? They do not. They try thousands of times automatically, moving the timing a little each time.
+search2 | الجهاز بيقع ويفتح، ويقع ويفتح، طول الليل. والمهاجم نايم، والسكريبت شغال. | The device crashes and restarts, crashes and restarts, all night long. The attacker is asleep, and the script is running.
+real | وده حصل على processors كبيرة. سنة تلاتة وعشرين، باحثين طلعوا سر ال TPM من AMD بنفس الطريقة. | And it has happened to big processors. In 2023, researchers extracted the secrets of AMD's firmware TPM in the same way.
+## One wrong signature
+crt1 | بس فيه حاجة أجمل وأخطر. أحيانًا مش محتاج تعدي من check. نتيجة غلط واحدة، تديك المفتاح كله. | But there is something more elegant, and more dangerous. Sometimes you do not need to skip a check. One wrong result gives you the whole key.
+crt2 | RSA عشان يبقى سريع، بيحسب التوقيع على نصين. نص مع p، ونص مع q، وبعدين يجمعهم. | To be fast, RSA computes the signature in two halves: one with p, one with q. Then it combines them.
+crt3 | و p و q هما السر. لو عرفت واحد فيهم، المفتاح كله وقع. | And p and q are the secret. If you know one of them, the whole key has fallen.
+crt3b | الطريقة دي أسرع حوالي أربع مرات، فكل الناس بتستخدمها. وهي نفسها اللي هتفتح الباب. | This method is about four times faster, so everyone uses it. And it is the very thing that opens the door.
+crt4 | دلوقتي اعمل glitch في نص واحد بس. التوقيع طلع غلط، بس غلط بطريقة مميزة جدًا. | Now glitch only one half. The signature comes out wrong, but wrong in a very special way.
+crt5 | هو لسه صح بالنسبة ل q، وغلط بالنسبة ل p. يعني الفرق بينه وبين الصح بيقبل القسمة على q بس. | It is still right modulo q and wrong modulo p. So the difference from the correct one can be divided by q, and not by p.
+crt6 | عملية واحدة اسمها gcd، وبيطلع q. توقيع واحد غلط، ومفتاح ألفين وتمانية وأربعين bit وقع. | One operation called gcd, and out comes q. One wrong signature, and a 2048-bit key has fallen.
+crt7 | بص على الفرق. ال power analysis احتاجت مئات القياسات. هنا احتجنا لحظة واحدة غلط، وشوية حساب على ورقة. | Look at the difference. Power analysis needed hundreds of measurements. Here we needed one bad moment and a little arithmetic.
+dfa | ونفس الفكرة على AES. byte واحد غلط قبل الآخر بشوية، بيقلل البحث لحاجة ال laptop يخلصها. | The same idea works on AES. One wrong byte shortly before the end shrinks the search to something a laptop can finish.
+## Defences
+def1 | نحمي نفسنا إزاي؟ أول خط: sensors جوه الشريحة، بتراقب ال voltage وال clock وال laser. | How do we protect ourselves? The first line: sensors inside the chip that watch the voltage, the clock and light.
+def2 | التاني: احسب مرتين، وقارن. ولو النتيجتين مختلفين، متطلعش أي حاجة خالص. | The second: compute twice and compare. If the two results differ, output nothing at all.
+def3 | وفي RSA بالذات، اتأكد من التوقيع قبل ما تبعته. عملية رخيصة جدًا، وبتقفل الهجوم ده كله. | For RSA in particular, verify the signature before sending it. It is very cheap, and it closes this whole attack.
+def4 | وفي الكود، خلي الرفض هو الوضع الافتراضي. لو instruction اتشالت، النتيجة تبقى رفض، مش قبول. | And in code, make refusal the default. If an instruction is skipped, the result should be reject, not accept.
+def5 | ومتستخدمش zero و one للقرار. استخدم رقمين مختلفين في bits كتير، عشان قلبة واحدة متكفيش. | And do not use zero and one for the decision. Use two numbers that differ in many bits, so that one flip is not enough.
+def6 | ومفيش حل واحد كفاية. ال sensor ممكن يتخدع، والتكرار ممكن يتضرب مرتين. فبنحطهم فوق بعض. | And no single answer is enough. A sensor can be fooled, and a repeated calculation can be hit twice. So we stack them.
+def7 | وعد المحاولات. جهاز وقع ألف مرة في ليلة واحدة، ده مش حظ وحش. ده حد بيهاجمه. | And count the attempts. A device that crashed a thousand times in one night is not unlucky. Someone is attacking it.
+def8 | وجرب بنفسك قبل ما المهاجم يجرب. أداة ال glitch بقت رخيصة، واختبار أسبوع واحد أحسن من مفاجأة في السوق. | And test it yourself before the attacker does. Glitching tools are cheap now, and one week of testing beats a surprise in the market.
+## Recap
+recap1 | نلخص. ال fault بيكسر فرض ال timing. وبعدها، يا check بيتشال، يا نتيجة غلط بتفضح السر. | To sum up. A fault breaks the timing assumption. After that, either a check is skipped, or a wrong result gives the secret away.
+recap2 | والقاعدة: متثقش في حساب حصل مرة واحدة، لو قرار مهم واقف عليه. | And the rule: never trust a calculation that ran only once, if an important decision rests on it.
+lab | افتح ال lab، وحرك ال glitch بإيدك. دور على اللحظة اللي الجهاز بينسى يسأل فيها. | Open the lab and move the glitch yourself. Look for the moment when the device forgets to ask.
+? sta4 | Why does a short voltage drop cause a wrong value? | The memory is erased | *Gates slow down and data misses the clock edge | The clock stops | Lower voltage means slower gates, so the longest path no longer settles before the edge.
+? crt5 | One half of an RSA-CRT signature is wrong. Why is that fatal? | The message leaks | The device resets | *The error is divisible by only one of the two secret primes | A single gcd with the modulus then returns that prime, and the key is factored.
+Q What does fault injection violate? | The cipher's mathematics | *The operating conditions the timing was checked for | The network protocol | The clock tree layout | Static timing holds only inside the specified voltage, clock and temperature range.
+Q Which fault is enough to bypass a signature check? | A flip of a chosen key bit | *Skipping one instruction | Heating the chip | Reading the cache | If the branch to “reject” does not execute, the code falls through to “accept”.
+Q How many faulty signatures does the Bellcore attack on RSA-CRT need? | *One | 256 | About 2000 | 2⁶⁴ | One faulty signature and one gcd give a prime factor of the modulus.
+Q Which are good defences against faults? | *Verify an RSA signature before releasing it | *Make “reject” the default path | Use a longer key | *Compute twice and compare | A longer key does not help: the fault bypasses the mathematics that makes the key strong.
+Q Why avoid 0 and 1 as the values of a security decision? | They are slow | *A single bit flip turns one into the other | They leak in the cache | Compilers remove them | Two codes that differ in many bits need many simultaneous flips.

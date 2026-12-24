@@ -1,0 +1,61 @@
+# 7.2
+## Attack it before it exists
+hook | عندك AES core، مكتوب امبارح. مفيش شريحة، ومفيش oscilloscope. ومع ذلك، هنطلع منه المفتاح كله دلوقتي. | You have an AES core written yesterday. There is no chip, and no oscilloscope. And still, we will pull the whole key out of it right now.
+hook2 | ولو احنا قدرنا نعملها النهارده، يبقى نقدر نصلحها النهارده. قبل ما ندفع تمن ال mask set. | And if we can do it today, we can fix it today. Before we pay for the mask set.
+title | النهارده هنتعلم نلاقي التسريب من ال simulation بس. وبعدين هنشوف إمتى ال simulation بيخدعنا. | Today we learn to find leakage from simulation alone. Then we see when simulation fools us.
+## Counting flips
+tog1 | الفكرة بسيطة. ال register بيسحب طاقة لما ال bits بتاعته تقلب. تلاتين bit قلبوا، غير خمسين bit. | The idea is simple. A register draws energy when its bits flip. Thirty flips are not the same as fifty.
+tog2 | وال simulator عارف كل bit قلب امتى، بالظبط. فنعد القلبات في كل cycle، ونسمي العدد ده power. | And the simulator knows exactly when every bit flipped. So we count the flips in every cycle, and call that number power.
+tog3 | كده عندنا power trace، من غير ما نقيس أي حاجة. مش دقيقة مية في المية، بس شايلة نفس السر. | Now we have a power trace without measuring anything. It is not one hundred percent accurate, but it carries the same secret.
+## The core on the table
+core1 | ال core بتاعنا بيعمل round في كل cycle. الحالة، مية تمانية وعشرين bit، بتتكتب فوق نفسها حداشر مرة. | Our core does one round per cycle. The state, 128 bits, is written over itself eleven times.
+core1b | يعني كل cycle، قيمة قديمة بتتشال، وقيمة جديدة بتيجي مكانها. والفرق بينهم هو اللي بيتقاس. | So in every cycle an old value leaves, and a new one takes its place. And the difference between them is what gets measured.
+core2 | أول حاجة قبل أي هجوم، نتأكد إنه بيحسب صح. مثال معروف من المعيار، والنتيجة لازم تطابق حرف بحرف. | First, before any attack, we check that it computes correctly: a known example from the standard, and the result must match letter by letter.
+core3 | وفي أول مرة ماطابقش. أربع bytes طلعوا x. index غلط بواحد. مثال واحد مسك الغلطة في ثانية. | The first time it did not match. Four bytes came out as x: an index off by one. One example caught the mistake in a second.
+core4 | دلوقتي نشغله ألفين مرة، برسايل عشوائية، ونسجل القلبات في كل cycle. دقيقة شغل على ال laptop. | Now we run it two thousand times with random messages, and record the flips in every cycle. A minute of work on a laptop.
+## Guess, predict, compare
+cpa1 | نبدأ الهجوم. هنركز على آخر round، لأننا شايفين ال ciphertext، وهو اللي طالع منه. | We start the attack. We focus on the last round, because we can see the ciphertext, which comes out of it.
+cpa2 | نخمن byte واحد من المفتاح. ميتين ستة وخمسين احتمال بس. ولكل احتمال، نرجع خطوة لورا، ونحسب ال register كان فيه إيه. | We guess one byte of the key. Only 256 possibilities. For each one we go a step back, and compute what was in the register.
+cpa3 | وبعدين نتوقع كام bit قلب. ونقارن التوقع ده بالقلبات اللي سجلناها، عبر ألفين تشغيلة. | Then we predict how many bits flipped, and compare that prediction with the flips we recorded, across two thousand runs.
+cpa4 | التخمين الغلط، توقعاته ملهاش علاقة بحاجة. لكن الصح، بيمشي مع القياس. وبيطلع من وسط الزحمة لوحده. | A wrong guess predicts nothing related to anything. But the right one moves with the measurement, and rises out of the crowd by itself.
+cpa5 | وبص على الوقت كمان. القمة طالعة عند ال cycle العاشرة بس. يعني الأداة بتقولك التسريب فين، ومن أنهي register. | And look at the time as well. The peak appears only at the tenth cycle. So the tool tells you where the leak is, and from which register.
+cpa6 | نعيدها ستاشر مرة، byte byte. ومن مفتاح آخر round، نرجع لورا للمفتاح الأصلي. خلصت. | We repeat it sixteen times, byte by byte. And from the last round's key we walk back to the original key. Done.
+## How many traces?
+num1 | طب وفي الواقع فيه noise. يبقى المهاجم محتاج كام trace؟ مش محتاجين نخمن. فيه معادلة. | But in reality there is noise. So how many traces does the attacker need? We do not have to guess. There is a formula.
+num2 | العدد بيتناسب مع واحد على مربع ال correlation. لو ال correlation عشرين في المية، محتاج حوالي ستمية وخمسين trace. | The number goes as one over the square of the correlation. With a correlation of twenty percent, about 650 traces are enough.
+num3 | قللها للنص، والعدد بيتضرب في أربعة. قللها للعشر، بيتضرب في مية. | Halve it, and the number is multiplied by four. Cut it to a tenth, and it is multiplied by a hundred.
+num4 | وده بيديك لغة تكلم بيها مديرك. الحماية دي بتزود مساحة عشرة في المية، وبتخلي الهجوم أغلى مية مرة. | That gives you a language to speak with your manager. This protection adds ten percent of area, and makes the attack a hundred times more expensive.
+num5 | وخلي بالك، ده بيفترض مهاجم بسيط. فاعتبر الرقم ده حد أدنى للحماية، مش ضمان. | And note that this assumes a simple attacker. So treat the number as a rough guide, not as a guarantee.
+## What simulation cannot see
+miss1 | بس استنى. ال RTL simulation نضيف زيادة عن اللزوم. في الواقع فيه حاجات هو مش شايفها. | But wait. RTL simulation is cleaner than life. There are things in reality that it does not see.
+miss2 | أهمهم ال glitches. في ال RTL، ال gate بيقلب مرة واحدة. في السيليكون، ممكن يقلب خمس مرات قبل ما يستقر. | The most important are glitches. In RTL a gate switches once. In silicon it may switch five times before it settles.
+miss3 | وفيه كمان ال coupling بين الأسلاك، وشبكة الكهربا اللي بتخلط كل حاجة على بعضها. | There is also coupling between wires, and the power network that mixes everything together.
+## The masked gate that leaked
+and1 | تعالى نشوف ده بمثال. AND gate واحد، بس masked. كل input متقسم لنصين عشوائيين. | Let us see it in an example: a single AND gate, but masked. Every input is split into two random halves.
+and2 | عشان نحسب ال AND، لازم نضرب أنصاف في أنصاف. أربع عمليات، ونزود عليهم رقم عشوائي جديد، يغطي. | To compute the AND we must multiply halves by halves. Four products, plus a fresh random bit to cover them.
+and3 | من غير الرقم ده، ال output بيكشف السر على طول. ومعاه، أي سلك في الدايرة شكله عملة بتترمي. ممتاز. | Without that bit, the output reveals the secret at once. With it, every wire in the circuit looks like a coin toss. Excellent.
+and4 | ال simulation قال تمام، والرياضة قالت تمام. وعملنا الشريحة، وقسنا، ولقينا المفتاح طالع. | The simulation said fine, and the mathematics said fine. We made the chip, measured it, and found the key coming out.
+and5 | ليه؟ لأن الرقم العشوائي وصل متأخر شوية. وللحظة، ال gate الأخير شاف النصين بتوع نفس السر مع بعض. | Why? Because the random bit arrived slightly late. For an instant, the last gate saw both halves of the same secret together.
+and6 | للحظة أقل من nanosecond. بس التيار اتسحب، والسر اتكتب فيه. | For less than a nanosecond. But the current was drawn, and the secret was written in it.
+and7 | والحل register واحد، على العمليات المختلطة. الإشارة بتستنى عنده، لحد ما كل حاجة تستقر. cycle زيادة، والتسريب اختفى. | And the fix is one register on the mixed products. The signal waits there until everything settles. One extra cycle, and the leak is gone.
+## A stricter probe
+probe1 | فإزاي نكتشف ده من غير شريحة؟ نخلي المهاجم في النموذج أقوى. | So how do we find this without a chip? We make the attacker in the model stronger.
+probe2 | بدل ما الإبرة تشوف قيمة السلك بس، تشوف كل ال inputs اللي داخلة عليه، لحد آخر register قبله. | Instead of seeing only the value of a wire, the needle sees every input that feeds it, back to the last register.
+probe3 | لو حتى المهاجم ده مقدرش يعرف حاجة، يبقى مهما ال glitches حصلت، انت في أمان. | If even that attacker learns nothing, then whatever glitches happen, you are safe.
+probe4 | وفيه أدوات بتعمل ده على ال netlist، زي SILVER و PROLEAD. شغلها قبل ما تسلم أي masked design. | And there are tools that do this on the netlist, like SILVER and PROLEAD. Run them before you hand over any masked design.
+## Three gates before tape-out
+gate1 | نرتب الشغل. وانت بتكتب ال RTL، عد القلبات. رخيصة، وبتمسك الغلطات الكبيرة. | Let us order the work. While you write RTL, count flips. It is cheap, and catches the big mistakes.
+gate2 | بعد ال synthesis، simulation بال delays الحقيقية. عشان ال glitches تبان. | After synthesis, simulate with real delays, so that the glitches show.
+gate3 | وعلى أول شريحة أو FPGA، قياس حقيقي، واختبار TVLA. دي الكلمة الأخيرة. | And on the first chip or FPGA, a real measurement with a TVLA test. That is the final word.
+gate4 | وكل بوابة أغلى من اللي قبلها عشر مرات. فكل تسريب تمسكه بدري، بيوفر عليك كتير. | Each gate costs far more than the one before it. So every leak you catch early saves you a lot.
+## Recap
+recap1 | نلخص. ال simulator عارف كل قلبة. فخليه يهاجم التصميم قبل ما حد تاني يهاجمه. | To sum up. The simulator knows every flip. So let it attack the design before somebody else does.
+recap2 | وال simulation النضيف مبيشوفش ال glitches. فاستخدم نموذج أقوى، وبعدين قيس. | And clean simulation does not see glitches. So use a stronger model, and then measure.
+lab | افتح ال lab، وشيل ال register من ال masked AND. وشوف الإبرة هتشوف إيه. | Open the lab, remove the register from the masked AND, and see what the needle sees.
+? cpa5 | The correlation peak sits at cycle 10. What does that tell the designer? | The key is 10 bits | *Which register update leaks, and when | The noise is low | Nothing useful | The last-round register is written at that edge, so that is what to protect.
+? and5 | The masked AND was proven secure, yet the chip leaked. Why? | The proof was wrong | The key was short | *A glitch let one gate see both shares for an instant | The register was too slow | The simple model assumes each wire changes once.
+Q What stands in for power in an RTL simulation? | The clock period | *The number of bits that flip in a cycle | The number of gates | The supply voltage | Dynamic power is roughly proportional to toggles.
+Q What is the first check before any leakage analysis? | Area | *A known-answer test against the standard | TVLA | Timing closure | A core that computes the wrong thing is not worth attacking.
+Q Correlation drops from 0.2 to 0.1. The attack needs | The same number of traces | Twice as many | *About four times as many | Ten times as many | The number goes as one over the square.
+Q Where does the register go in a masked AND? | On the clock | *On the products that mix the two share domains | On the inputs only | Nowhere | It stops glitches before the shares are combined.
+Q Which test gives the final word? | RTL toggle counting | Gate-level simulation | *A measurement on real hardware | Code review | Only silicon has all the glitches, coupling and supply effects.

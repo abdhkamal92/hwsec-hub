@@ -1,0 +1,60 @@
+# 9.3
+## The neighbour who hears everything
+hook | انت مأجر نص FPGA في ال cloud. وحد غريب مأجر النص التاني. مفيش ولا سلك بينكم. ومع ذلك، هو بيقرا مفتاح AES بتاعك. | You rent half an FPGA in the cloud. A stranger rents the other half. There is not one wire between you. And still, they are reading your AES key.
+hook2 | مفيش oscilloscope، ومفيش إيد لمست ال board. هو بس بيسمع الكهربا اللي انتوا الاتنين بتشربوا منها. | There is no oscilloscope, and no hand touched the board. They only listen to the power you both drink from.
+title | النهارده عن شبكة الكهربا جوه الشريحة. إزاي بتخبي، وإزاي بتفضح، وإزاي ال layout بتاعك بيحسم الموضوع. | Today is about the power network inside the chip: how it hides, how it betrays, and how your layout settles the matter.
+## A filter between you and them
+fil1 | بين ال gate اللي بيقلب، وال probe بتاع المهاجم، فيه مشوار. ال grid، وال decaps، وال package، وال board. | Between the gate that switches and the attacker's probe there is a long way: the grid, the decaps, the package, the board.
+fil2 | والمشوار ده كله عبارة عن low pass filter. ال spike الحاد بتاع cycle واحدة، بيوصل برا كموجة ناعمة. | And that whole way is a low-pass filter. The sharp spike of one cycle arrives outside as a smooth wave.
+fil3 | فناس كتير بتقول: نزود decap، ونكبر ال filter، والمشكلة تتحل. تعالى نحسبها. | So many people say: add decap, make the filter bigger, problem solved. Let us do the sum.
+fil4 | هنحط AES، وقدامه filter نقدر نكبره. وهنسأل سؤال واحد: المهاجم محتاج كام trace؟ | We put an AES core behind a filter that we can enlarge. And we ask one question: how many traces does the attacker need?
+## The price of smoothing
+pri1 | عملنا simulation. من غير filter، المهاجم محتاج حوالي تلاتة وتسعين trace. | We ran a simulation. With no filter, the attacker needs about ninety-three traces.
+pri2 | وبعدين كبرنا ال filter، لحد ما بقى أبطأ من ال clock بعشر مرات. حاجة ضخمة. المفروض مفيش حاجة تبان، صح؟ | Then we made the filter bigger, until it was ten times slower than the clock. Something huge. Surely nothing would show, right?
+pri3 | المهاجم احتاج حوالي تسعمية trace. عشر مرات بس. يعني بدل ما يخلص في دقيقة، هيخلص في عشرة. | The attacker needed about nine hundred traces. Only ten times more. Instead of finishing in a minute, they finish in ten.
+pri4 | ليه؟ لأن ال filter مبيمسحش الشحنة. بيفردها بس. كل اللي خرج من ال gate، لازم يوصل في الآخر. | Why? Because the filter does not erase charge. It only spreads it. Everything the gate drew must arrive in the end.
+pri5 | واللي يجمع التيار على فترة، بيرجع جزء كبير من اللي ضاع. فال decap مش درع. ده ضباب. | And whoever adds up the current over a period gets back much of what was lost. So decap is not a shield. It is fog.
+pri6 | وعشان كده لو حد قالك ال decap هو الحماية، اطلب منه رقم. قبل كام، وبعد كام؟ | So if someone tells you that the decap is the protection, ask for a number. How many before, and how many after?
+## Cut the link instead
+cut1 | الحل الجد إنك تقطع العلاقة. مش تنعمها. | The real solution is to cut the link, not to smooth it.
+cut2 | فكرة جميلة: bank من ال capacitors. اشحنه من برا، وبعدين افصله، وخلي ال AES يشتغل منه هو. | A nice idea: a bank of capacitors. Charge it from outside, then disconnect it, and let the AES run from it alone.
+cut3 | وقبل ما ترجع تشحنه، فرغه لمستوى ثابت. كده اللي برا بيشوف نفس الشحنة كل مرة، مهما كانت البيانات. | And before you recharge it, discharge it to a fixed level. Now the outside sees the same charge every time, whatever the data was.
+cut4 | أو regulator جوه الشريحة، سريع كفاية. بس حطه صح، و decap في الناحية الغلط منه، يرجعك للأول. | Or an on-chip regulator that is fast enough. But place it right: a decap on the wrong side of it takes you back to the beginning.
+## Sensors made of logic
+tdc1 | نرجع لجارنا في ال cloud. إزاي بيقيس الكهربا من غير أي analog؟ بسلسلة تأخير. | Back to our neighbour in the cloud. How do they measure voltage with nothing analog? With a delay chain.
+tdc2 | لما ال voltage ينزل شوية، كل ال gates بتبطأ. فالإشارة بتوصل لمسافة أقصر، في نفس الوقت. | When the voltage drops a little, every gate slows down. So a signal gets less far in the same time.
+tdc3 | عد وصلت لفين في كل cycle، وبقى عندك oscilloscope جوه الشريحة. مبني من logic عادي. | Count how far it got in every cycle, and you have an oscilloscope inside the chip, built from ordinary logic.
+tdc4 | كل ما ال AES بتاعك يسحب تيار، ال voltage بيهبط سنة، والسلسلة عنده بتقصر. وده power trace كامل. | Every time your AES draws current, the voltage dips slightly, and their chain gets shorter. That is a complete power trace.
+tdc5 | ومن هنا، نفس الهجوم اللي عملناه في module تلاتة. تخمين، وتوقع، ومقارنة. والمفتاح يطلع. | From here it is the same attack as in module three: guess, predict, compare. And the key comes out.
+## Two more neighbours
+wire1 | وفيه جار تاني، بيسمع من ال routing. سلك طويل جنب سلكك الطويل. لو سلكك شايل one، بتاعه بيبقى أسرع بحاجة بسيطة جدًا. | There is another neighbour, who listens through the routing: a long wire next to your long wire. If yours carries a one, the delay of theirs changes very slightly.
+wire2 | الفرق صغير جدًا، بس لو قسته ملايين المرات، بيبان. وده اتثبت على Artix 7، نفس العيلة اللي على ال board بتاعتك. | The difference is tiny, but measure it millions of times and it shows. This was demonstrated on the Artix-7, the same family that is on your board.
+wire3 | وجار تالت، مش عايز يسمع. عايز يخرب. بيشغل آلاف ال ring oscillators مرة واحدة، ال voltage يقع، والحساب عندك يغلط. | And a third neighbour does not want to listen. They want to do damage. They switch on thousands of ring oscillators at once, the voltage falls, and your computation goes wrong.
+wire4 | ده fault injection كامل، من غير ما حد يلمس الجهاز. من بلد تانية. | That is full fault injection, with nobody touching the device. From another country.
+## Fences
+fen1 | الحماية إيه؟ شركات ال cloud بتفحص ال bitstream، وترفض أي loop فيها oscillator. بس الباحثين لقوا طرق تعدي من الفحص. | What protects us? Cloud companies inspect the bitstream, and refuse any loop with an oscillator. But researchers found ways past the inspection.
+fen2 | فلازم حماية فيزيائية. سيب مساحة فاضية بينكم. وحط voltage monitor يوقف كل حاجة لو حصل هبوط غريب. | So physical protection is needed. Leave empty space between you. And place a voltage monitor that stops everything at a strange dip.
+fen3 | ومتعديش السلك السري في ال long wires المشتركة. دي قاعدة placement، مش كود. | And do not run the secret wire through the shared long wires. That is a placement rule, not code.
+fen4 | وممكن تعمل سور نشيط كمان. دواير بتسحب تيار عشوائي على الحدود، تشوش على اللي بيسمع. | You can also build an active fence: circuits on the border that draw random current, to jam whoever is listening.
+## Twin rails
+dual1 | وآخر سلاح، وده بتاعك انت. dual rail. كل bit ليه سلكين، وفي كل cycle واحد منهم بس هو اللي بيطلع. | And the last weapon, and this one is yours. Dual rail: every bit has two wires, and in every cycle exactly one of them rises.
+dual2 | zero أو one، فيه قلبة واحدة دايمًا. فالتيار ثابت، والسر مبيبانش. في النظرية. | Zero or one, there is always one transition. So the current is constant, and the secret does not show. In theory.
+dual3 | في الواقع، لو سلك منهم حمله خمسة femtofarad، والتاني ستة، رجعنا للأول. الفرق ده هو السر. | In reality, if one wire has a load of five femtofarads and the other has six, we are back at the start. That difference is the secret.
+dual4 | فالحل كله matching. نفس الطول، ونفس الطبقات، ونفس عدد ال vias، ونفس الجيران. | So the whole solution is matching. The same length, the same layers, the same number of vias, the same neighbours.
+dual5 | حاجات انت بتعملها من سنين لل differential pair. common centroid، و dummies، و shielding. نفس المهارة بالظبط، بس الهدف اتغير. | Things you have done for years for a differential pair: common centroid, dummies, shielding. Exactly the same skill, with a different goal.
+dual6 | وراجع بعد ال extraction. قارن ال capacitance بتاعة كل سلكين، وطلع قايمة بأسوأ عشرة. دي sign off للأمان. | And check after extraction. Compare the capacitance of every pair, and list the ten worst. That is a security sign-off.
+dual7 | وال precharge مهم برضه. لازم السلكين يرجعوا لل zero قبل كل cycle، عشان القلبة الجاية متبقاش مرتبطة باللي قبلها. | Precharge matters too. Both wires must return to zero before every cycle, so that the next transition is not tied to the last one.
+## Hiding the drawing itself
+cam1 | وال layout ممكن كمان يخبي التصميم نفسه. cells شكلها واحد، بس وظيفتها مختلفة. اللي يصورها، ميعرفش دي NAND ولا NOR. | Layout can also hide the design itself: cells that look the same but do different things. Whoever images them cannot tell a NAND from a NOR.
+cam2 | بس خليك واقعي. فيه أدوات بتخمن وتحل المعادلات، وبترجع معظم التصميم. فده بيأخر، مبيمنعش. | But be realistic. There are tools that guess and solve the equations, and recover most of the design. So this delays. It does not prevent.
+## Recap
+recap1 | نلخص. ال decap بيأخر المهاجم، مبيوقفوش. اللي بيوقفه إن التيار ميعرفش البيانات من الأساس. | To sum up. Decap delays the attacker, it does not stop them. What stops them is a current that does not know the data in the first place.
+recap2 | وال matching اللي بتعمله عشان ال offset، هو نفسه اللي بيحمي المفتاح. | And the matching you do for offset is the same matching that protects the key.
+lab | افتح ال lab، وكبر ال filter زي ما تحب. وشوف المهاجم محتاج كام trace زيادة. | Open the lab, make the filter as big as you like, and see how many more traces the attacker needs.
+? pri4 | A huge decap made the attack only ten times harder. Why? | The decap was faulty | *A low-pass filter spreads the charge but does not remove it | The clock was too slow | The key was short | Averaging and integration recover much of what was smoothed.
+? tdc3 | How does an FPGA tenant measure voltage without an ADC? | It cannot | *By how far a signal travels down a delay chain in one cycle | By temperature | By asking the cloud provider | Lower voltage means slower gates, so the signal gets less far.
+Q What does a switched-capacitor current equaliser do? | Filters noise | *Isolates the logic from the pin and resets to a fixed level before recharging | Raises the voltage | Speeds up the AES | The outside sees the same charge in every cycle.
+Q Why can a neighbour's long wire reveal your signal? | It is connected | *Coupling changes its delay with your wire's value | It is warmer | It shares your clock | Shown on several Xilinx families, including Artix-7.
+Q What makes dual-rail logic leak again? | A slow clock | *Unequal loads on the two rails | Too much decap | Long gates | Then the current depends on which rail switched.
+Q Which check belongs in a dual-rail security sign-off? | Total wire length | *Extracted capacitance mismatch of every rail pair | Number of cells | Clock frequency | List the worst pairs and fix them.
+Q What does cell camouflage give you? | A guarantee | *Extra cost and time for the reverse engineer | Less power | More speed | SAT-based tools recover much of a camouflaged netlist.

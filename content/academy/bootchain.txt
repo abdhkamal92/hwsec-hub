@@ -1,0 +1,59 @@
+# 4.3
+## Who checks the checker?
+hook | الجهاز فتح. وال application اتأكد إن كل حاجة سليمة. بس مين اتأكد من ال application؟ ومين اتأكد من اللي اتأكد؟ | The device starts. The application checks that everything is fine. But who checked the application? And who checked the one who checked?
+hook2 | السؤال ده ممكن يفضل ماشي للأبد. فلازم يقف في مكان ما. حتة واحدة، بنثق فيها من غير ما نراجعها. | This question could go on forever. So it must stop somewhere: one piece that we trust without checking.
+title | الحتة دي اسمها root of trust. والنهارده هنبني منها سلسلة، بتوصل لحد آخر سطر كود في الجهاز. | That piece is called the root of trust. Today we build a chain from it that reaches the last line of code on the device.
+## The root
+root1 | إيه اللي ينفع يبقى root؟ أول شرط، إن محدش يقدر يغيره. ولا هاكر، ولا update، ولا حتى انت. | What can be a root? The first condition: nobody can change it. Not a hacker, not an update, not even you.
+root2 | فبنحطه في ROM. كود محفور في السيليكون نفسه، مع ال mask. أول حاجة بتشتغل لما الكهربا توصل. | So we put it in ROM: code carved into the silicon itself, with the mask. It is the first thing that runs when power arrives.
+root3 | وتاني شرط، يبقى صغير. لأن أي غلطة هنا، هتعيش مع الشريحة لآخر يوم. فكل سطر لازم يتراجع عشر مرات. | The second condition: it is small. Any mistake here lives with the chip until its last day. So every line must be reviewed ten times.
+root4 | وده حصل فعلًا. فيه موبايلات مشهورة، لقوا غلطة في ال ROM بتاعها. ملايين الأجهزة، ومفيش تحديث يصلحهم. | And it has really happened. In some famous phones a flaw was found in the ROM. Millions of devices, and no update can fix them.
+## The chain
+chain1 | تعالى نمشي مع الجهاز وهو بيفتح. ال ROM صحي، وقدامه في ال flash أول برنامج، ال bootloader. | Let us walk with the device as it starts. The ROM wakes up, and in the flash before it is the first program, the bootloader.
+chain2 | قبل ما يشغله، بيحسب ال hash بتاعه، وبيراجع التوقيع اللي معاه. هل الشركة هي اللي وقعته؟ | Before running it, the ROM computes its hash and checks the signature that came with it. Was it the company that signed it?
+chain3 | لو آه، يسلمه القيادة. و ال bootloader يعمل نفس الحاجة مع ال operating system. وهكذا، كل واحد يراجع اللي بعده. | If yes, it hands over control. The bootloader does the same with the operating system. And so on: each one checks the next.
+chain4 | زي سباق التتابع. محدش بيسلم العصاية، غير لما يشوف وش اللي بياخدها. | Like a relay race, where nobody hands over the baton before seeing the face of whoever takes it.
+chain5 | ولو bit واحد اتغير في أي حتة، ال hash هيختلف، والتوقيع يقع، والسلسلة تقف هناك. | And if one bit changes anywhere, the hash differs, the signature fails, and the chain stops there.
+chain6 | والمستخدم ممكن يشوف شاشة بتقوله: ال software ده مش موثوق. دي مش مشكلة، ده النظام شغال صح. | The user may see a screen that says: this software is not trusted. That is not a problem. That is the system working.
+## Fuses and the public key
+fuse1 | طب ال ROM عرف منين توقيع الشركة؟ محتاج المفتاح العام بتاعها. نحطه فين؟ | How does the ROM know the company's signature? It needs the company's public key. Where do we put it?
+fuse2 | لو في ال flash، المهاجم يبدله بمفتاحه هو. ويوقع أي حاجة، والجهاز هيصدقه. | If it is in the flash, the attacker replaces it with their own, signs anything, and the device believes them.
+fuse3 | فبنحط hash المفتاح في fuses. أسلاك صغيرة جوه الشريحة، بتتحرق مرة واحدة في المصنع، ومبترجعش. | So we put the hash of the key in fuses: tiny links inside the chip that are burned once in the factory, and never come back.
+fuse4 | ال hash بس، مش المفتاح كله. عشان ال fuses غالية في المساحة، والمفتاح نفسه مش سر أصلًا. | Only the hash, not the whole key, because fuses take area, and the key itself is no secret anyway.
+fuse5 | وفيه شركات بتحرق مكان لأكتر من مفتاح. عشان لو واحد اتسرق، تلغيه وتستخدم اللي بعده، من غير ما ترمي الأجهزة. | Some companies burn room for more than one key. If one is stolen, they revoke it and use the next, without throwing the devices away.
+## The old signed door
+roll1 | كده خلصنا؟ لسه. فيه هجوم ذكي جدًا، المهاجم مش بيزور فيه أي حاجة. | Are we done? Not yet. There is a very clever attack in which the attacker forges nothing.
+roll2 | بيجيب نسخة قديمة من ال firmware. نسخة أصلية، والشركة وقعتها بنفسها من سنتين. بس فيها ثغرة معروفة. | They bring an old version of the firmware. An original, signed by the company itself two years ago. But it has a known hole.
+roll3 | التوقيع صح، فالجهاز هيشغلها. والمهاجم يدخل من الثغرة القديمة. ده اسمه rollback. | The signature is valid, so the device runs it. And the attacker enters through the old hole. This is called a rollback.
+roll4 | الحل عداد في ال fuses، بيزيد بس. كل نسخة جديدة ليها رقم، وأي رقم أقل من العداد، مرفوض. | The fix is a counter in fuses that only goes up. Every new version has a number, and any number below the counter is refused.
+roll5 | ومهمة جدًا دي: متزودش العداد غير بعد ما النسخة الجديدة تشتغل فعلًا. وإلا update واحد فاشل، يقفل الجهاز للأبد. | And this is very important: raise the counter only after the new version has really started. Otherwise one failed update locks the device forever.
+## Three attackers at the gate
+try1 | تعالى نجرب تلات مهاجمين على الجهاز ده. الأول غير byte واحد في ال firmware. ال hash اختلف، اترفض. | Let us try three attackers on this device. The first changed one byte of the firmware. The hash differs: refused.
+try2 | التاني كتب firmware بتاعه، ووقعه بمفتاحه هو. التوقيع سليم، بس المفتاح مش اللي في ال fuses. اترفض. | The second wrote their own firmware and signed it with their own key. The signature is fine, but the key is not the one in the fuses. Refused.
+try3 | والتالت جاب النسخة القديمة الأصلية. التوقيع صح، والمفتاح صح، بس الرقم أقل من العداد. اترفض برضه. | And the third brought the old original version. The signature is right, the key is right, but the number is below the counter. Refused as well.
+try4 | تلات هجمات مختلفة، وتلات مراجعات مختلفة. لو شلت واحدة منهم، باب كامل بيتفتح. | Three different attacks, and three different checks. Remove one of them, and a whole door opens.
+## The weakest instant
+gl1 | طب والمهاجم اللي في إيده glitch؟ كل السلسلة دي في الآخر، بتنتهي بسؤال واحد: التوقيع صح ولا لأ؟ | And the attacker with a glitch? In the end this whole chain comes down to one question: is the signature valid or not?
+gl2 | لو قدر ينط المقارنة دي في ال ROM، كل اللي فوقيها وقع. عشان كده أول حلقة هي أكتر واحدة بتتهاجم. | If they can skip that comparison in the ROM, everything above it falls. That is why the first link is the most attacked one.
+gl3 | فراجع القرار مرتين، بطريقتين مختلفتين، وزود تأخير عشوائي قبلهم. زي ما اتعلمنا في الفيديو اللي فات. | So check the decision twice, in two different ways, with a random delay before them. As we learned in the last video.
+gl4 | وخلي الوضع الطبيعي هو الرفض. يعني لو أي حاجة غريبة حصلت، الجهاز يقف، مش يكمل. | And make refusal the default. If anything strange happens, the device stops. It does not carry on.
+## Where the keys live
+key1 | والجهاز محتاج كمان سر خاص بيه هو. يحطه فين؟ تعالى نرتب الأماكن من الأضعف للأقوى. | The device also needs a secret of its own. Where to put it? Let us rank the places from weakest to strongest.
+key2 | flash برا الشريحة، أضعف حاجة. بعدها flash جوه الشريحة. بعدها fuses. بس دي كلها السر مكتوب فيها، والجهاز مطفي. | Flash outside the chip is the weakest. Then flash inside the chip. Then fuses. But in all of these the secret is written there while the device is off.
+key3 | أما ال PUF، فالسر مش مكتوب في أي حتة. بيتولد لما الجهاز يفتح، ويختفي لما يقفل. | With a PUF, the secret is written nowhere. It is born when the device starts, and vanishes when it shuts down.
+key4 | ومتستخدمش السر ده مباشرة أبدًا. طلع منه مفتاح لكل وظيفة، بال KDF. فلو واحد اتسرب، الباقي في أمان. | And never use that secret directly. Derive one key per purpose from it, with a KDF. If one leaks, the rest are safe.
+key5 | زي بيت كبير. المفتاح الأصلي في الخزنة، وكل واحد في البيت معاه نسخة لأوضته هو بس. | Like a big house. The master key stays in the safe, and everyone carries only the key of their own room.
+## Looking to 2040
+pqc1 | وفيه سؤال أخير لأي حد بيصمم ROM النهارده. الشريحة دي هتفضل شغالة لحد ألفين وأربعين. والتوقيع اللي فيها، هيستحمل quantum computer؟ | One last question for anyone designing a ROM today. This chip will still run in 2040. Will the signature inside it survive a quantum computer?
+pqc2 | مفيش update لل ROM. فالشرايح الجديدة بدأت تستخدم توقيعات مبنية على ال hash بس. زي OpenTitan، ودي شريحة مفتوحة المصدر. | There is no update for a ROM. So new chips have begun to use signatures built only on hashes, like OpenTitan, which is an open-source chip.
+## Recap
+recap1 | نلخص. root صغير ومبيتغيرش. وكل حلقة بتراجع اللي بعدها قبل ما تشغلها. | To sum up. A small root that never changes. And each link checks the next before running it.
+recap2 | التوقيع بيمنع التزوير، وال fuses بتمنع المفتاح الغريب، والعداد بيمنع الرجوع لورا. | The signature stops forgery, the fuses stop a foreign key, and the counter stops going back.
+lab | افتح ال lab، واكسر حلقة بحلقة. وشوف السلسلة بتقف فين في كل مرة. | Open the lab, break one link after another, and see where the chain stops each time.
+? fuse2 | Why must the public key's hash sit in fuses, not in flash? | It is secret | *Otherwise an attacker swaps in their own key | Fuses are faster | Flash wears out | The key is public. What matters is that nobody can replace it.
+? roll3 | An old, correctly signed firmware is installed. Which check stops it? | The hash | The signature | *The version counter | The key hash | It is genuine, so only its age gives it away.
+Q What makes ROM a good root of trust? | It is large | *It is immutable and small enough to review | It is encrypted | It can be updated | Everything else depends on it, so it must be right and unchangeable.
+Q When should the anti-rollback counter be raised? | Before the update | During signing | *After the new version has started successfully | Never | Otherwise a failed update leaves the device with nothing it may run.
+Q Firmware is signed correctly, but with the attacker's own key. What refuses it? | The counter | *The key hash in the fuses | The hash of the image | The operating system | The signature is valid, only the signer is foreign.
+Q What is special about a PUF as key storage? | It is the largest | *No secret is stored while the device is off | It needs no error correction | It can be copied | The key is regenerated from the silicon at power-on.
+Q Why do hash-based signatures appear first in boot ROMs? | They are the shortest | *A ROM cannot be updated and may outlive today's public-key schemes | They need no key | They are older | Their security rests only on the hash function.

@@ -1,0 +1,59 @@
+# 3.4
+## A bit you never touched
+hook | تخيل إنك بتخبط على باب جارك كل ثانية، مئات الآلاف من المرات. وفي الآخر، حيطة بيت تالت خالص بتتشقق. | Imagine knocking on your neighbour's door hundreds of thousands of times. In the end, the wall of a third house cracks.
+hook2 | ده اللي بيحصل في الذاكرة بتاعة جهازك. برنامج بيقرا مكانه هو، فمكان تاني عمره ما لمسه بيتغير. | That is what happens in your computer's memory. A program reads its own place, and another place it never touched changes.
+title | الهجوم ده اسمه Rowhammer. fault injection، بس من software خالص، ومن غير أي أداة. | This attack is called Rowhammer. It is fault injection, but from pure software, with no tool at all.
+why | والسبب إنه مهم كده: الحماية بين البرامج كلها مبنية على وعد واحد. إن محدش يقدر يغير ذاكرة مش بتاعته. | Here is why it matters so much. All protection between programs is built on one promise: nobody can change memory that is not theirs.
+## Inside a DRAM cell
+cell1 | نبدأ من جوه. خلية ال DRAM عبارة عن capacitor صغير جدًا، وترانزستور واحد زي الباب. | Start from the inside. A DRAM cell is one tiny capacitor, and one transistor that works like a door.
+cell2 | مشحون يعني one، وفاضي يعني zero. بس ال capacitor بيسرب، زي كوباية فيها خرم صغير. | Charged means one, empty means zero. But the capacitor leaks, like a cup with a tiny hole.
+cell3 | عشان كده الذاكرة بتعمل refresh. كل أربعة وستين millisecond تقريبًا، بتقرا كل صف وتكتبه من جديد. | So the memory does a refresh. About every 64 milliseconds, it reads each row and writes it again.
+cell4 | وطول ما الشحنة بتوصل سليمة لل refresh الجاي، مفيش مشكلة. كل حاجة محسوبة على كده. | As long as the charge survives until the next refresh, there is no problem. Everything is designed around that.
+row1 | ولما تقرا حاجة، الذاكرة مش بتفتح خلية واحدة. بتفتح صف كامل مرة واحدة، بسلك طويل اسمه word line. | When you read something, the memory does not open one cell. It opens a whole row at once, with a long wire called the word line.
+row2 | والقراءة نفسها بتفضي الخلايا، وبعدها الذاكرة بتكتبها تاني. يعني كل فتحة صف، هي حركة شحن وتفريغ كبيرة. | The reading itself drains the cells, and the memory then writes them back. So every time a row opens, a lot of charge moves.
+## Hammering
+ham1 | دلوقتي التصنيع صغر، والصفوف بقت لازقة في بعض. كل ما صف يفتح ويقفل، جاره بيتهز سنة صغيرة. | Now manufacturing has shrunk, and the rows sit right next to each other. Every time a row opens and closes, its neighbour is disturbed a little.
+ham2 | هزة واحدة متعملش حاجة. بس لو كررتها مئات الآلاف من المرات قبل ال refresh، الشحنة بتخلص. | One disturbance does nothing. But repeat it hundreds of thousands of times before the refresh, and the charge runs out.
+ham3 | والأسوأ لو ضربت من الناحيتين. صف من فوق وصف من تحت، والضحية في النص محشورة بينهم. | It is worse if you hit from both sides: one row above, one row below, and the victim squeezed between them.
+ham3b | لمهندس ال analog الموضوع واضح. ده coupling و leakage بين أسلاك قريبة. نفس اللي بتحاربه في ال layout كل يوم. | To an analog engineer this is clear. It is coupling and leakage between close wires, the same thing you fight in layout every day.
+ham4 | وفجأة ال one بقى zero. ومحدش كتب فيه، ومفيش أي error ظهر. | And suddenly the one becomes a zero. Nobody wrote to it, and no error appeared.
+ham5 | والحاجة العجيبة إن الكود بريء جدًا. قراءة بس، من مكان انت ليك حق فيه. وبينهم flush عشان ال cache متخبيش القراءة. | The strange thing is how innocent the code is. Only reads, from a place you are allowed to use, with a flush so the cache does not hide them.
+## From a flip to root
+esc1 | طب bit واحد اتقلب، يعني إيه؟ يعني كل حاجة، لو اخترت المكان صح. | So one bit flipped. So what? Everything, if you choose the right place.
+esc2 | نظام التشغيل عنده جدول، بيقول كل برنامج مسموحله يوصل لأنهي ذاكرة. اسمه page table. | The operating system keeps a table that says which memory each program may reach. It is called the page table.
+esc3 | لو ال bit ده اتقلب جوه الجدول، البرنامج بتاعك بقى بيشاور على ذاكرة مش بتاعته. ممكن حتى على الجدول نفسه. | If the flipped bit is inside that table, your program now points at memory that is not its own. Maybe even at the table itself.
+esc4 | ومن هنا، تقدر تكتب الصلاحيات بإيدك. وده اللي فريق Google عمله سنة ألفين وخمستاشر. | From there you can write your own permissions. That is what Google's team did in 2015.
+esc4b | والمهاجم مش محتاج يختار ال bit بالظبط. بيملا الذاكرة بجداول كتير، فأي قلبة في أي مكان هتصيب واحد منهم. | The attacker does not even need to choose the exact bit. They fill memory with many such tables, so a flip almost anywhere will hit one.
+esc5 | يعني خاصية في الفيزيا بتاعة ال capacitor، اتحولت لصلاحيات كاملة على الجهاز. | So a property of the physics of a capacitor turned into full control of the machine.
+## Ten years of patches
+hist1 | الصناعة ردت. DDR4 نزلت بحماية بتراقب الصفوف اللي بتتضرب كتير، وتعمل refresh لجيرانها. | The industry answered. DDR4 came with a protection that watches for rows being hit often, and refreshes their neighbours.
+hist2 | المشكلة إن العداد صغير، وبيفتكر كام صف بس. فالمهاجم ضرب صفوف كتير مرة واحدة، والعداد تاه. | The problem: the tracker is small and remembers only a few rows. So attackers hit many rows at once, and the tracker got lost.
+hist3 | قالوا DDR5 هتحلها. وفي ألفين وخمسة وعشرين، هجوم اسمه Phoenix لقى فترات العداد مش بيبص فيها. | They said DDR5 would solve it. In 2025 an attack called Phoenix found moments when the tracker was not looking.
+hist4 | ظبط الضرب على الفترات دي، ووصل لصلاحيات كاملة على جهاز عادي في أقل من دقيقتين. | It timed its hits to those moments, and got full control of an ordinary desktop in less than two minutes.
+hist5 | لاحظ النمط، زي قصة ال PUF بالظبط. حماية بتنزل، وبعدها هجوم بيلف حواليها. | Notice the pattern, just like the PUF story. A protection comes out, and then an attack goes around it.
+gpu1 | وال GPU كمان مش سليم. نفس السنة، باحثين قلبوا bits في ذاكرة كارت بيشغل AI. | The GPU is not safe either. In the same year, researchers flipped bits in the memory of a card that runs AI.
+gpu2 | قلبة واحدة في أوزان الشبكة، وقعت دقة النموذج أكتر من خمسين في المية. ومفيش أي error ظهر. | One flip in the network's weights lowered the model's accuracy by more than fifty percent. And no error was shown.
+scale | وانتبه للنقطة دي. كل ما الخلايا بتصغر، بتحتاج ضربات أقل. يعني المشكلة بتزيد مع التطور، مش بتقل. | And note this: the smaller the cells, the fewer hits they need. So the problem grows with progress. It does not shrink.
+fix1 | الحل الجديد إن كل صف يبقى ليه عداد لوحده. ولما يوصل للحد، الذاكرة نفسها تطلب وقت تصلح فيه الجيران. | The newer answer is a counter for every row. When it reaches the limit, the memory itself asks for time to repair the neighbours.
+fix2 | وال ECC بيساعد، بس مش كفاية. بيصلح قلبة واحدة، ولو المهاجم قلب كذا bit، ممكن يعدوا من تحته. | ECC helps, but it is not enough. It corrects one flip, and if the attacker flips several bits, they may slip past it.
+## The wire outside
+bus1 | لحد هنا كنا جوه الذاكرة. دلوقتي تعالى نبص على الأسلاك اللي بينها وبين ال processor. | So far we were inside the memory. Now look at the wires between it and the processor.
+bus2 | السيرفرات الحديثة بتشفر الذاكرة كلها. فالمفروض اللي ماسك الأسلاك ميشوفش أي حاجة مفهومة. | Modern servers encrypt the whole memory. So whoever holds the wires should see nothing they can understand.
+bus3 | بس عشان السرعة، التشفير ثابت. نفس القيمة في نفس المكان، دايمًا بتطلع نفس الشكل المشفر. | But for speed, the encryption is deterministic. The same value in the same place always gives the same ciphertext.
+bus4 | فالمهاجم مش محتاج يفك التشفير. كفاية يشوف إن الشكل اتكرر، يبقى القيمة اتكررت. | So the attacker does not need to break the encryption. Seeing the ciphertext repeat is enough to know the value repeated.
+bus5 | وفي ألفين وخمسة وعشرين، دايرة صغيرة بين الذاكرة وال board، بأقل من خمسين دولار، كسرت الحماية دي. | In 2025, a small circuit between the memory and the board, costing under fifty dollars, broke this protection.
+bus6 | كانت بترجع نسخة قديمة مشفرة لنفس المكان. وال processor يفكها عادي، ومش عارف إنها قديمة. | It put an old encrypted copy back in the same place. The processor decrypted it happily, not knowing it was old.
+bus7 | الناقص هنا حاجتين. integrity عشان نعرف إنها متغيرتش، و freshness عشان نعرف إنها مش قديمة. | Two things are missing here: integrity, to know it was not changed, and freshness, to know it is not old.
+bus8 | والدرس ده شفناه قبل كده في الصورة المشفرة بطريقة ECB. تشفير ثابت، يعني الأنماط لسه باينة. | We have seen this lesson before, in the picture encrypted with ECB. Deterministic encryption means the patterns still show.
+cold | وفيه حيلة أقدم. لو بردت الذاكرة، الشحنة بتفضل دقايق بعد ما الكهربا تتقطع. فالمفاتيح تتقري منها. | And there is an older trick. If you chill the memory, the charge stays for minutes after the power is cut. So the keys can be read from it.
+## Recap
+recap1 | نلخص. ال DRAM analog من جوه، مهما كان شكلها digital من برا. والمهاجم بيلعب على ال analog. | To sum up. DRAM is analog inside, however digital it looks from outside. And the attacker plays on the analog side.
+recap2 | والتشفير لوحده مش حماية. لازم معاه حاجة تقولك إن البيانات سليمة، وجديدة. | And encryption alone is not protection. You also need something that tells you the data is intact, and fresh.
+lab | افتح ال lab، واضرب الصفوف بنفسك. وشوف كام ضربة محتاج عشان أول bit يتقلب. | Open the lab and hammer the rows yourself. See how many hits it takes for the first bit to flip.
+? ham4 | A program flips a bit in memory it may not write. What did it actually do? | It wrote to that address | *It read neighbouring rows very many times | It turned off refresh | Repeated activation disturbs the charge in the rows next to it before the refresh can restore it.
+? bus4 | Memory encryption is deterministic. What can an observer on the bus learn without the key? | The plaintext | The key | *When a value at an address repeats | Same address and same value give the same ciphertext, so repeats are visible.
+Q Why does refresh normally keep DRAM correct? | It cools the chip | *It rewrites each cell before too much charge leaks | It encrypts the rows | It counts activations | Cells leak all the time. Refresh restores them, about every 64 ms.
+Q What makes double-sided hammering stronger? | It writes data | *Both neighbours of the victim row are activated | It uses two programs | It stops the clock | The victim is disturbed from above and below, so it loses charge faster.
+Q Why is a flip in a page table so dangerous? | It deletes files | *It can make a program point at memory it does not own | It slows the CPU | It breaks the cache | Page tables decide who may access what. One wrong bit can hand over that power.
+Q Which statements are true? | *Smaller cells flip after fewer activations | DDR5 made Rowhammer impossible | *A single flip can ruin a neural network | ECC always stops it | Phoenix broke DDR5 modules in 2025, and several flips can defeat ECC.
+Q What was missing in the memory encryption broken by bus interposers? | A longer key | *Integrity and freshness | Faster memory | A better hash | Without them an old ciphertext can be replayed to the same address and is accepted.

@@ -1,0 +1,66 @@
+name: macOS app
+# Builds the macOS app (desktop/, an Electron shell around the web build) as one .dmg for Apple silicon and Intel.
+# macOS minutes count ten times against the free quota of a private repository, so this does not run on every push:
+# only when desktop/ or the version changes, or on demand.
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'package.json', '.github/workflows/macos.yml']
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/macos.yml']
+  workflow_dispatch:
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  dmg:
+    runs-on: macos-15-intel # Apple silicon runners were out of capacity; the app is built for both either way
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - run: npm ci
+        working-directory: desktop
+      - name: Build the .dmg
+        working-directory: desktop
+        run: npm run dist -- -c.extraMetadata.version="$(node -p "require('../package.json').version")"
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          CSC_FOR_PULL_REQUEST: 'true' # sign (ad hoc, no certificate involved) in pull requests too
+      - name: Open the app and check it
+        working-directory: desktop
+        run: |
+          codesign --verify --deep --strict "dist/mac-universal/Hardware Security Hub.app"
+          lipo -archs "dist/mac-universal/Hardware Security Hub.app/Contents/MacOS/Hardware Security Hub"
+          node smoke.mjs "$PWD/dist/mac-universal/Hardware Security Hub.app/Contents/MacOS/Hardware Security Hub"
+          ls -lh dist/*.dmg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hwsec-hub-mac
+          path: |
+            desktop/dist/*.dmg
+            desktop/smoke.png
+          compression-level: 0
+          retention-days: 14
+      # https://github.com/<owner>/<repo>/releases/download/mac-latest/hwsec-hub-mac.dmg
+      - name: Publish rolling "mac-latest" release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete mac-latest --yes --cleanup-tag || true
+          gh release create mac-latest desktop/dist/hwsec-hub-mac.dmg --prerelease --target "$GITHUB_SHA" \
+            --title "Latest macOS app (main @ ${GITHUB_SHA::7})" \
+            --notes "Open the .dmg and drag the app to Applications. It is not notarised by Apple, so the first time macOS blocks it: System Settings > Privacy & Security > Open Anyway."

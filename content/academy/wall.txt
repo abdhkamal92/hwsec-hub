@@ -1,0 +1,60 @@
+# 1.1
+## The strongest door in the world
+hook | تخيل خزنة بنك. بابها صلب، ومحدش في العالم يعرف يفتحه. بس الحيطة اللي جنب الباب، معمولة من جبس. | Picture a bank vault. The door is solid steel and nobody in the world can open it. But the wall next to the door is made of plasterboard.
+hook2 | الحرامي الشاطر مش هيقف قدام الباب. هيكسر الحيطة ويدخل. وده بالظبط اللي بيحصل في الشرايح. | A clever thief does not stand at the door. They break the wall and walk in. That is exactly what happens with chips.
+title | الباب هو التشفير، والحيطة هي ال hardware. والنهارده هنشوف ليه الشريحة بتبقى هي الحيطة الضعيفة. | The door is the cryptography, and the wall is the hardware. Today we see why the chip so often is the weak wall.
+## Everything stands on silicon
+stack1 | تعالى نبني جهاز من فوق لتحت. فوق خالص ال application، وتحته ال operating system، وتحته ال firmware. | Let us build a device from top to bottom. At the top the application, below it the operating system, below that the firmware.
+stack2 | وتحتهم كلهم، ال processor والذاكرة. يعني السيليكون شايل البيت كله. | And under all of them, the processor and the memory. The silicon carries the whole house.
+stack3 | كل طبقة بتصدق اللي تحتها، من غير ما تسأل. ال operating system بيقول للـ processor اقرا الرقم ده، وبيصدق الإجابة. | Every layer believes the one below it without asking. The operating system tells the processor to read a number, and believes the answer.
+stack4 | طب لو ال processor بيكذب؟ مفيش أي طريقة تعرف بيها من فوق. ال software كله هيفضل ماشي، ومصدق. | And if the processor lies? There is no way to tell from above. All the software carries on, and believes it.
+stack4b | زي لو الترمومتر عندك بايظ. هتقيس الحرارة ألف مرة، وفي كل مرة هيقولك إن كل حاجة تمام. | It is like having a broken thermometer. Measure a thousand times, and every time it will tell you that all is well.
+stack5 | عشان كده غلطة صغيرة تحت، بتكسر كل الوعود اللي فوقيها. مهما كان ال software مكتوب كويس. | That is why a small flaw at the bottom breaks every promise above it, however well the software is written.
+## Security is not reliability
+rel1 | ممكن تقول: ما احنا بنختبر الشرايح، وبنعمل حسابنا على الأعطال. صح، بس دي حاجة تانية، اسمها reliability. | You may say: we already test chips and plan for failures. True, but that is something else, called reliability.
+rel2 | ال reliability بتحارب الصدفة. شعاع كوني قلب bit، أو سلك تعب مع السنين. حاجة عشوائية، ومش قاصداك. | Reliability fights chance: a cosmic ray flips a bit, a wire wears out over the years. Random, and not aimed at you.
+rel3 | أما ال security، فبتحارب عقل. واحد بيختار أسوأ input، في أسوأ لحظة، وعن قصد. | Security fights a mind. Someone who chooses the worst input, at the worst moment, on purpose.
+rel4 | يعني حاجة احتمالها واحد في المليار، بالنسبة لمهندس ال reliability خلاص مش هتحصل. وبالنسبة للمهاجم، هي دي الخطة. | So something with a chance of one in a billion will never happen, for the reliability engineer. For the attacker, it is the plan.
+rel5 | عشان كده في ال security، مبنسألش: إيه احتمال إن ده يحصل؟ بنسأل: لو حد عايزه يحصل، هيقدر؟ | So in security we do not ask how likely something is. We ask: if somebody wants it to happen, can they do it?
+## The attacker can hold it
+diff | طب إيه اللي بيخلي ال hardware مختلف عن ال software؟ تلات حاجات. احفظهم، لأن باقي ال modules كلها مبنية عليهم. | So what makes hardware different from software? Three things. Remember them, because all the other modules are built on them.
+hold1 | أول حاجة، المهاجم يقدر يمسكها في إيده. ال server قاعد في أوضة مقفولة. لكن sensor في الشارع، متعلق على عمود نور. | First, the attacker can hold it in their hand. A server sits in a locked room. A sensor in the street hangs on a lamp post.
+hold2 | واللي ماسك الجهاز، بيتحكم في كل حاجة حواليه. الكهربا، وال clock، والحرارة، وكل pin. | And whoever holds the device controls everything around it: the supply, the clock, the temperature, and every pin.
+hold3 | يقدر يقيس أي حاجة طالعة منه، ويقدر يزقه برا الحدود اللي انت صممته عليها. | They can measure anything that comes out of it, and push it outside the limits you designed it for.
+hold3b | فهو بيشتغلها على حتة انت عمرك ما عملتلها simulation. وهناك، الدايرة بتعمل حاجات غريبة. | So they run it in a region you never simulated. And out there, the circuit does strange things.
+hold4 | في ال datasheet انت كاتب إن ال supply واحد volt، زائد أو ناقص عشرة في المية. المهاجم مقراش ال datasheet. | In the datasheet you wrote that the supply is one volt, plus or minus ten percent. The attacker did not read the datasheet.
+## You cannot patch silicon
+patch1 | تاني حاجة، مفيش update. غلطة في ال software بتتصلح بتحديث، والمستخدم بيصحى الصبح يلاقيها اتحلت. | Second, there is no update. A software bug is fixed with a patch, and the user wakes up to find it solved.
+patch2 | لكن غلطة في السيليكون، محتاجة mask set جديد. ملايين الدولارات، وشهور شغل. | But a flaw in silicon needs a new mask set. Millions of dollars, and months of work.
+patch3 | وحتى بعدها، الشرايح اللي اتباعت هتفضل بالغلطة طول عمرها. وفي العربيات والمصانع، العمر ده من عشرة لعشرين سنة. | And even then, the chips already sold keep the flaw for life. In cars and factories, that life is ten to twenty years.
+patch4 | يعني قرار بتاخده النهارده في التصميم، هتعيش معاه لحد سنة ألفين ستة وأربعين. | So a decision you take today in the design will stay with you until 2046.
+## A chip is physics
+phys1 | وتالت حاجة، ودي أهمهم. الشريحة فيزيا، مش رياضة. | Third, and most important: a chip is physics, not mathematics.
+phys2 | في الورق، التشفير صندوق. بيدخله plaintext ومفتاح، وبيطلع منه ciphertext. وبس كده. | On paper, a cipher is a box. Plaintext and a key go in, ciphertext comes out. And that is all.
+phys3 | لكن في الواقع، الصندوق ده بياخد وقت، وبيسحب تيار، وبيشع مجال كهرومغناطيسي، وبيسخن. | In reality the box takes time, draws current, radiates an electromagnetic field, and gets warm.
+phys4 | ومفيش ولا حاجة من دول موجودة في المعادلة. بس كل واحدة فيهم ممكن تشيل المفتاح وتطلع بيه لبرا. | None of these is in the equation. But each one of them can carry the key outside.
+phys4b | لأن ال transistor وهو بيقلب من zero ل one بيسحب شحنة. ولو ال bit ده جزء من المفتاح، يبقى الشحنة بتحكي عنه. | Because a transistor that switches from zero to one draws charge. And if that bit belongs to the key, the charge tells on it.
+phys5 | الحاجات اللي بتطلع من غير قصدك، اسمها side channels. وفيه كمان اتجاه عكسي. | The things that come out without your intent are called side channels. And there is an opposite direction too.
+phys6 | المهاجم يدخل حاجة من برا. glitch في الكهربا، أو نبضة laser، فالشريحة تغلط في الحساب. ودي اسمها fault injection. | The attacker pushes something in: a glitch on the supply, or a laser pulse, and the chip computes wrongly. That is called fault injection.
+phys7 | يعني اتجاهين. حاجة بتتسرب لبرا، وحاجة بتتزق لجوه. وال module التالت كله عن الاتجاهين دول. | So there are two directions. Something leaks out, and something is pushed in. The whole third module is about these two directions.
+## A true story of time
+story1 | والناس اتعلمت الدرس ده متأخر شوية. لحد منتصف التسعينات، كان السؤال الأساسي: هل ال algorithm قوي؟ | People learned this lesson a little late. Until the middle of the nineties, the main question was: is the algorithm strong?
+story2 | وبعدين سنة ستة وتسعين، Paul Kocher ورّى إن وقت الحساب لوحده، ممكن يطلع المفتاح. وبعدها بتلات سنين، عملها بال power. | Then in 1996, Paul Kocher showed that the computing time alone can reveal the key. Three years later, he did it with power.
+story3 | ومن ساعتها القايمة بتطول. Rowhammer، وبعده Spectre، وكل شوية حيطة جديدة بتطلع من جبس. | Since then the list keeps growing. Rowhammer, then Spectre, and every few years another wall turns out to be plasterboard.
+story4 | لاحظ حاجة مهمة. ولا هجوم من دول كسر التشفير نفسه. الباب لسه واقف زي ما هو. | Notice something important. None of these attacks broke the cipher itself. The door is still standing.
+## Your job
+job1 | وده بيغير شغلك انت كمهندس. قرار في ال layout، أو في ال clock tree، أو في ال decap، ممكن يبقى قرار security. | This changes your job as an engineer. A decision in the layout, the clock tree, or the decap can be a security decision.
+job1b | مثلًا، حطيت سلك المفتاح جنب pad خارجي عشان ال routing أسهل. من ناحية ال DRC، مفيش أي مشكلة. ومن ناحية ال security، كارثة. | For example, you ran the key wire next to an external pad because the routing was easier. DRC finds no problem at all. Security finds a disaster.
+job2 | والتشبيه بتاع الحيطة ليه حد. الحيطة تقدر تخبط عليها وتعرف إنها جبس. تسريب الشريحة مش باين، لحد ما حد يقيسه. | And the wall picture has a limit. You can knock on a wall and hear that it is plasterboard. A chip's leak is invisible until someone measures it.
+job3 | فالقاعدة بسيطة: يا إما انت تقيس الأول، يا إما المهاجم هيقيس بدالك. | So the rule is simple: either you measure first, or the attacker will measure for you.
+## Recap
+recap1 | نلخص. كل ال software واقف على السيليكون، ومصدقه من غير سؤال. | To sum up. All software stands on the silicon, and believes it without question.
+recap2 | وال hardware مختلف في تلاتة: بيتمسك في الإيد، ومبيتصلحش بتحديث، وفيزيا مش رياضة. | And hardware is different in three ways: it can be held, it cannot be patched, and it is physics, not mathematics.
+lab | افتح ال lab، واكسر طبقة واحدة تحت، وشوف كام طبقة فوقيها هتقع معاها. | Open the lab, break one layer at the bottom, and see how many layers above fall with it.
+? stack5 | The processor returns a wrong value. What does the operating system notice? | It retries the read | *Nothing, it has no way to check | It switches to safe mode | Every layer assumes the one below behaves as documented. Nothing checks that from above.
+? phys6 | Which of these is a side channel? | A wrong password | *The current the chip draws while it encrypts | A software update | Power is a physical by-product of the computation, and it depends on the data.
+Q What separates security from reliability? | Cost | *An intelligent opponent who chooses the worst case on purpose | The number of tests | The package | Reliability fights random faults, security fights someone who picks them.
+Q Why is a hardware flaw harder to fix than a software flaw? | Engineers are slower | *Chips already sold keep it for life | It needs a new cipher | It always costs power | A new mask set fixes only new chips.
+Q A cipher is mathematically secure. Is the chip that computes it secure? | Yes, always | Only if the key is long | *Not necessarily, the implementation leaks and can be disturbed | Only in software | Time, power and fields are not in the mathematical definition.
+Q What does fault injection do? | Listens to the chip | *Pushes the chip into computing something wrong | Copies the package | Slows the network | Side channels go outward, faults go inward.
+Q Kocher's 1996 result showed that | AES is weak | *Computation time alone can reveal a key | DRAM bits flip | Lasers cut wires | It opened the field of side-channel analysis.

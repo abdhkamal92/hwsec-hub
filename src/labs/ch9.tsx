@@ -5,27 +5,25 @@ import { SBOX, hw8, pearson, rng } from '../lib/hw'
 
 /* ------------------------------------------------------------------ A23: A2 analog Trojan */
 export function A2Trojan() {
-  const [dv, setDv] = useState(4) // % of Vdd per toggle
-  const [tau, setTau] = useState(40) // leakage time constant, in µs
-  const [vth, setVth] = useState(70) // % of Vdd
-  const [normalRate, setNormalRate] = useState(2) // % of cycles the victim wire toggles in normal software
-  const T = 400 // µs simulated, 1 µs steps with ~ many toggles each
+  // Defaults are the book's parameters (§9.4): a = 1 %, τ = 2000 cycles, Vth = 60 % → critical rate 7.5 %.
+  const [dv, setDv] = useState(1) // % of the remaining headroom per toggle
+  const [tau, setTau] = useState(2000) // leakage time constant, in cycles
+  const [vth, setVth] = useState(60) // % of Vdd
+  const [normalRate, setNormalRate] = useState(5) // % of cycles the victim wire toggles in normal software
+  const T = 10000, STEP = 10 // cycles simulated, cycles per plotted point
   const sim = (ratePct: number) => {
-    const R = rng(Math.round(ratePct * 13))
     const v: number[] = []
     let V = 0, trig = -1
-    for (let t = 0; t < T; t++) {
-      const toggles = ratePct >= 100 ? 1 : R.next() < ratePct / 100 ? 1 : 0
-      V += toggles * (dv / 100) * (1 - V) // charge sharing: each toggle pushes a fraction of the remaining headroom
-      V *= Math.exp(-1 / tau)
-      v.push(V * 100)
+    for (let t = 1; t <= T; t++) {
+      V += (ratePct / 100) * (dv / 100) * (1 - V) - V / tau // mean charge in, minus leakage
+      if (t % STEP === 0) v.push(V * 100)
       if (trig < 0 && V * 100 >= vth) trig = t
     }
     return { v, trig }
   }
   const normal = useMemo(() => sim(normalRate), [dv, tau, vth, normalRate])
   const attack = useMemo(() => sim(100), [dv, tau, vth])
-  // steady state for continuous toggling: V* = dv(1-V*)e^{-1/τ} + V* e^{-1/τ} ... solve numerically from sim
+  const crit = vth / (100 - vth) / ((dv / 100) * tau) * 100
   const vMaxNormal = Math.max(...normal.v), vMaxAttack = Math.max(...attack.v)
   return (
     <LabShell title="A2: an analog Trojan the size of a gate" tag="Animation A23 · Lab 9.2" book="§9.4"
@@ -33,18 +31,19 @@ export function A2Trojan() {
       takeaway={<>The trigger is a charge-pump/leakage balance: a few transistors, invisible to digital functional verification and to most side-channel fingerprinting. Defences sit at the analog/layout level: split manufacturing, layout-vs-schematic checks against golden layouts, imaging, and run-time monitoring of unusual toggle rates. This is where an analog designer’s eye matters.</>}>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         <div className="space-y-3">
-          <Slider label="Charge per toggle" value={dv} min={0.5} max={15} step={0.5} onChange={setDv} fmt={(v) => `${v}% headroom`} />
-          <Slider label="Leakage τ" value={tau} min={5} max={200} onChange={setTau} fmt={(v) => `${v} µs`} />
+          <Slider label="Charge per toggle" value={dv} min={0.2} max={5} step={0.1} onChange={setDv} fmt={(v) => `${v}% headroom`} />
+          <Slider label="Leakage τ" value={tau} min={200} max={10000} step={100} onChange={setTau} fmt={(v) => `${v} cycles`} />
           <Slider label="Comparator threshold" value={vth} min={20} max={95} onChange={setVth} fmt={(v) => `${v}% Vdd`} />
-          <Slider label="Normal software toggle rate" value={normalRate} min={0} max={40} onChange={setNormalRate} fmt={(v) => `${v}%`} />
+          <Slider label="Normal software toggle rate" value={normalRate} min={0} max={40} step={0.5} onChange={setNormalRate} fmt={(v) => `${v}%`} />
           <div className="grid grid-cols-2 gap-2">
-            <Stat label="Normal: peak" value={`${vMaxNormal.toFixed(0)}%`} tone={normal.trig < 0 ? 'good' : 'bad'} sub={normal.trig < 0 ? 'never triggers' : `false trigger @${normal.trig} µs`} />
-            <Stat label="Attack: trigger" value={attack.trig >= 0 ? `${attack.trig} µs` : 'never'} tone={attack.trig >= 0 ? 'bad' : 'good'} sub={`peak ${vMaxAttack.toFixed(0)}%`} />
+            <Stat label="Normal: peak" value={`${vMaxNormal.toFixed(0)}%`} tone={normal.trig < 0 ? 'good' : 'bad'} sub={normal.trig < 0 ? 'never triggers' : `triggers at cycle ${normal.trig}`} />
+            <Stat label="Attack: trigger" value={attack.trig >= 0 ? `${attack.trig} cycles` : 'never'} tone={attack.trig >= 0 ? 'bad' : 'good'} sub={`peak ${vMaxAttack.toFixed(0)}%`} />
+            <Stat label="Critical toggle rate" value={crit > 100 ? 'none' : `${crit.toFixed(1)}%`} sub="below it, never triggers" />
           </div>
         </div>
         <div className="lab-stage">
-          <div className="label">Capacitor voltage (% Vdd) vs time — attacker program (red) vs normal workload (blue)</div>
-          <Chart height={240} yMin={0} yMax={100} series={[{ data: attack.v, color: '#ef4444', width: 2.2 }, { data: normal.v, color: '#60a5fa', width: 1.6 }]} hLines={[{ y: vth, color: '#fbbf24', label: 'trigger threshold' }]} markers={attack.trig >= 0 ? [{ x: attack.trig, color: '#ef4444', label: 'privilege bit flips' }] : []} xLabel="0 … 400 µs" />
+          <div className="label">Capacitor voltage (% Vdd) over 10,000 cycles: attacker program (red) vs normal workload (blue)</div>
+          <Chart height={240} yMin={0} yMax={100} series={[{ data: attack.v, color: '#ef4444', width: 2.2 }, { data: normal.v, color: '#60a5fa', width: 1.6 }]} hLines={[{ y: vth, color: '#fbbf24', label: 'trigger threshold' }]} markers={attack.trig >= 0 ? [{ x: attack.trig / STEP, color: '#ef4444', label: 'privilege bit flips' }] : []} xLabel="0 … 400 µs" />
           <svg viewBox="0 0 420 90" className="mt-2 w-full">
             <g fontSize="10" fill="#a3acd0">
               <line x1={10} y1={30} x2={110} y2={30} stroke="#60a5fa" strokeWidth={2} /><text x={10} y={22}>victim wire</text>

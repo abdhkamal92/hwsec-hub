@@ -1,0 +1,60 @@
+# 4.1
+## The wire that talks
+hook | عندك سلك جوه الشريحة، شايل bit من المفتاح. كل مرة يتغير، بيسحب تيار. والمهاجم قاعد برا بيسمع. هتعمل إيه؟ | You have a wire inside the chip that carries a bit of the key. Every time it changes, it draws current. And the attacker sits outside, listening. What will you do?
+hook2 | قدامك تلات حلول. تخلي السلك ميقولش حاجة، أو تعمل دوشة حواليه، أو تخليه يكدب. | You have three choices. Make the wire say nothing, make noise around it, or make it lie.
+title | والتلاتة بنستخدمهم فعلًا. النهارده هنفهم كل واحد، وهنركز على أذكى واحد فيهم: masking. | And we really use all three. Today we understand each one, and focus on the cleverest: masking.
+## Say nothing
+ct1 | أول حل، constant time. الكود بياخد نفس الوقت، مهما كان المفتاح. مفيش if على سر، ومفيش عنوان ذاكرة جاي من سر. | The first is constant time. The code takes the same time whatever the key is: no branch on a secret, and no memory address that comes from a secret.
+ct2 | ده بيقفل باب الوقت تمامًا. بس ال power لسه مفتوح. لأن نفس العملية، بأرقام مختلفة، بتسحب تيار مختلف. | That closes the timing door completely. But power is still open, because the same operation on different numbers draws different current.
+ct3 | يعني ده شرط أساسي، بس مش كفاية. أي حماية تانية من غيره، ملهاش لازمة. | So this is a basic condition, but not enough. Without it, any other protection is pointless.
+## Make noise
+hide1 | الحل التاني، hiding. احنا مش بنشيل المعلومة. احنا بنغرقها. | The second is hiding. We do not remove the information. We drown it.
+hide2 | ممكن نغرقها في المقدار. نشغل دواير ملهاش لازمة، تعمل noise في التيار. | We can drown it in amplitude: run useless circuits that add noise to the current.
+hide3 | أو نستخدم dual rail. كل bit ليه سلكين، واحد عكس التاني. ففي كل cycle واحد منهم بيقلب، والمجموع ثابت. | Or use dual rail: every bit has two wires, one the opposite of the other. In every cycle one of them switches, and the sum stays constant.
+hide4 | وهنا شغلك في ال layout. لو سلك منهم أطول من أخوه بحاجة بسيطة، ال capacitance اختلفت، والسر رجع يبان. | And this is your job in layout. If one wire is slightly longer than its twin, the capacitance differs, and the secret shows again.
+hide5 | أو نغرقها في الوقت. نلخبط ترتيب ال S-boxes في كل مرة، أو نحط تأخير عشوائي. | Or we drown it in time: shuffle the order of the S-boxes every run, or insert random delays.
+hide5b | فالمهاجم مبقاش عارف العملية اللي هو عايزها حصلت فين بالظبط. بيدور على نقطة، بتتحرك كل مرة. | Now the attacker does not know exactly where the operation they want happened. They are looking for a point that moves every time.
+hide6 | بس خد بالك. المعلومة لسه هناك. احنا بس صغرناها. ولو ال correlation قل للعشر، المهاجم محتاج traces أكتر مية مرة. | But be careful. The information is still there, we only made it smaller. If the correlation drops to a tenth, the attacker needs a hundred times more traces.
+hide7 | مية مرة كتير، بس مش مستحيل. يومين في المعمل بدل نص ساعة. | A hundred times is a lot, but not impossible. Two days in the lab instead of half an hour.
+## Make the wire lie
+mask1 | والحل التالت مختلف خالص. نخلي السلك يشيل رقم ملوش أي علاقة بالسر. | The third solution is completely different. We make the wire carry a number that has nothing to do with the secret.
+mask2 | السر bit واحد. هنرمي عملة، ونسمي النتيجة mask. وبعدين نعمل XOR بين السر وال mask. | The secret is one bit. We toss a coin and call the result the mask. Then we XOR the secret with the mask.
+mask3 | بقى عندنا سلكين. الأول شايل ال mask، وهو عشوائي. والتاني شايل السر متغطي بال mask، وده كمان شكله عشوائي. | Now we have two wires. The first carries the mask, which is random. The second carries the secret covered by the mask, and it looks random too.
+mask4 | قيس أي سلك فيهم لوحده، مليون مرة. هتلاقي نص أصفار ونص وحايد. مهما كان السر. | Measure either wire alone, a million times. You will find half zeros and half ones, whatever the secret is.
+mask5 | السر موجود، بس في العلاقة بين الاتنين. ومحدش فيهم لوحده يعرفه. | The secret is there, but in the relation between the two. Neither of them alone knows it.
+mask6 | والأهم، ارمي العملة من جديد في كل مرة. لو ال mask اتكرر، كل ده وقع. | And most important, toss the coin again every time. If the mask repeats, all of this falls.
+mask7 | وده معناه إن مولد الأرقام العشوائية بقى جزء من الحماية. لو وقف وطلع أصفار، ال masking اختفى، والجهاز لسه شغال عادي. | That means the random number generator is now part of the defence. If it stops and gives zeros, the masking disappears, and the device still works as usual.
+## Computing in disguise
+comp1 | طب نحسب إزاي والسر متقطع؟ لو العملية XOR، سهلة. كل نص لوحده، والنتيجة بتطلع صح. | But how do we compute when the secret is in pieces? If the operation is XOR, it is easy: each half on its own, and the result comes out right.
+comp2 | المشكلة في ال AND. لأن كل نص من الأول، لازم يقابل كل نص من التاني. وساعتها النصين بتوع نفس السر، ممكن يتقابلوا على سلك واحد. | The trouble is AND. Every half of the first must meet every half of the second. And then the two halves of one secret can meet on a single wire.
+comp3 | الحل إننا نزود رقم عشوائي جديد في نص الحساب، يغطي على المقابلة دي. وترتيب العمليات هنا مهم جدًا. | The fix is to add a fresh random number in the middle of the computation, to cover that meeting. And here the order of operations matters a lot.
+comp4 | وال S-box مليان AND. فتقدر تتخيل كام رقم عشوائي محتاجين في كل cycle، والمساحة بتكبر قد إيه. | And the S-box is full of ANDs. So you can imagine how many random numbers we need every cycle, and how much the area grows.
+comp5 | عشان كده ناس كتير بتحمي ال S-box بس بعناية، وتسيب الخطوات الخطية بسيطة، كل نص ماشي لوحده. | That is why designers protect the S-box with care, and keep the linear steps simple, with each half going its own way.
+## The attacker fights back
+second1 | المهاجم مش هيقعد ساكت. قال: كل سلك لوحده مبيقولش حاجة؟ خلاص، هقيس الاتنين مع بعض. | The attacker does not sit still. They say: each wire alone tells me nothing? Fine, I will measure both together.
+second2 | بياخد نقطة من ال trace فيها ال mask، ونقطة فيها السر المتغطي، ويضربهم في بعض. والسر بيرجع يبان. | They take a point of the trace with the mask, and a point with the covered secret, and multiply them. And the secret shows again.
+second3 | ده اسمه second order attack. ومحتاج traces أكتر بكتير، لأنه كمان بيضرب ال noise في ال noise. | This is called a second-order attack. It needs many more traces, because it also multiplies noise by noise.
+second4 | تحب تعلي؟ قطع السر لتلات أجزاء، والمهاجم محتاج تلات نقط. كل جزء زيادة، التمن عليه بيتضرب، والمساحة عندك بتزيد. | Want to raise it? Split the secret into three, and the attacker needs three points. With every extra share their cost multiplies, and your area grows.
+## The proof and the glitch
+prob1 | وفيه نظرية جميلة ورا ده. لو قطعت السر لتلات أجزاء صح، المهاجم يقدر يحط إبرتين على أي سلكين جوه الدايرة، ومش هيعرف حاجة. | There is a beautiful theorem behind this. If you split the secret into three properly, the attacker can put two needles on any two wires inside the circuit, and learn nothing.
+prob2 | ودي مش أمنية. دي حاجة بتتثبت، وفي ال lab بنجربها على كل الأزواج الممكنة، واحد واحد. | And this is not a wish. It is proven, and in the lab we try it on every possible pair, one by one.
+prob3 | جربنا تلاتين سلك، وربعمية خمسة وتلاتين زوج. ولا زوج واحد فيهم سرب حاجة. لكن مع تلات إبر، السر بيطلع. | We tried thirty wires and 435 pairs, and not one pair leaked. But with three needles, the secret comes out.
+gl1 | بس النظرية فاكرة إن السلك بيقلب مرة واحدة بس. وانت عارف إن ده مش صحيح. | But the theorem believes a wire switches only once. And you know that this is not true.
+gl2 | الإشارات بتوصل لل gate في أوقات مختلفة. فللحظة صغيرة، ال output بيبقى قيمة غلط، وممكن القيمة دي تكشف السر. دي ال glitches. | Signals reach a gate at different times. So for a tiny moment its output has a wrong value, and that value may reveal the secret. These are glitches.
+gl3 | الحل registers بين المراحل، توقف الإشارة لحد ما الكل يوصل. وده بيكلفك cycles زيادة. | The fix is registers between the stages, which stop the signal until everyone arrives. That costs you extra cycles.
+gl4 | و coupling بين سلكين جنب بعض، ممكن يعمل نفس المصيبة. فمتحطش النصين بتوع نفس السر جنب بعض أبدًا. | And coupling between two neighbouring wires can do the same damage. So never route the two halves of one secret next to each other.
+## Trust, then measure
+meas1 | فلما حد يقولك: التصميم ده masked، يبقى آمن. اسأله: على أنهي order؟ وقسته على السيليكون؟ | So when someone tells you: this design is masked, so it is safe, ask them: at which order? And did you measure it on silicon?
+meas2 | لأن ال masking إثبات جوه نموذج. والشريحة مقرتش النموذج. | Because masking is a proof inside a model. And the chip has not read the model.
+meas3 | فالاختبار النهائي دايمًا على الشريحة نفسها. ملايين ال traces، واختبار إحصائي بيقولك لو فيه أي فرق. | So the final test is always on the chip itself: millions of traces, and a statistical test that tells you if there is any difference.
+## Recap
+recap1 | نلخص. ال constant time بيقفل باب الوقت. وال hiding بيصغر التسريب. وال masking بيقطع العلاقة بين السلك والسر. | To sum up. Constant time closes the timing door. Hiding makes the leak smaller. Masking cuts the link between the wire and the secret.
+recap2 | والمنتجات المحترمة بتستخدم التلاتة مع بعض. لأن ال noise بيخلي ال masking أقوى بكتير. | And serious products use all three together, because noise makes masking much stronger.
+lab | افتح ال lab، وشغل ال masking، وشوف الهجوم العادي وهو بيفشل. وبعدين جرب ال second order. | Open the lab, turn masking on, and watch the ordinary attack fail. Then try the second-order one.
+? hide6 | Hiding cuts the correlation to one tenth. How many more traces does the attacker need? | 10 times | *About 100 times | It becomes impossible | None | The trace count grows as one over the correlation squared.
+? mask5 | A masked bit sits on two wires. What does one wire alone show? | The secret, with noise | *A fair coin, whatever the secret is | Always zero | Half of the key | The secret lives only in the relation between the two shares.
+Q Why does masking need a fresh random mask every run? | To save power | *A repeated mask makes the shares depend on the secret again | To slow the attacker | For testing | The proof assumes the mask is uniform and new each time.
+Q Which operation is hard to do on shares? | XOR | Shifting | *AND | Copying | Its cross products bring shares of the same secret together.
+Q What does a second-order attack combine? | Two chips | *Two points of the trace, one per share | Two keys | Two ciphers | Neither point leaks alone, their product does.
+Q Why can glitches break a masked circuit? | They change the key | *A gate may briefly output a value that depends on both shares | They raise the temperature | They reset the mask | Inputs arrive at different times. Registers between stages stop it.
+Q In dual-rail logic, what does layout have to guarantee? | Short wires | *Equal load on the two wires of every pair | Wide power rails | Few vias | Any mismatch makes the switching current depend on the data again.

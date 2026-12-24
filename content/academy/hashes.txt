@@ -1,0 +1,58 @@
+# 2.2
+## A fingerprint for data
+hook | ملف حجمه عشرة جيجا، غيرت فيه حرف واحد بس. إزاي تكتشف ده، من غير ما تقارن الملف كله حرف بحرف؟ | A ten gigabyte file, and you changed one single letter in it. How can you detect that without comparing the whole file letter by letter?
+hook2 | بصمة. رقم قصير، ميتين ستة وخمسين bit، بيمثل الملف كله. حرف واحد يتغير، والبصمة كلها تتغير. | A fingerprint. A short number of 256 bits that stands for the whole file. Change one letter, and the whole fingerprint changes.
+title | البصمة دي اسمها hash. وهنشوف إزاي نبني منها حاجة تثبت مين بعت الرسالة، وإزاي شكلها كدايرة. | This fingerprint is called a hash. We will see how to build proof of a sender from it, and what it looks like as a circuit.
+use1 | وهتلاقيها في كل حتة. في تحديث الموبايل، وفي ال secure boot، وفي ال blockchain، وفي تخزين الباسوردات. | You will find it everywhere: in your phone's update, in secure boot, in the blockchain, and in password storage.
+## Three promises
+prom1 | ال hash مفيهوش مفتاح. أي حد يقدر يحسبه. بس فيه تلات وعود، لازم يفضلوا صح. | A hash has no key. Anyone can compute it. But it makes three promises that must stay true.
+prom2 | الوعد الأول: لو معاك البصمة، متقدرش ترجع منها للملف. طريق رايح بس. | The first promise: from the fingerprint you cannot go back to the file. It is a one-way road.
+prom3 | الوعد التاني: لو معاك ملف، متقدرش تلاقي ملف تاني بنفس البصمة. | The second promise: given one file, you cannot find another file with the same fingerprint.
+prom4 | والوعد التالت أصعب: متقدرش تلاقي أي ملفين في الدنيا، بصمتهم واحدة. حتى لو انت اللي مختار الاتنين. | The third is harder: you cannot find any two files in the world with one fingerprint, even if you choose both of them.
+prom5 | لو الوعد ده وقع، ممكن أخليك توقع على عقد، وبعدين أطلع عقد تاني خالص، عليه نفس توقيعك. | If that promise falls, I can have you sign one contract, and then produce a completely different one that carries the same signature.
+## The birthday surprise
+bday1 | والوعد التالت ده بيقع أسرع مما تتخيل. تعالى نلعب لعبة. كام واحد لازم يبقوا في أوضة، عشان اتنين منهم يبقى عيد ميلادهم في نفس اليوم؟ | That third promise falls faster than you think. Let us play a game. How many people must be in a room for two of them to share a birthday?
+bday2 | ناس كتير بتقول مية وتمانين. الإجابة تلاتة وعشرين بس، وساعتها الاحتمال بيعدي النص. | Many people say one hundred and eighty. The answer is only twenty-three, and the chance is already above one half.
+bday3 | لأنك مش بتقارن الناس بيوم معين، انت بتقارن كل واحد بكل التانيين. وعدد الأزواج بيكبر بسرعة. | Because you are not comparing people with one day, you are comparing everyone with everyone. The number of pairs grows fast.
+bday4 | نفس الكلام في ال hash. بصمة طولها ميتين ستة وخمسين bit، قوتها ضد التصادم مية تمانية وعشرين بس. النص. | The same goes for a hash. A 256-bit fingerprint has a strength of only 128 bits against collisions. Half.
+bday5 | عشان كده دايمًا اختار بصمة طولها ضعف القوة اللي انت عايزها. دي قاعدة بسيطة، وبتوفر عليك مشاكل كتير. | So always choose a fingerprint twice as long as the strength you want. It is a simple rule, and it saves you a lot of trouble.
+## The dead and the living
+dead1 | وفيه hash functions ماتت فعلًا. MD5 اتكسر من ألفين وأربعة، و SHA-1 من ألفين وسبعتاشر. | Some hash functions are really dead. MD5 has been broken since 2004, and SHA-1 since 2017.
+dead2 | اللي عايش دلوقتي هو SHA-256، وده الاختيار الطبيعي. وفيه SHA-3، تصميمه مختلف خالص، احتياطي لو الأولاني وقع. | What is alive now is SHA-256, the natural choice. And there is SHA-3, with a completely different design, in reserve in case the first one falls.
+crc | وال CRC مش hash. ال CRC بيمسك ال noise على السلك. لكن Mallory تقدر تغير الرسالة، وتظبط ال CRC عليها في ثانية. | And a CRC is not a hash. A CRC catches noise on the wire. But Mallory can change the message and fix the CRC to match in a second.
+## Adding a key
+mac1 | طب Mallory تقدر تحسب SHA-256 برضه، لأن مفيش مفتاح. تغير الرسالة، وتحسب بصمة جديدة، وتبعت الاتنين. | But Mallory can compute SHA-256 as well, because there is no key. She changes the message, computes a new fingerprint, and sends both.
+mac2 | فلازم ندخل مفتاح سري في الحساب. أول فكرة تيجي في بالك: احط المفتاح قبل الرسالة، واعمل hash للاتنين. | So we must put a secret key into the computation. The first idea that comes to mind: put the key before the message, and hash them both.
+mac3 | شكلها منطقية، بس مكسورة. لأن SHA-256 بيمشي على الرسالة حتة حتة، والبصمة هي حالته الداخلية في الآخر. | It looks reasonable, but it is broken. SHA-256 walks over the message piece by piece, and the fingerprint is its internal state at the end.
+mac4 | يعني Mallory تاخد البصمة، وتكمل الحساب من عندها، وتضيف جملة في آخر الرسالة. وتطلع بصمة صحيحة، من غير المفتاح. | So Mallory takes the fingerprint, carries on computing from there, and adds a sentence to the end. She gets a valid fingerprint without the key.
+hmac1 | الحل اسمه HMAC. بنعمل hash مرتين. مرة جوه، بالمفتاح والرسالة. ومرة برا، بالمفتاح ونتيجة الأولى. | The fix is called HMAC. We hash twice: once inside, with the key and the message, and once outside, with the key and the first result.
+hmac2 | المرة التانية بتغطي الحالة الداخلية، فمفيش حاجة Mallory تقدر تكمل منها. | The second hash hides the internal state, so there is nothing for Mallory to continue from.
+hmac3 | وال HMAC ده هو اللي بيستخدم في معظم أجهزة IoT، عشان الجهاز يثبت هويته. | And HMAC is what most IoT devices use to prove who they are.
+hmac4 | بس افتكر حدوده. الطرفين معاهم نفس المفتاح. فال HMAC بيقنع Bob، بس مبيقنعش القاضي. | But remember its limit. Both sides hold the same key. So HMAC convinces Bob, but it does not convince a judge.
+tree1 | وتقدر كمان تعمل شجرة. hash لكل ملف، وبعدين hash لكل اتنين مع بعض، لحد ما يفضل رقم واحد فوق بيمثلهم كلهم. | You can also build a tree. A hash for every file, then a hash for every two together, until a single number at the top stands for all of them.
+## SHA-256 as a circuit
+sha1 | تعالى نفتح SHA-256 بعين مهندس hardware. جواه تمن registers، كل واحد اتنين وتلاتين bit. | Let us open SHA-256 with a hardware engineer's eye. Inside are eight registers of 32 bits each.
+sha2 | بيعدي على الرسالة في أربعة وستين round. وفي كل round، ستة منهم بياخدوا قيمة جارهم وبس. shift عادي. | It goes over the message in sixty-four rounds. In every round, six of the registers simply take their neighbour's value. A plain shift.
+sha3 | واتنين بس هما اللي بيتحسبوا فعلًا. وفيهم كل الشغل: rotations، و XOR، وجمع. | Only two are really computed, and all the work is there: rotations, XOR, and addition.
+sha4 | ال rotation ببلاش، لأنها مجرد أسلاك. لكن الجمع هو اللي بيوجع. سبع أرقام بيتجمعوا مع بعض في cycle واحدة. | A rotation is free, because it is only wires. What hurts is the addition: seven numbers added together in one cycle.
+sha5 | فلو ال timing مش بيقفل، ده ال critical path بتاعك. استخدم carry save adders، واحسب جزء من المجموع بدري بcycle. | So if timing does not close, this is your critical path. Use carry-save adders, and compute part of the sum one cycle early.
+sha6 | وال HMAC لرسالة قصيرة بياخد أربع blocks. يعني حوالي ميتين ستة وخمسين cycle. أسرع بكتير من ال UART اللي هيبعتها. | An HMAC over a short message takes four blocks, about 256 cycles. That is far faster than the UART that will send it.
+sha7 | ومين اللي بيشيل السر في الدايرة دي؟ أول block فيه المفتاح. فال registers بتاعته، هي هدف المهاجم اللي بيقيس ال power. | And who carries the secret in this circuit? The first block holds the key. So its registers are the target for whoever measures the power.
+sha8 | ولو كتبت ال core بإيدك، اختبره بمثال معروف النتيجة. ثابت واحد غلط، ونص ال bits هتطلع غلط. يعني مستحيل يعدي عليك. | And if you write the core yourself, test it with a known answer. One wrong constant, and half the bits come out wrong. So it cannot slip past you.
+## Two traps
+trap1 | فاضل فخين. الأول في المقارنة. الجهاز وصله tag، وبيقارنه byte byte. وأول ما يلاقي غلطة، بيقف. | Two traps remain. The first is in the comparison. The device receives a tag, compares it byte by byte, and stops at the first mistake.
+trap2 | كده الوقت بيقول للمهاجم كام byte صح. فقارن كله على بعضه دايمًا، وبعد كده قرر. | Then the time tells the attacker how many bytes are right. So always compare everything, and only then decide.
+trap3 | والفخ التاني في المفتاح نفسه. اللي طالع من ال PUF مش مفتاح. ده رقم سري، بس منحاز وفيه noise. | The second trap is in the key itself. What comes out of a PUF is not a key. It is a secret number, but biased and noisy.
+trap4 | لازم يعدي الأول على KDF. دي function مبنية من HMAC، بتاخد سر مش منتظم، وتطلع منه مفاتيح نضيفة. مفتاح للتشفير، ومفتاح للتوقيع. | It must first pass through a KDF: a function built from HMAC that takes an uneven secret and produces clean keys. One for encryption, one for authentication.
+trap5 | وبكده لو مفتاح منهم اتسرب، الباقي لسه في أمان، والأصل نفسه محدش شافه. | That way, if one of those keys leaks, the others are still safe, and nobody has seen the original.
+## Recap
+recap1 | نلخص. ال hash بصمة، أي حد يحسبها. وال HMAC بصمة بمفتاح، يعني بتثبت كمان مين اللي بعت. | To sum up. A hash is a fingerprint anyone can compute. HMAC is a fingerprint with a key, so it also proves who sent it.
+recap2 | وفي ال hardware، الجمع هو اللي بيحدد السرعة، والمقارنة هي اللي بتحدد الأمان. | And in hardware, the addition sets the speed, and the comparison sets the security.
+lab | افتح ال lab، واقلب bit واحد بس. وعد كام bit هيتغير في البصمة. | Open the lab, flip just one bit, and count how many bits of the fingerprint change.
+? bday4 | How strong is a 256-bit hash against collisions? | 256 bits | *128 bits | 23 bits | The number of pairs grows with the square of the tries, so half the exponent is enough.
+? mac4 | Why is hashing the key followed by the message with SHA-256 not a safe MAC? | It is slow | The key is visible | *The digest is the internal state, so anyone can continue from it | This is the length-extension attack. HMAC's outer hash closes it.
+Q Which property fails first for a weakening hash? | One-wayness | *Collision resistance | Speed | Key secrecy | It has the cheapest generic attack, about 2 to the half of the length.
+Q Why is a CRC useless against an attacker? | It is only 16 bits | *It is linear and has no key, so it can be recomputed | It is secret | It is slow | It detects noise, not intent.
+Q In one SHA-256 round, how many registers are really computed? | 8 | 6 | *2 | 64 | Six of the eight simply take their neighbour's value.
+Q What limits the clock of a SHA-256 core? | The rotations | *The long chain of 32-bit additions | The constant ROM | The padding | Rotations are wiring. Seven operands must be added in one cycle.
+Q What should turn a PUF response into keys? | Nothing, use it directly | A CRC | *Error correction, then a KDF | MD5 | A response is secret but noisy and biased. A KDF makes it uniform and splits it by purpose.

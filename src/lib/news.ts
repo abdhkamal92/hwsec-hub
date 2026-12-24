@@ -1,11 +1,11 @@
-import { Capacitor, CapacitorHttp } from '@capacitor/core'
 import { createStore, get, set } from 'idb-keyval'
 import { useEffect, useSyncExternalStore } from 'react'
+import { hasNativeHttp, nativeRequest } from './http'
 import { fetchAllNews, mergeNews } from './newsFeed'
 import type { NewsItem } from './types'
 
 /**
- * News on the device. On Android the app fetches the feeds itself (native HTTP, no CORS), merges them
+ * News on the device. On Android and macOS the app fetches the feeds itself (native HTTP, no CORS), merges them
  * with the cached copy and keeps it in IndexedDB, so the feed stays current without reinstalling and
  * works offline. The browser build cannot reach the feeds (CORS) and uses the copy bundled at build time.
  */
@@ -18,9 +18,9 @@ const emit = (p: Partial<State>) => { state = { ...state, ...p }; subs.forEach((
 let loaded: Promise<void> | null = null
 
 const nativeGet = async (url: string, headers?: Record<string, string>) => {
-  const r = await CapacitorHttp.get({ url, headers: { 'user-agent': 'Mozilla/5.0 (Android) HardwareSecurityHub', ...headers }, responseType: 'text' })
+  const r = await nativeRequest({ url, headers })
   if (r.status >= 400) throw new Error(`${r.status} ${url}`)
-  return typeof r.data === 'string' ? r.data : JSON.stringify(r.data)
+  return r.data
 }
 
 function stamp(items: NewsItem[], firstSeen: Record<string, number>) {
@@ -43,7 +43,7 @@ async function load() {
   set('firstSeen', fs, db)
 }
 
-export const canRefreshOnDevice = Capacitor.isNativePlatform()
+export const canRefreshOnDevice = hasNativeHttp
 
 export async function refreshNews() {
   if (!canRefreshOnDevice || state.refreshing) return

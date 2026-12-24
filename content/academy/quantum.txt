@@ -1,0 +1,60 @@
+# 8.1
+## Recorded today, read tomorrow
+hook | في حد بيسجل كلامك المتشفر دلوقتي. هو مش فاهم منه ولا حرف. بس هو مش مستعجل. مستني computer لسه متصنعش. | Someone is recording your encrypted traffic right now. They do not understand a letter of it. But they are in no hurry. They are waiting for a computer that has not been built yet.
+hook2 | الهجوم ده اسمه: اجمع دلوقتي، وفك بعدين. وهو السبب إن مشكلة المستقبل، هي مشكلة النهارده. | This attack is called harvest now, decrypt later. And it is why a problem of the future is a problem of today.
+title | النهارده هنفهم ال quantum computer بيكسر إيه بالظبط، ومبيكسرش إيه، وعندك وقت قد إيه. | Today we see exactly what a quantum computer breaks, what it does not, and how much time you have.
+## Two algorithms, two stories
+two1 | فيه كلام كتير غلط في الموضوع ده. ال quantum computer مش جهاز سحري بيجرب كل المفاتيح مرة واحدة. | A lot of what is said about this is wrong. A quantum computer is not a magic box that tries every key at once.
+two2 | فيه اتنين algorithms بس يهمونا. واحد مرعب، وواحد مزعج. | Only two algorithms matter to us. One is terrifying, and one is annoying.
+two3 | والفرق بينهم هو اللي هيقولك تغير إيه في جهازك، وتسيب إيه زي ما هو. | And the difference between them tells you what to change in your device, and what to leave as it is.
+shor1 | المرعب اسمه Shor. بيلاقي النمط المستخبي في عمليات الأس، وده بالظبط اللي RSA وال elliptic curves مبنيين عليه. | The terrifying one is Shor's. It finds the hidden pattern in repeated powers, which is exactly what RSA and elliptic curves are built on.
+shor2 | ومبيفرقش معاه طول المفتاح. لو كبرت المفتاح للضعف، شغله بيزيد شوية بس. يعني مفيش هروب بالحجم. | And the key length hardly matters to it. Double the key, and its work grows only a little. So there is no escaping by size.
+shor3 | يعني كل التوقيعات، وكل تبادل المفاتيح اللي بنستخدمهم من أربعين سنة، بيقعوا مع بعض. | So every signature and every key exchange we have used for decades fall together.
+shor4 | تخيل إن كل شهادة على الإنترنت بقت ورقة، أي حد يقدر يطبع زيها. | Imagine every certificate on the internet became a sheet of paper that anyone could print.
+grov1 | والمزعج اسمه Grover. بيسرع البحث، بس للجذر التربيعي. فمفتاح مية تمانية وعشرين bit، قوته النظرية تبقى أربعة وستين. | The annoying one is Grover's. It speeds up a search, but only to the square root. So a 128-bit key has a theoretical strength of 64.
+grov2 | وفي الواقع أحسن من كده بكتير، لأنه مبيتوزعش كويس على أجهزة كتير. ولو قلقان، استخدم ميتين ستة وخمسين وخلاص. | In practice it is much better than that, because it does not spread well over many machines. If you are worried, use 256 bits and be done.
+split | فخلينا نرتبها. AES و SHA و HMAC لسه واقفين. RSA و Diffie-Hellman وال elliptic curves لازم يتغيروا. | So let us sort them. AES, SHA and HMAC are still standing. RSA, Diffie–Hellman and elliptic curves must be replaced.
+puf | وده خبر حلو لو جهازك بيشتغل ب PUF و HMAC بس. مفيش فيه أي حاجة Shor يقدر يلمسها. | That is good news if your device uses only a PUF and HMAC. There is nothing in it that Shor can touch.
+## Where are the machines?
+now1 | طب الجهاز ده موجود؟ لأ. الأجهزة النهارده من مية لألف qubit، وكلهم فيهم أخطاء كتير. | Does this machine exist? No. Machines today have a hundred to a thousand qubits, and all of them make many errors.
+now2 | وعشان تكسر RSA، تقدير من ألفين خمسة وعشرين بيقول: أقل من مليون qubit، في أقل من أسبوع. | To break RSA, an estimate from 2025 says: under a million qubits, in less than a week.
+now3 | الفرق لسه كبير. بس الرقم ده نفسه كان عشرين مليون، قبلها بست سنين. يعني ال algorithm كمان بيتحسن. | The gap is still large. But that same number was twenty million, six years earlier. So the algorithms are improving too.
+now4 | امتى بالظبط؟ محدش يعرف. واللي يقولك سنة محددة، بيخمن. | When exactly? Nobody knows. And whoever gives you a precise year is guessing.
+now5 | فمتبنيش قرارك على تاريخ. ابنيه على حاجة تقدر تحسبها. | So do not build your decision on a date. Build it on something you can calculate.
+## Mosca's clock
+mos1 | والحلو إنك مش محتاج تعرف. فيه معادلة بسيطة بتقولك تبدأ امتى. اسمها Mosca. | The good news is that you do not need to know. A simple inequality tells you when to start. It is named after Mosca.
+mos2 | أول رقم: السر بتاعك محتاج يفضل سر كام سنة؟ سجل طبي مثلًا، خمسة وعشرين سنة. | The first number: how many years must your secret stay secret? A medical record, for example: twenty-five years.
+mos3 | تاني رقم: محتاج كام سنة عشان تغير النظام كله؟ تصميم، وشهادات، وأجهزة في الشارع. عشر سنين مش كتير. | The second: how many years do you need to change the whole system? Design, certification, devices in the field. Ten years is not much.
+mos4 | اجمعهم. خمسة وتلاتين سنة. لو ال quantum computer ظهر قبل كده، يبقى انت اتأخرت خلاص. | Add them: thirty-five years. If the quantum computer appears before that, you are already late.
+mos5 | لاحظ إن الرقمين الأولانيين في إيدك انت. تقدر تحسبهم النهارده، في اجتماع واحد. | Notice that the first two numbers are in your hands. You can work them out today, in one meeting.
+chip | ولمهندس شرايح الموضوع أصعب. شريحة بتتصمم النهارده، ممكن تبقى شغالة في ألفين خمسة وأربعين. و ال ROM اللي فيها مبيتغيرش. | For a chip engineer it is harder. A chip designed today may still be working in 2045. And its ROM never changes.
+## The new toolbox
+std1 | طب البديل جاهز؟ آه. بعد مسابقة عالمية تمن سنين، NIST نشرت أول تلات معايير، في أغسطس ألفين أربعة وعشرين. | Is the replacement ready? Yes. After eight years of public competition, NIST published the first three standards in August 2024.
+std2 | الأول ML-KEM. بيعمل مفتاح مشترك، ومكان Diffie-Hellman. والرياضة بتاعته شبكات من النقط، اسمها lattices. | The first is ML-KEM. It makes a shared key, in place of Diffie–Hellman. Its mathematics is grids of points, called lattices.
+std3 | التاني ML-DSA، للتوقيع، ومن نفس العيلة. وده الاختيار الأساسي. | The second is ML-DSA, for signatures, from the same family. It is the main choice.
+std4 | والتالت SLH-DSA. توقيع مبني على ال hash بس. كبير وبطيء، بس أكتر واحد نقدر نثق فيه، لأنه مش محتاج أي رياضة جديدة. | The third is SLH-DSA: a signature built only on hashes. Large and slow, but the one we can trust most, because it needs no new mathematics.
+std5 | وعشان كده هو المفضل في ال secure boot. التوقيع بيتراجع مرة واحدة بس لما الجهاز يفتح، فالبطء مش مشكلة. | That is why it is a favourite for secure boot. The signature is checked only once, when the device starts, so being slow is no problem.
+## The bill
+bill1 | والتمن؟ الحجم. مفتاح elliptic curve كان اتنين وتلاتين byte. في ML-KEM، بقى ألف مية أربعة وتمانين. | And the price? Size. An elliptic-curve key was 32 bytes. In ML-KEM it has become 1184.
+bill2 | والتوقيع من أربعة وستين byte، لأكتر من تلات آلاف. على ال server مش هتحس بيهم. | A signature went from 64 bytes to more than three thousand. On a server you will not feel it.
+bill3 | لكن sensor بيبعت خمسين byte في المرة، محتاج خمستاشر رسالة ورا بعض، عشان مفتاح واحد. | But a sensor that sends fifty bytes at a time needs fifteen messages in a row, for one key exchange.
+bill4 | وكمان ال hardware مختلف. ال multiplier الكبير بتاع RSA ملوش لازمة هنا. محتاج دايرة اسمها NTT، و core سريع لل SHA-3. | The hardware is different too. RSA's big multiplier is no use here. You need a circuit called an NTT, and a fast core for SHA-3.
+bill5 | والمفاجأة إن السرعة نفسها كويسة. على ال laptop، ML-KEM سريع زي ال elliptic curves. اللي بيوجع هو الذاكرة وال bandwidth. | The surprise is that speed is good. On a laptop, ML-KEM is as fast as elliptic curves. What hurts is memory and bandwidth.
+## How to move
+move1 | تبدأ إزاي؟ أول خطوة، قايمة. فين بالظبط بتستخدم RSA أو elliptic curve؟ معظم الشركات مش عارفة. | How do you start? The first step is a list. Where exactly do you use RSA or elliptic curves? Most companies do not know.
+move2 | تاني خطوة، hybrid. استخدم القديم والجديد مع بعض. لو واحد فيهم وقع، التاني لسه شايلك. | The second step is hybrid: use the old and the new together. If one falls, the other still holds you.
+move3 | وده مش كلام مستقبل. المتصفح بتاعك غالبًا بيعمله دلوقتي، وانت بتفتح أي موقع كبير. | And that is not the future. Your browser is probably doing it now, whenever you open a large website.
+move4 | وتالت خطوة، ابدأ بتوقيع ال firmware. لأن ال ROM هو الحتة الوحيدة اللي مش هتعرف ترجع تصلحها. | The third step: begin with firmware signatures, because the ROM is the one place you can never go back and fix.
+move5 | وآخر حاجة، صمم عشان تتغير. لأن المعايير دي نفسها جديدة، وممكن واحد منهم يقع. | And last: design for change. These standards are new themselves, and one of them may fall.
+move6 | يعني engine يتبرمج، أحسن من دايرة ثابتة بتعمل algorithm واحد بس. | So a programmable engine is better than a fixed circuit that does only one algorithm.
+## Recap
+recap1 | نلخص. Shor بيكسر المفاتيح العامة كلها. و Grover بيزعج الباقي بس. | To sum up. Shor breaks all of today's public-key schemes. Grover only annoys the rest.
+recap2 | واحسبها ببساطة: عمر السر، زائد وقت النقل. لو الرقم كبير، يبقى البداية النهارده. | And calculate it simply: the life of the secret plus the time to move. If the number is large, you start today.
+lab | افتح ال lab، وحط أرقام مشروعك انت. وشوف الساعة بتقولك إيه. | Open the lab, enter the numbers of your own project, and see what the clock tells you.
+? split | Which of these must be replaced because of Shor? | AES-256 | SHA-256 | *ECDSA signatures | HMAC | Shor solves factoring and discrete logarithms, which elliptic curves rest on.
+? mos4 | Secrecy 25 years, migration 10 years. A quantum computer comes in 20. Are you safe? | Yes, 20 is more than 10 | *No, 35 is more than 20 | Yes, if keys are long | It cannot be known | Mosca: if x + y > z, data protected today will be read while it still matters.
+Q What does "harvest now, decrypt later" attack? | Future traffic | *Traffic recorded today that must stay secret for years | Only firmware | Symmetric keys | The recording costs little, and the decryption can wait.
+Q What does Grover do to AES-256? | Breaks it | Nothing at all | *Reduces its theoretical strength to 128 bits | Makes it slower | A square-root speed-up, still far out of reach.
+Q What is ML-KEM for? | Signing firmware | *Establishing a shared key | Hashing | Random numbers | It takes the place of Diffie–Hellman.
+Q Why use a hybrid key exchange? | It is smaller | *Security holds if either of the two algorithms survives | It is faster | It avoids certificates | New schemes are young, old ones have a known future threat.
+Q Which part of a chip should get post-quantum signatures first? | The user interface | *The boot ROM's firmware check | The cache | The radio | It cannot be updated and may still run in 2045.

@@ -1,0 +1,60 @@
+# 6.1
+## Seventeen quiet years
+hook | protocol من تلات رسايل بس. نشروه سنة ألف تسعمية تمانية وسبعين، والناس كلها راجعته ووثقت فيه. وبعد سبعتاشر سنة، واحد لقى فيه ثغرة. | A protocol of only three messages. It was published in 1978, and everybody reviewed it and trusted it. Seventeen years later, someone found a hole in it.
+hook2 | والغريب إن التشفير نفسه متكسرش خالص. كل قفل كان سليم. المشكلة كانت كلمة واحدة ناقصة. | The strange thing is that no encryption was broken. Every lock was intact. The problem was one missing word.
+title | النهارده هنمثل المسرحية دي خطوة بخطوة، ونتعلم إزاي نفكر في أي protocol. | Today we act out this play step by step, and learn how to think about any protocol.
+## The network is the enemy
+dy1 | أول حاجة، مين المهاجم؟ في ال protocols، بنفترض أسوأ واحد ممكن: المهاجم هو الشبكة نفسها. | First, who is the attacker? In protocols we assume the worst one possible: the attacker is the network itself.
+dy2 | كل رسالة بتعدي من إيده. يقراها، أو يوقفها، أو يأخرها، أو يبعتها مرتين، أو يبعت واحدة من عنده. | Every message passes through their hands. They can read it, stop it, delay it, send it twice, or send one of their own.
+dy3 | حاجة واحدة بس ميقدرش يعملها: يفك تشفير من غير المفتاح. | Only one thing is impossible for them: decrypting without the key.
+dy4 | النموذج ده اسمه Dolev-Yao، من سنة تلاتة وتمانين. ولسه لحد النهارده أساس تحليل أي protocol. | This model is called Dolev–Yao, from 1983. And to this day it is the basis for analysing protocols.
+dy5 | وفيه نقطة الناس بتنساها. المهاجم ممكن يكون مستخدم عادي كمان، ليه حساب ومفتاح قانوني زيك بالظبط. | And there is a point people forget. The attacker can also be an ordinary user, with an account and a legal key just like yours.
+dy6 | فمتفكرش فيه كلص واقف برا. فكر فيه كساعي بريد، ليه صندوق في نفس العمارة. | So do not think of a thief standing outside. Think of a postman who also has a mailbox in your building.
+## Three messages
+ns1 | تعالى نشوف ال protocol. اسمه Needham-Schroeder. Alice و Bob عايزين يتأكدوا من بعض. | Let us see the protocol. It is called Needham–Schroeder. Alice and Bob want to make sure of each other.
+ns2 | الرسالة الأولى: Alice بتبعت رقم عشوائي واسمها، في ظرف مقفول بقفل Bob. محدش يقدر يفتحه غيره. | The first message: Alice sends a random number and her name, in an envelope closed with Bob's padlock. Nobody but him can open it.
+ns2b | والرقم العشوائي ده اسمه nonce. بيتولد جديد في كل مرة، عشان محدش يستخدم إجابة قديمة. | That random number is called a nonce. It is generated fresh every time, so nobody can use an old answer.
+ns3 | الرسالة التانية: Bob بيرجع رقم Alice، ومعاه رقم من عنده، في ظرف مقفول بقفل Alice. | The second message: Bob returns Alice's number with a number of his own, in an envelope closed with Alice's padlock.
+ns4 | فلما Alice تشوف رقمها رجع، تتأكد إن اللي رد هو Bob. لأن هو بس اللي قدر يفتح الظرف الأول. | When Alice sees her number come back, she is sure that Bob answered, because only he could open the first envelope.
+ns5 | والرسالة التالتة: Alice ترجع رقم Bob، فهو كمان يتأكد منها. وبقى عندهم رقمين سر، يعملوا منهم مفتاح. | And the third: Alice returns Bob's number, so he is sure of her too. Now they have two secret numbers to make a key from.
+ns6 | شكله محكم جدًا. وقف الفيديو لو تحب، ودور على الغلطة. ناس كبيرة دورت ومشافتهاش. | It looks airtight. Pause the video if you like, and look for the mistake. Great minds looked, and did not see it.
+## Enter Ivan
+lo1 | دلوقتي يدخل Ivan. مستخدم عادي، عنده حساب. و Alice قررت تكلمه هو، بشكل طبيعي جدًا. | Now enter Ivan: an ordinary user with an account. And Alice decides to talk to him, quite normally.
+lo2 | Alice بعتت لـ Ivan رقمها واسمها، في ظرف بقفل Ivan. ده الطبيعي. | Alice sends Ivan her number and her name, in an envelope with Ivan's padlock. That is normal.
+lo3 | Ivan فتح الظرف، وخد المحتوى زي ما هو، وحطه في ظرف جديد بقفل Bob. وبعته. | Ivan opens the envelope, takes the content as it is, puts it in a new envelope with Bob's padlock, and sends it.
+lo4 | Bob فتحه، ولقى مكتوب: أنا Alice، وده رقمي. فصدق، ورد عليها برقمها ورقمه، في ظرف بقفل Alice. | Bob opens it and reads: I am Alice, and this is my number. He believes it, and answers with her number and his, in an envelope with Alice's padlock.
+lo5 | Ivan ميقدرش يفتح الظرف ده. بس مش محتاج. بعته لـ Alice زي ما هو، كأنه منه هو. | Ivan cannot open that envelope. But he does not need to. He passes it to Alice as it is, as if it came from him.
+lo6 | Alice فتحت، ولقت رقمها رجع. تمام، يبقى ده Ivan. فخدت الرقم التاني، وبعتتهوله في ظرف بقفله هو. | Alice opens it and finds her number. Good, so this is Ivan. She takes the second number, and sends it to him in an envelope with his padlock.
+lo7 | وفي اللحظة دي، Alice فتحت الظرف بدل Ivan. وسلمته رقم Bob السري بإيدها. | At that moment Alice opened the envelope on Ivan's behalf, and handed him Bob's secret number herself.
+lo8 | Ivan بعت الرقم لـ Bob، وخلصت. Bob متأكد إنه بيكلم Alice. و Alice عمرها ما كلمت Bob أصلًا. | Ivan sends the number to Bob, and it is done. Bob is sure he is talking to Alice. And Alice has never spoken to Bob at all.
+lo9 | لو Bob ده بنك، Ivan دلوقتي يقدر يقوله: أنا Alice، حول الفلوس. ومعاه الرقمين اللي يثبتوا كده. | If Bob is a bank, Ivan can now tell him: I am Alice, transfer the money. And he holds the two numbers that prove it.
+## The missing word
+fix1 | إيه الغلطة؟ ارجع للرسالة التانية. فيها رقم Alice، ورقم Bob. بس مفيهاش هي من مين. | What was the mistake? Go back to the second message. It has Alice's number and Bob's number. But it does not say who it is from.
+fix2 | الحل كلمة واحدة. Bob يكتب اسمه جوه الظرف. فلما Alice تفتح ظرف من Ivan، وتلاقي مكتوب Bob، هتقطعه فورًا. | The fix is one word. Bob writes his name inside the envelope. When Alice opens an envelope from Ivan and finds Bob written there, she tears it up at once.
+fix2b | لاحظ إننا مزودناش تشفير، ولا طولنا مفتاح. كل اللي عملناه إننا قلنا مين بيتكلم. | Notice that we added no encryption and made no key longer. All we did was say who is speaking.
+fix3 | والقاعدة اللي نخرج بيها: لو اسم حد مهم لمعنى الرسالة، اكتبه جوه الرسالة. متسيبوش يتفهم من الكلام. | And the rule we take away: if someone's name matters for the meaning of a message, write it inside the message. Do not leave it to be understood.
+fix4 | القاعدة دي بتتكسر لحد النهارده. وهنشوفها تاني في الفيديو الجاي، مع protocol أحدث بكتير. | This rule is still being broken today. We will see it again in the next video, with a much newer protocol.
+## What did you promise?
+goal1 | وفيه درس أعمق. Bob كان متأكد من Alice. طب يعني إيه متأكد؟ | And there is a deeper lesson. Bob was sure of Alice. But what does sure mean?
+goal2 | هل معناها إن Alice صاحية وبس؟ ولا إنها بتكلمه هو بالذات؟ ولا إنهم متفقين على نفس الأرقام، في نفس المكالمة؟ | Does it mean only that Alice is alive? Or that she is talking to him in particular? Or that they agree on the same numbers, in the same conversation?
+goal3 | دول درجات مختلفة. ولازم تكتب انت عايز أنهي درجة، قبل ما ترسم أول رسالة. | These are different levels. And you must write down which one you want before you draw the first message.
+goal4 | لأن معظم ال protocols اللي وقعت، وقعت في هدف محدش كتبه أصلًا. | Because most protocols that fell, fell on a goal nobody had ever written down.
+## Let the machine look
+mc1 | طب إزاي نلاقي ثغرة زي دي من غير ما نستنى سبعتاشر سنة؟ نخلي الكمبيوتر يدور. | How do we find a hole like this without waiting seventeen years? We let the computer search.
+mc2 | بنكتب ال protocol، وقواعد المهاجم، والهدف. والبرنامج يجرب كل ترتيب ممكن للرسايل. | We write down the protocol, the attacker's rules, and the goal. And the program tries every possible order of messages.
+mc3 | في ال lab بتاعنا، برنامج صغير تسعين سطر. لف على مية ستة وتلاتين حالة، وطلع الهجوم ده بالظبط. في أقل من ثانية. | In our lab, a small program of ninety lines went through 136 states, and produced exactly this attack. In less than a second.
+mc3b | ولازم كمان يثبتلك إن المكالمة العادية بتكمل للآخر. لأن أداة ملقتش حاجة، ممكن تكون مشغلتش حاجة أصلًا. | It must also show you that a normal conversation can finish. A tool that found nothing may simply have run nothing.
+mc4 | وفيه أدوات أقوى، زي ProVerif و Tamarin. بتثبت لأي عدد من المكالمات في نفس الوقت. | There are stronger tools, like ProVerif and Tamarin, which prove it for any number of conversations at the same time.
+mc4b | والنهارده دي بقت خطوة أساسية. TLS الجديد اتحلل بالأدوات دي، قبل ما ينزل للناس. | Today this is a basic step. The new TLS was analysed with these tools before it was released.
+mc5 | بس خد بالك. الإثبات على النموذج، مش على الكود بتاعك. ولو الهدف مكتوب ضعيف، الأداة هتقولك تمام، والهجوم موجود. | But be careful. The proof is about the model, not about your code. And if the goal is written too weakly, the tool says all is well while the attack is there.
+## Recap
+recap1 | نلخص. اعتبر الشبكة هي العدو، وإن العدو كمان ممكن يبقى مستخدم عادي. | To sum up. Treat the network as the enemy, and remember the enemy may also be an ordinary user.
+recap2 | اكتب الأسماء جوه الرسايل، واكتب هدفك قبلها. وخلي أداة تدور بدالك. | Write the names inside the messages, write your goal before them, and let a tool search for you.
+lab | افتح ال lab، والعب دور Ivan بنفسك. وبعدين زود اسم Bob، وشوف الهجوم بيقف فين. | Open the lab and play Ivan yourself. Then add Bob's name, and see where the attack stops.
+? lo5 | Ivan cannot open Bob's reply. Why does it not matter? | He breaks the padlock later | *He lets Alice open it for him | He guesses the number | He asks Bob again | Alice believes the message is from Ivan and hands him what was inside.
+? fix2 | Which change to message 2 stops the attack? | A longer nonce | A stronger padlock | *Bob's name inside it | A timestamp | Alice expects Ivan, sees Bob, and aborts.
+Q What can the Dolev–Yao attacker not do? | Drop messages | Replay messages | *Decrypt without the key | Take part as a legal user | Perfect cryptography is assumed, so the model finds purely logical flaws.
+Q What does Bob wrongly believe at the end of the attack? | That Ivan is Alice's friend | *That he shares secrets with Alice alone | That the key is old | That the message was lost | Alice never spoke to Bob, and Ivan knows both numbers.
+Q What general rule does the fix follow? | Encrypt twice | *Put a name in the message if the name matters to its meaning | Use longer keys | Send fewer messages | Implicit identity is what every misbinding attack exploits.
+Q A tool reports no attack. What should you check first? | The size of the key | *Which goals and scenarios were modelled | The colour of the output | The CPU | A weak goal hides attacks, and the proof covers only the model.
+Q How long did the flaw stay unnoticed? | One year | Five years | *Seventeen years | It was known from the start | Published in 1978, broken by Lowe in 1995.

@@ -1,0 +1,58 @@
+# 1.2
+## One tiny message
+hook | رقم واحد بس. sensor في مصنع، بيبعت درجة الحرارة: أربعة وعشرين ونص. وفيه سبع طرق مختلفة، إن الرسالة دي تخرب. | Just one number. A sensor in a factory sends the temperature: 24.5. And there are seven different ways this message can go wrong.
+hook2 | والغلطة المشهورة إن حد يقولك: احنا مشفرينها، يبقى احنا secure. التشفير بيحل واحدة من السبعة، واحدة بس. | The famous mistake is to say: we encrypt it, so we are secure. Encryption solves one of the seven. Only one.
+title | النهارده هنمشي مع الرسالة دي على السلك، ونشوف كل طريقة، ومين بيحلها. | Today we follow this message down the wire, and see each way it fails, and what fixes it.
+cast | معانا أربع شخصيات. Alice هي ال sensor. و Bob هو ال gateway اللي بيستقبل. و Eve بتتصنت بس. و Mallory بتقدر تغير الرسالة. | We have four characters. Alice is the sensor. Bob is the gateway that receives. Eve only listens. And Mallory can change the message.
+## Confidentiality and integrity
+conf1 | أول خاصية، confidentiality. Eve واقفة على السلك وبتقرا. لو الرسالة مكشوفة، عرفت كل حاجة. | The first property is confidentiality. Eve sits on the wire and reads. If the message is in the open, she knows everything.
+conf2 | الحل هنا encryption. الرسالة بقت حروف ملهاش معنى، و Eve شايفاها ومش فاهمة حاجة. تمام كده؟ لأ. | The fix here is encryption. The message becomes meaningless symbols, and Eve sees it but understands nothing. Are we done? No.
+conf3 | لأن Eve بتسمع بس. لكن على السلك فيه حد أخطر منها بكتير، وهي Mallory. | Because Eve only listens. But there is someone far more dangerous on the wire, and that is Mallory.
+int1 | تاني خاصية، integrity. Mallory مش محتاجة تقرا الرسالة، عشان تخربها. ممكن تقلب bit وهي متشفرة. | The second property is integrity. Mallory does not need to read the message to spoil it. She can flip a bit while it is encrypted.
+int2 | مع أنواع تشفير كتير، ال bit اللي بيتقلب هنا، بيتقلب عند Bob في نفس المكان. فالأربعة وعشرين بقت أربعة وتسعين. | With many kinds of encryption, a bit flipped here flips at Bob in the same place. So the twenty-four became ninety-four.
+int3 | و Bob فك التشفير عادي، وشاف أربعة وتسعين درجة، ووقف المصنع. ومحدش اكتشف حاجة. | Bob decrypts it as usual, sees ninety-four degrees, and stops the factory. And nobody detected a thing.
+int4 | الحل حاجة اسمها MAC. رقم قصير محسوب من الرسالة والمفتاح مع بعض. لو bit واحد اتغير، الرقم مش هيطابق. | The fix is called a MAC: a short number computed from the message and the key together. If one bit changes, the number does not match.
+int5 | ومتستخدمش CRC مكانه. ال CRC بيمسك ال noise بس، وأي حد يقدر يحسبه من تاني بعد ما يغير الرسالة. | And do not use a CRC instead. A CRC catches only noise, and anyone can recompute it after changing the message.
+## Who sent it, and when
+auth1 | تالت خاصية، authenticity. الرسالة وصلت سليمة مية في المية، بس مين اللي بعتها؟ | The third property is authenticity. The message arrived one hundred percent intact, but who sent it?
+auth2 | جهاز مزور ممكن يبعت رسالة مكتوبة صح. سليمة، بس من الشخص الغلط. فلازم إثبات، حاجة ال sensor الأصلي بس يقدر يعملها. | A cloned device can send a well-formed message. Intact, but from the wrong sender. So we need proof, something only the real sensor can do.
+auth3 | وهنا ال MAC بيساعد كمان. لأن اللي معاه المفتاح بس، هو اللي يقدر يحسب الرقم الصح. | And here the MAC helps again, because only someone who holds the key can compute the right number.
+fresh1 | رابع خاصية، وأكتر واحدة الناس بتنساها. freshness. Mallory سجلت رسالة امبارح، وبعتتها تاني النهارده. | The fourth property is the one people forget most: freshness. Mallory recorded yesterday's message, and sent it again today.
+fresh2 | الرسالة متشفرة صح، ومتوقعة صح، ومن Alice فعلًا. بس قديمة. و Bob مش عارف. | The message is correctly encrypted, correctly authenticated, and truly from Alice. But it is old, and Bob does not know.
+fresh3 | تخيل إن الرسالة دي كانت: افتح الباب. اللي سجلها مرة، هيفتح الباب كل يوم. | Imagine the message was: open the door. Whoever recorded it once can open the door every day.
+fresh4 | الحل إن Bob يبعت رقم عشوائي جديد في كل مرة، اسمه nonce، و Alice تدخله في الحساب. فإجابة امبارح متنفعش النهارده. | The fix: Bob sends a new random number every time, called a nonce, and Alice includes it in the computation. Yesterday's answer is useless today.
+## Denial, silence and shadows
+nonrep1 | خامس خاصية، non-repudiation. يعني Alice متقدرش تنكر بعدين إنها بعتت الرسالة. | The fifth property is non-repudiation: Alice cannot deny later that she sent the message.
+nonrep2 | وال MAC مش كفاية هنا. لأن Alice و Bob معاهم نفس المفتاح. فممكن Bob هو اللي كتبها، ولبسهالها. | And a MAC is not enough here, because Alice and Bob hold the same key. Bob could have written it himself and blamed her.
+nonrep3 | فمحتاجين digital signature. مفتاح خاص عند Alice لوحدها، وأي حد في العالم يقدر يتأكد من توقيعها. | So we need a digital signature: a private key that only Alice has, and a signature that anyone in the world can check.
+nonrep4 | وده مهم في العقود، وفي أي سجل محتاج تثبت بيه قدام طرف تالت مين عمل إيه. | This matters in contracts, and in any record where you must prove to a third party who did what.
+avail1 | سادس خاصية، availability. Mallory مش عايزة تقرا ولا تغير. عايزة الرسالة متوصلش أصلًا. | The sixth property is availability. Mallory does not want to read or change anything. She wants the message not to arrive at all.
+avail2 | ممكن تشوش على ال radio، أو تفضل تصحي ال sensor ألف مرة في الساعة، لحد ما البطارية تخلص. | She can jam the radio, or keep waking the sensor a thousand times an hour until the battery dies.
+avail3 | والتشفير هنا مش هينفعك بحاجة. محتاج حدود على عدد المحاولات، وخطة بديلة لو الشبكة وقعت. | Encryption does nothing for you here. You need limits on the number of attempts, and a backup plan if the network goes down.
+priv1 | وسابع خاصية، privacy. ودي مختلفة عن ال confidentiality، وناس كتير بتخلط بينهم. | And the seventh property is privacy. It is different from confidentiality, and many people mix them up.
+priv2 | ال confidentiality بتحمي المحتوى. أما ال privacy، فبتحمي الشخص نفسه. | Confidentiality protects the content. Privacy protects the person.
+priv3 | مثلًا عداد كهربا ذكي، وكل رسايله متشفرة. بس Eve شايفة إن الرسايل وقفت أسبوع كامل. يبقى البيت فاضي. | Take a smart electricity meter. All its messages are encrypted. But Eve sees that the messages stopped for a whole week. So the house is empty.
+priv4 | هي مقرتش ولا حرف. عرفت من ال metadata. مين كلم مين، وامتى، وكام مرة. | She did not read a single letter. She learned it from the metadata: who talked to whom, when, and how often.
+seven | كده بقوا سبعة. وكل واحدة فيهم محتاجة أداة لوحدها، ومفيش أداة واحدة بتعمل الكل. | That makes seven. Each one needs its own tool, and no single tool does them all.
+## They fight each other
+trade1 | طب ناخد السبعة كلهم ونخلص؟ مش بالسهولة دي. الخواص دي بتتخانق مع بعضها. | So take all seven and be done? It is not that easy. These properties fight each other.
+trade2 | جهاز بيقفل نفسه مع أي غلطة صغيرة. ممتاز ضد التلاعب. بس Mallory بقت تقدر توقفه بغلطة واحدة بس. | A device that shuts down on any small error is excellent against tampering. But now Mallory can stop it with a single error.
+trade3 | والتوقيع اللي بيثبت إن Alice هي اللي بعتت، بيثبت ده للعالم كله، وللأبد. فين ال privacy بقى؟ | And the signature that proves Alice sent it proves that to the whole world, forever. So where is her privacy?
+trade4 | وحتى ال PUF. بصمة ممتازة لإثبات الهوية، وفي نفس الوقت رقم تتبع مثالي، لأن الجهاز ميقدرش يغيرها. | Even the PUF. An excellent fingerprint for proving identity, and at the same time a perfect tracking number, because the device can never change it.
+trade5 | ففي كل function، لازم تختار. لو حصل خطأ، نقف عشان الأمان؟ ولا نكمل عشان الخدمة؟ | So for every function you must choose. When something goes wrong, do we stop to be secure, or carry on to keep the service alive?
+## The right sentence
+sent1 | عشان كده كلمة secure لوحدها، ملهاش أي معنى. | That is why the word secure, on its own, means nothing.
+sent2 | الجملة الصح ليها تلات أجزاء. أنهي خاصية، لأنهي حاجة، وضد أنهي مهاجم. | The right sentence has three parts: which property, for which asset, against which attacker.
+sent3 | مثلًا: القراءة بتاعة ال sensor، محتاجة integrity و freshness، ضد واحد متحكم في الشبكة كلها. | For example: the sensor reading needs integrity and freshness against someone who controls the whole network.
+sent4 | دي جملة تقدر تصمم عليها، وتقدر تختبرها. وتقدر كمان تقول بصراحة إيه اللي انت مش حاميه. | That is a sentence you can design for, and test. And you can also say honestly what you do not protect.
+## Recap
+recap1 | نلخص. التشفير بيحمي المحتوى بس. ومن غير integrity، ده باب مفتوح. | To sum up. Encryption protects only the content. Without integrity it is an open door.
+recap2 | وال freshness مبتجيش من أي algorithm. بتيجي من ال protocol نفسه، من رقم جديد في كل مرة. | And freshness does not come from any algorithm. It comes from the protocol itself, from a new number every time.
+lab | افتح ال lab، وابعت الرسالة بنفسك، وشغل حماية واحدة في كل مرة. وشوف مين من السبعة لسه مكسور. | Open the lab, send the message yourself, and turn on one protection at a time. See which of the seven is still broken.
+? int3 | The message was encrypted. Why did Bob accept 94.5? | The key was stolen | *Encryption alone does not detect changes | Bob used the wrong cipher | Confidentiality held, integrity never existed.
+? fresh3 | A recorded message is replayed the next day. Which property failed? | Confidentiality | Integrity | *Freshness | The message is intact and authentic, but it is old.
+Q Why does a MAC not give non-repudiation? | It is too short | *Both sides hold the same key, so either could have made it | It is not encrypted | It has no nonce | Only a signature ties the message to one private-key holder.
+Q What supplies freshness? | A longer key | A stronger cipher | *The protocol, with a nonce, a counter or a timestamp | The hash | No primitive gives freshness by itself.
+Q Encrypted meter traffic stops for a week. What leaked? | The key | The content | *A fact about the household, through metadata | Nothing | Confidentiality can hold while privacy fails.
+Q A device halts on any integrity error. What gets worse? | Confidentiality | *Availability | Authenticity | Freshness | One forced error is now enough to stop it.
+Q Which claim can be tested? | "The chip is secure" | "It uses strong encryption" | *"Readings keep integrity and freshness against an attacker who controls the network" | "It is tamper-proof" | It names the property, the asset and the attacker.

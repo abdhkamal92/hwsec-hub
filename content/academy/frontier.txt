@@ -1,0 +1,58 @@
+# 10.4
+## Stealing a mind
+hook | حد شغّل neural network على شريحة صغيرة. وباحثين قربوا منها هوائي، من غير ما يلمسوها. وطلعوا تركيب ال model كله، طبقة طبقة. | Someone ran a neural network on a small chip. Researchers brought an antenna close, without touching it. And they recovered the structure of the whole model, layer by layer.
+hook2 | بنفس الفكرة اللي طلعنا بيها مفتاح AES في module تلاتة. الهجوم قديم، والضحية جديدة. | With the same idea we used to pull out an AES key in module three. The attack is old. The victim is new.
+title | ده آخر فيديو. هنشوف ال AI من الناحيتين، والقانون الجديد، وفين الأسئلة اللي لسه محدش جاوبها. | This is the last video. We look at AI from both sides, at the new law, and at the questions nobody has answered yet.
+## Three attacks on an AI chip
+ai1 | ليه حد يهاجم شريحة AI؟ لأن اللي عليها غالي. model اتصرف عليه ملايين، وبيانات ناس. | Why would anyone attack an AI chip? Because what is on it is expensive: a model that cost millions, and people's data.
+ai2 | الهجوم الأول، السرقة. اسمه TPUXtract. ال EM بتاع كل طبقة شكله مختلف. فتقارن، وتعرف نوعها وحجمها، وتنتقل للي بعدها. | The first attack is theft, called TPUXtract. The EM of every layer looks different. So you compare, learn its type and size, and move on to the next.
+ai3 | ونجح بأكتر من تسعة وتسعين في المية. ومن غير ما يعرفوا أي حاجة عن ال model من قبل. | It succeeded with more than ninety-nine percent accuracy. And without knowing anything about the model beforehand.
+ai4 | الهجوم التاني، التخريب. Rowhammer، بس على ذاكرة ال GPU. bit واحد في الأوزان اتقلب. | The second is sabotage: Rowhammer, but on a GPU's memory. One bit in the weights was flipped.
+ai5 | bit واحد من مليارات. ودقة ال model انهارت. لأنه كان bit كبير في ال exponent، فالرقم بقى ضخم، ولخبط كل اللي بعده. | One bit among billions. And the model's accuracy collapsed. Because it was a high bit of the exponent, the number became enormous, and confused everything after it.
+ai5b | والحل من عيلة ال faults: checksum على الأوزان، ومراجعة كل شوية، و ECC شغال. | The answer comes from the fault family: a checksum over the weights, a check every now and then, and ECC turned on.
+ai6 | والأخطر إن مفيش حاجة بتقف. ال model لسه بيرد، وبثقة. بس غلط. | And the most dangerous part is that nothing stops. The model still answers, confidently. Only wrongly.
+ai7 | والهجوم التالت، على البيانات وهي شغالة. الأسئلة بتاعتك قاعدة في ذاكرة GPU مشترك. والحل confidential computing، زي ما شفنا. | The third is on data in use. Your prompts sit in the memory of a shared GPU. The answer is confidential computing, as we have seen.
+## AI on your side, and against you
+eda1 | نقلب الصورة. ال AI بقى بيكتب RTL، ويقترح assertions، ويدور على ثغرات. وده مفيد فعلًا. | Turn the picture around. AI now writes RTL, suggests assertions, and searches for holes. And that is truly useful.
+eda2 | بس فكر كمهاجم. لو أنا سممت البيانات اللي اتعلم منها، ممكن يقترح عليك كود فيه Trojan، وشكله زي الفل. | But think like an attacker. If I poison the data it learned from, it may suggest code to you with a Trojan in it, and it will look perfect.
+eda3 | فالقاعدة بسيطة: أي اقتراح من أي أداة، هو input مش موثوق. يتراجع، ويتاختبر، ويتثبت. زي كود جاي من حد متعرفوش. | So the rule is simple: any suggestion from any tool is untrusted input. Review it, test it, prove it. Like code from someone you do not know.
+eda4 | وده مش كلام ضد ال AI. ده نفس الكلام اللي بنقوله على أي IP بتشتريه من برا. | This is nothing against AI. It is what we say about any IP you buy from outside.
+## The law arrives
+law1 | وفيه حاجة جديدة مش تقنية خالص. القانون. الاتحاد الأوروبي عمل قانون اسمه Cyber Resilience Act. | And there is something new that is not technical at all: the law. The European Union made one, called the Cyber Resilience Act.
+law2 | يعني لو منتجك فيه جزء رقمي، وبيتباع في أوروبا، الأمان بقى شرط، مش ميزة. | It means that if your product has digital parts and is sold in Europe, security is a condition, not a feature.
+law3 | من سبتمبر ألفين ستة وعشرين، لو ثغرة عندك بيتم استغلالها، لازم تبلغ. أول إنذار خلال أربعة وعشرين ساعة. | Since September 2026, if a hole in your product is being exploited, you must report it. The first warning within twenty-four hours.
+law4 | ومن ديسمبر ألفين سبعة وعشرين، القانون كله بيتطبق. تصميم آمن، و updates، وفترة دعم معروفة. | And from December 2027 the whole law applies: secure design, updates, and a stated support period.
+law5 | وده بيمس اللي بيبيع شرايح و modules كمان، مش بس الجهاز النهائي. بس ارجع لنص القانون نفسه، أو لمحامي، قبل أي قرار. | It touches those who sell chips and modules too, not only the final device. But go to the text of the law, or to a lawyer, before any decision.
+law6 | والحلو إن القايمة هي هي اللي اتعلمناها. مفيش باسورد ثابت، و update موقع، وأسرار متخزنة صح. | The good news is that the list is what we have learned: no default passwords, signed updates, and secrets stored properly.
+law7 | يعني اللي كان بيتقال عليه رفاهية، بقى شرط عشان تبيع. ودي حجة قوية وانت بتطلب ميزانية. | So what used to be called a luxury is now a condition for selling. That is a strong argument when you ask for a budget.
+## One line through ten modules
+line1 | تعالى نربط كل حاجة في جملة واحدة. ليها تلات أجزاء. | Let us tie everything together in one sentence. It has three parts.
+line2 | الأول: السر لازم يبقى خاص بكل جهاز. عشان لو واحد وقع، الباقي يعيش. دي كانت ال PUF. | First: the secret must be unique to each device, so that if one falls, the rest live. That was the PUF.
+line3 | التاني: السر ميخرجش من الحدود. ودي كانت ال masking، والدرع، وال canary، وال root of trust. | Second: the secret never leaves the boundary. That was masking, the shield, the canary, and the root of trust.
+line4 | والتالت: كل رسالة مبنية على السر، لازم تبقى موثقة وجديدة. ودي كانت ال HMAC، وال nonce، وال protocols. | And third: every message that depends on the secret must be authenticated and fresh. That was the HMAC, the nonce, and the protocols.
+line5 | خاص، ومحبوس، وجديد. لو أي نظام شفته ناقصه واحدة، انت عارف هتبدأ تدور فين. | Unique, contained, and fresh. If a system you see is missing one of them, you know where to start looking.
+## Questions still open
+open1 | طب إيه اللي لسه مفتوح؟ ده بقى الجزء اللي يهم أي باحث. | So what is still open? This is the part that matters to any researcher.
+open2 | أول سؤال: ال PUF من حاجات analog موجودة أصلًا. زي أرقام ال calibration بتاعة ال SerDes. هل دي بصمة ثابتة؟ | The first question: a PUF from analog things that already exist, like the calibration codes of a SerDes. Is that a stable fingerprint?
+open3 | عشان تجاوب، محتاج شرايح كتير، وحرارة، و voltage. ومحتاج تثبت إن اللي بتقيسه هو الشريحة، مش السلك أو الجهاز اللي قدامها. | To answer, you need many chips, over temperature and voltage. And you must show that what you measure is the chip, not the channel or the device at the other end.
+open4 | تاني سؤال: الثقة جوه package فيه شرايح من خمس شركات. مين يضمن مين؟ | The second question: trust inside a package with dies from five companies. Who vouches for whom?
+open5 | تالت سؤال: إثبات الهوية من غير تتبع، على جهاز بطاريته صغيرة. zero knowledge بيحلها، بس تمنه عالي. | The third: proving identity without being tracked, on a device with a small battery. Zero knowledge solves it, but its price is high.
+open6 | والرابع: masking رخيص لل post quantum. لسه بيكلف أضعاف المساحة، ولسه بيتكسر. | And the fourth: cheap masking for post-quantum cryptography. It still costs several times the area, and it is still being broken.
+open6b | ولكل سؤال منهم، ابدأ بالقياس. رقم واحد متقاس صح، أحسن من عشر صفح كلام. | And for each of them, begin with a measurement. One number measured properly is better than ten pages of talk.
+open7 | متاخدش الأربعة. خد واحد، واقفله. الباحث اللي بيفتح كل الأبواب، مبيعديش من ولا باب. | Do not take all four. Take one, and close it. A researcher who opens every door walks through none.
+## How to stay sharp
+hab1 | والمجال بيتغير كل شهر. فخد معاك تلات عادات. اقرا الهجوم قبل الدفاع. لأن الهجوم بيقولك الفرض اللي وقع. | The field changes every month. So take three habits with you. Read the attack before the defence, because the attack tells you which assumption fell.
+hab2 | اسأل على الرقم. كام trace؟ كام شريحة؟ وعلى أنهي درجة في السلم؟ | Ask for the number. How many traces? How many chips? And on which rung of the ladder?
+hab3 | وجرب بإيدك. كل lab هنا معمول عشان تكسر حاجة، قبل ما تثق فيها. | And try it with your own hands. Every lab here was made for you to break something before you trust it.
+hab4 | واشرح اللي فهمته لحد تاني. لو معرفتش تشرحه ببساطة، يبقى لسه فيه حتة ناقصة. | And explain what you understood to someone else. If you cannot explain it simply, a piece is still missing.
+## The last word
+end1 | بدأنا بباب صلب، وحيطة من جبس. ودلوقتي انت عارف الحيطة دي بتتبني إزاي، وبتتكسر إزاي. | We began with a steel door, and a wall of plasterboard. Now you know how that wall is built, and how it is broken.
+end2 | والفرق بين اللي بيكسر واللي بيحمي مش في المعرفة. الاتنين عارفين نفس الحاجات. الفرق مين قاس الأول. | The difference between the one who breaks and the one who protects is not knowledge. Both know the same things. The difference is who measured first.
+end3 | فخليك انت الأول. | So be the first.
+? ai6 | One weight bit flips and accuracy collapses. Why is this hard to notice? | The chip gets hot | *The model keeps answering, only wrongly | It reboots | The GPU reports it at once | There is no crash, so integrity checks on the weights are needed.
+? eda3 | An AI tool proposes RTL that passes your tests. What is it? | Trusted code | *Untrusted input that still needs review and proof | Finished work | A Trojan for certain | Treat it like code from a stranger, tests do not show the absence of extras.
+Q How did TPUXtract learn a model's structure? | From its documentation | By software hacking | *From the EM emission of each layer | From its weights file | Each layer type leaves its own pattern.
+Q What does the EU law require since September 2026? | Encryption of all chips | *Reporting of actively exploited vulnerabilities, with an early warning in 24 hours | A new cipher | Open-source hardware | Full application follows in December 2027.
+Q Which three words sum up the course's rule for secrets? | Long, random, encrypted | *Unique, contained, fresh | Fast, small, cheap | Open, signed, public | Per-device secret, never outside the boundary, every message authenticated and new.
+Q You propose SerDes calibration codes as a fingerprint. What must you exclude first? | The clock | *That you are measuring the channel or the remote device | The package colour | The software version | Otherwise the identity belongs to the link, not to the chip.
+Q What does reading an attack paper tell you first? | The best cipher | *Which assumption failed | The price of a chip | The author's lab | Defences rest on assumptions, and attacks show which one was wrong.

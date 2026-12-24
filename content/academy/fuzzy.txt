@@ -1,0 +1,61 @@
+# 5.4
+## Almost the same is not the same
+hook | مفتاح AES لازم يبقى مظبوط بالظبط. لو bit واحد بس اتغير، كل اللي هتفكه هيطلع كلام فاضي. | An AES key must be exactly right. If a single bit changes, everything you decrypt comes out as garbage.
+hook2 | والبصمة بتاعة ال PUF عمرها ما بتطلع زي بعضها مرتين. كل قراءة فيها شوية bits متغيرة. | And a PUF fingerprint never comes out exactly the same twice. Every reading has a few changed bits.
+title | الفيديو ده عن الحتة اللي بتحل المشكلة دي. اسمها fuzzy extractor، وهي اللي بتحول بصمة مهزوزة لمفتاح ثابت. | This video is about the part that solves this. It is called a fuzzy extractor, and it turns a shaky fingerprint into a stable key.
+two | وعندنا مشكلتين مش واحدة. البصمة فيها noise، وكمان مش عشوائية بشكل مثالي. | And we have two problems, not one. The fingerprint is noisy, and it is not perfectly random either.
+## Entropy, the honest way
+ent1 | نبدأ بالعشوائية. إزاي نقيس قد إيه المهاجم صعب يخمن؟ | Start with randomness. How do we measure how hard it is for the attacker to guess?
+ent2 | فيه مقياس مشهور اسمه Shannon entropy. ده بيقيس متوسط المفاجأة. بس المهاجم مش بيلعب على المتوسط. | There is a famous measure called Shannon entropy. It measures the average surprise. But the attacker does not play the average.
+ent3 | المهاجم بيجرب أكتر قيمة محتملة الأول. عشان كده بنستخدم مقياس أقسى، اسمه min-entropy. | The attacker tries the most likely value first. So we use a stricter measure, called min-entropy.
+ent3b | زي لص قدامه باب عليه أرقام. مش هيجرب عشوائي، هيبدأ بتاريخ ميلادك، وبعدها واحد اتنين تلاتة أربعة. | Like a thief at a keypad. They do not try at random. They start with your birthday, then one two three four.
+ent4 | مثال. PUF بيطلع ones بنسبة تمانية وخمسين ونص في المية. ال Shannon بيقولك: تمام، تمانية وتسعين في المية من ال bit موجودة. | An example. A PUF gives ones 58.6 percent of the time. Shannon says: fine, 98 percent of each bit is there.
+ent5 | أما ال min-entropy فبتقول: لأ، سبعة وسبعين في المية بس. وده الرقم اللي نصمم عليه. | Min-entropy says: no, only 77 percent. And that is the number to design with.
+ent6 | وفيه حالة أسوأ. أربعة وستين bit كلهم نسخة من bit واحد. النسبة شكلها مثالي، والسر الحقيقي bit واحد. | And there is a worse case: 64 bits that are all copies of one bit. The ratio looks perfect, and the real secret is a single bit.
+ent7 | يعني العشوائية مش رقم واحد بتحسبه من نسبة ال ones. لازم كمان تبص على العلاقة بين ال bits وبعضها. | So randomness is not one number you compute from the ratio of ones. You must also look at how the bits relate to each other.
+## Codes that forgive
+code1 | نيجي لل noise. نصلح الأخطاء إزاي؟ بنفس الفكرة اللي بتخلي ال QR code يتقري وهو متخربش. | Now the noise. How do we correct errors? With the same idea that lets a scratched QR code still be read.
+code2 | بنختار كلمات معينة بس تبقى مسموحة، وبعيدة عن بعض. اسمهم codewords. | We allow only certain words, all far apart from each other. They are called codewords.
+code3 | لو كلمة اتغير فيها كام bit، بنرجعها لأقرب codeword ليها. طول ما الأخطاء قليلة، هترجع صح. | If a few bits of a word change, we move it back to the nearest codeword. As long as errors are few, it comes back right.
+code4 | أبسط مثال هو التكرار. اكتب كل bit خمس مرات، وخد رأي الأغلبية. غلطتين؟ مش مشكلة. | The simplest example is repetition. Write every bit five times and take the majority. Two errors? No problem.
+code5 | وفي ال hardware بنركب كودين فوق بعض. واحد رخيص يشيل أغلب الأخطاء، والتاني أقوى يخلص على الباقي. | In hardware we stack two codes. A cheap one removes most of the errors, and a stronger one finishes the rest.
+## The helper data trick
+help1 | بس فيه مشكلة. البصمة مش codeword، دي أرقام عشوائية من السيليكون. نعمل إيه؟ | But there is a problem. The fingerprint is not a codeword. It is random numbers from the silicon. What do we do?
+help2 | هنا الحركة الذكية. أول مرة في المصنع، نختار codeword عشوائية، ونعمل XOR بينها وبين البصمة. | Here is the clever move. The first time, in the factory, we pick a random codeword and XOR it with the fingerprint.
+help3 | الناتج اسمه helper data. وده بنخزنه عادي في أي flash، من غير ما نخبيه. | The result is called helper data. We store it in any ordinary flash, without hiding it.
+help4 | ليه مش خطر؟ لأنه زي قفل ليه رقمين. البصمة لوحدها سر، وال codeword لوحدها سر، واللي ظاهر هو ال XOR بينهم بس. | Why is that not dangerous? The fingerprint alone is secret, the codeword alone is secret, and only the XOR of the two is visible.
+help5 | اللي يسرق الجهاز ويقرا ال flash، هيلاقي أرقام ملهاش معنى من غير السيليكون نفسه. | Whoever steals the device and reads the flash finds numbers that mean nothing without the silicon itself.
+rec1 | بعد سنة، الجهاز بيصحى وبيقرا البصمة تاني. فيها كام bit متغيرين. | A year later the device wakes up and reads the fingerprint again. A few bits have changed.
+rec2 | بيعمل XOR مع ال helper data، فبتطلع ال codeword القديمة، بس فيها نفس الأخطاء. | It XORs that with the helper data, and out comes the old codeword, with those same errors in it.
+rec3 | ال decoder يصلحها، ويرجع منها للبصمة الأصلية بالظبط. كأن ال noise محصلش. | The decoder repairs it and gets back the exact original fingerprint, as if the noise never happened.
+rec4 | وآخر خطوة: hash. بيعصر البصمة كلها، ويطلع مفتاح مية تمانية وعشرين bit شكله عشوائي تمامًا. | The last step is a hash. It squeezes the whole fingerprint into a 128-bit key that looks completely random.
+rec5 | والمفتاح ده مش متخزن في أي حتة. بيتولد وقت ما نحتاجه، وبعد الاستخدام بيتمسح. | And this key is not stored anywhere. It is born when we need it, and wiped after use.
+## The entropy bill
+bill1 | بس مفيش حاجة ببلاش. ال helper data علني، فلازم نحسب هو بيسرب قد إيه. | But nothing is free. The helper data is public, so we must count how much it leaks.
+bill1b | فكر فيها كده. الكود فيه تكرار، والتكرار ده هو اللي بيصلح. بس نفس التكرار بيدي المهاجم تلميح. | Think of it this way. The code contains redundancy, and that redundancy is what corrects errors. But the same redundancy gives the attacker a hint.
+bill2 | القاعدة إن كل bit زيادة في الكود، بيتخصم من السر. كود من أربعة وستين bit، شايل سبعة بس؟ الخصم سبعة وخمسين. | The rule: every redundant bit in the code is subtracted from the secret. A 64-bit code that carries only 7? The bill is 57.
+bill3 | لو ال PUF مثالية، بيفضل سبعة bits من كل block. محتاجين تسعتاشر block عشان نوصل لمفتاح كامل. | With a perfect PUF, 7 bits remain from every block. We need nineteen blocks to reach a full key.
+bill4 | أما لو ال PUF مايلة، وبتطلع ones خمسة وخمسين في المية، الحساب بيقول: الباقي صفر. | But if the PUF is biased and gives ones 55 percent of the time, the sum says: nothing is left.
+bill5 | يعني المفتاح شكله عشوائي، ومحدش كسره. بس انت مش قادر تثبت إن فيه أي سر أصلًا. | So the key looks random and nobody has broken it. But you cannot prove that there is any secret in it at all.
+bill6 | وده مش كلام نظري. في قياسات الكتاب على Artix seven، نسبة ال ones كانت قريبة من تمانية وخمسين ونص في المية. | And this is not theory. In the book's measurements on an Artix-7, the share of ones was close to 58.6 percent.
+## Removing the bias
+bias1 | الحل القديم والجميل من von Neumann. خد ال bits اتنين اتنين. | The old and beautiful answer comes from von Neumann. Take the bits two at a time.
+bias2 | لو الاتنين زي بعض، ارميهم. لو zero وبعدها one، اكتب zero. لو العكس، اكتب one. | If the two are equal, throw them away. If it is zero then one, write zero. If it is the other way round, write one.
+bias3 | الاحتمالين دول متساويين بالظبط، مهما كانت ال PUF مايلة. الميل اختفى. | Those two cases are exactly equally likely, however biased the PUF is. The bias is gone.
+bias4 | والتمن إنك بترمي أكتر من نص اللي قريته. يعني محتاج PUF أكبر. | The price is that you throw away more than half of what you read. So you need a bigger PUF.
+## Helper data is an attack surface
+att1 | آخر حتة، وأغلب الناس بتنساها. ال helper data مش سر، بس لازم محدش يعدل فيه. | The last part, and most people forget it. Helper data is not secret, but nobody may change it.
+att2 | المهاجم ممكن يقلب bit واحد فيه، ويشوف: الجهاز اشتغل ولا وقع؟ كل محاولة بتديله معلومة. | An attacker can flip one bit in it and watch: did the device boot or fail? Every attempt gives away a little information.
+att2b | تخيل حد بيهز القفل ويسمع الصوت. مش بيفتحه مرة واحدة، بس كل هزة بتقربه خطوة. | Imagine someone shaking a lock and listening. They do not open it at once, but every shake brings them one step closer.
+att3 | عشان كده خزن معاه hash بيربطه بالمفتاح. ولو مش مظبوط، وقف خالص، وحط حد لعدد المحاولات. | So store a hash with it that ties it to the key. If it does not match, stop completely, and limit the number of attempts.
+## Recap
+recap1 | نلخص. صلح الأخطاء بكود، احسب السر بال min-entropy، واعصر الباقي ب hash. | To sum up. Correct errors with a code, count the secret with min-entropy, and squeeze the rest with a hash.
+recap2 | ولو ال PUF مايلة، شيل الميل الأول. متبنيش مفتاح على رقم شكله حلو وبس. | And if the PUF is biased, remove the bias first. Do not build a key on a number that merely looks good.
+lab | افتح ال lab، وزود ال noise شوية شوية. هتشوف بعينك اللحظة اللي المفتاح بيضيع فيها. | Open the lab and raise the noise little by little. You will see the exact moment the key is lost.
+? ent5 | Why design with min-entropy instead of Shannon entropy? | It is easier to compute | *The attacker tries the most likely value first | It always gives a larger number | Shannon entropy is an average. Security depends on the best first guess, which min-entropy measures.
+? rec2 | At reconstruction the device computes new reading ⊕ helper data. What does it get? | The key | The original fingerprint | *The old codeword, with the reading errors in it | The fingerprint cancels except where bits changed, so the errors sit on top of the codeword and the decoder can remove them.
+Q What does a fuzzy extractor produce? | A list of challenges | *The same uniform key from noisy readings | A faster PUF | A digital signature | It corrects noise with helper data, then hashes the result into a uniform key.
+Q A response has 58.6 % ones. What is its min-entropy per bit? | 0.98 | *0.77 | 0.59 | 0.50 | −log₂(0.586) ≈ 0.77. The 0.98 figure is the Shannon entropy.
+Q A code turns 7 message bits into 64. What does the code-offset construction cost? | 7 bits per block | *57 bits per block | 64 bits per block | Nothing | The loss is n − k = 57 bits of min-entropy per block, whatever the PUF gives.
+Q Which statements about helper data are right? | *It may be public | *Its integrity must be protected | It must be encrypted with the PUF key | It can be deleted after enrolment | It is needed at every reconstruction and may be read by anyone, but changes to it can be used as an oracle.
+Q What does von Neumann debiasing cost? | It leaks the key | *More than half of the bits are thrown away | It needs a trusted server | It adds noise | Equal pairs are discarded, so the yield is p(1 − p) per input bit, at most a quarter.

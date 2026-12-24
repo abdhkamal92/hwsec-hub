@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.11.0 — the whole Academy, and a Mac app
+- All 39 Academy lessons are ready: 3 hours 18 minutes of animated video covering the nine chapters, each with quick checks, a five-question quiz and links to its labs and book sections.
+- Clearer narration: a real pause after every sentence and a longer one between topics. Every line is checked by speech recognition, and lines that were unclear or ran together were recorded again.
+- macOS app (Apple silicon and Intel) with the same features. API keys are encrypted with the Mac's Keychain; news, papers and Zotero work without a browser's restrictions.
+- Academy page: continue where you stopped, or see what to watch next.
+- A2 analog Trojan lab: with the old default settings the Trojan never fired, even for the attacker. It now follows the book's model and numbers.
+
+## 0.10.0 — Academy (pilot)
+- New Academy section next to the book: 10 modules and 39 planned video lessons covering all nine chapters. Two are ready: "Reading a key from a power trace" (3.2) and "The arbiter PUF, a race inside the chip" (5.1).
+- Lessons are motion graphics drawn on the device in sync with an Egyptian Arabic voice-over with English terms. The correlation attack, the PUF race and the t-test are real simulations, not drawings.
+- Player: play, seek, speed, English or Arabic captions, full screen (turns sideways on a phone), and it resumes where you stopped. Works offline.
+- Optional quick checks inside the video, a five-question quiz after it, and links to the matching labs and book sections. Academy progress is part of the full backup.
+
 ## 0.9.0 — research workflow
 - Add papers by DOI, arXiv id, IACR ePrint or any article link: metadata from Crossref, DataCite, OpenAlex, arXiv or the publisher page, and the open-access PDF is downloaded when one exists.
 - Share to the app from Chrome, Gmail, Files or Drive ("Add to library"): links, DOIs and PDFs. Shared PDFs are read for their DOI/arXiv id to fill the metadata.

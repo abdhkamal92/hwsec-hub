@@ -1,0 +1,22 @@
+import type { Mcq } from '../content/quizzes'
+
+/** One narration line. `say` is what the voice reads (Egyptian Arabic, English terms), `speak` an optional respelling for the voice only; `en` is the English caption. */
+export interface Cue { id: string; section?: string; say: string; speak?: string; en: string }
+/** The video stops at the end of cue `after` and asks. Always skippable. */
+export interface Checkpoint { after: string; q: string; options: string[]; answer: number; why: string }
+export interface Script { id: string; cues: Cue[]; checkpoints: Checkpoint[]; quiz: Mcq[] }
+/** Written by scripts/academy/voice.py from the rendered audio, so pictures always follow the voice. */
+export interface Timing { duration: number; voice: string | null; cues: Record<string, [number, number]> }
+export interface LessonContent { script: Script; timing: Timing; draw: (ctx: CanvasRenderingContext2D, t: number) => void }
+
+export interface LessonMeta {
+  id: string // module.video, e.g. "3.2"
+  title: string
+  sections: string[] // book sections it covers
+  labs: string[] // lab ids to try after it
+  summary?: string
+  load?: () => Promise<LessonContent> // absent = planned, not produced yet
+  audio?: string
+  minutes?: number
+}
+export interface ModuleMeta { num: number; title: string; goal: string; hue: string; icon: string; lessons: LessonMeta[] }

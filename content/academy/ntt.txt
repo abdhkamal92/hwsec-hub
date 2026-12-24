@@ -1,0 +1,60 @@
+# 8.3
+## One line, two keys
+hook | سطر واحد في كود Kyber: قسمة على q. عملية قسمة عادية. وبسببها، باحثين طلعوا المفتاح السري من Raspberry Pi في دقايق. | One line in the Kyber code: a division by q. An ordinary division. Because of it, researchers pulled the secret key out of a Raspberry Pi within minutes.
+hook2 | الرياضة سليمة، والكود بيحسب صح. بس القسمة بتاخد وقت مختلف، على حسب الرقم اللي بتقسمه. | The mathematics is sound, and the code computes correctly. But a division takes a different time depending on the number being divided.
+title | النهارده هنبني قلب ال hardware بتاع ML-KEM. ضرب سريع، من غير أي قسمة، ومن غير ما يسرب. | Today we build the hardware heart of ML-KEM: a fast multiplication, with no division, and no leak.
+## Sixty-five thousand products
+mul1 | الشغل كله ضرب polynomials. كل واحد ميتين ستة وخمسين رقم. | All the work is multiplying polynomials, each with 256 numbers.
+mul2 | بالطريقة العادية، كل رقم من الأول في كل رقم من التاني. خمسة وستين ألف ضربة. لضربة polynomial واحدة. | The ordinary way: every number of the first with every number of the second. Sixty-five thousand multiplications, for a single product.
+mul3 | ومحتاجين كذا واحدة من دول في كل تبادل مفاتيح. فلازم طريقة أذكى. | And we need several of these in every key exchange. So we need a smarter way.
+mul4 | ومتنساش إن ده لازم يشتغل على chip بتمنه كام جنيه، مش بس على server. | And do not forget that this must run on a chip that costs a few pounds, not only on a server.
+## The FFT trick
+fft1 | لو اشتغلت في الإشارات، انت عارف الحل. ال convolution في الزمن، بتبقى ضرب بسيط في التردد. | If you have worked with signals, you know the answer. A convolution in time becomes a simple product in frequency.
+fft2 | فهنعمل نفس الحاجة. نحول الاتنين، نضرب كل رقم في اللي قصاده، ونرجع. | So we do the same: transform both, multiply each number with its partner, and come back.
+fft3 | بس ال FFT فيها كسور وتقريب. وهنا الغلطة ممنوعة. فمحتاجين FFT على الساعة، بأرقام صحيحة. دي ال NTT. | But an FFT has fractions and rounding, and here no error is allowed. So we need an FFT on the clock, with whole numbers. That is the NTT.
+fft4 | ومحتاجين رقم لما نضربه في نفسه ميتين ستة وخمسين مرة، يلف ويرجع لواحد. زي ما ال sine بيلف. | We need a number that, multiplied by itself 256 times, goes around and returns to one. The way a sine goes around.
+fft5 | الرقم ده سبعتاشر. وده السبب اللي خلاهم يختاروا q تلات آلاف تلتمية تسعة وعشرين. الساعة دي بتسمح باللفة دي بالظبط. | That number is 17. And this is why they chose q as 3329: this clock allows exactly that rotation.
+## The butterfly
+but1 | والوحدة الأساسية اسمها butterfly. رقمين داخلين، ورقمين طالعين. | The basic unit is called a butterfly. Two numbers in, two numbers out.
+but2 | اضرب اللي تحت في ثابت. وبعدين فوق زائد تحت، وفوق ناقص تحت. خلصت. | Multiply the lower one by a constant. Then top plus bottom, and top minus bottom. Done.
+but2b | شكلها زي جناحات الفراشة على الورق، ومن هنا جه الاسم. | On paper it looks like the wings of a butterfly, and that is where the name comes from.
+but3 | مية تمانية وعشرين butterfly في كل طبقة، وسبع طبقات. في الأول الأزواج بعيدة، وكل طبقة بتقرب للنص. | There are 128 butterflies in every layer, and seven layers. At first the pairs are far apart, and each layer brings them to half the distance.
+but4 | والمجموع كله للعملية؟ حوالي تلات آلاف وستمية ضربة، بدل خمسة وستين ألف. تمنتاشر مرة أقل. | The total for the whole operation? About 3600 multiplications in place of sixty-five thousand. Eighteen times fewer.
+but5 | واحنا جربناها على أرقام عشوائية، قدام الطريقة الطويلة. نفس النتيجة، رقم رقم. | We tried it on random numbers against the long way. The same result, number by number.
+## The remainder without dividing
+red1 | فاضلة حتة واحدة. بعد كل ضربة، الرقم بيخرج برا الساعة. فمحتاجين باقي القسمة على q. ومن غير قسمة. | One piece remains. After every multiplication the number leaves the clock. We need the remainder after q, without dividing.
+red2 | ليه من غير قسمة؟ لأنها بطيئة، وكبيرة في المساحة، والأهم، وقتها بيفضح الرقم. | Why without dividing? Because it is slow, it is large in area, and most of all, its time gives the number away.
+red3 | والهجوم ده اتعمل فعلًا سنة ألفين أربعة وعشرين، على الكود الرسمي نفسه. | And that attack really happened in 2024, on the reference code itself.
+bar1 | الحل الأول اسمه Barrett. بدل ما تقسم على q، اضرب في مقلوبها. | The first solution is called Barrett. Instead of dividing by q, multiply by its inverse.
+bar2 | المقلوب كسر، فنكبره. نضربه في اتنين أُس أربعة وعشرين، يطلع خمس آلاف تسعة وتلاتين. رقم ثابت، بنحسبه مرة واحدة في العمر. | The inverse is a fraction, so we scale it up: times two to the 24, and it becomes 5039. A constant, computed once in a lifetime.
+bar3 | في ال hardware: اضرب في الثابت، وارمي آخر أربعة وعشرين bit. ده مجرد أسلاك. كده عرفنا ال q دخلت كام مرة. | In hardware: multiply by the constant, and drop the last 24 bits. That is only wires. Now we know how many times q fits.
+bar4 | اطرحها، ويفضل الباقي. ممكن يزيد q واحدة بس، فنطرحها لو لازم. | Subtract that, and the remainder is left. It may be one q too large, so we subtract once more if needed.
+bar5 | وخد بالك من كلمة لو لازم. متعملهاش if. احسب الاتنين دايمًا، واختار ب mux. | And watch the words: if needed. Do not make it a branch. Always compute both, and choose with a multiplexer.
+mon1 | والحل التاني اسمه Montgomery. بيشتغل من تحت لفوق. بيزود مضاعف ل q، يخلي آخر ستاشر bit أصفار. | The second solution is called Montgomery. It works from the bottom up. It adds a multiple of q that turns the last sixteen bits into zeros.
+mon2 | وبعدين يرميهم. مفيش أي معلومة ضاعت، لأنهم أصفار. وده اللي بيتستخدم في معظم ال software. | Then it drops them. No information is lost, because they are zeros. This is what most software uses.
+test1 | والحلو إن q صغيرة. فمش محتاج إثبات طويل. جرب كل الاحتمالات. احداشر مليون لل Barrett، وميتين وتمنتاشر مليون لل Montgomery. | The nice thing is that q is small. So you do not need a long proof. Try every possibility: eleven million for Barrett, 218 million for Montgomery.
+test2 | خلصت في ثواني، ومفيش ولا غلطة. لما تقدر تجرب كله، جرب كله. | It finished in seconds, with not one error. When you can test everything, test everything.
+## On the chip
+hw1 | وعلى الشريحة، ال butterfly الواحدة حوالي ألفين وتلتمية gate، ومعظمهم ال multipliers. وبتطلع نتيجة كل cycle. | On the chip, one butterfly is about 2300 gates, most of them in the multipliers. And it gives a result every cycle.
+hw2 | عايز أسرع؟ حط اتنين أو أربعة جنب بعض. بس ساعتها المشكلة بتبقى في الذاكرة. كل واحدة عايزة رقمين في نفس اللحظة. | Want it faster? Put two or four side by side. But then the problem moves to the memory: each wants two numbers at the same moment.
+hw3 | ومتنساش core ال SHA-3. في تصميمات كتير، هو اللي واخد المساحة، مش ال NTT. | And do not forget the SHA-3 core. In many designs it is the one that takes the area, not the NTT.
+hw4 | فلو بتخطط ال floorplan، ابدأ بالذاكرة وال SHA-3. ال butterflies هتلاقي مكانها. | So if you are planning the floorplan, begin with the memory and SHA-3. The butterflies will find their place.
+## Where it leaks
+leak1 | نيجي للتسريب. أول واحد عرفناه، القسمة. اسمه KyberSlash. واتصلح بالضرب اللي لسه شايفينه. | Now the leaks. The first we know: the division. It is called KyberSlash, and it was fixed with the multiplication we have just seen.
+leak2 | التاني، ال power. السر داخل في كل butterfly. نفس الهجوم اللي عملناه على AES، بينفع هنا بالظبط. | The second is power. The secret enters every butterfly. The attack we did on AES works here just the same.
+leak3 | والتالت أذكى. فاكر إن Alice بتشفر تاني وتقارن، وتسكت لو غلط؟ ال power مبيسكتش. | The third is smarter. Remember that Alice encrypts again, compares, and stays silent if it is wrong? The power does not stay silent.
+leak4 | المهاجم يبعت رسالة معمولة مخصوص، ويسمع: عدت ولا وقعت؟ كل مرة bit صغير عن السر. وبعد كام ألف مرة، السر كله. | The attacker sends a specially made message, and listens: did it pass or fail? Each time, a small piece about the secret. After a few thousand, the whole secret.
+leak5 | لاحظ إنه مكسرش أي رياضة. هو بس سمع حاجة احنا كنا فاكرين إننا سكتنا عنها. | Notice that they broke no mathematics. They only heard something we thought we had kept quiet about.
+fix1 | الحماية هي masking، زي ما اتعلمنا. بس هنا أغلى. لأن نص الحساب جمع على الساعة، ونصه XOR في ال SHA-3. | The protection is masking, as we learned. But here it costs more, because half the computation is addition on the clock, and half is XOR in SHA-3.
+fix2 | والتحويل بين النوعين وانت مغطي السر، هو أغلى حتة في التصميم كله. التمن بيبقى كام ضعف. | And converting between the two while keeping the secret covered is the most expensive part of the whole design. The cost is several times over.
+## Recap
+recap1 | نلخص. ال NTT هي FFT بأرقام صحيحة. و Barrett و Montgomery بيجيبوا الباقي، من غير قسمة. | To sum up. The NTT is an FFT with whole numbers. Barrett and Montgomery give the remainder without a division.
+recap2 | وأي حتة السر بيعدي عليها، لازم وقتها ثابت، ومتغطية، ومتراجعة. | And every place the secret passes must take constant time, be masked, and be checked.
+lab | افتح ال lab، وامشي مع رقمين جوه ال butterfly. وبعدين جرب Barrett بإيدك. | Open the lab, follow two numbers through a butterfly, then try Barrett by hand.
+? but4 | Why is the NTT route so much cheaper? | It uses smaller numbers | *Products become pairwise after the transform | It skips the noise | It rounds the results | Like convolution in time turning into a product in frequency.
+? bar5 | Barrett's last step subtracts q only sometimes. How do you build it safely? | With an if | *Compute both results and select with a mux | Skip it | With a divider | A branch would make the time depend on the secret value.
+Q What did KyberSlash exploit? | A weak random generator | *A division whose time depends on a secret-derived value | A short key | A fault | Division takes a data-dependent number of cycles on many processors.
+Q Why was q = 3329 chosen? | It is the largest prime | *Its clock has a 256th root of unity, so the NTT works | It is easy to remember | It hides the key | q − 1 = 3328 is divisible by 256.
+Q What does Montgomery reduction discard? | The top bits | *Low bits that were first made zero | The secret | The carry | Adding the right multiple of q clears them, so nothing is lost.
+Q Alice stays silent on a bad ciphertext. How can an attacker still learn the result? | From the reply | *From a side channel during the comparison | From the public key | From the size | That is a plaintext-checking oracle, and a few thousand queries are enough.
+Q What makes masking ML-KEM so expensive? | The large key | *Converting between arithmetic and Boolean shares | The random seed | The butterfly count | Arithmetic modulo q and Keccak need different kinds of masking.
