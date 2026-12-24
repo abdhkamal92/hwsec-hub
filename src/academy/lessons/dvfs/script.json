@@ -8,12 +8,12 @@
   },
   {
    "id": "hook2",
-   "say": "ال glitch كان محتاج معمل. دلوقتي بقى سطر كود.",
+   "say": "ال glitch كان محتاج معمل. دلوقتي بقى محتاج أمر واحد في الكود.",
    "en": "A glitch used to need a lab. Now it is a line of code."
   },
   {
    "id": "title",
-   "say": "الثغرة في أكتر حاجة بريئة في الشريحة: إدارة الكهربا. اللي بتوفر البطارية.",
+   "say": "والثغرة كانت في أكتر حاجة بريئة في الشريحة: إدارة الكهربا. اللي بتوفر البطارية.",
    "en": "The hole is in the most innocent part of the chip: power management, the thing that saves your battery."
   },
   {

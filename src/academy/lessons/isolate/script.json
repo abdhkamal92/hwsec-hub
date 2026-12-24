@@ -55,7 +55,7 @@
   {
    "id": "in3",
    "say": "في RISC-V اسمها PMP. كام منطقة، وال firmware بيقفلها، وال operating system نفسه ميقدرش يفتحها.",
-   "speak": "في ريسك فايف اسمها بي إم بي. كام منطقة، وال firmware بيقفلها، وال operating system نفسه ميقدرش يفتحها.",
+   "speak": "في ريسك فايف اسمها: بي، إم، بي. كام منطقة، وال firmware بيقفلها، وال operating system نفسه ميقدرش يفتحها.",
    "en": "In RISC-V it is called PMP. The firmware locks the regions, and not even the operating system can open them."
   },
   {
@@ -165,7 +165,7 @@
   },
   {
    "id": "key4",
-   "say": "بدل اتنين أس مية تمانية وعشرين، بقت مرتين اتنين أس أربعة وستين. ولو بايت بايت، بقت ولا حاجة.",
+   "say": "بدل اتنين أس مية تمانية وعشرين، بقت مرتين اتنين أس أربعة وستين. ولو سابك تقراه حتة صغيرة ورا حتة، السر راح.",
    "en": "Instead of two to the 128 it becomes twice two to the 64. And byte by byte, it becomes nothing."
   },
   {

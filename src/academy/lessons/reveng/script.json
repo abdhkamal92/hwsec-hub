@@ -39,6 +39,7 @@
   {
    "id": "dec3",
    "say": "وفيه طريق تاني من تحت. تنحت السيليكون من الضهر، وتبص بالأشعة تحت الحمرا. لأن السيليكون شفاف ليها.",
+   "speak": "وفيه طريق تاني من تحت. تنحت السيليكون من الضهر، وتبص بالأَشِعَّة تحت الحمرا. لأن السيليكون شفاف ليها.",
    "en": "There is also a way from below: thin the silicon from the back and look with infrared, because silicon is transparent to it."
   },
   {
@@ -114,8 +115,8 @@
   },
   {
    "id": "prb2",
-   "say": "هنا الأداة المشهورة: FIB. شعاع أيونات، بيحفر، وبيرسب metal. زي مشرط ولحام في نفس الوقت.",
-   "speak": "هنا الأداة المشهورة: فيب. شعاع أيونات، بيحفر، وبيرسب metal. زي مشرط ولحام في نفس الوقت.",
+   "say": "وهنا الجهاز المشهور: FIB. شعاع أيونات، بيحفر، وبيبني سلك جديد. زي مشرط ولحام في نفس الوقت.",
+   "speak": "وهنا الجهاز المشهور: فيب. شعاع أيونات، بيحفر، وبيبني سلك جديد. زي مشرط ولحام في نفس الوقت.",
    "en": "Here comes the famous tool, the FIB: a beam of ions that digs and lays down metal. A scalpel and a soldering iron in one."
   },
   {
@@ -236,7 +237,7 @@
   },
   {
    "id": "recap1",
-   "say": "نلخص. أي شريحة ممكن تتقري. السؤال: بكام؟ وفي وقت قد إيه؟",
+   "say": "الخلاصة: أي شريحة ممكن تتقري. السؤال: بكام؟ وفي وقت قد إيه؟",
    "en": "To sum up: any chip can be read. The question is at what price, and in how much time."
   },
   {
