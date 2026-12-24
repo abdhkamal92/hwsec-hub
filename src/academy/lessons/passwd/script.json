@@ -1,0 +1,325 @@
+{
+ "id": "0.1",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "في 2021، أكبر خط بنزين في شرق أمريكا وقف. والبداية كانت password واحدة.",
+   "en": "In 2021 the biggest fuel pipeline on the US east coast stopped. It began with one password."
+  },
+  {
+   "id": "hook2",
+   "say": "حساب VPN قديم، من غير خطوة تأكيد تانية. حد عرف ال password، ودخل من الباب.",
+   "speak": "حساب في بي إن قديم، من غير خطوة تأكيد تانية. حد عرف ال password، ودخل من الباب.",
+   "en": "An old VPN account with no second check. Somebody knew the password and walked in through the door."
+  },
+  {
+   "id": "title",
+   "say": "فتعالى نشوف: ال passwords بتتخزن إزاي، وبتتكسر إزاي، وإيه اللي بيحميها فعلًا؟",
+   "en": "So let us see how passwords are stored, how they are broken, and what really protects them."
+  },
+  {
+   "id": "who1",
+   "say": "قبل أي حاجة، فيه تلات أسئلة ناس كتير بتخلطهم.",
+   "en": "First, three questions that many people mix up."
+  },
+  {
+   "id": "who2",
+   "say": "أول سؤال: انت مين؟ دي identification. يعني بتقول اسمك وبس.",
+   "en": "First: who are you? That is identification. You just say a name."
+  },
+  {
+   "id": "who3",
+   "say": "تاني سؤال: إيه اللي يثبت؟ دي authentication. ودي موضوعنا.",
+   "en": "Second: what proves it? That is authentication, and it is our topic."
+  },
+  {
+   "id": "who4",
+   "say": "وتالت سؤال: مسموحلك تعمل إيه؟ دي authorization، وليها فيديو لوحدها.",
+   "en": "Third: what are you allowed to do? That is authorization, and it has its own video."
+  },
+  {
+   "id": "fact1",
+   "say": "والإثبات بييجي من تلات مصادر. حاجة تعرفها، زي ال password.",
+   "en": "The proof comes from three sources. Something you know, like a password."
+  },
+  {
+   "id": "fact2",
+   "say": "حاجة معاك، زي مفتاح أو موبايل. وحاجة فيك، زي البصمة.",
+   "en": "Something you have, like a key or a phone. And something you are, like a fingerprint."
+  },
+  {
+   "id": "store1",
+   "say": "نبدأ بال password. الموقع لازم يعرف يراجعها. فأسهل حل إنه يكتبها عنده زي ما هي.",
+   "en": "Start with the password. The site must be able to check it, so the easy way is to write it down as it is."
+  },
+  {
+   "id": "store2",
+   "say": "وده أسوأ حل. لو ال database اتسرقت، كل الناس اتكشفت في لحظة.",
+   "en": "And that is the worst way. If the database is stolen, everybody is exposed at once."
+  },
+  {
+   "id": "store3",
+   "say": "الحل إنه يخزن ال hash. بصمة للكلمة، سهل تحسبها، وصعب ترجع منها.",
+   "en": "The answer is to store the hash: a fingerprint of the word, easy to compute and hard to reverse."
+  },
+  {
+   "id": "store4",
+   "say": "لما تكتب ال password، الموقع يحسب ال hash من جديد، ويقارن. هو نفسه مش عارف كلمتك.",
+   "en": "When you type your password, the site computes the hash again and compares. The site itself does not know your word."
+  },
+  {
+   "id": "guess1",
+   "say": "طب الحرامي معاه ال hashes. هيعمل إيه؟ مش هيرجع لورا. هيخمن لقدام.",
+   "en": "The thief has the hashes. What now? The thief does not go backwards, but guesses forwards."
+  },
+  {
+   "id": "guess2",
+   "say": "ياخد كلمة، يحسب ال hash بتاعها، ويشوف: موجود في القايمة؟ لأ؟ الكلمة اللي بعدها.",
+   "en": "Take a word, compute its hash, and look: is it in the list? No? Next word."
+  },
+  {
+   "id": "guess3",
+   "say": "وال GPU بيعمل ده بسرعة مرعبة. نفرض عشرة مليار تخمين في الثانية، على hash سريع.",
+   "speak": "وال جي بي يو بيعمل ده بسرعة مرعبة. نفرض عشرة مليار تخمين في الثانية، على hash سريع.",
+   "en": "And a GPU does this frighteningly fast. Assume ten billion guesses a second on a fast hash."
+  },
+  {
+   "id": "guess4",
+   "say": "كلمة من تمن حروف صغيرة، فيها حوالي متين مليار احتمال. يعني عشرين ثانية، وخلصت.",
+   "en": "Eight lower-case letters give about two hundred billion possibilities. Twenty seconds, and it is over."
+  },
+  {
+   "id": "guess5",
+   "say": "والأسوأ، إن الناس مش بتختار عشوائي. فالحرامي بيبدأ بالكلمات اللي اتسربت قبل كده.",
+   "en": "Worse, people do not choose at random. So the thief starts with words that leaked before."
+  },
+  {
+   "id": "salt1",
+   "say": "وفيه مشكلة تانية. لو اتنين اختاروا نفس الكلمة، ال hash بتاعهم واحد. فتكسر واحد، تكسب الاتنين.",
+   "en": "Another problem: if two people choose the same word, they have the same hash. Break one, get both."
+  },
+  {
+   "id": "salt2",
+   "say": "الحل اسمه salt. رقم عشوائي لكل مستخدم، بيتخلط مع الكلمة قبل ال hash.",
+   "en": "The fix is called a salt: a random number for each user, mixed with the word before hashing."
+  },
+  {
+   "id": "salt3",
+   "say": "دلوقتي نفس الكلمة، بتطلع نتيجتين مختلفتين. والجداول المحسوبة قبل كده، مبقاش ليها لازمة.",
+   "en": "Now the same word gives two different results, and tables computed in advance are useless."
+  },
+  {
+   "id": "salt4",
+   "say": "وال salt مش سر. بيتخزن جنب ال hash عادي. شغلته إنه يخلي كل حساب معركة لوحدها.",
+   "en": "And the salt is not a secret. It sits right next to the hash. Its job is to make every account a separate battle."
+  },
+  {
+   "id": "slow1",
+   "say": "بس لسه ال hash سريع. وهنا الفكرة الغريبة: احنا عايزينه بطيء.",
+   "en": "But the hash is still fast. Here is the strange idea: we want it slow."
+  },
+  {
+   "id": "slow2",
+   "say": "انت بتحسبه مرة واحدة لما تدخل. مش هتحس بجزء من الثانية. الحرامي محتاج يحسبه مليارات المرات.",
+   "en": "You compute it once when you log in, and will not notice a fraction of a second. The thief needs it billions of times."
+  },
+  {
+   "id": "slow3",
+   "say": "فيه دوال معمولة لكده. أشهرها Argon2، و bcrypt.",
+   "speak": "فيه دوال معمولة لكده. أشهرها أرجون تو، و bcrypt.",
+   "en": "There are functions made for this. The best known are Argon2 and bcrypt."
+  },
+  {
+   "id": "slow4",
+   "say": "و Argon2 مش بس بطيء، ده كمان بياكل memory. فال GPU ميقدرش يشغل آلاف النسخ مع بعض.",
+   "speak": "وأرجون تو مش بس بطيء، ده كمان بياكل memory. فال جي بي يو ميقدرش يشغل آلاف النسخ مع بعض.",
+   "en": "Argon2 is not only slow, it also eats memory, so a GPU cannot run thousands of copies together."
+  },
+  {
+   "id": "slow5",
+   "say": "لو التخمين نزل لعشر تلاف في الثانية، العشرين ثانية بتبقى حوالي تمن شهور. نفس الكلمة بالظبط.",
+   "en": "If guessing drops to ten thousand a second, those twenty seconds become about eight months. The very same word."
+  },
+  {
+   "id": "pepper",
+   "say": "وفيه إضافة تانية: pepper. مفتاح سر واحد، بيتحط بعيد عن ال database، جوه HSM مثلًا.",
+   "speak": "وفيه إضافة تانية: pepper. مفتاح سر واحد، بيتحط بعيد عن ال database، جوه إتش إس إم مثلًا.",
+   "en": "One more addition: a pepper. A single secret key kept away from the database, inside an HSM for example."
+  },
+  {
+   "id": "long1",
+   "say": "طب والمستخدم، يعمل إيه؟ الإجابة القديمة كانت: حرف كبير، ورقم، وعلامة. فكله كتب نفس الحاجة.",
+   "en": "And what should the user do? The old answer was a capital, a digit and a symbol. So everybody wrote the same thing."
+  },
+  {
+   "id": "long2",
+   "say": "الإجابة الجديدة: الطول. أربع كلمات عشوائية، أقوى من كلمة قصيرة معقدة، وأسهل في الحفظ.",
+   "en": "The new answer is length. Four random words beat a short complicated one, and are easier to remember."
+  },
+  {
+   "id": "long3",
+   "say": "ومعهد NIST قالها بوضوح. لو ال password لوحدها، يبقى خمستاشر حرف على الأقل.",
+   "speak": "ومعهد نيست قالها بوضوح. لو ال password لوحدها، يبقى خمستاشر حرف على الأقل.",
+   "en": "NIST says it clearly: if the password stands alone, at least fifteen characters."
+  },
+  {
+   "id": "long4",
+   "say": "ومتجبرش الناس على رموز. ومتجبرهمش يغيروها كل كام شهر، إلا لو فيه دليل إنها اتسرقت.",
+   "en": "Do not force symbols on people. And do not force a change every few months, unless there is evidence that it was stolen."
+  },
+  {
+   "id": "long5",
+   "say": "بس راجع كل كلمة جديدة على قايمة الكلمات المسروقة. وارفضها لو موجودة.",
+   "en": "But check every new password against a list of stolen ones, and refuse it if it is there."
+  },
+  {
+   "id": "stuff1",
+   "say": "وأخطر هجوم، مش محتاج تكسير أصلًا. اسمه credential stuffing.",
+   "en": "The most dangerous attack needs no cracking at all. It is called credential stuffing."
+  },
+  {
+   "id": "stuff2",
+   "say": "موقع صغير اتسرق. الحرامي ياخد الإيميل والكلمة، ويجربهم في البنك، وفي الشغل، وفي كل حتة.",
+   "en": "A small site is robbed. The thief takes the email and password and tries them at the bank, at work, everywhere."
+  },
+  {
+   "id": "stuff3",
+   "say": "وبينجح، لأن الناس بتستخدم نفس الكلمة في كل مكان.",
+   "en": "And it works, because people use the same password everywhere."
+  },
+  {
+   "id": "stuff4",
+   "say": "الحل password manager. كلمة طويلة مختلفة لكل موقع، وانت حافظ واحدة بس.",
+   "en": "The answer is a password manager: a long, different password for each site, and you remember only one."
+  },
+  {
+   "id": "online1",
+   "say": "ومن ناحية الموقع: حدد عدد المحاولات. التخمين على الموقع نفسه، لازم يبقى بطيء جدًا.",
+   "en": "On the site's side, limit the attempts. Guessing against the live site must be very slow."
+  },
+  {
+   "id": "hw1",
+   "say": "وهنا ال hardware بيدخل. ال PIN بتاع موبايلك أربع أو ست أرقام بس. إزاي آمن؟",
+   "speak": "وهنا ال hardware بيدخل. ال بين بتاع موبايلك أربع أو ست أرقام بس. إزاي آمن؟",
+   "en": "And this is where hardware comes in. Your phone's PIN is only four or six digits. How is it safe?"
+  },
+  {
+   "id": "hw2",
+   "say": "لأن شريحة جوه الموبايل هي اللي بتعد المحاولات، وبتبطأ كل مرة. ومفيش طريقة تنقل التخمين برا الشريحة.",
+   "en": "Because a chip in the phone counts the attempts and slows down each time. There is no way to move the guessing outside the chip."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. خزن hash بطيء، ومعاه salt مختلف لكل مستخدم. ومتخزنش الكلمة نفسها أبدًا.",
+   "en": "To sum up: store a slow hash with a different salt for each user. Never store the word itself."
+  },
+  {
+   "id": "recap2",
+   "say": "والمستخدم: كلمة طويلة، ومختلفة لكل موقع. ومع ده كله، ال password لوحدها مش كفاية.",
+   "en": "For the user: a long password, different for every site. Even so, a password alone is not enough."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وغير سرعة ال hash وطول الكلمة. وشوف الوقت بيقفز من ثواني لسنين.",
+   "en": "Open the lab, change the hash speed and the length, and watch the time jump from seconds to years."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "guess2",
+   "q": "The thief stole a table of password hashes. How are they broken?",
+   "options": [
+    "By running the hash backwards",
+    "By guessing words and comparing hashes",
+    "By asking the server",
+    "They cannot be broken"
+   ],
+   "answer": 1,
+   "why": "A hash has no way back, but nothing stops you from hashing guesses until one matches."
+  },
+  {
+   "after": "slow2",
+   "q": "Why do we want a slow password hash?",
+   "options": [
+    "It saves energy",
+    "You pay once, the attacker pays for every guess",
+    "It makes the hash longer",
+    "It hides the salt"
+   ],
+   "answer": 1,
+   "why": "One login costs you a fraction of a second. The attacker needs billions of tries."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a01-1",
+   "q": "What does a salt achieve?",
+   "options": [
+    "It keeps the hash secret",
+    "Equal passwords get different hashes",
+    "It makes guessing one account impossible",
+    "It replaces the hash"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Each account becomes its own battle and precomputed tables stop working. A single weak password can still be guessed."
+  },
+  {
+   "id": "a01-2",
+   "q": "Where may the salt be stored?",
+   "options": [
+    "Next to the hash",
+    "Only in an HSM",
+    "In the user's memory",
+    "Nowhere, it must be deleted"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The salt is not secret. The secret addition is the pepper."
+  },
+  {
+   "id": "a01-3",
+   "q": "What does NIST SP 800-63B-4 ask of a password used on its own?",
+   "options": [
+    "At least 15 characters",
+    "A capital, a digit and a symbol",
+    "A change every 90 days",
+    "At least 6 characters"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Length and a check against known stolen passwords. Composition rules and routine changes are ruled out."
+  },
+  {
+   "id": "a01-4",
+   "q": "What is credential stuffing?",
+   "options": [
+    "Guessing every possible word",
+    "Trying leaked email and password pairs on other sites",
+    "Filling the database with fake users",
+    "Reading the password from memory"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It works because people reuse passwords, however complicated they are."
+  },
+  {
+   "id": "a01-5",
+   "q": "Why is a six-digit phone PIN acceptable?",
+   "options": [
+    "Six digits are a lot",
+    "A chip counts and slows the attempts, and guessing cannot move off the device",
+    "Nobody steals phones",
+    "The PIN is stored in the cloud"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The hardware turns a tiny secret into a hard one by controlling the number of tries."
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "id": "13.2",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "بعت تصميمك لمصنع في بلد تانية. طلبت مليون شريحة. والمصنع عمل مليون ونص.",
+   "en": "You sent your design to a factory abroad and ordered a million chips. The factory made a million and a half."
+  },
+  {
+   "id": "hook2",
+   "say": "النص الزيادة، هو نفس تصميمك بالظبط. وبيتباع بنص التمن. وانت متعرفش.",
+   "en": "The extra half is exactly your design, sold at half the price. And you do not know."
+  },
+  {
+   "id": "title",
+   "say": "فجت فكرة: نقفل التصميم نفسه بمفتاح. من غيره، الشريحة بتطلع كلام غلط. اسمها logic locking.",
+   "en": "So came an idea: lock the design itself with a key. Without it the chip gives wrong answers. It is called logic locking."
+  },
+  {
+   "id": "how1",
+   "say": "تعالى نقفل دايرة صغيرة. ده سلك عادي. نحط في نصه بوابة XOR، ومعاها bit من المفتاح.",
+   "speak": "تعالى نقفل دايرة صغيرة. ده سلك عادي. نحط في نصه بوابة إكس أور، ومعاها bit من المفتاح.",
+   "en": "Let us lock a small circuit. Here is an ordinary wire. We put an XOR gate in it, with one bit of the key."
+  },
+  {
+   "id": "how2",
+   "say": "لو ال bit صفر، الإشارة تعدي زي ما هي. لو واحد، تتقلب. والنتيجة تبوظ.",
+   "en": "If the bit is zero the signal passes unchanged. If it is one, it flips, and the result is spoiled."
+  },
+  {
+   "id": "how3",
+   "say": "طب ما المصنع هيشوف XOR، ويعرف إن الصح صفر؟ فبنلخبطه: مرة XOR، ومرة XOR بعدها NOT.",
+   "speak": "طب ما المصنع هيشوف إكس أور، ويعرف إن الصح صفر؟ فبنلخبطه: مرة إكس أور، ومرة إكس أور بعدها نوت.",
+   "en": "But will the factory not see an XOR and know that zero is right? So we confuse them: sometimes XOR, sometimes XOR followed by NOT."
+  },
+  {
+   "id": "how4",
+   "say": "وال synthesis بيدمج ال NOT في اللي حواليها. فمن الشكل، متعرفش الصح صفر ولا واحد.",
+   "speak": "وال synthesis بيدمج النوت في اللي حواليها. فمن الشكل، متعرفش الصح صفر ولا واحد.",
+   "en": "And synthesis merges the NOT into its surroundings, so from the shape you cannot tell whether zero or one is right."
+  },
+  {
+   "id": "how5",
+   "say": "نحط مية وتمانية وعشرين واحدة. المفتاح بيتكتب عندك انت، بعد ما الشرايح ترجع.",
+   "en": "We insert 128 of them. The key is written by you, after the chips come back."
+  },
+  {
+   "id": "how6",
+   "say": "فالشريحة الزيادة في المصنع، حتة سيليكون مبتعملش حاجة صح.",
+   "en": "So an extra chip at the factory is a piece of silicon that does nothing right."
+  },
+  {
+   "id": "hope",
+   "say": "والحساب شكله جميل. اتنين أس مية وتمانية وعشرين احتمال. مين هيجربهم؟",
+   "en": "The numbers look lovely: two to the 128 possibilities. Who would try them all?"
+  },
+  {
+   "id": "atk1",
+   "say": "دلوقتي نلعب دور المهاجم. معاه إيه؟ معاه ال netlist المقفولة، من ملفات المصنع.",
+   "en": "Now let us play the attacker. What do they have? The locked netlist, from the factory files."
+  },
+  {
+   "id": "atk2",
+   "say": "واشترى من السوق شريحة سليمة، المفتاح جواها. ميقدرش يقراه. بس يقدر يسألها.",
+   "en": "And they bought a working chip on the market, with the key inside. They cannot read it, but they can ask it questions."
+  },
+  {
+   "id": "atk3",
+   "say": "يديها دخل، ويشوف الخرج الصح. دي اسمها oracle.",
+   "en": "Give it an input and see the right output. That is called an oracle."
+  },
+  {
+   "id": "sat1",
+   "say": "والهجوم العبقري ده طلع سنة 2015. مبيجربش المفاتيح واحد واحد.",
+   "speak": "والهجوم العبقري ده طلع سنة ألفين وخمستاشر. مبيجربش المفاتيح واحد واحد.",
+   "en": "The brilliant attack appeared in 2015. It does not try the keys one by one."
+  },
+  {
+   "id": "sat2",
+   "say": "بيسأل سؤال ذكي: هاتلي دخل، يخلي مفتاحين مختلفين يختلفوا في الرأي.",
+   "en": "It asks a clever question: find me an input on which two different keys disagree."
+  },
+  {
+   "id": "sat3",
+   "say": "لأن دخل زي ده، هيكشف كداب. واحد من الاتنين على الأقل غلط.",
+   "en": "Because such an input exposes a liar. At least one of the two is wrong."
+  },
+  {
+   "id": "sat4",
+   "say": "نسأل الشريحة الحقيقية: إيه الصح؟ وكل المفاتيح اللي قالت غير كده، تترمي.",
+   "en": "We ask the real chip for the truth, and every key that said otherwise is thrown out."
+  },
+  {
+   "id": "sat5",
+   "say": "مش مفتاح واحد. ممكن نص المفاتيح كلها، في سؤال واحد.",
+   "en": "Not one key. Perhaps half of all of them, with one question."
+  },
+  {
+   "id": "sat6",
+   "say": "ونكرر. دخل جديد، وسؤال، ونرمي. لحد ما الأداة تقول: مفيش أي دخل يفرق بين الباقيين.",
+   "en": "And we repeat: a new input, a question, more thrown out, until the tool says that no input separates those that remain."
+  },
+  {
+   "id": "sat7",
+   "say": "يبقى أي مفتاح فاضل، صح. حتى لو مش نفس المفتاح بتاعك، الدايرة هتشتغل زيها بالظبط.",
+   "en": "Then any key left is right. Even if it is not your key, the circuit behaves exactly the same."
+  },
+  {
+   "id": "sat8",
+   "say": "واللي بيلاقي الدخل ده، أداة اسمها SAT solver. نفس الأدوات اللي بنستخدمها في ال formal verification.",
+   "speak": "واللي بيلاقي الدخل ده، أداة اسمها سات solver. نفس الأدوات اللي بنستخدمها في ال formal verification.",
+   "en": "What finds that input is a tool called a SAT solver, the same kind we use in formal verification."
+  },
+  {
+   "id": "res1",
+   "say": "والنتيجة كانت صدمة. اتجرب على ست طرق قفل معروفة، وكسر خمسة وتسعين في المية من الدواير.",
+   "en": "The result was a shock. Tried on six known locking schemes, it broke ninety-five per cent of the circuits."
+  },
+  {
+   "id": "res2",
+   "say": "وده درس لأي حد بيحسب الأمان بطول المفتاح. اتنين أس مية وتمانية وعشرين، ملهاش معنى لو كل سؤال بيرمي النص.",
+   "en": "A lesson for anyone who measures security by key length. Two to the 128 means nothing if every question throws out half."
+  },
+  {
+   "id": "arms1",
+   "say": "الدفاع رد: طيب نخلي كل سؤال يرمي مفتاح واحد بس.",
+   "en": "The defence answered: then let every question throw out only one key."
+  },
+  {
+   "id": "arms2",
+   "say": "حطوا بلوك بيغلط في دخل واحد بس، لكل مفتاح غلط. فمحتاج أسئلة بعدد المفاتيح.",
+   "en": "They added a block that is wrong on just one input for each wrong key. So you need as many questions as there are keys."
+  },
+  {
+   "id": "arms3",
+   "say": "ممتاز ضد ال SAT. بس بص على التمن: بمفتاح غلط، الشريحة شغالة صح تقريبًا طول الوقت.",
+   "speak": "ممتاز ضد ال سات. بس بص على التمن: بمفتاح غلط، الشريحة شغالة صح تقريبًا طول الوقت.",
+   "en": "Excellent against SAT. But look at the price: with a wrong key the chip works correctly almost all the time."
+  },
+  {
+   "id": "arms4",
+   "say": "يعني اللي سرقها، ميهموش الغلطة اللي بتحصل مرة في المليار.",
+   "en": "So whoever stole it does not care about an error once in a billion."
+  },
+  {
+   "id": "arms5",
+   "say": "وكمان البلوك ده شكله غريب في الدايرة. المهاجم بيدور عليه، ويقطعه.",
+   "en": "And the block looks odd in the circuit. The attacker finds it and cuts it out."
+  },
+  {
+   "id": "trade",
+   "say": "فبقى فيه شد وجذب. قفل بيبوظ كتير، بيتكسر بسرعة. وقفل بيصمد، مبيبوظش حاجة.",
+   "en": "So there is a tug of war. A lock that spoils a lot breaks quickly. A lock that holds spoils nothing."
+  },
+  {
+   "id": "scan",
+   "say": "وفيه دفاع عملي: امنع المهاجم يسأل. ال SAT محتاج يوصل لل flip-flops، عن طريق ال scan chain. اقفلها.",
+   "speak": "وفيه دفاع عملي: امنع المهاجم يسأل. ال سات محتاج يوصل لل flip-flops، عن طريق ال scan chain. اقفلها.",
+   "en": "A practical defence: stop the attacker from asking. SAT needs to reach the flip-flops through the scan chain. Close it."
+  },
+  {
+   "id": "key1",
+   "say": "وفي الآخر، المفتاح نفسه لازم يتخزن في الشريحة. واللي عنده FIB وإبرة، يقراه وهو خارج من مخزنه.",
+   "speak": "وفي الآخر، المفتاح نفسه لازم يتخزن في الشريحة. واللي عنده فيب وإبرة، يقراه وهو خارج من مخزنه.",
+   "en": "And in the end the key itself must be stored in the chip. Whoever has a FIB and a needle can read it on its way out."
+  },
+  {
+   "id": "key2",
+   "say": "فلو كل الشرايح بنفس المفتاح، شريحة واحدة تكشف الكل.",
+   "en": "So if all chips share one key, a single chip gives away the lot."
+  },
+  {
+   "id": "key3",
+   "say": "الحل: اربطه ب PUF. كل شريحة ليها رقم تفعيل مختلف، والمفتاح الحقيقي بيتحسب جواها.",
+   "speak": "الحل: اربطه ب puff. كل شريحة ليها رقم تفعيل مختلف، والمفتاح الحقيقي بيتحسب جواها.",
+   "en": "The answer is to tie it to a PUF. Each chip gets a different activation number, and the real key is computed inside."
+  },
+  {
+   "id": "judge1",
+   "say": "يبقى نستخدم ال logic locking ولا لأ؟ رأيي: كطبقة، مش كحل.",
+   "en": "So should we use logic locking? My judgement: as a layer, not as the solution."
+  },
+  {
+   "id": "judge2",
+   "say": "بيعطل المصنع الطماع، اللي عايز يبيع زيادة. بس مش هيوقف فريق متخصص عنده وقت.",
+   "en": "It gets in the way of a greedy factory that wants to sell extras. It will not stop a skilled team with time."
+  },
+  {
+   "id": "judge3",
+   "say": "ولو قريت ورقة بتقول: قفل لا يكسر. اسأل: اتجرب ضد أنهي هجوم؟ والمهاجم معاه إيه؟",
+   "en": "And if you read a paper that says unbreakable lock, ask: tested against which attack? And what does the attacker have?"
+  },
+  {
+   "id": "phd",
+   "say": "ولو بتدور على فكرة بحث، المشكلة دي لسه مفتوحة: قفل يصمد، ويبوظ، وتمنه معقول.",
+   "en": "And if you want a research idea, this is still open: a lock that holds, that spoils, and at a fair price."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال logic locking بيحط مفتاح جوه الدايرة. ومن غيره النتيجة غلط.",
+   "en": "To sum up: logic locking puts a key inside the circuit, and without it the result is wrong."
+  },
+  {
+   "id": "recap2",
+   "say": "وال SAT attack كسره، لأنه بيرمي مفاتيح كتير بسؤال واحد. فمتحسبش الأمان بطول المفتاح.",
+   "speak": "وال سات attack كسره، لأنه بيرمي مفاتيح كتير بسؤال واحد. فمتحسبش الأمان بطول المفتاح.",
+   "en": "The SAT attack broke it by throwing out many keys with one question. So do not measure security by key length."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، واقفل دايرة بنفسك. وبعدها شغل الهجوم، وعد الأسئلة. هتستغرب.",
+   "en": "Open the lab and lock a circuit yourself. Then run the attack and count the questions. You will be surprised."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "atk2",
+   "q": "What does the SAT attack need besides the locked netlist?",
+   "options": [
+    "The key",
+    "A working chip that it can question",
+    "The factory's password",
+    "A laser"
+   ],
+   "answer": 1,
+   "why": "The working chip tells the attacker which answer is right."
+  },
+  {
+   "after": "arms3",
+   "q": "A lock makes each wrong key fail on only one input. What is the cost of that?",
+   "options": [
+    "It is slow to build",
+    "A stolen chip works almost perfectly with a wrong key",
+    "It needs no key",
+    "It breaks the scan chain"
+   ],
+   "answer": 1,
+   "why": "It resists the SAT attack but hardly protects anything."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a132-1",
+   "q": "What does the SAT attack look for in each step?",
+   "options": [
+    "The longest wire",
+    "An input on which two remaining keys disagree",
+    "The key in memory",
+    "A weak password"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The oracle's answer then removes at least one of them, and usually many."
+  },
+  {
+   "id": "a132-2",
+   "q": "When does the attack stop?",
+   "options": [
+    "After 128 steps",
+    "When no input separates the remaining keys",
+    "When the chip fails",
+    "After trying every key"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Any key that remains gives the correct circuit."
+  },
+  {
+   "id": "a132-3",
+   "q": "Why is a 128-bit locking key not 128-bit security?",
+   "options": [
+    "The key is written too late",
+    "One question can remove a large share of the keys",
+    "XOR gates are slow",
+    "It is, exactly"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Security depends on the best attack, not on the size of the key space."
+  },
+  {
+   "id": "a132-4",
+   "q": "Every chip uses the same locking key. What is the risk?",
+   "options": [
+    "None",
+    "Extracting it from one chip unlocks them all",
+    "The chips become slower",
+    "The factory loses money"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Tie the activation to each chip, for example with a PUF."
+  },
+  {
+   "id": "a132-5",
+   "q": "Which claim about logic locking is fair?",
+   "options": [
+    "It is unbreakable",
+    "It is one layer that hinders overproduction",
+    "It replaces encryption",
+    "It stops all reverse engineering"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A skilled team with time and a working chip can usually get past it."
+  }
+ ]
+}

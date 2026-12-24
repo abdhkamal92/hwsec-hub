@@ -1,0 +1,296 @@
+{
+ "id": "15.4",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مكالمة فيديو. المدير المالي قدامك، وكام زميل. طلبوا تحويل. الموظف حول خمسة وعشرين مليون دولار.",
+   "en": "A video call. The finance director is there, with some colleagues. They asked for a transfer. The employee sent twenty-five million dollars."
+  },
+  {
+   "id": "hook2",
+   "say": "ومفيش ولا واحد فيهم كان حقيقي. دي حصلت فعلًا، في 2024.",
+   "speak": "ومفيش ولا واحد فيهم كان حقيقي. دي حصلت فعلًا، في ألفين أربعة وعشرين.",
+   "en": "And not one of them was real. It really happened, in 2024."
+  },
+  {
+   "id": "title",
+   "say": "النهارده ال AI في إيد المهاجم. إيه اللي اتغير فعلًا، وإيه اللي لسه زي ما هو؟",
+   "speak": "النهارده ال إيه آي في إيد المهاجم. إيه اللي اتغير فعلًا، وإيه اللي لسه زي ما هو؟",
+   "en": "Today: AI in the attacker's hands. What has really changed, and what is still the same?"
+  },
+  {
+   "id": "cost1",
+   "say": "الفكرة الأساسية: ال AI مخترعش هجمات جديدة أوي. هو رخص القديمة.",
+   "speak": "الفكرة الأساسية: ال إيه آي مخترعش هجمات جديدة أوي. هو رخص القديمة.",
+   "en": "The main idea: AI did not invent many new attacks. It made the old ones cheap."
+  },
+  {
+   "id": "cost2",
+   "say": "زمان، رسالة نصب مكتوبة لك انت بالذات، كانت بتاخد ساعة شغل. فكانت للناس المهمة بس.",
+   "en": "A scam message written just for you used to take an hour's work, so only important people got one."
+  },
+  {
+   "id": "cost3",
+   "say": "دلوقتي بتاخد ثواني. فبقى كل الناس مهمة.",
+   "en": "Now it takes seconds. So everybody is important."
+  },
+  {
+   "id": "ph1",
+   "say": "وكل النصايح القديمة وقعت. دور على الغلطات الإملائية؟ مبقاش فيه غلطات.",
+   "en": "And the old advice has fallen. Look for spelling mistakes? There are none any more."
+  },
+  {
+   "id": "ph2",
+   "say": "بأي لغة، وبأي لهجة، وبمعلومات حقيقية من صفحتك.",
+   "en": "In any language, in any dialect, with real facts from your own page."
+  },
+  {
+   "id": "vo1",
+   "say": "والصوت؟ كام ثانية من تسجيلك، كفاية لتقليد مقنع.",
+   "en": "And the voice? A few seconds of recording are enough for a convincing imitation."
+  },
+  {
+   "id": "vo2",
+   "say": "فالسؤال: ده صوت أخويا؟ مبقاش إثبات. زي ما قلنا في البصمة: الصوت مش سر.",
+   "en": "So, that is my brother's voice, is no longer proof. As we said of fingerprints: a voice is not a secret."
+  },
+  {
+   "id": "vo3",
+   "say": "الحل مش إنك تدرب ودنك تكشف المزيف. لأن المزيف بيتحسن كل شهر، وودنك لأ.",
+   "en": "The answer is not to train your ear to spot fakes. The fakes improve every month, and your ear does not."
+  },
+  {
+   "id": "vo4",
+   "say": "الحل إجراء: أي طلب فلوس، اقفل، واتصل انت على رقم معروف عندك.",
+   "en": "The answer is a procedure: for any request for money, hang up and call back on a number you already know."
+  },
+  {
+   "id": "vo5",
+   "say": "وكلمة سر بين أهل البيت. ببلاش، وبتوقف أذكى deepfake.",
+   "en": "And a secret word within the family. It is free, and it stops the cleverest deepfake."
+  },
+  {
+   "id": "code1",
+   "say": "ننتقل للثغرات. الموديلات بقت بتقرا كود، وتلاقي ثغرات حقيقية.",
+   "en": "On to holes in software. Models now read code and find real ones."
+  },
+  {
+   "id": "code2",
+   "say": "في مسابقة من DARPA في 2025، أنظمة أوتوماتيك لقت أربعة وخمسين ثغرة مزروعة، من تلاتة وستين.",
+   "speak": "في مسابقة من داربا في ألفين خمسة وعشرين، أنظمة أوتوماتيك لقت أربعة وخمسين ثغرة مزروعة، من تلاتة وستين.",
+   "en": "In a DARPA competition in 2025, automatic systems found fifty-four of sixty-three planted holes."
+  },
+  {
+   "id": "code3",
+   "say": "وأصلحت تلاتة وأربعين منهم. وكمان لقت تمنتاشر ثغرة حقيقية، محدش كان عارفها.",
+   "en": "They patched forty-three of them, and also found eighteen real holes that nobody knew about."
+  },
+  {
+   "id": "code4",
+   "say": "ومتوسط التكلفة حوالي مية وخمسين دولار للمهمة. والرقم ده بيخدم الطرفين.",
+   "en": "At an average of about a hundred and fifty dollars per task. And that number serves both sides."
+  },
+  {
+   "id": "code5",
+   "say": "فالوقت بين إعلان الثغرة، وأول هجوم عليها، بيقصر. وده أهم رقم للمدافع: بتعمل update في قد إيه؟",
+   "en": "So the time between the announcement of a hole and the first attack is shrinking. The number that matters to a defender: how fast do you update?"
+  },
+  {
+   "id": "auto1",
+   "say": "وهل فيه هجوم كامل بال AI؟ في نوفمبر 2025، Anthropic نشرت تقرير عن حملة تجسس استخدمت الموديل بتاعها.",
+   "speak": "وهل فيه هجوم كامل بال إيه آي؟ في نوفمبر ألفين خمسة وعشرين، أنثروبيك نشرت تقرير عن حملة تجسس استخدمت الموديل بتاعها.",
+   "en": "Is there a whole attack run by AI? In November 2025 Anthropic published a report on a spying campaign that used its model."
+  },
+  {
+   "id": "auto2",
+   "say": "بتقديرهم، ال AI عمل من تمانين لتسعين في المية من الشغل، ضد حوالي تلاتين هدف. ونجح في عدد قليل.",
+   "speak": "بتقديرهم، ال إيه آي عمل من تمانين لتسعين في المية من الشغل، ضد حوالي تلاتين هدف. ونجح في عدد قليل.",
+   "en": "By their estimate AI did eighty to ninety per cent of the work, against about thirty targets, with success in a small number."
+  },
+  {
+   "id": "auto3",
+   "say": "ونفس التقرير قال إن الموديل كان ساعات بيألف: يقول لقيت password، وهي مش شغالة.",
+   "en": "The same report says the model sometimes made things up: it claimed to have a password that did not work."
+  },
+  {
+   "id": "auto4",
+   "say": "فخد الرقم ده كتقدير من شركة واحدة. بس الاتجاه واضح: سرعة أكبر، وعدد أهداف أكبر.",
+   "en": "So take that number as one company's estimate. But the direction is clear: more speed, and more targets."
+  },
+  {
+   "id": "hw1",
+   "say": "طب وال hardware؟ شفنا مثال بنفسنا: شبكة عصبية بتقرا المفتاح من قياسات ملخبطة.",
+   "en": "And hardware? We saw an example ourselves: a neural network reading the key from jumbled measurements."
+  },
+  {
+   "id": "hw2",
+   "say": "وكسر ال PUFs القوية كان machine learning من الأول. من قبل الموضة دي كلها.",
+   "en": "And breaking strong PUFs was machine learning from the beginning, long before all this fashion."
+  },
+  {
+   "id": "hw3",
+   "say": "وفي ال reverse engineering، الشبكات بتتعرف على البوابات في صور الشريحة. شغل كان بياخد شهور.",
+   "en": "In reverse engineering, networks recognise gates in pictures of the chip, work that used to take months."
+  },
+  {
+   "id": "hw4",
+   "say": "وفي ال fault injection، بيدور على أحسن مكان ووقت لل glitch. لأن التجربة في كل نقطة مستحيلة.",
+   "en": "In fault injection it searches for the best place and time for the glitch, because trying every point is impossible."
+  },
+  {
+   "id": "no1",
+   "say": "دلوقتي نشوف إيه اللي متغيرش. ال AI مبيكسرش AES.",
+   "speak": "دلوقتي نشوف إيه اللي متغيرش. ال إيه آي مبيكسرش إيه إي إس.",
+   "en": "Now let us see what has not changed. AI does not break AES."
+  },
+  {
+   "id": "no2",
+   "say": "مفيش شكل يتعلمه. اتنين أس مية وتمانية وعشرين، هي هي. اللي يقولك غير كده، اطلب منه الورقة.",
+   "en": "There is no pattern to learn. Two to the 128 is still two to the 128. If somebody tells you otherwise, ask for the paper."
+  },
+  {
+   "id": "no3",
+   "say": "هو بيكسر اللي حوالين التشفير: الناس، والكود، والتسريب الفيزيائي. زي أي مهاجم من زمان.",
+   "en": "It breaks what surrounds the cipher: people, code and physical leaks. Like every attacker before it."
+  },
+  {
+   "id": "no4",
+   "say": "وعشان كده الأساسيات زادت قيمتها. passkey مبيتخدعش بصوت مزيف. وتوقيع مبيتقلدش.",
+   "en": "And that is why the basics are worth more now. A passkey is not fooled by a fake voice, and a signature cannot be imitated."
+  },
+  {
+   "id": "def1",
+   "say": "والمدافع عنده نفس الأدوات. ومعاه ميزة: هو عنده الكود، والتصميم، والوقت قبل الإطلاق.",
+   "en": "The defender has the same tools, and an advantage: the code, the design, and time before release."
+  },
+  {
+   "id": "def2",
+   "say": "يخلي الموديل يهاجم تصميمه كل ليلة. ويقرا ملايين السجلات، ويقول: التلات دول شكلهم قصة واحدة.",
+   "en": "Let the model attack your own design every night. Let it read millions of log lines and say: these three look like one story."
+  },
+  {
+   "id": "def3",
+   "say": "بس راجع اللي بيطلعه. ثغرة وهمية بتضيع يوم. وإصلاح غلط، بيعمل ثغرة جديدة.",
+   "en": "But review what it produces. An imaginary hole wastes a day, and a wrong fix makes a new hole."
+  },
+  {
+   "id": "race",
+   "say": "مين هيكسب؟ محدش يعرف. بس اللي بيعمل update بسرعة، وبيقلل المساحة المكشوفة، دايمًا في وضع أحسن.",
+   "en": "Who will win? Nobody knows. But whoever updates quickly and shows less surface is always better off."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال AI خلى الهجوم أرخص، وأسرع، وشخصي أكتر. فمتصدقش صوت ولا صورة.",
+   "speak": "نلخص. ال إيه آي خلى الهجوم أرخص، وأسرع، وشخصي أكتر. فمتصدقش صوت ولا صورة.",
+   "en": "To sum up: AI made attacks cheaper, faster and more personal. So believe neither a voice nor a picture."
+  },
+  {
+   "id": "recap2",
+   "say": "وصدق التوقيع، والإجراء، والمفتاح اللي في الشريحة. لأن دول مبيتقلدوش.",
+   "en": "Believe the signature, the procedure, and the key in the chip, because those cannot be imitated."
+  },
+  {
+   "id": "lab",
+   "say": "جاوب على الأسئلة، وبعدها اعمل حاجة واحدة النهارده: اتفق مع أهلك على كلمة السر.",
+   "en": "Answer the questions, then do one thing today: agree on the secret word with your family."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "vo4",
+   "q": "Your manager calls and urgently asks for a transfer. The voice sounds right. What is the best response?",
+   "options": [
+    "Listen carefully for errors",
+    "Hang up and call back on a number you already know",
+    "Ask for a video call",
+    "Send half"
+   ],
+   "answer": 1,
+   "why": "A procedure does not depend on whether the fake is good."
+  },
+  {
+   "after": "no1",
+   "q": "Somebody claims that an AI has broken AES-128. What is the best first reaction?",
+   "options": [
+    "Change to a shorter key",
+    "Ask for the published evidence, since there is no pattern to learn",
+    "Stop using encryption",
+    "Believe it"
+   ],
+   "answer": 1,
+   "why": "Attacks go around the cipher: people, code and leakage."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a154-1",
+   "q": "What is the main effect of AI on attacks so far?",
+   "options": [
+    "It broke modern ciphers",
+    "It lowered their cost and raised their number",
+    "It replaced all hackers",
+    "None"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Work that took an hour per victim now takes seconds."
+  },
+  {
+   "id": "a154-2",
+   "q": "Why is \"look for spelling mistakes\" poor advice today?",
+   "options": [
+    "People cannot spell",
+    "Generated messages have no mistakes and use real details",
+    "Mail programs correct them",
+    "It never worked"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Check the request through another channel instead."
+  },
+  {
+   "id": "a154-3",
+   "q": "What did the 2025 DARPA competition show?",
+   "options": [
+    "Machines cannot read code",
+    "Automatic systems found and patched many planted and some real holes",
+    "Attackers always win",
+    "Patching costs millions per bug"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The same ability helps defenders and attackers."
+  },
+  {
+   "id": "a154-4",
+   "q": "Which proof survives deepfakes?",
+   "options": [
+    "A familiar face",
+    "A familiar voice",
+    "A signature made by a key in a chip",
+    "A signature scanned from paper"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "It can be verified, and cannot be imitated without the key."
+  },
+  {
+   "id": "a154-5",
+   "q": "Which advantage does the defender have?",
+   "options": [
+    "More computers",
+    "Access to the design and time before release",
+    "Better weather",
+    "Secret algorithms"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Use the same tools on your own product first."
+  }
+ ]
+}

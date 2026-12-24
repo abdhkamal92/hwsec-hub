@@ -1,0 +1,316 @@
+{
+ "id": "11.1",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "لابتوب مسروق، وال disk متشفر. الحرامي وصل سلكين على ال board، وفي أقل من دقيقة، المفتاح طلع قدامه.",
+   "en": "A stolen laptop with an encrypted disk. The thief touched wires to the board, and in under a minute the key appeared."
+  },
+  {
+   "id": "hook2",
+   "say": "التشفير متكسرش. وال TPM كمان متكسرش. المفتاح مشي على السلك، مكشوف.",
+   "speak": "التشفير متكسرش. وال تي بي إم كمان متكسرش. المفتاح مشي على السلك، مكشوف.",
+   "en": "The cipher was not broken. Neither was the TPM. The key travelled along a wire, in the open."
+  },
+  {
+   "id": "title",
+   "say": "فتعالى نفتح ال TPM من جوه. بيعمل إيه، وبيخبي المفاتيح إزاي، وفين حدوده؟",
+   "speak": "فتعالى نفتح ال تي بي إم من جوه. بيعمل إيه، وبيخبي المفاتيح إزاي، وفين حدوده؟",
+   "en": "So let us open up the TPM: what it does, how it hides keys, and where its limits are."
+  },
+  {
+   "id": "what1",
+   "say": "ال TPM كمبيوتر صغير لوحده. ليه processor، و memory، ومصدر عشوائي، ومخزن.",
+   "speak": "ال تي بي إم كمبيوتر صغير لوحده. ليه processor، و memory، ومصدر عشوائي، ومخزن.",
+   "en": "A TPM is a small computer of its own, with a processor, memory, a random source and storage."
+  },
+  {
+   "id": "what2",
+   "say": "وهو مش سريع. ومش شغلته يشفر ملفاتك. شغلته يحرس كام مفتاح صغير، ويحكم مين يستخدمهم.",
+   "en": "It is not fast, and its job is not to encrypt your files. Its job is to guard a few small keys and decide who may use them."
+  },
+  {
+   "id": "what3",
+   "say": "وهو كمان بيستنى أوامر. مش بيوقف حد، ولا بيراقب حد. وده سوء فهم مشهور.",
+   "en": "It also just waits for commands. It stops nobody and watches nobody. That is a famous misunderstanding."
+  },
+  {
+   "id": "root1",
+   "say": "كل حاجة جواه بتبدأ من seed. رقم عشوائي كبير، اتولد جواه، ومبيطلعش أبدًا.",
+   "en": "Everything in it starts from a seed: a big random number that was born inside and never leaves."
+  },
+  {
+   "id": "root2",
+   "say": "وفيه أكتر من واحد. واحد من المصنع، للهوية. وواحد بتاعك انت، بيتغير لما تمسح الجهاز.",
+   "en": "There is more than one. One from the factory, for identity. One is yours, and changes when you clear the device."
+  },
+  {
+   "id": "root3",
+   "say": "من ال seed بنطلع مفتاح أب. والأب ده بيشفر المفاتيح اللي تحته.",
+   "en": "From the seed comes a parent key, and the parent encrypts the keys beneath it."
+  },
+  {
+   "id": "root4",
+   "say": "وهنا الحيلة. ال TPM مخزنه صغير جدًا. فالمفاتيح نفسها قاعدة على ال disk العادي، بس مقفولة بالأب.",
+   "speak": "وهنا الحيلة. ال تي بي إم مخزنه صغير جدًا. فالمفاتيح نفسها قاعدة على ال disk العادي، بس مقفولة بالأب.",
+   "en": "And here is the trick. The TPM has very little storage, so the keys themselves sit on the ordinary disk, locked by the parent."
+  },
+  {
+   "id": "root5",
+   "say": "عايز تستخدم مفتاح؟ تحمله جوه، يتفتح هناك، ويشتغل هناك. وبرا، هو كلام ملوش معنى.",
+   "en": "To use a key, load it in. It opens there and works there. Outside, it is meaningless bytes."
+  },
+  {
+   "id": "pcr1",
+   "say": "فاكر ال PCRs؟ سجلات بتتزود بس، ومبتتمسحش. كل مرحلة في ال boot بتسيب أثرها فيها.",
+   "en": "Remember the PCRs? Registers that can only be extended, never wiped. Every boot stage leaves its mark there."
+  },
+  {
+   "id": "pcr2",
+   "say": "وهما أربعة وعشرين واحد. كل واحد ليه موضوع: ده لل firmware، وده لإعدادات ال secure boot.",
+   "en": "On a PC there are twenty-four of them, each with a topic: this one for firmware, that one for the secure boot settings."
+  },
+  {
+   "id": "seal1",
+   "say": "ودلوقتي أجمل حاجة فيه: sealing. تقفل سر، وتكتب عليه شرط.",
+   "en": "Now its most beautiful feature: sealing. You lock a secret and write a condition on it."
+  },
+  {
+   "id": "seal2",
+   "say": "الشرط: متفتحش السر ده، غير لو ال PCRs قيمتها كذا بالظبط.",
+   "en": "The condition: do not open this secret unless the PCRs have exactly these values."
+  },
+  {
+   "id": "seal3",
+   "say": "يعني لو حد غير ال bootloader، القيم اتغيرت. وال TPM هيقول: لأ.",
+   "speak": "يعني لو حد غير ال bootloader، القيم اتغيرت. وال تي بي إم هيقول: لأ.",
+   "en": "So if somebody changed the bootloader, the values changed. And the TPM says no."
+  },
+  {
+   "id": "seal4",
+   "say": "وده اللي بيعمله تشفير ال disk. المفتاح مقفول على حالة الجهاز السليمة. تشغل عادي، يفتح لوحده.",
+   "en": "That is what disk encryption does. The key is sealed to the healthy state of the machine. Start normally and it opens by itself."
+  },
+  {
+   "id": "seal5",
+   "say": "حد شال ال disk وحطه في جهاز تاني؟ مفيش TPM، مفيش مفتاح.",
+   "speak": "حد شال ال disk وحطه في جهاز تاني؟ مفيش تي بي إم، مفيش مفتاح.",
+   "en": "Somebody moves the disk to another computer? No TPM, no key."
+  },
+  {
+   "id": "upd1",
+   "say": "طب ويوم ما تعمل update لل firmware؟ القيم هتتغير برضو، وانت مظلوم.",
+   "en": "And the day you update the firmware? The values change too, and you are locked out for nothing."
+  },
+  {
+   "id": "upd2",
+   "say": "عشان كده فيه شرط أذكى: اقبل أي حالة موقعة من جهة معينة. وفيه دايمًا recovery key، مطبوع في مكان آمن.",
+   "en": "So there is a smarter condition: accept any state signed by a certain party. And always a recovery key, printed and kept safe."
+  },
+  {
+   "id": "sniff1",
+   "say": "نرجع للحرامي. ال TPM في أجهزة كتير شريحة منفصلة. وبينها وبين ال processor أسلاك.",
+   "speak": "نرجع للحرامي. ال تي بي إم في أجهزة كتير شريحة منفصلة. وبينها وبين ال processor أسلاك.",
+   "en": "Back to the thief. In many machines the TPM is a separate chip, with wires between it and the processor."
+  },
+  {
+   "id": "sniff2",
+   "say": "الجهاز اشتغل عادي. القيم سليمة. فال TPM فتح السر، وبعته على السلك. مكشوف.",
+   "speak": "الجهاز اشتغل عادي. القيم سليمة. فال تي بي إم فتح السر، وبعته على السلك. مكشوف.",
+   "en": "The machine starts normally. The values are right. So the TPM opens the secret and sends it along the wire, in the open."
+  },
+  {
+   "id": "sniff3",
+   "say": "والحرامي كان بيسمع. في 2024، باحث عملها في تلاتة وأربعين ثانية، ب Raspberry Pi تمنها أقل من عشرة دولار.",
+   "speak": "والحرامي كان بيسمع. في ألفين أربعة وعشرين، باحث عملها في تلاتة وأربعين ثانية، بلوحة صغيرة تمنها أقل من عشرة دولار.",
+   "en": "And the thief was listening. In 2024 a researcher did it in 43 seconds, with a Raspberry Pi board for under ten dollars."
+  },
+  {
+   "id": "sniff4",
+   "say": "لاحظ: كل قطعة اشتغلت صح. الغلط في المسافة اللي بينهم.",
+   "en": "Notice: every piece worked correctly. The mistake was in the distance between them."
+  },
+  {
+   "id": "fix1",
+   "say": "الحل الأول: PIN قبل ال boot. فال TPM ميفتحش السر، غير لو صاحبه موجود.",
+   "speak": "الحل الأول: بين قبل ال boot. فال تي بي إم ميفتحش السر، غير لو صاحبه موجود.",
+   "en": "The first fix is a PIN before boot, so the TPM does not open the secret unless its owner is there."
+  },
+  {
+   "id": "fix2",
+   "say": "وال TPM بيعد المحاولات. كام مرة غلط، ويقفل. فحتى PIN قصير، يبقى قوي.",
+   "speak": "وال تي بي إم بيعد المحاولات. كام مرة غلط، ويقفل. فحتى بين قصير، يبقى قوي.",
+   "en": "And the TPM counts the tries. A few wrong ones and it locks. So even a short PIN becomes strong."
+  },
+  {
+   "id": "fix3",
+   "say": "والحل التاني: قناة مشفرة بين ال processor وال TPM. المعيار بيسمح بيها، بس لازم ال software يطلبها.",
+   "speak": "والحل التاني: قناة مشفرة بين ال processor وال تي بي إم. المعيار بيسمح بيها، بس لازم ال software يطلبها.",
+   "en": "The second fix is an encrypted channel between processor and TPM. The standard allows it, but the software must ask for it."
+  },
+  {
+   "id": "ftpm1",
+   "say": "والحل التالت: نشيل السلك خالص. نحط ال TPM جوه ال processor نفسه. اسمه firmware TPM.",
+   "speak": "والحل التالت: نشيل السلك خالص. نحط ال تي بي إم جوه ال processor نفسه. اسمه firmware تي بي إم.",
+   "en": "The third fix is to remove the wire altogether and put the TPM inside the processor. That is a firmware TPM."
+  },
+  {
+   "id": "ftpm2",
+   "say": "مفيش سلك يتسمع. بس بقى عايش في نفس البيت مع حاجات تانية، ومعرض لثغراتها.",
+   "en": "No wire to listen to. But now it shares a house with other things, and is exposed to their holes."
+  },
+  {
+   "id": "ftpm3",
+   "say": "وده حصل. باحثين في 2023 هزوا الكهربا على processor مشهور، وطلعوا أسرار ال TPM اللي جواه.",
+   "speak": "وده حصل. باحثين في ألفين تلاتة وعشرين هزوا الكهربا على processor مشهور، وطلعوا أسرار ال تي بي إم اللي جواه.",
+   "en": "And it happened. In 2023 researchers glitched the supply of a well-known processor and pulled out the secrets of the TPM inside."
+  },
+  {
+   "id": "ftpm4",
+   "say": "فمفيش اختيار مثالي. شريحة منفصلة: أصلب، بس ليها سلك. وجوه ال processor: من غير سلك، بس أطرى.",
+   "en": "So no choice is perfect. A separate chip is harder but has a wire. Inside the processor there is no wire, but it is softer."
+  },
+  {
+   "id": "use1",
+   "say": "وبرا اللابتوب، تستخدمه في إيه؟ جهاز على سور مصنع، عايز يدخل الشبكة.",
+   "en": "And beyond the laptop? A device on a factory fence wants to join the network."
+  },
+  {
+   "id": "use2",
+   "say": "المفتاح بتاعه جوه ال TPM. فلو حد نسخ ال disk كله، النسخة متقدرش تنتحل شخصيته.",
+   "speak": "المفتاح بتاعه جوه ال تي بي إم. فلو حد نسخ ال disk كله، النسخة متقدرش تنتحل شخصيته.",
+   "en": "Its key is inside the TPM. If somebody copies the whole disk, the copy cannot pretend to be it."
+  },
+  {
+   "id": "use3",
+   "say": "وكمان بيثبت حالته لل server بتوقيع. وده موضوع فيديو ال attestation.",
+   "en": "It also proves its state to the server with a signature. That is the topic of the attestation video."
+  },
+  {
+   "id": "lim1",
+   "say": "وخد بالك من حد مهم. لو المهاجم بقى جوه ال operating system، وهو شغال وسليم.",
+   "en": "And mind one important limit. Suppose the attacker is inside the operating system, running and healthy."
+  },
+  {
+   "id": "lim2",
+   "say": "ميقدرش يسرق المفتاح. بس يقدر يطلب من ال TPM يوقع. زي حد مش معاه ختمك، بس قاعد على مكتبك.",
+   "speak": "ميقدرش يسرق المفتاح. بس يقدر يطلب من ال تي بي إم يوقع. زي حد مش معاه ختمك، بس قاعد على مكتبك.",
+   "en": "They cannot steal the key, but they can ask the TPM to sign. Like somebody who does not own your stamp, but sits at your desk."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال TPM بيحرس مفاتيح صغيرة، وبيربطها بحالة الجهاز. مبيمنعش هجوم، بيخلي النتيجة تبان.",
+   "speak": "نلخص. ال تي بي إم بيحرس مفاتيح صغيرة، وبيربطها بحالة الجهاز. مبيمنعش هجوم، بيخلي النتيجة تبان.",
+   "en": "To sum up: a TPM guards small keys and ties them to the state of the machine. It does not prevent an attack, it makes the result visible."
+  },
+  {
+   "id": "recap2",
+   "say": "وراجع دايمًا السر بيمشي فين بعد ما يطلع. لأن السلك جزء من التصميم.",
+   "en": "And always check where the secret travels once it is out, because the wire is part of the design."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، واقفل سر على حالة الجهاز. وبعدها غير مرحلة واحدة، وشوف ال TPM بيرفض إزاي.",
+   "speak": "افتح ال lab، واقفل سر على حالة الجهاز. وبعدها غير مرحلة واحدة، وشوف ال تي بي إم بيرفض إزاي.",
+   "en": "Open the lab and seal a secret to the state of the machine. Then change one stage and watch the TPM refuse."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "seal2",
+   "q": "A secret is sealed to the PCR values. An attacker replaces the bootloader. What happens?",
+   "options": [
+    "The TPM deletes the disk",
+    "The PCR values differ, so the TPM refuses to open the secret",
+    "The secret opens as usual",
+    "The TPM repairs the bootloader"
+   ],
+   "answer": 1,
+   "why": "The condition is checked inside the TPM, against registers that software cannot wipe."
+  },
+  {
+   "after": "sniff4",
+   "q": "The disk key was read from the bus. Which part failed?",
+   "options": [
+    "The cipher",
+    "The PCRs",
+    "The unprotected link between TPM and processor",
+    "The random source"
+   ],
+   "answer": 2,
+   "why": "Every block worked. The secret crossed a wire in the clear."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a111-1",
+   "q": "Where are most TPM-protected keys stored?",
+   "options": [
+    "All inside the TPM",
+    "On the ordinary disk, encrypted by a parent key",
+    "In the cloud",
+    "In the processor cache"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The TPM has little storage. The key only opens inside it."
+  },
+  {
+   "id": "a111-2",
+   "q": "How does a boot PIN help against bus sniffing?",
+   "options": [
+    "It encrypts the bus",
+    "The TPM does not release the secret without it",
+    "It hides the TPM",
+    "It speeds up the boot"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A thief who only switches the laptop on never triggers the release."
+  },
+  {
+   "id": "a111-3",
+   "q": "What is the trade-off of a firmware TPM?",
+   "options": [
+    "It is slower and bigger",
+    "No exposed wire, but it shares the processor's weaknesses",
+    "It cannot store keys",
+    "It needs a fan"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Removing one attack surface moved the risk to another place."
+  },
+  {
+   "id": "a111-4",
+   "q": "Malware controls the running system. What can it do with a TPM key?",
+   "options": [
+    "Copy it",
+    "Ask the TPM to use it",
+    "Nothing at all",
+    "Change the seed"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The key stays inside, but the TPM obeys commands from the machine."
+  },
+  {
+   "id": "a111-5",
+   "q": "Why does a firmware update need care with sealed secrets?",
+   "options": [
+    "Updates are slow",
+    "The measurements change, so the old condition no longer holds",
+    "The TPM is erased",
+    "The PIN expires"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Use signed policies and keep a recovery key."
+  }
+ ]
+}

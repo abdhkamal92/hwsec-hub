@@ -1,0 +1,306 @@
+{
+ "id": "12.2",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "الكود ممنوع يقرا المفتاح. ال processor بيرفض. فالكود راح لجاره، ال DMA، وقاله: انقلي الحتة دي هنا.",
+   "speak": "الكود ممنوع يقرا المفتاح. ال processor بيرفض. فالكود راح لجاره، ال دي إم إيه، وقاله: انقلي الحتة دي هنا.",
+   "en": "The code may not read the key. The processor refuses. So it went to its neighbour, the DMA, and said: copy this piece over here."
+  },
+  {
+   "id": "hook2",
+   "say": "وال DMA نقلها. ولا حد سأله: انت بتشتغل لحساب مين؟",
+   "speak": "وال دي إم إيه نقلها. ولا حد سأله: انت بتشتغل لحساب مين؟",
+   "en": "And the DMA copied it. Nobody asked: who are you working for?"
+  },
+  {
+   "id": "title",
+   "say": "الشريحة الحديثة مدينة. فيها عشرات السكان، وشارع واحد. مين يدخل فين؟",
+   "en": "A modern chip is a city, with dozens of residents and one street. Who may enter where?"
+  },
+  {
+   "id": "city1",
+   "say": "تعالى نشوف الخريطة. processor، ومسرع تشفير، و DMA، وشاشة، و USB، وراديو.",
+   "speak": "تعالى نشوف الخريطة. processor، ومسرع تشفير، و دي إم إيه، وشاشة، و يو إس بي، وراديو.",
+   "en": "Look at the map: a processor, a crypto accelerator, a DMA, a display, USB and a radio."
+  },
+  {
+   "id": "city2",
+   "say": "وكلهم متوصلين ب bus واحد. أي حد فيهم يقدر يبعت طلب لأي عنوان.",
+   "en": "All are connected to one bus, and any of them can send a request to any address."
+  },
+  {
+   "id": "city3",
+   "say": "وبعضهم مش بتاعك. ال IP ده اشتريته من شركة، وال firmware بتاع الراديو جاي مقفول.",
+   "speak": "وبعضهم مش بتاعك. ال آي بي ده اشتريته من شركة، وال firmware بتاع الراديو جاي مقفول.",
+   "en": "And some of them are not yours. You bought this IP from a company, and the radio's firmware came sealed."
+  },
+  {
+   "id": "two1",
+   "say": "فمحتاجين حراسة في مكانين. جوه ال processor، وبرا على ال bus. ولكل واحد شغلانة.",
+   "en": "So we need guards in two places: inside the processor, and outside on the bus. Each has its own job."
+  },
+  {
+   "id": "in1",
+   "say": "جوه ال processor: ال MMU. كل صفحة عليها صلاحية: قراءة، وكتابة، وتنفيذ.",
+   "speak": "جوه ال processor: ال إم إم يو. كل صفحة عليها صلاحية: قراءة، وكتابة، وتنفيذ.",
+   "en": "Inside the processor is the MMU. Every page has permissions: read, write, execute."
+  },
+  {
+   "id": "in2",
+   "say": "وفي الشرايح الصغيرة اللي مفيهاش MMU، فيه حاجة أبسط: كام منطقة، وكل منطقة ليها قواعد.",
+   "speak": "وفي الشرايح الصغيرة اللي مفيهاش إم إم يو، فيه حاجة أبسط: كام منطقة، وكل منطقة ليها قواعد.",
+   "en": "Small chips with no MMU have something simpler: a few regions, each with its rules."
+  },
+  {
+   "id": "in3",
+   "say": "في RISC-V اسمها PMP. كام منطقة، وال firmware بيقفلها، وال operating system نفسه ميقدرش يفتحها.",
+   "speak": "في ريسك فايف اسمها بي إم بي. كام منطقة، وال firmware بيقفلها، وال operating system نفسه ميقدرش يفتحها.",
+   "en": "In RISC-V it is called PMP. The firmware locks the regions, and not even the operating system can open them."
+  },
+  {
+   "id": "in4",
+   "say": "كل ده كويس. بس بيحكم ال processor وبس. ال DMA مش بيعدي من هنا أصلًا.",
+   "speak": "كل ده كويس. بس بيحكم ال processor وبس. ال دي إم إيه مش بيعدي من هنا أصلًا.",
+   "en": "All good. But it only rules the processor. The DMA does not pass here at all."
+  },
+  {
+   "id": "bus1",
+   "say": "فالحارس التاني على ال bus نفسه. كل طلب ماشي ومعاه بطاقة: أنا مين.",
+   "en": "So the second guard is on the bus itself. Every request carries a badge: who I am."
+  },
+  {
+   "id": "bus2",
+   "say": "وقدام كل memory وكل جهاز، firewall صغير. بيبص على البطاقة، والعنوان، ونوع الطلب.",
+   "en": "In front of each memory and device stands a small firewall that looks at the badge, the address and the kind of request."
+  },
+  {
+   "id": "bus3",
+   "say": "الشاشة تقرا من ال frame buffer. ماشي. الشاشة عايزة منطقة المفاتيح؟ مرفوض.",
+   "en": "The display reads its frame buffer: fine. The display wants the key area? Refused."
+  },
+  {
+   "id": "bus4",
+   "say": "TrustZone بيستخدم نفس الفكرة، ببطاقة من bit واحدة: آمن، أو عادي.",
+   "en": "TrustZone uses the same idea with a one-bit badge: secure or normal."
+  },
+  {
+   "id": "bus5",
+   "say": "والبطاقة دي لازم تتكتب من ال hardware. لو الجهاز نفسه بيكتب بطاقته، هيكتب: أنا المدير.",
+   "en": "That badge must be written by hardware. If a device writes its own, it will write: I am the manager."
+  },
+  {
+   "id": "dep1",
+   "say": "نرجع لل DMA. ليه الهجوم نجح؟ لأن بطاقته مكتوب فيها: مسموحله بكل حاجة.",
+   "speak": "نرجع لل دي إم إيه. ليه الهجوم نجح؟ لأن بطاقته مكتوب فيها: مسموحله بكل حاجة.",
+   "en": "Back to the DMA. Why did the attack work? Because its badge says: allowed everything."
+  },
+  {
+   "id": "dep2",
+   "say": "ده ال confused deputy. نفس خدمة الطباعة اللي شفناها في الصلاحيات، بس في السيليكون.",
+   "en": "This is the confused deputy: the print service from the permissions lesson, in silicon."
+  },
+  {
+   "id": "dep3",
+   "say": "الحل إن كل قناة في ال DMA تشيل بطاقة اللي برمجها. كود عادي برمجها؟ يبقى الطلبات عادية.",
+   "speak": "الحل إن كل قناة في ال دي إم إيه تشيل بطاقة اللي برمجها. كود عادي برمجها؟ يبقى الطلبات عادية.",
+   "en": "The fix: every DMA channel carries the badge of whoever programmed it. Ordinary code? Then ordinary requests."
+  },
+  {
+   "id": "dep4",
+   "say": "وفي الأنظمة الكبيرة، فيه IOMMU. بيترجم عناوين كل جهاز، فالجهاز ميشوفش غير الحتة اللي اتفتحتله.",
+   "speak": "وفي الأنظمة الكبيرة، فيه آي أو إم إم يو. بيترجم عناوين كل جهاز، فالجهاز ميشوفش غير الحتة اللي اتفتحتله.",
+   "en": "Larger systems have an IOMMU. It translates the addresses of each device, so it sees only what was opened for it."
+  },
+  {
+   "id": "dep5",
+   "say": "ومن غيره، كارت بيتوصل من برا، يقرا ال memory كلها. ودي هجمات اتعملت فعلًا على لابتوبات.",
+   "en": "Without it, a card plugged in from outside can read all of memory. Such attacks were really carried out on laptops."
+  },
+  {
+   "id": "cfg1",
+   "say": "طيب، ومين بيبرمج ال firewalls دي؟ وهنا أغلب الثغرات الحقيقية.",
+   "en": "And who programs these firewalls? This is where most real holes are."
+  },
+  {
+   "id": "cfg2",
+   "say": "أول غلطة: ال boot بيبرمجها، بس بعد ما الراديو يشتغل. فيه شباك مفتوح كام مللي ثانية.",
+   "en": "First mistake: boot programs them, but after the radio has started. A window stays open for a few milliseconds."
+  },
+  {
+   "id": "cfg3",
+   "say": "تاني غلطة: برمجها، ونسي يقفل. فال software بعد كده غير القواعد. كل firewall محتاج lock bit.",
+   "en": "Second: it programmed them and forgot to lock. Later software changes the rules. Every firewall needs a lock bit."
+  },
+  {
+   "id": "cfg4",
+   "say": "تالت غلطة: نفس ال memory ليها عنوانين. الحارس على واحد بس. وده اسمه aliasing.",
+   "en": "Third: the same memory has two addresses, and the guard stands at only one. That is called aliasing."
+  },
+  {
+   "id": "cfg5",
+   "say": "رابع غلطة: ال reset. جزء من الشريحة اتعمله reset، والقواعد راحت، والداتا لسه في ال memory.",
+   "en": "Fourth: reset. Part of the chip was reset, the rules are gone, and the data is still in memory."
+  },
+  {
+   "id": "cfg6",
+   "say": "فالقاعدة: الأصل مقفول. من أول clock، مفيش حد مسموحله بحاجة، لحد ما ال boot يفتح.",
+   "en": "So the rule is: closed by default. From the first clock nobody may do anything until boot opens it."
+  },
+  {
+   "id": "key1",
+   "say": "والمفاتيح، الأحسن متعديش في الشارع العام خالص.",
+   "en": "As for keys, it is best if they never travel on the public street at all."
+  },
+  {
+   "id": "key2",
+   "say": "سلك خاص من مخزن المفاتيح لمسرع ال AES. ال software يقول: استخدم مفتاح رقم تلاتة، وميشوفهوش.",
+   "speak": "سلك خاص من مخزن المفاتيح لمسرع ال إيه إي إس. ال software يقول: استخدم مفتاح رقم تلاتة، وميشوفهوش.",
+   "en": "A private wire from the key store to the AES accelerator. Software says, use key number three, and never sees it."
+  },
+  {
+   "id": "key3",
+   "say": "وفيه فخ هنا كمان: لو تقدر تكتب نص المفتاح بس، والنص التاني قديم، تخمن كل نص لوحده.",
+   "en": "There is a trap here too: if you can overwrite just half of the key and leave the other half, you can guess each half separately."
+  },
+  {
+   "id": "key4",
+   "say": "بدل اتنين أس مية تمانية وعشرين، بقت مرتين اتنين أس أربعة وستين. ولو بايت بايت، بقت ولا حاجة.",
+   "en": "Instead of two to the 128 it becomes twice two to the 64. And byte by byte, it becomes nothing."
+  },
+  {
+   "id": "side1",
+   "say": "وحتى مع كل الحراسة دي، الشارع نفسه بيتكلم. لو ال bus زحمة، أعرف إن جاري شغال.",
+   "en": "Even with all these guards the street itself talks. If the bus is busy, I know my neighbour is working."
+  },
+  {
+   "id": "side2",
+   "say": "فللأسرار الكبيرة، المنطقة الآمنة بتاخد processor و memory لوحدها. منفصلة تمامًا.",
+   "en": "So for big secrets the secure area gets its own processor and its own memory, fully apart."
+  },
+  {
+   "id": "test1",
+   "say": "تتأكد إزاي؟ اعمل جدول: كل ساكن، قدام كل عنوان. واختبر الممنوع، مش المسموح بس.",
+   "en": "How do you make sure? Make a table of every resident against every address. And test what is forbidden, not only what is allowed."
+  },
+  {
+   "id": "test2",
+   "say": "وأحسن من الاختبار، برهان formal: مفيش أي طريق من الراديو لمنطقة المفاتيح، مهما حصل.",
+   "en": "Better than testing is a formal proof: no path exists from the radio to the key area, whatever happens."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. حماية ال processor لوحدها مش كفاية. كل ساكن على ال bus محتاج بطاقة، وحارس.",
+   "en": "To sum up: protecting the processor alone is not enough. Every resident on the bus needs a badge and a guard."
+  },
+  {
+   "id": "recap2",
+   "say": "والبطاقة تبقى بتاعت اللي طلب. والقواعد من أول clock، ومقفولة بعد ما تتكتب.",
+   "en": "The badge must belong to whoever asked. And the rules hold from the first clock and are locked once written."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وابني القواعد بنفسك. وبعدها خلي ال DMA يحاول يسرق المفتاح.",
+   "speak": "افتح ال lab، وابني القواعد بنفسك. وبعدها خلي ال دي إم إيه يحاول يسرق المفتاح.",
+   "en": "Open the lab and build the rules yourself. Then let the DMA try to steal the key."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "in4",
+   "q": "The processor's memory protection blocks the key area. Can the DMA still read it?",
+   "options": [
+    "No, the protection covers everything",
+    "Yes, unless the bus has its own guard",
+    "Only at night",
+    "Only with the password"
+   ],
+   "answer": 1,
+   "why": "The DMA's requests never pass through the processor's MMU."
+  },
+  {
+   "after": "dep3",
+   "q": "Ordinary code programs a DMA channel. Which badge should the channel's requests carry?",
+   "options": [
+    "The manager's badge",
+    "The badge of the code that programmed it",
+    "No badge",
+    "The display's badge"
+   ],
+   "answer": 1,
+   "why": "Otherwise the DMA uses its own power for somebody else's request."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a122-1",
+   "q": "What is aliasing in a memory map?",
+   "options": [
+    "Two chips with one name",
+    "One memory reachable at two addresses, with a guard on only one",
+    "A slow bus",
+    "A kind of encryption"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The unguarded address is an open back door."
+  },
+  {
+   "id": "a122-2",
+   "q": "Why does a firewall need a lock bit?",
+   "options": [
+    "To save power",
+    "So later software cannot change the rules",
+    "To speed up the bus",
+    "To count errors"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Boot writes the rules once, then locks them until reset."
+  },
+  {
+   "id": "a122-3",
+   "q": "A key register can be overwritten one byte at a time. Why is that bad?",
+   "options": [
+    "It is slow",
+    "The remaining bytes can be guessed one by one",
+    "It wears out",
+    "It is not"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Overwrite all but one byte with known values and try 256 cases, then repeat."
+  },
+  {
+   "id": "a122-4",
+   "q": "When must the default be \"closed\"?",
+   "options": [
+    "After the operating system starts",
+    "From the first clock cycle",
+    "After the first update",
+    "Only in the factory"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Any window before the rules are set is an attack window."
+  },
+  {
+   "id": "a122-5",
+   "q": "What does an IOMMU do?",
+   "options": [
+    "Encrypts the disk",
+    "Limits which memory each device can see",
+    "Cools the chip",
+    "Speeds up the processor"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is the MMU for devices, and stops a plugged-in card from reading everything."
+  }
+ ]
+}

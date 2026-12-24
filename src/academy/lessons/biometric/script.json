@@ -1,0 +1,313 @@
+{
+ "id": "0.3",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "لو ال password بتاعتك اتسرقت، غيرها. طب لو بصمة صباعك اتسرقت؟ هتغير صباعك؟",
+   "en": "If your password is stolen, change it. But if your fingerprint is stolen? Will you change your finger?"
+  },
+  {
+   "id": "hook2",
+   "say": "ومع ذلك، احنا بنفتح بيها الموبايل، والبنك، وباب الشغل.",
+   "en": "And yet we use it to open the phone, the bank, and the office door."
+  },
+  {
+   "id": "title",
+   "say": "فتعالى نفهم ال biometrics. بتشتغل إزاي، وبتغلط إمتى، وإيه اللي ينفع تعمله بيها؟",
+   "en": "So let us understand biometrics: how they work, when they are wrong, and what they are good for."
+  },
+  {
+   "id": "work1",
+   "say": "أول خطوة اسمها enrolment. الجهاز بياخد كام صورة لصباعك، ويستخرج منها ملامح.",
+   "en": "The first step is enrolment. The device takes a few images of your finger and extracts features."
+  },
+  {
+   "id": "work2",
+   "say": "الملامح دي اسمها template. مش صورة، دي نقط: هنا خط بيقف، وهنا خط بيتفرع.",
+   "en": "These features are called a template. Not a picture but points: here a ridge ends, there it splits."
+  },
+  {
+   "id": "work3",
+   "say": "وكل مرة بتفتح، بياخد قراءة جديدة، ويسأل: شبه المتخزن بنسبة قد إيه؟",
+   "en": "Each time you unlock, it takes a new reading and asks: how similar is it to the stored one?"
+  },
+  {
+   "id": "work4",
+   "say": "لاحظ الكلمة: شبه. مش: هو هو. صباعك مبلول، أو مايل، أو عليه جرح.",
+   "en": "Notice the word: similar, not identical. Your finger is wet, or tilted, or has a cut."
+  },
+  {
+   "id": "work5",
+   "say": "ودي نفس مشكلة ال PUF. مصدر طبيعي، كل قراءة فيه مختلفة شوية.",
+   "speak": "ودي نفس مشكلة ال puff. مصدر طبيعي، كل قراءة فيه مختلفة شوية.",
+   "en": "It is the same problem as the PUF: a natural source, where every reading is a little different."
+  },
+  {
+   "id": "score1",
+   "say": "فالجهاز بيطلع score. رقم للتشابه. ولازم حد يحط خط: فوقه يفتح، وتحته يرفض.",
+   "en": "So the device produces a score for the similarity. Somebody must draw a line: above it opens, below it refuses."
+  },
+  {
+   "id": "score2",
+   "say": "تعالى نرسمها. المنحنى ده لصاحب الموبايل. وده لأي حد غريب.",
+   "en": "Let us draw it. This curve is the owner of the phone. That one is any stranger."
+  },
+  {
+   "id": "score3",
+   "say": "المشكلة إن المنحنيين بيدخلوا في بعض شوية. فمفيش خط مثالي.",
+   "en": "The trouble is that the two curves overlap a little. So there is no perfect line."
+  },
+  {
+   "id": "score4",
+   "say": "لو نزلت الخط، ناس غريبة هتدخل. ده اسمه false match.",
+   "en": "Lower the line and strangers get in. That is a false match."
+  },
+  {
+   "id": "score5",
+   "say": "ولو رفعته، انت نفسك هتترفض، وتزهق. ده اسمه false non-match.",
+   "en": "Raise it and you yourself are refused, and get annoyed. That is a false non-match."
+  },
+  {
+   "id": "score6",
+   "say": "فكل ما تقلل واحد، التاني بيزيد. اللي بيبيعلك رقم واحد من الاتنين، بيخبي عليك التاني.",
+   "en": "Lower one and the other grows. Whoever sells you only one of the two numbers is hiding the other."
+  },
+  {
+   "id": "num1",
+   "say": "نشوف أرقام حقيقية. Apple بتقول إن احتمال واحد غريب يفتح بالبصمة، أقل من واحد في خمسين ألف.",
+   "speak": "نشوف أرقام حقيقية. آبل بتقول إن احتمال واحد غريب يفتح بالبصمة، أقل من واحد في خمسين ألف.",
+   "en": "Some real numbers. Apple says the chance that a random person opens it by fingerprint is less than one in fifty thousand."
+  },
+  {
+   "id": "num2",
+   "say": "وبالوش، أقل من واحد في المليون. بس الرقم بيقل مع التوأم، ومع الأطفال.",
+   "en": "With the face, less than one in a million. But it is weaker for twins and for children."
+  },
+  {
+   "id": "num3",
+   "say": "ومعهد NIST بيطلب واحد في عشر تلاف على الأقل، ولكل فئات الناس. مش في المتوسط بس.",
+   "speak": "ومعهد نيست بيطلب واحد في عشر تلاف على الأقل، ولكل فئات الناس. مش في المتوسط بس.",
+   "en": "NIST asks for one in ten thousand or better, and for every group of people, not only on average."
+  },
+  {
+   "id": "num4",
+   "say": "طب واحد في خمسين ألف، يعني كام bit؟ حوالي ستاشر بس. PIN من ست أرقام فيه عشرين.",
+   "speak": "طب واحد في خمسين ألف، يعني كام بِت؟ حوالي سِتّاشر بس. بين من ست أرقام فيه عشرين.",
+   "en": "One in fifty thousand: how many bits is that? Only about sixteen. A six-digit PIN has twenty."
+  },
+  {
+   "id": "num5",
+   "say": "يعني البصمة مش أقوى من ال PIN. البصمة أسهل. وده مهم، لأن الناس بتستخدمها فعلًا.",
+   "speak": "يعني البصمة مش أقوى من ال بين. البصمة أسهل. وده مهم، لأن الناس بتستخدمها فعلًا.",
+   "en": "So a fingerprint is not stronger than a PIN. It is easier. And that matters, because people really use it."
+  },
+  {
+   "id": "num6",
+   "say": "وعشان كده بعد خمس محاولات غلط، الموبايل بيقفل البصمة، ويطلب ال passcode.",
+   "en": "That is why after five failed tries the phone turns the fingerprint off and asks for the passcode."
+  },
+  {
+   "id": "one1",
+   "say": "وفيه فرق كبير بين سؤالين. الأول: هل ده أحمد؟ مقارنة واحدة.",
+   "en": "There is a big difference between two questions. The first: is this Ahmed? One comparison."
+  },
+  {
+   "id": "one2",
+   "say": "والتاني: مين ده من مليون واحد؟ مليون مقارنة، وكل واحدة فيها فرصة غلط.",
+   "en": "The second: which of a million people is this? A million comparisons, each with a chance of error."
+  },
+  {
+   "id": "one3",
+   "say": "بنسبة واحد في خمسين ألف، على مليون شخص، هتطلع عشرين واحد غلط. ونفس ال sensor بالظبط.",
+   "en": "At one in fifty thousand, over a million people, you get twenty wrong people. From exactly the same sensor."
+  },
+  {
+   "id": "one4",
+   "say": "فلما حد يقولك دقة النظام، اسأله: لأنهي سؤال؟",
+   "en": "So when somebody tells you how accurate a system is, ask: for which question?"
+  },
+  {
+   "id": "fake1",
+   "say": "دلوقتي الهجوم. البصمة مش سر. انت سايبها على كل كوباية، ووشك في كل صورة.",
+   "en": "Now the attack. A fingerprint is not a secret. You leave it on every glass, and your face is in every photo."
+  },
+  {
+   "id": "fake2",
+   "say": "فالمهاجم مش محتاج يخمن. محتاج يعمل نسخة: صباع سيليكون، أو صورة مطبوعة، أو ماسك.",
+   "en": "So the attacker need not guess, only make a copy: a silicone finger, a printed photo, or a mask."
+  },
+  {
+   "id": "fake3",
+   "say": "ده اسمه presentation attack. والدفاع اسمه liveness: هل اللي قدامي ده حي؟",
+   "en": "This is a presentation attack. The defence is liveness: is the thing in front of me alive?"
+  },
+  {
+   "id": "fake4",
+   "say": "صورة على ورقة مسطحة. فالكاميرا بتقيس العمق، بآلاف النقط من ضوء مش مرئي.",
+   "en": "A photo on paper is flat. So the camera measures depth, with thousands of points of invisible light."
+  },
+  {
+   "id": "fake5",
+   "say": "والبصمة، ممكن تقيس توصيل الجلد، أو النبض تحته. كل طبقة بتخلي التقليد أغلى.",
+   "en": "For a finger you can measure how the skin conducts, or the pulse beneath. Each layer makes the fake more expensive."
+  },
+  {
+   "id": "fake6",
+   "say": "والكاميرا نفسها ممكن يتركب مكانها كاميرا مزيفة. فلازم ال sensor وال chip يكون بينهم مفتاح.",
+   "en": "And the camera itself can be swapped for a fake one. So the sensor and the chip must share a key."
+  },
+  {
+   "id": "where1",
+   "say": "وأهم سؤال: ال template بتتخزن فين؟",
+   "en": "The most important question: where is the template stored?"
+  },
+  {
+   "id": "where2",
+   "say": "لو في server واحد كبير، يوم ما يتسرق، ملايين الناس اتكشفت. ومحدش يقدر يغير صوابعه.",
+   "en": "If it is on one big server, then the day it is stolen, millions are exposed. And nobody can change their fingers."
+  },
+  {
+   "id": "where3",
+   "say": "وده حصل. في 2015، اتسرقت بصمات أكتر من خمسة مليون موظف من الحكومة الأمريكية.",
+   "en": "It has happened. In 2015 the fingerprints of more than five million people were stolen from the US government."
+  },
+  {
+   "id": "where4",
+   "say": "الأحسن: جوه شريحة آمنة في الموبايل. المقارنة بتحصل جواها، وبيطلع منها أيوه أو لأ.",
+   "en": "Better: inside a secure chip in the phone. The comparison happens in there, and only yes or no comes out."
+  },
+  {
+   "id": "where5",
+   "say": "وساعتها البصمة مش هي اللي بتدخلك الموقع. هي بتفتح مفتاح، والمفتاح هو اللي بيوقع.",
+   "en": "Then the fingerprint is not what logs you in. It unlocks a key, and the key does the signing."
+  },
+  {
+   "id": "rule1",
+   "say": "فخد القاعدة دي: البصمة اسم المستخدم، مش ال password. حاجة بتميزك، مش حاجة سرية.",
+   "en": "So take this rule: a fingerprint is like a user name, not a password. It identifies you, it is not secret."
+  },
+  {
+   "id": "rule2",
+   "say": "استخدمها مع حاجة معاك. الموبايل في إيدك، وبصمتك عليه. الاتنين مع بعض، كويسين جدًا.",
+   "en": "Use it with something you have: the phone in your hand and your finger on it. Together, the two are very good."
+  },
+  {
+   "id": "rule3",
+   "say": "ودايمًا سيب طريق تاني. فيه ناس بصمتها مبتتقريش، من الشغل بإيدها أو من السن.",
+   "en": "And always leave another way. Some people's fingerprints cannot be read, because of manual work or age."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. البصمة بتقول شبه، مش متطابق. وكل نظام فيه رقمين غلط، واسأل عن الاتنين.",
+   "en": "To sum up: a biometric says similar, not identical. Every system has two error rates. Ask for both."
+  },
+  {
+   "id": "recap2",
+   "say": "والبصمة مش سر. خليها تفتح مفتاح جوه شريحة، ومتبعتهاش لحد.",
+   "en": "And a fingerprint is not a secret. Let it unlock a key inside a chip, and send it to nobody."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وحرك الخط بإيدك. وشوف كام غريب بيدخل، وكام مرة انت بتترفض.",
+   "en": "Open the lab and move the line yourself. See how many strangers get in, and how often you are refused."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "score3",
+   "q": "You raise the threshold of a fingerprint reader. What happens?",
+   "options": [
+    "Both errors fall",
+    "Fewer strangers get in, but the owner is refused more often",
+    "More strangers get in",
+    "Nothing changes"
+   ],
+   "answer": 1,
+   "why": "The two curves overlap, so moving the line trades one error for the other."
+  },
+  {
+   "after": "one2",
+   "q": "A sensor is wrong once in 50,000 comparisons. You search for one face among 1,000,000 people. About how many false matches?",
+   "options": [
+    "None",
+    "1",
+    "20",
+    "50,000"
+   ],
+   "answer": 2,
+   "why": "A million comparisons at 1 in 50,000 gives about 20. Searching is much harder than confirming."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a03-1",
+   "q": "What is a biometric template?",
+   "options": [
+    "A photo of the finger",
+    "A set of extracted features used for comparison",
+    "A hash of the PIN",
+    "A silicone copy"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It still needs protection, because it cannot be changed after a leak."
+  },
+  {
+   "id": "a03-2",
+   "q": "Why does a phone ask for the passcode after five failed fingerprints?",
+   "options": [
+    "To save battery",
+    "Because the false match rate allows only a few tries",
+    "Because the sensor heats up",
+    "By law"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "About 16 bits is fine for a few attempts, not for unlimited ones."
+  },
+  {
+   "id": "a03-3",
+   "q": "What does liveness detection answer?",
+   "options": [
+    "Is this the right person?",
+    "Is this a real, present body and not a copy?",
+    "Is the network up?",
+    "Is the template encrypted?"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is the defence against photos, masks and silicone fingers."
+  },
+  {
+   "id": "a03-4",
+   "q": "Where should a phone keep the template?",
+   "options": [
+    "On a central server",
+    "In the app's files",
+    "Inside a secure chip that only answers yes or no",
+    "In the cloud backup"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "A central store turns one theft into millions of people who cannot change their fingers."
+  },
+  {
+   "id": "a03-5",
+   "q": "Which sentence is right?",
+   "options": [
+    "A fingerprint is a secret like a password",
+    "A fingerprint identifies you but is not secret",
+    "A fingerprint always beats a PIN",
+    "A fingerprint can be reset"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "You leave it on every glass. Use it to unlock a key on a device you hold."
+  }
+ ]
+}

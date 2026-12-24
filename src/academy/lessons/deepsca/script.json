@@ -1,0 +1,309 @@
+{
+ "id": "14.3",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مهندس حمى الشريحة: خلى ال clock يترعش، فالقياسات بقت ملخبطة. والهجوم القديم وقف.",
+   "en": "An engineer protected a chip: the clock jitters, so the measurements no longer line up. The old attack stopped."
+  },
+  {
+   "id": "hook2",
+   "say": "وبعدين حد ادى نفس القياسات لشبكة عصبية. ومقالهاش أي حاجة عن ال clock. وطلعت المفتاح.",
+   "en": "Then somebody gave the same measurements to a neural network and told it nothing about the clock. And it found the key."
+  },
+  {
+   "id": "title",
+   "say": "النهارده: لما ال AI يقعد مكان المهاجم، قدام جهاز القياس. بيشوف إيه احنا مش شايفينه؟",
+   "speak": "النهارده: لما ال إيه آي يقعد مكان المهاجم، قدام جهاز القياس. بيشوف إيه احنا مش شايفينه؟",
+   "en": "Today: when AI takes the attacker's seat at the measuring bench. What does it see that we do not?"
+  },
+  {
+   "id": "old1",
+   "say": "نفتكر الهجوم الكلاسيكي. بنخمن byte من المفتاح، ونحسب المفروض الكهربا تعمل إيه.",
+   "en": "Recall the classic attack. We guess a byte of the key and compute what the power should do."
+  },
+  {
+   "id": "old2",
+   "say": "وندور على اللحظة اللي القياس فيها ماشي مع التخمين. ارتباط، correlation.",
+   "en": "And we look for the moment where the measurement follows the guess: a correlation."
+  },
+  {
+   "id": "old3",
+   "say": "وده محتاج حاجتين. كل القياسات متساوية في التوقيت، ونكون عارفين معادلة التسريب.",
+   "en": "This needs two things: all measurements aligned in time, and a known formula for the leak."
+  },
+  {
+   "id": "old4",
+   "say": "والمدافع بيضرب الاتنين دول بالظبط. يرعش الوقت، ويقسم السر على أجزاء.",
+   "en": "And the defender hits exactly these two: jitter the time, and split the secret into shares."
+  },
+  {
+   "id": "prof1",
+   "say": "الهجوم الجديد من نوع اسمه profiled. المهاجم اشترى نفس الشريحة، ومعاه مفتاحها.",
+   "en": "The new attack is of a kind called profiled. The attacker bought the same chip and knows its key."
+  },
+  {
+   "id": "prof2",
+   "say": "فبيقيس عليها براحته، آلاف المرات. وكل قياس مكتوب عليه الإجابة الصح.",
+   "en": "They measure it at leisure, thousands of times, and every measurement carries the right answer."
+  },
+  {
+   "id": "prof3",
+   "say": "يعني بيانات تدريب. وبعد كده، الموديل يروح لجهاز الضحية، ومحتاج منه قياسات قليلة.",
+   "en": "In other words, training data. Then the model goes to the victim's device and needs only a few measurements from it."
+  },
+  {
+   "id": "net1",
+   "say": "نبص على القياس. خط طويل، عشر تلاف نقطة. وفي حتة منه، أثر صغير للسر.",
+   "en": "Look at a measurement: a long line of ten thousand points, and somewhere in it a small trace of the secret."
+  },
+  {
+   "id": "net2",
+   "say": "الشبكة فيها فلاتر صغيرة، بتمشي على الخط كله. كل فلتر بيدور على شكل معين.",
+   "en": "The network has small filters that slide along the whole line, each looking for a certain shape."
+  },
+  {
+   "id": "net3",
+   "say": "والشكل ده، لو اتزحزح شمال أو يمين، الفلتر بيلاقيه برضو.",
+   "en": "And if that shape moves left or right, the filter still finds it."
+  },
+  {
+   "id": "net4",
+   "say": "وده بالظبط اللي بيكسر رعشة ال clock. زي ما موبايلك بيلاقي القطة، في أي حتة في الصورة.",
+   "en": "That is exactly what beats the clock jitter. Like your phone finding the cat anywhere in the picture."
+  },
+  {
+   "id": "net5",
+   "say": "في 2017 باحثين وروا ده على شرايح حقيقية فيها jitter. من غير ما يظبطوا القياسات ولا يختاروا النقط.",
+   "speak": "في ألفين وسبعتاشر باحثين وروا ده على شرايح حقيقية فيها jitter. من غير ما يظبطوا القياسات ولا يختاروا النقط.",
+   "en": "In 2017 researchers showed it on real chips with jitter, without aligning the measurements or choosing the points."
+  },
+  {
+   "id": "mask1",
+   "say": "طب وال masking؟ السر متقسم على جزئين، كل واحد لوحده عشوائي.",
+   "en": "And masking? The secret is split in two shares, each random on its own."
+  },
+  {
+   "id": "mask2",
+   "say": "ال correlation العادي مش شايف حاجة. لأن كل نقطة لوحدها ملهاش علاقة بالسر.",
+   "en": "Ordinary correlation sees nothing, because each point alone has nothing to do with the secret."
+  },
+  {
+   "id": "mask3",
+   "say": "بس الشبكة بتجمع نقط بعيدة عن بعض. نقطة من الجزء الأول، ونقطة من التاني، وتطلع العلاقة.",
+   "en": "But the network combines points far apart: one from the first share, one from the second, and finds the relation."
+  },
+  {
+   "id": "mask4",
+   "say": "يعني masking متكسرش من الأساس. هو لسه بيغلي الهجوم، بس المهاجم مبقاش محتاج خبير يقوله يجمع إيه.",
+   "en": "So masking is not broken in principle. It still raises the price. But the attacker no longer needs an expert to say what to combine."
+  },
+  {
+   "id": "rank1",
+   "say": "تعالى نقرا النتيجة صح. الشبكة مبتقولش: المفتاح كذا. بتدي احتمال لكل قيمة من ال 256.",
+   "speak": "تعالى نقرا النتيجة صح. الشبكة مبتقولش: المفتاح كذا. بتدي احتمال لكل قيمة من ميتين ستة وخمسين.",
+   "en": "Let us read the result correctly. The network does not say the key is this. It gives a probability for each of the 256 values."
+  },
+  {
+   "id": "rank2",
+   "say": "قياس واحد، الاحتمالات شبه متساوية. بنضرب احتمالات قياسات كتير، والصح يطلع لفوق.",
+   "en": "With one measurement the odds are nearly equal. We multiply the odds of many, and the right one rises."
+  },
+  {
+   "id": "rank3",
+   "say": "فالرقم المهم: كام قياس لحد ما المفتاح الصح يبقى رقم واحد؟ مش دقة الشبكة.",
+   "en": "So the number that matters is how many measurements until the right key is first, not the accuracy of the network."
+  },
+  {
+   "id": "rank4",
+   "say": "شبكة دقتها واحد في المية بس، تبان فاشلة. بس التخمين العشوائي أربعة من عشرة في المية. فهي بتسرب.",
+   "en": "A network with one per cent accuracy looks like a failure. But random guessing is 0.4 per cent. So it is leaking."
+  },
+  {
+   "id": "trap1",
+   "say": "وفيه فخاخ وقع فيها ناس كتير. أولهم: التدريب والاختبار على نفس الجهاز.",
+   "en": "There are traps many fell into. The first: training and testing on the same device."
+  },
+  {
+   "id": "trap2",
+   "say": "الشبكة حفظت الجهاز ده، مش التسريب. جهاز تاني، نفس الموديل، والنتيجة تقع.",
+   "en": "The network learned that device, not the leak. On another device of the same model, the result collapses."
+  },
+  {
+   "id": "trap3",
+   "say": "وأنت عارف ليه: process variation. مفيش شريحتين زي بعض.",
+   "en": "And you know why: process variation. No two chips are alike."
+  },
+  {
+   "id": "trap4",
+   "say": "فلازم تتدرب على كذا جهاز، وتختبر على جهاز مشافتهوش خالص.",
+   "en": "So train on several devices and test on one it has never seen."
+  },
+  {
+   "id": "trap5",
+   "say": "والفخ التاني: مفتاح ثابت في التدريب. الشبكة تحفظ المفتاح، وتبان عبقرية.",
+   "en": "The second trap: a fixed key in training. The network memorises the key and looks like a genius."
+  },
+  {
+   "id": "trap6",
+   "say": "والتالت: الورقة بتقارن شبكتها بهجوم قديم متظبطش. لو بتعمل ريسيرش، قارن بعدل.",
+   "en": "The third: a paper compares its network with an old attack that was never tuned. If you do research, compare fairly."
+  },
+  {
+   "id": "em1",
+   "say": "وكل ده مش بالكهربا بس. هوائي صغير فوق الشريحة، بيسمع منطقة واحدة. فالضوضاء من باقي الشريحة بتقل.",
+   "en": "And this is not only about power. A small antenna over the chip hears one area, so noise from the rest falls."
+  },
+  {
+   "id": "em2",
+   "say": "وال decap اللي بيخبي الكهربا، مبيخبيش المجال اللي فوق السلك.",
+   "en": "And the decap that hides the current does not hide the field above the wire."
+  },
+  {
+   "id": "def1",
+   "say": "الدفاع. أول حاجة: متعتمدش على اللخبطة لوحدها. رعشة ال clock بقت أرخص حاجة تتكسر.",
+   "en": "The defence. First: do not rely on confusion alone. Clock jitter is now the cheapest thing to break."
+  },
+  {
+   "id": "def2",
+   "say": "masking حقيقي، درجته أعلى، ومعاه ضوضاء. الاتنين مع بعض، عدد القياسات بيزيد أضعاف.",
+   "en": "Real masking of a higher order, together with noise. With both, the number of measurements multiplies."
+  },
+  {
+   "id": "def3",
+   "say": "وال protocol يساعد: غير المفتاح كل كام رسالة. فالمهاجم ميلحقش يجمع.",
+   "en": "And the protocol helps: change the key every few messages, so the attacker never collects enough."
+  },
+  {
+   "id": "def4",
+   "say": "وأحسن استخدام لل AI هنا: استخدمه انت. هاجم تصميمك بيه، قبل ما حد غيرك يعملها.",
+   "speak": "وأحسن استخدام لل إيه آي هنا: استخدمه انت. هاجم تصميمك بيه، قبل ما حد غيرك يعملها.",
+   "en": "And the best use of AI here is your own: attack your design with it before anybody else does."
+  },
+  {
+   "id": "def5",
+   "say": "وحتى قبل التصنيع، على محاكاة الكهربا. زي ما عملنا في فيديو ما قبل السيليكون.",
+   "en": "Even before manufacturing, on simulated power, as we did in the pre-silicon video."
+  },
+  {
+   "id": "def6",
+   "say": "بس لو الشبكة ملقتش حاجة، ده مش برهان إن مفيش تسريب. ده بس معناه إن الشبكة دي ملقتش.",
+   "en": "But if the network finds nothing, that does not prove there is no leak. It means that this network did not find one."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال AI شال من المهاجم أصعب شغل: ظبط القياسات، واختيار النقط، وتجميع الأجزاء.",
+   "speak": "نلخص. ال إيه آي شال من المهاجم أصعب شغل: ظبط القياسات، واختيار النقط، وتجميع الأجزاء.",
+   "en": "To sum up: AI took the hardest work off the attacker: aligning, choosing points and combining shares."
+  },
+  {
+   "id": "recap2",
+   "say": "فاعتمد على masking وضوضاء وتغيير مفاتيح. واختبر على جهاز الشبكة مشافتهوش.",
+   "en": "So rely on masking, noise and changing keys, and test on a device the network has never seen."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة، وبعدها افتح lab ال power analysis. وزود ال jitter، وشوف الهجوم القديم بيقع إمتى.",
+   "speak": "راجع الأسئلة، وبعدها افتح lab ال power analysis. وزود الضوضاء، وشوف الهجوم القديم بيقع إمتى.",
+   "en": "Go through the questions, then open the power analysis lab, add noise, and see when the old attack fails."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "net4",
+   "q": "Why does clock jitter not stop a convolutional network?",
+   "options": [
+    "It removes the noise",
+    "Its filters find the pattern wherever it moves",
+    "It knows the clock",
+    "It reads the key directly"
+   ],
+   "answer": 1,
+   "why": "Like recognising a cat anywhere in a photo."
+  },
+  {
+   "after": "rank4",
+   "q": "A network guesses a key byte with 1 % accuracy. Is that a leak?",
+   "options": [
+    "No, 1 % is failure",
+    "Yes, random guessing would give about 0.4 %",
+    "It cannot be known",
+    "Only above 50 %"
+   ],
+   "answer": 1,
+   "why": "With 256 values chance is 1/256. Many measurements turn a small edge into the key."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a143-1",
+   "q": "What does a profiled attack need first?",
+   "options": [
+    "The victim's password",
+    "A similar device whose key the attacker knows",
+    "A quantum computer",
+    "The layout files"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is where the labelled training data comes from."
+  },
+  {
+   "id": "a143-2",
+   "q": "What is the right measure of success?",
+   "options": [
+    "Training accuracy",
+    "How many measurements until the right key ranks first",
+    "Number of layers",
+    "Time to train"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Accuracy on a single measurement says little."
+  },
+  {
+   "id": "a143-3",
+   "q": "A result is trained and tested on one device. What is the danger?",
+   "options": [
+    "It is too slow",
+    "It may have learned that device and not the leak",
+    "It uses too much memory",
+    "None"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Process variation makes the next chip different."
+  },
+  {
+   "id": "a143-4",
+   "q": "Which statement about masking is right?",
+   "options": [
+    "Deep learning makes it useless",
+    "It still raises the cost, but no expert is needed to combine the points",
+    "It stops every attack",
+    "It only works on GPUs"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Its strength grows with order and noise."
+  },
+  {
+   "id": "a143-5",
+   "q": "Your network finds no leak in your chip. What may you conclude?",
+   "options": [
+    "The chip is secure",
+    "This network, with this data, found none",
+    "The chip has no key",
+    "Masking is unnecessary"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Absence of evidence is not a proof."
+  }
+ ]
+}

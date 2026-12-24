@@ -1,0 +1,323 @@
+{
+ "id": "15.6",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مشينا مع بعض طريق طويل. من باب حديد في حيطة جبس، لحد موديل بمليار رقم.",
+   "en": "We have come a long way together, from a steel door in a plasterboard wall to a model with a billion numbers."
+  },
+  {
+   "id": "hook2",
+   "say": "والسؤال الأخير: لو بكرة طلبوا منك تأمن نظام AI كامل. تبدأ منين؟",
+   "speak": "والسؤال الأخير: لو بكرة طلبوا منك تأمن نظام إيه آي كامل. تبدأ منين؟",
+   "en": "And the last question: if tomorrow you are asked to secure a whole AI system, where do you start?"
+  },
+  {
+   "id": "title",
+   "say": "ده فيديو الخلاصة. هنبني الدفاع طبقة طبقة، وكل طبقة من موديول اتعلمناه.",
+   "en": "This is the takeaway video. We build the defence layer by layer, and each layer comes from a module we learned."
+  },
+  {
+   "id": "case1",
+   "say": "ناخد مثال واحد ونمشي بيه: مساعد طبي في مستشفى. بيقرا التحاليل، ويقترح علاج.",
+   "en": "We take one example and stay with it: a medical assistant in a hospital that reads test results and suggests treatment."
+  },
+  {
+   "id": "case2",
+   "say": "جواه موديل غالي. وداتا مرضى. وبيقرا ملفات جاية من برا.",
+   "en": "It holds an expensive model and patients' data, and reads files that come from outside."
+  },
+  {
+   "id": "tm1",
+   "say": "الخطوة الأولى، زي أول موديول: نحمي إيه، ومن مين؟",
+   "en": "Step one, as in the first module: what do we protect, and from whom?"
+  },
+  {
+   "id": "tm2",
+   "say": "سرية المرضى. وصحة الاقتراح. والموديل نفسه. وإن النظام يفضل شغال.",
+   "en": "The patients' privacy. The correctness of the suggestion. The model itself. And that the system stays up."
+  },
+  {
+   "id": "tm3",
+   "say": "والمهاجم؟ ملف مسموم من برا. وموظف فضولي. وأدمن في ال cloud. وحد ماسك الجهاز.",
+   "en": "And the attacker? A poisoned file from outside, a curious employee, an administrator in the cloud, and somebody holding the device."
+  },
+  {
+   "id": "l0a",
+   "say": "نبدأ من القاع: السيليكون. هوية لكل جهاز، من PUF، أو مفتاح اتولد جوه.",
+   "speak": "نبدأ من القاع: السيليكون. هوية لكل جهاز، من puff، أو مفتاح اتولد جوه.",
+   "en": "We start at the bottom, with silicon: an identity for each device, from a PUF or a key born inside."
+  },
+  {
+   "id": "l0b",
+   "say": "لأن كل اللي فوق مبني على سؤال: انت مين؟ ولو ال hardware ميعرفش يجاوب، مفيش فوق.",
+   "en": "Because everything above rests on one question: who are you? If the hardware cannot answer, there is no above."
+  },
+  {
+   "id": "l1a",
+   "say": "الطبقة التانية: secure boot. ال firmware موقع. ومعاه حاجة جديدة: الموديل كمان موقع.",
+   "en": "The second layer: secure boot. The firmware is signed. And something new: the model is signed too."
+  },
+  {
+   "id": "l1b",
+   "say": "ملف ال weights اتغير فيه رقم واحد؟ ميشتغلش. زي أي كود.",
+   "en": "One number changed in the weights file? It does not run. Like any code."
+  },
+  {
+   "id": "l2a",
+   "say": "الطبقة التالتة: الداتا وهي بتتحسب. confidential computing، على ال processor وال GPU.",
+   "speak": "الطبقة التالتة: الداتا وهي بتتحسب. confidential computing، على ال processor وال جي بي يو.",
+   "en": "The third layer: data while it is being computed. Confidential computing, on the processor and the GPU."
+  },
+  {
+   "id": "l2b",
+   "say": "والمستشفى مبيبعتش أي تحليل، غير لما ال attestation تنجح. مفتاح الداتا نفسه مبيطلعش قبلها.",
+   "en": "The hospital sends no result until the attestation succeeds. The data key itself is not released before that."
+  },
+  {
+   "id": "l3a",
+   "say": "الطبقة الرابعة: مين بيدخل. passkey للدكتور، مش password. وصلاحية على قد مرضاه بس.",
+   "en": "The fourth layer: who gets in. A passkey for the doctor, not a password, with permission only for their own patients."
+  },
+  {
+   "id": "l4a",
+   "say": "الطبقة الخامسة: اللي داخل للموديل. كل ملف من برا، مشكوك فيه.",
+   "en": "The fifth layer: what goes into the model. Every file from outside is suspect."
+  },
+  {
+   "id": "l4b",
+   "say": "ممكن يبقى فيه سطر مستخبي بيأمره. فالموديل بيقرا، ومعندوش أي طريق يبعت بيه حاجة لبرا.",
+   "en": "It may hold a hidden line that gives orders. So the model may read, and has no way to send anything out."
+  },
+  {
+   "id": "l5a",
+   "say": "الطبقة السادسة: اللي طالع. الموديل بيقترح، وكود عادي بيراجع: الجرعة دي في الحدود؟",
+   "en": "The sixth layer: what comes out. The model suggests, and ordinary code checks: is this dose within limits?"
+  },
+  {
+   "id": "l5b",
+   "say": "والدكتور هو اللي بيوافق. ومعاه الأسباب، مش بس الإجابة.",
+   "en": "And the doctor approves, with the reasons in front of them, not only the answer."
+  },
+  {
+   "id": "l6a",
+   "say": "والطبقة السابعة: نراقب. سجل موقع محدش يمسحه. وسؤال معروف إجابته كل ساعة. وتنبيه لو السلوك اتغير.",
+   "en": "The seventh layer: we watch. A signed log nobody can erase, a question with a known answer every hour, and an alarm if the behaviour changes."
+  },
+  {
+   "id": "test1",
+   "say": "دلوقتي نختبر البناء. نجيب الهجمات واحد واحد، ونشوف بيقف فين.",
+   "en": "Now let us test the building. We bring the attacks one by one and see where each stops."
+  },
+  {
+   "id": "test2",
+   "say": "حد بدل ملف الموديل؟ وقف عند التوقيع.",
+   "en": "Somebody swapped the model file? Stopped at the signature."
+  },
+  {
+   "id": "test3",
+   "say": "أدمن ال cloud بيقرا ال memory؟ شايف كلام مشفر.",
+   "en": "The cloud administrator reads the memory? They see ciphertext."
+  },
+  {
+   "id": "test4",
+   "say": "تحليل فيه أمر مستخبي؟ الموديل اتخدع. بس ملقاش باب يطلع منه حاجة.",
+   "en": "A lab result with a hidden order? The model was fooled. But it found no door to send anything through."
+  },
+  {
+   "id": "test5",
+   "say": "صوت مزيف للدكتور على التليفون؟ معندوش ال passkey.",
+   "en": "A fake voice of the doctor on the phone? It does not have the passkey."
+  },
+  {
+   "id": "test6",
+   "say": "bit اتقلبت في ال memory؟ ECC صلحتها. ولو معرفتش، سؤال الساعة كشفها.",
+   "speak": "bit اتقلبت في ال memory؟ إي سي سي صلحتها. ولو معرفتش، سؤال الساعة كشفها.",
+   "en": "A bit flipped in memory? ECC corrected it. And if it could not, the hourly question caught it."
+  },
+  {
+   "id": "test7",
+   "say": "لاحظ حاجة مهمة: في واحدة منهم، الموديل نفسه وقع فعلًا. والنظام مقعش. وده كل الفرق.",
+   "en": "Notice something important: in one of them the model itself did fall. The system did not. That is the whole difference."
+  },
+  {
+   "id": "gap1",
+   "say": "وبأمانة، إيه اللي لسه مفتوح؟ لو داتا التدريب كانت مسمومة من الأول، التوقيع هيوقع على موديل مسموم.",
+   "en": "And honestly, what is still open? If the training data was poisoned from the start, the signature will sign a poisoned model."
+  },
+  {
+   "id": "gap2",
+   "say": "التوقيع بيقول: ده اللي اتدرب. مبيقولش: ده كويس. فمحتاجين نوقع سلسلة الداتا كمان، ونختبر.",
+   "en": "The signature says: this is what was trained. It does not say: this is good. So we must sign the chain of data too, and test."
+  },
+  {
+   "id": "gap3",
+   "say": "وال attestation بتثبت إنهي موديل شغال. مبتثبتش إن إجابته صح.",
+   "en": "And attestation proves which model is running. It does not prove that its answer is right."
+  },
+  {
+   "id": "gap4",
+   "say": "وحد معاه السيرفر في إيده، ولوحة بألف دولار، لسه مشكلة مفتوحة.",
+   "en": "And somebody with the server in their hands and a thousand-dollar board is still an open problem."
+  },
+  {
+   "id": "real1",
+   "say": "وفيه دور تاني لل hardware، أكبر من حماية الموديل: إثبات الحقيقة.",
+   "en": "Hardware has another role, bigger than protecting the model: proving what is real."
+  },
+  {
+   "id": "real2",
+   "say": "لما أي صورة ممكن تتولد، كاميرا بتوقع الصورة وقت التصوير، بمفتاح جوه الشريحة، بقت ليها قيمة.",
+   "en": "When any picture can be generated, a camera that signs the picture as it is taken, with a key inside the chip, becomes valuable."
+  },
+  {
+   "id": "real3",
+   "say": "مش بتقول الصورة دي صادقة. بتقول: خرجت من الكاميرا دي، ومتغيرتش من ساعتها.",
+   "en": "It does not say the picture is truthful. It says: it came from this camera and has not changed since."
+  },
+  {
+   "id": "real4",
+   "say": "في عالم كل حاجة فيه بتتقلد، المفتاح اللي مبيطلعش من الشريحة، بقى من الحاجات القليلة اللي متتقلدش.",
+   "en": "In a world where everything can be imitated, a key that never leaves its chip is one of the few things that cannot."
+  },
+  {
+   "id": "sum1",
+   "say": "نجمع الأكاديمية كلها في خمس جمل. الأولى: اعرف مهاجمك قبل ما تختار الدفاع.",
+   "en": "Let us gather the whole Academy into five sentences. First: know your attacker before you choose the defence."
+  },
+  {
+   "id": "sum2",
+   "say": "التانية: السر فريد لكل جهاز، ومبيخرجش من مكانه.",
+   "en": "Second: the secret is unique to each device and never leaves its place."
+  },
+  {
+   "id": "sum3",
+   "say": "التالتة: كل رسالة موثقة، وجديدة. والرابعة: أقل صلاحية، والأصل ممنوع.",
+   "en": "Third: every message is authenticated and fresh. Fourth: least privilege, and deny by default."
+  },
+  {
+   "id": "sum4",
+   "say": "والخامسة: افترض إن طبقة هتقع. وصمم اللي بعدها كأن ده حصل فعلًا.",
+   "en": "Fifth: assume that a layer will fall, and design the next one as if it already had."
+  },
+  {
+   "id": "sum5",
+   "say": "الخمسة دول شغالين على كارت مترو، وعلى موديل بمليارات. الضحية بتتغير، والقواعد لأ.",
+   "en": "These five work for a metro card and for a model with billions of numbers. The victim changes, the rules do not."
+  },
+  {
+   "id": "end1",
+   "say": "لو حد قالك ال AI غير كل حاجة، قوله: غير السرعة، والتمن. فالأساس لازم يبقى أقوى.",
+   "speak": "لو حد قالك ال إيه آي غير كل حاجة، قوله: غير السرعة، والتمن. فالأساس لازم يبقى أقوى.",
+   "en": "If somebody tells you AI has changed everything, answer: it changed the speed and the price. So the foundation must be stronger."
+  },
+  {
+   "id": "end2",
+   "say": "وانت دلوقتي عارف الأساس ده بيتبني إزاي. من الترانزستور، لحد الموديل.",
+   "en": "And now you know how that foundation is built, from the transistor to the model."
+  },
+  {
+   "id": "lab",
+   "say": "افتح القسم الأخير: حالات حقيقية، وتصميمات، واختبارات. واختبر نفسك. وبعدها، ابني حاجة.",
+   "en": "Open the final section: real cases, designs and tests. Test yourself. And then, build something."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "l1b",
+   "q": "One number in the weights file was changed by an attacker. Which layer stops it?",
+   "options": [
+    "The doctor's passkey",
+    "The signature check on the model",
+    "The log",
+    "ECC"
+   ],
+   "answer": 1,
+   "why": "Treat the model like firmware: unsigned or altered weights do not run."
+  },
+  {
+   "after": "test4",
+   "q": "The model obeys a hidden order in a file. Why is no data lost?",
+   "options": [
+    "The model is too clever",
+    "It has no way to send anything out",
+    "The file was deleted",
+    "The order was polite"
+   ],
+   "answer": 1,
+   "why": "The design assumed the model would be fooled."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a156-1",
+   "q": "What does a signature on a model prove?",
+   "options": [
+    "That its answers are right",
+    "That it is exactly the model that was signed",
+    "That it has no backdoor",
+    "That it is fast"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A poisoned model can be signed too. Data origin and testing are still needed."
+  },
+  {
+   "id": "a156-2",
+   "q": "What does attestation add to that?",
+   "options": [
+    "The accuracy",
+    "Proof of which model and firmware are running, and where",
+    "A faster GPU",
+    "Consent of the patient"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It does not say the answer is right."
+  },
+  {
+   "id": "a156-3",
+   "q": "What does a camera that signs its pictures prove?",
+   "options": [
+    "That the scene is honest",
+    "That the picture came from this camera and was not changed since",
+    "That the photographer is known",
+    "That no AI exists"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Origin and integrity, not truth."
+  },
+  {
+   "id": "a156-4",
+   "q": "Which design survives a fooled model?",
+   "options": [
+    "One with a better prompt",
+    "One where code outside the model limits what can be done",
+    "One with a larger model",
+    "One without logs"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Assume a layer falls and design the next one for that day."
+  },
+  {
+   "id": "a156-5",
+   "q": "What did AI change most about security, according to this course?",
+   "options": [
+    "The rules",
+    "The speed and price of attacks",
+    "The laws of physics",
+    "Nothing at all"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "So the basics matter more, not less."
+  }
+ ]
+}

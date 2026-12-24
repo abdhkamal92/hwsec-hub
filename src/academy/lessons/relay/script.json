@@ -1,0 +1,315 @@
+{
+ "id": "14.1",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "عربية قدام البيت، والمفتاح جوه على الترابيزة. اتنين واقفين برا بشنطتين. وفي دقيقة، العربية مشيت.",
+   "en": "A car in front of the house, the key inside on the table. Two people stand outside with two bags. A minute later the car is gone."
+  },
+  {
+   "id": "hook2",
+   "say": "مكسروش الشباك، ولا التشفير. هما بس خلوا العربية تصدق إن المفتاح جنبها.",
+   "en": "They broke neither the window nor the cipher. They only made the car believe that the key was next to it."
+  },
+  {
+   "id": "title",
+   "say": "ده relay attack. وهو بيضرب افتراض، ناس كتير مش واخدة بالها إنها افترضته.",
+   "en": "This is a relay attack. It hits an assumption that many people do not know they made."
+  },
+  {
+   "id": "norm1",
+   "say": "تعالى نشوف الطبيعي. تقرب من العربية، فالعربية تبعت إشارة ضعيفة: فيه مفتاح هنا؟",
+   "en": "First, the normal case. You come near, and the car sends a weak signal: is there a key here?"
+  },
+  {
+   "id": "norm2",
+   "say": "الإشارة دي قصيرة المدى، متر أو اتنين. المفتاح يسمعها، ويجاوب بكود مشفر جديد.",
+   "en": "That signal is short-range, a metre or two. The key hears it and answers with a fresh encrypted code."
+  },
+  {
+   "id": "norm3",
+   "say": "العربية تراجع الكود. صح؟ تفتح. وده تصميم محترم: فيه تشفير، وفيه freshness.",
+   "en": "The car checks the code. Right? It opens. And it is a decent design: it has cryptography and freshness."
+  },
+  {
+   "id": "norm4",
+   "say": "بس فيه جملة مستخبية: لو المفتاح سمعني، يبقى قريب. وهي دي الغلط.",
+   "en": "But there is a hidden sentence: if the key heard me, it must be close. And that is the mistake."
+  },
+  {
+   "id": "atk1",
+   "say": "الأول يقف جنب العربية، بهوائي. ياخد إشارتها الضعيفة، ويبعتها لزميله.",
+   "en": "The first one stands by the car with an antenna, takes its weak signal and sends it to a partner."
+  },
+  {
+   "id": "atk2",
+   "say": "التاني جنب باب البيت. يعيد الإشارة بصوت عالي. فالمفتاح اللي على الترابيزة يسمع، ويجاوب.",
+   "en": "The second is by the front door and repeats the signal loudly. The key on the table hears it and answers."
+  },
+  {
+   "id": "atk3",
+   "say": "والرد يرجع بنفس الطريق. العربية شافت كود سليم مية في المية. وفتحت.",
+   "en": "The answer goes back the same way. The car saw a perfectly valid code, and opened."
+  },
+  {
+   "id": "atk4",
+   "say": "مفيش حد فك أي تشفير. هما بس طولوا السلك. فتشفير أقوى، مش هيفرق أي حاجة.",
+   "en": "Nobody decrypted anything. They only made the wire longer. So stronger encryption changes nothing at all."
+  },
+  {
+   "id": "atk5",
+   "say": "باحثين جربوها من 2011 على عشر موديلات من تمن شركات. وكلها اتفتحت.",
+   "speak": "باحثين جربوها، ونشروها في ألفين وحداشر، على عشر موديلات من تمن شركات.",
+   "en": "Researchers tried it, published in 2011, on ten models from eight makers."
+  },
+  {
+   "id": "atk6",
+   "say": "والمفتاح كان على بعد خمسين متر، ومن غير ما يبقى شايف العربية.",
+   "en": "With the key up to fifty metres away, and out of sight of the car."
+  },
+  {
+   "id": "card1",
+   "say": "ونفس الفكرة على كارت الدفع اللاسلكي. موبايل جنب جيبك، وموبايل تاني جنب مكينة الدفع.",
+   "en": "The same idea works on contactless cards: one phone near your pocket, another near a payment terminal."
+  },
+  {
+   "id": "card2",
+   "say": "عشان كده فيه حد للمبلغ من غير PIN. مش حل، بس بيقلل الخسارة.",
+   "speak": "عشان كده فيه حد للمبلغ من غير بين. مش حل، بس بيقلل الخسارة.",
+   "en": "That is why there is a limit without a PIN. It is not a cure, but it limits the loss."
+  },
+  {
+   "id": "mif1",
+   "say": "وفيه كروت أسوأ من كده بكتير. كروت أبواب ومواصلات قديمة، التشفير بتاعها كان سر الشركة.",
+   "en": "Some cards are much worse: old door and transport cards, whose cipher was the company's own secret."
+  },
+  {
+   "id": "mif2",
+   "say": "في 2008، باحثين فتحوا الشريحة وصوروها، وعرفوا التشفير من شكل البوابات. وطلع ضعيف.",
+   "speak": "في ألفين وتمانية، باحثين فتحوا الشريحة وصوروها، وعرفوا التشفير من شكل البوابات. وطلع ضعيف.",
+   "en": "In 2008 researchers opened the chip, photographed it, and worked out the cipher from the gates. It was weak."
+  },
+  {
+   "id": "mif3",
+   "say": "فاكر فيديو ال reverse engineering؟ ده مثاله الحي. تشفير سري، يعني تشفير محدش راجعه.",
+   "en": "Remember the video on reverse engineering? Here is a live example. A secret cipher is a cipher nobody reviewed."
+  },
+  {
+   "id": "time1",
+   "say": "نرجع لل relay. السؤال الحقيقي مش: المفتاح صح؟ السؤال: المفتاح بعيد قد إيه؟",
+   "en": "Back to the relay. The real question is not whether the key is right. It is how far away it is."
+  },
+  {
+   "id": "time2",
+   "say": "قوة الإشارة؟ لأ، المهاجم بيكبرها. مكان ال GPS؟ لأ، بيتزور.",
+   "speak": "قوة الإشارة؟ لأ، المهاجم بيكبرها. مكان الجي بي إس؟ لأ، بيتزور.",
+   "en": "Signal strength? No, the attacker amplifies it. A GPS position? No, it can be faked."
+  },
+  {
+   "id": "time3",
+   "say": "فيه حاجة واحدة محدش يقدر يسرعها: الضوء. في النانو ثانية، بيمشي تلاتين سنتي بالظبط تقريبًا.",
+   "en": "One thing nobody can speed up: light. In one nanosecond it goes about thirty centimetres."
+  },
+  {
+   "id": "time4",
+   "say": "فنسأل المفتاح سؤال، ونحسب الوقت لحد الرد. الوقت على اتنين، في سرعة الضوء، يبقى المسافة.",
+   "en": "So we ask the key a question and time the answer. Half the time, times the speed of light, is the distance."
+  },
+  {
+   "id": "time5",
+   "say": "ال relay بيزود وقت، ومستحيل يقلل. فالمفتاح ممكن يبان أبعد، بس عمره ما يبان أقرب.",
+   "en": "A relay adds time and can never remove it. So the key may look farther, but never nearer."
+  },
+  {
+   "id": "time6",
+   "say": "الفكرة دي اسمها distance bounding.",
+   "en": "This idea is called distance bounding."
+  },
+  {
+   "id": "hard1",
+   "say": "وليه متعملتش من زمان؟ لأن الدقة صعبة. غلطة نانو ثانية واحدة، يعني خمستاشر سنتي.",
+   "en": "Why was it not done long ago? Because precision is hard. An error of one nanosecond means fifteen centimetres."
+  },
+  {
+   "id": "hard2",
+   "say": "ولو المفتاح أخد ميكرو ثانية واحدة عشان يحسب التشفير، الضوء مشي تلتمية متر.",
+   "en": "And if the key takes one microsecond to compute its cipher, light has gone three hundred metres."
+  },
+  {
+   "id": "hard3",
+   "say": "فالمفتاح يحسب كل حاجة قبلها. ووقت القياس، الرد لازم يبقى فوري، أو بعد وقت ثابت معروف.",
+   "en": "So the key computes everything beforehand, and during the measurement it answers at once, or after a fixed, known delay."
+  },
+  {
+   "id": "uwb1",
+   "say": "والتقنية اللي خلتها عملية اسمها UWB. نبضات قصيرة جدًا، أقصر من نانو تقريبًا.",
+   "speak": "والتقنية اللي خلتها عملية اسمها يو دبليو بي. نبضات قصيرة جدًا، أقصر من نانو تقريبًا.",
+   "en": "The technology that made it practical is UWB: very short pulses, of around a nanosecond."
+  },
+  {
+   "id": "uwb2",
+   "say": "نبضة قصيرة يعني تعرف وصلت إمتى بالظبط. زي الفرق بين تصفيقة، وصفارة طويلة.",
+   "en": "A short pulse means you know exactly when it arrived. Like the difference between a clap and a long whistle."
+  },
+  {
+   "id": "uwb3",
+   "say": "وشكل النبضات نفسه سري، ومتفق عليه بالمفتاح. عشان المهاجم ميبعتش نبضة بدري.",
+   "en": "And the pattern of the pulses is secret, agreed with the key, so that the attacker cannot send a pulse early."
+  },
+  {
+   "id": "uwb4",
+   "say": "لأن دي الحيلة الجديدة: مش قادر أسرع الضوء، بس ممكن أخمن الرد قبل ما ييجي.",
+   "en": "Because that is the new trick: I cannot speed up light, but I may guess the answer before it comes."
+  },
+  {
+   "id": "uwb5",
+   "say": "وباحثين فعلًا قدروا يقصروا المسافة المقاسة على شرايح حقيقية، في نسبة صغيرة من المحاولات.",
+   "en": "And researchers really did shorten the measured distance on real chips, in a small share of attempts."
+  },
+  {
+   "id": "uwb6",
+   "say": "فالمستقبل لازم يراجع الكود السري كويس، وميقبلش أي نبضة شبه الصح.",
+   "en": "So the receiver must check the secret pattern strictly, and not accept any pulse that merely looks right."
+  },
+  {
+   "id": "an",
+   "say": "وهنا شغل ال analog: ال receiver، وال clock، وتأخير الهوائي. الأمان هنا بيتقاس بال picosecond.",
+   "speak": "وهنا شغل الأنالوج: ال receiver، وال clock، وتأخير الهوائي. الأمان هنا بيتقاس بالبيكو ثانية.",
+   "en": "Here is analog work: the receiver, the clock, the antenna delay. Security here is measured in picoseconds."
+  },
+  {
+   "id": "now1",
+   "say": "طب عربيتك القديمة؟ فيه حل ببلاش: المفتاح في علبة معدن، أو اقفل الخاصية دي.",
+   "en": "And your older car? There is a free fix: keep the key in a metal box, or turn the feature off."
+  },
+  {
+   "id": "now2",
+   "say": "وفيه مفاتيح بتنام لو متحركتش. المفتاح اللي على الترابيزة، ميجاوبش حد.",
+   "en": "Some keys go to sleep when they do not move. The key on the table answers nobody."
+  },
+  {
+   "id": "now3",
+   "say": "والتشغيل نفسه محتاج خطوة تانية: PIN على الشاشة، قبل ما الموتور يدور.",
+   "speak": "والتشغيل نفسه محتاج خطوة تانية: بين على الشاشة، قبل ما الموتور يدور.",
+   "en": "And starting the car can need a second step: a PIN on the screen before the engine turns."
+  },
+  {
+   "id": "les",
+   "say": "والدرس أكبر من العربيات. أي وقت بتقول: هو قريب، يبقى موثوق. اسأل: قست إزاي؟",
+   "en": "The lesson is bigger than cars. Whenever you say, it is near, so it is trusted, ask: how did you measure that?"
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. ال relay بينقل الرسالة زي ما هي. فالتشفير لوحده مبيشوفوش.",
+   "en": "To sum up: a relay passes the message on unchanged, so cryptography alone does not see it."
+  },
+  {
+   "id": "recap2",
+   "say": "والحل إننا نقيس وقت الضوء. لأنه الحاجة الوحيدة اللي المهاجم ميقدرش يسبقها.",
+   "en": "The answer is to measure the time of light, the one thing an attacker cannot outrun."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، وابعد المفتاح، وحط ال relay في النص. وشوف الوقت بيفضحه إزاي.",
+   "en": "Open the lab, move the key away, put the relay in between, and see how time gives it away."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "atk4",
+   "q": "The car maker replaces the cipher with a stronger one. What happens to the relay attack?",
+   "options": [
+    "It stops",
+    "It works just as before",
+    "It becomes slower",
+    "It needs a new key"
+   ],
+   "answer": 1,
+   "why": "The attackers never touch the cipher. They only carry the messages."
+  },
+  {
+   "after": "time5",
+   "q": "A relay stands between the car and the key. What can it do to the measured distance?",
+   "options": [
+    "Make it shorter",
+    "Only make it longer",
+    "Nothing",
+    "Set it freely"
+   ],
+   "answer": 1,
+   "why": "Extra path and electronics add time. Light cannot be overtaken."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a141-1",
+   "q": "What wrong assumption does a relay attack use?",
+   "options": [
+    "That keys are random",
+    "That whoever can answer must be near",
+    "That cars have batteries",
+    "That codes expire"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Short radio range is not proof of distance."
+  },
+  {
+   "id": "a141-2",
+   "q": "The answer comes back after 20 ns, not counting the key's known delay. About how far is the key?",
+   "options": [
+    "30 cm",
+    "3 m",
+    "6 m",
+    "20 m"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Light covers 6 m in 20 ns, there and back, so the key is 3 m away."
+  },
+  {
+   "id": "a141-3",
+   "q": "Why must the key's reply time be fixed and known?",
+   "options": [
+    "To save battery",
+    "A microsecond of unknown delay equals hundreds of metres",
+    "To hide the key",
+    "So the car can sleep"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The car subtracts it from the measured time."
+  },
+  {
+   "id": "a141-4",
+   "q": "Why is the UWB pulse pattern secret?",
+   "options": [
+    "To save spectrum",
+    "So an attacker cannot send a pulse early and look nearer",
+    "To make it louder",
+    "It is not secret"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Guessing the answer early is the remaining way to look closer."
+  },
+  {
+   "id": "a141-5",
+   "q": "What did the old transport cards teach?",
+   "options": [
+    "Secret ciphers are safer",
+    "A secret cipher is an unreviewed cipher",
+    "Cards need batteries",
+    "Relays are impossible"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The design was read from the silicon, and turned out to be weak."
+  }
+ ]
+}

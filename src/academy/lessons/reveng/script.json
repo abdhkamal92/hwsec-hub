@@ -1,0 +1,301 @@
+{
+ "id": "13.1",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "عندك شريحة منافس، من غير أي ورق. وعايز تعرف جواها إيه. تبدأ منين؟",
+   "en": "You have a competitor's chip and no documents. You want to know what is inside. Where do you start?"
+  },
+  {
+   "id": "hook2",
+   "say": "من فوق. وتنزل طبقة طبقة، لحد ما توصل للترانزستور.",
+   "en": "From the top. And you go down layer by layer until you reach the transistor."
+  },
+  {
+   "id": "title",
+   "say": "ده اسمه reverse engineering. هنشوفه خطوة خطوة، عشان نعرف نصعبه.",
+   "en": "This is reverse engineering. We will see it step by step, to know how to make it harder."
+  },
+  {
+   "id": "why1",
+   "say": "وقبل ما نحكم: مش كله وحش. بنستخدمه عشان نكشف trojan، أو شريحة مزورة، أو سرقة تصميم.",
+   "en": "Before we judge: it is not all bad. We use it to find a Trojan, a fake chip, or a stolen design."
+  },
+  {
+   "id": "why2",
+   "say": "والقانون فيه بيختلف من بلد لبلد. فاسأل متخصص، قبل ما تعملها على شريحة مش بتاعتك.",
+   "en": "And the law differs from country to country. So ask an expert before doing it to a chip that is not yours."
+  },
+  {
+   "id": "dec1",
+   "say": "أول خطوة: decapsulation. نشيل البلاستيك الأسود. بحمض ساخن، أو ليزر، أو بلازما.",
+   "en": "The first step is decapsulation: removing the black plastic, with hot acid, a laser or plasma."
+  },
+  {
+   "id": "dec2",
+   "say": "ولو عملتها بحرص، الشريحة تفضل شغالة. وده مهم جدًا للي عايز يقيس وهي بتشتغل.",
+   "en": "Do it carefully and the chip still works, which matters a lot to anyone who wants to measure it running."
+  },
+  {
+   "id": "dec3",
+   "say": "وفيه طريق تاني من تحت. تنحت السيليكون من الضهر، وتبص بالأشعة تحت الحمرا. لأن السيليكون شفاف ليها.",
+   "en": "There is also a way from below: thin the silicon from the back and look with infrared, because silicon is transparent to it."
+  },
+  {
+   "id": "lay1",
+   "say": "دلوقتي قدامنا مدينة من فوق. وتحت الشارع ده، شوارع تانية. عشر طبقات metal أو أكتر.",
+   "en": "Now a city lies before us, seen from above. Beneath each street are more streets: ten metal layers or more."
+  },
+  {
+   "id": "lay2",
+   "say": "بنشيل طبقة، ونصور. طبقة، ونصور. اسمها delayering.",
+   "en": "We remove a layer and take pictures. A layer, pictures. This is delayering."
+  },
+  {
+   "id": "lay3",
+   "say": "والصعب فيها إن السطح يفضل مستوي. لو مال نص ميكرون، يبقى طرف في طبقة، وطرف في طبقة تانية.",
+   "en": "The hard part is keeping the surface flat. Tilt by half a micron and one end is in one layer and the other in the next."
+  },
+  {
+   "id": "sem1",
+   "say": "والتصوير بميكروسكوب إلكتروني، SEM. الضوء العادي موجته أطول من السلك نفسه.",
+   "speak": "والتصوير بميكروسكوب إلكتروني. الضوء العادي موجته أطول من السلك نفسه.",
+   "en": "The pictures come from an electron microscope. Ordinary light has a wavelength longer than the wire is wide."
+  },
+  {
+   "id": "sem2",
+   "say": "شريحة واحدة ممكن تطلع آلاف الصور. لازم تتلزق جنب بعض، وفوق بعض، بدقة أصغر من عرض السلك.",
+   "en": "One chip can give many thousands of pictures. They must be joined side by side and layer on layer, more precisely than the width of a wire."
+  },
+  {
+   "id": "net1",
+   "say": "وبعدها برنامج يتعرف على الأشكال. ده NAND، وده flip-flop. نفس ال cells بتتكرر.",
+   "speak": "وبعدها برنامج يتعرف على الأشكال. ده ناند، وده flip-flop. نفس ال cells بتتكرر.",
+   "en": "Then software recognises the shapes. This is a NAND, that is a flip-flop. The same cells keep repeating."
+  },
+  {
+   "id": "net2",
+   "say": "ويمشي على الأسلاك من طبقة لطبقة. والنتيجة netlist: ملايين البوابات، من غير ولا اسم.",
+   "en": "It follows the wires from layer to layer. The result is a netlist: millions of gates without a single name."
+  },
+  {
+   "id": "net3",
+   "say": "وده أصعب جزء. زي كتاب من غير مسافات ولا عناوين. فين الجملة؟",
+   "en": "That is the hardest part. Like a book without spaces or titles. Where is the sentence?"
+  },
+  {
+   "id": "net4",
+   "say": "الحيلة إننا ندور على حاجات نعرف شكلها. ال S-box بتاع AES ليه بصمة. وال counter ليه بصمة.",
+   "speak": "الحيلة إننا ندور على حاجات نعرف شكلها. ال S box بتاع إيه إي إس ليه بصمة. وال counter ليه بصمة.",
+   "en": "The trick is to look for things whose shape we know. The S-box of AES has a signature, and so does a counter."
+  },
+  {
+   "id": "net5",
+   "say": "لقيت ال AES؟ يبقى السلك اللي داخل عليه من الناحية دي، هو المفتاح.",
+   "speak": "لقيت ال إيه إي إس؟ يبقى السلك اللي داخل عليه من الناحية دي، هو المفتاح.",
+   "en": "Found the AES? Then the wire entering from this side is the key."
+  },
+  {
+   "id": "rom1",
+   "say": "وفيه كنز أسهل: ال ROM. البرنامج مكتوب في شكل الترانزستورات نفسها. تصوره، تقراه.",
+   "speak": "وفيه كنز أسهل: ال روم. البرنامج مكتوب في شكل الترانزستورات نفسها. تصوره، تقراه.",
+   "en": "There is an easier treasure, the ROM. The program is written in the shape of the transistors. Photograph it and read it."
+  },
+  {
+   "id": "rom2",
+   "say": "بس ال flash وال SRAM صعبين. القيمة فيهم شحنة أو فولت، مش شكل. فالصورة مبتبينهاش بسهولة.",
+   "speak": "بس ال flash وال إس رام صعبين. القيمة فيهم شحنة أو فولت، مش شكل. فالصورة مبتبينهاش بسهولة.",
+   "en": "Flash and SRAM are hard. Their value is a charge or a voltage, not a shape, so a picture does not easily show it."
+  },
+  {
+   "id": "prb1",
+   "say": "نرجع للشريحة اللي لسه شغالة. عرفنا سلك المفتاح. عايزين نلمسه.",
+   "en": "Back to the chip that still works. We know the key wire and want to touch it."
+  },
+  {
+   "id": "prb2",
+   "say": "هنا الأداة المشهورة: FIB. شعاع أيونات، بيحفر، وبيرسب metal. زي مشرط ولحام في نفس الوقت.",
+   "speak": "هنا الأداة المشهورة: فيب. شعاع أيونات، بيحفر، وبيرسب metal. زي مشرط ولحام في نفس الوقت.",
+   "en": "Here comes the famous tool, the FIB: a beam of ions that digs and lays down metal. A scalpel and a soldering iron in one."
+  },
+  {
+   "id": "prb3",
+   "say": "يحفر بير لحد السلك، ويطلعله عمود metal لفوق. ونحط الإبرة على راحتنا.",
+   "en": "It digs a well down to the wire and builds a metal post to the top, and we place a needle at leisure."
+  },
+  {
+   "id": "prb4",
+   "say": "ويقدر كمان يقطع سلك، ويوصل غيره. يعني يعدل الدايرة بعد ما اتصنعت.",
+   "en": "It can also cut one wire and join another, so it edits the circuit after it was made."
+  },
+  {
+   "id": "opt1",
+   "say": "وفيه طرق من غير لمس. ترانزستور وهو بيقلب، بيطلع كام photon. كاميرا حساسة تشوفهم من الضهر.",
+   "en": "Some ways need no touch. A transistor that switches gives off a few photons, and a sensitive camera sees them from the back."
+  },
+  {
+   "id": "opt2",
+   "say": "أو ليزر ضعيف يرجع بانعكاس مختلف، حسب الفولت. فتقرا القيمة بالضوء.",
+   "en": "Or a weak laser comes back with a different reflection, depending on the voltage, so you read the value with light."
+  },
+  {
+   "id": "cost1",
+   "say": "كل ده بكام؟ المعدات بملايين، بس بتتأجر بالساعة. فمتحسبش المهاجم لازم يشتريها.",
+   "en": "What does all this cost? The machines cost a lot, but labs rent them by the hour. So do not assume the attacker must buy them."
+  },
+  {
+   "id": "def1",
+   "say": "الدفاع بقى. أول طبقة شفناها: shield فوق، وحساسات. يخلوا الحفر من غير أثر صعب.",
+   "en": "Now the defence. The first layer we have seen: a shield on top and sensors, which make digging without a trace hard."
+  },
+  {
+   "id": "def2",
+   "say": "تاني طبقة: camouflage. بوابتين شكلهم واحد من فوق بالظبط، واحدة NAND وواحدة NOR.",
+   "speak": "تاني طبقة: camouflage. بوابتين شكلهم واحد من فوق بالظبط، واحدة ناند وواحدة نور.",
+   "en": "The second is camouflage: two gates that look exactly alike from above, one a NAND and one a NOR."
+  },
+  {
+   "id": "def3",
+   "say": "الفرق في contact مزيف، أو في ال doping. وده أصعب في التصوير بكتير.",
+   "en": "The difference is a fake contact, or the doping, which is much harder to photograph."
+  },
+  {
+   "id": "def4",
+   "say": "تالت طبقة: متخليش سلك واحد يشيل السر كله. masking بيقسمه على سلكين أو تلاتة، في أماكن بعيدة.",
+   "en": "The third: do not let one wire carry the whole secret. Masking splits it over two or three wires, far apart."
+  },
+  {
+   "id": "def5",
+   "say": "ورابع طبقة، وأهمهم: سر مختلف لكل شريحة. وساعتها كل التعب ده، بيجيب شريحة واحدة.",
+   "en": "The fourth, and the most important: a different secret in every chip. Then all this work wins one chip."
+  },
+  {
+   "id": "def6",
+   "say": "ومتعتمدش على إن التصميم سر. اللي هيفتحها، هيعرفه. السر الوحيد هو المفتاح.",
+   "en": "And do not rely on the design being secret. Whoever opens it will know it. The only secret is the key."
+  },
+  {
+   "id": "lay4",
+   "say": "وكلمة لل layout: السلك الحساس يتحط تحت، في طبقة واطية، وفوقيه أسلاك مهمة. عشان الحفر يكسر الشريحة.",
+   "en": "A word for layout: put the sensitive wire low down, with important wires above it, so that digging breaks the chip."
+  },
+  {
+   "id": "lay5",
+   "say": "وفكر في الضهر كمان. لأن الهجوم من تحت، ال shield اللي فوق مش شايفه.",
+   "en": "And think of the back side as well, because the shield on top does not see an attack from below."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. أي شريحة ممكن تتقري. السؤال: بكام؟ وفي وقت قد إيه؟",
+   "en": "To sum up: any chip can be read. The question is at what price, and in how much time."
+  },
+  {
+   "id": "recap2",
+   "say": "فارفع التمن بالطبقات، وقلل المكسب بسر مختلف لكل شريحة.",
+   "en": "So raise the price with layers, and lower the prize with a different secret in each chip."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة تحت. وفي الفيديو الجاي، هنحاول نقفل التصميم نفسه بمفتاح.",
+   "en": "Go through the questions below. In the next video we try to lock the design itself with a key."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "net2",
+   "q": "After imaging all the layers, what do you have?",
+   "options": [
+    "The source code",
+    "A netlist of gates without names",
+    "The key",
+    "The data sheet"
+   ],
+   "answer": 1,
+   "why": "Understanding what the gates do is the hardest part."
+  },
+  {
+   "after": "def5",
+   "q": "A lab spends weeks extracting the key from one chip. When is that a small loss?",
+   "options": [
+    "When the lab is far away",
+    "When every chip has its own key",
+    "When the chip is old",
+    "Never"
+   ],
+   "answer": 1,
+   "why": "The attack then does not scale to other devices."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a131-1",
+   "q": "What does a focused ion beam (FIB) allow?",
+   "options": [
+    "Reading the screen",
+    "Digging to a wire, adding metal and cutting connections",
+    "Faster clocks",
+    "Erasing flash remotely"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is an editor for finished circuits."
+  },
+  {
+   "id": "a131-2",
+   "q": "Why can an attack come from the back of the chip?",
+   "options": [
+    "The back is thinner by law",
+    "Silicon is transparent to infrared, and the top shield does not cover it",
+    "The keys are stored there",
+    "It is colder"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Defences on top do not see it."
+  },
+  {
+   "id": "a131-3",
+   "q": "Why is a mask ROM easier to read than SRAM?",
+   "options": [
+    "It is larger",
+    "Its content is part of the physical layout",
+    "It is warmer",
+    "It has no address"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "SRAM holds a voltage that disappears without power."
+  },
+  {
+   "id": "a131-4",
+   "q": "What is IC camouflaging?",
+   "options": [
+    "Painting the package",
+    "Making different gates look the same from above",
+    "Hiding the logo",
+    "Encrypting the bus"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It makes the recovered netlist uncertain."
+  },
+  {
+   "id": "a131-5",
+   "q": "Which assumption is unsafe?",
+   "options": [
+    "The key is the only secret",
+    "Nobody will learn how the design works",
+    "Labs can be rented",
+    "Attackers have time"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Design for the day when the attacker has the full netlist."
+  }
+ ]
+}

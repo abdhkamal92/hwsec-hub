@@ -1,0 +1,318 @@
+{
+ "id": "0.4",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "دخلت على حسابك مرة واحدة الصبح. وطول اليوم الموقع عارفك. إزاي؟ انت مكتبتش ال password تاني.",
+   "en": "You logged in once this morning, and all day the site knows you. How? You never typed the password again."
+  },
+  {
+   "id": "hook2",
+   "say": "معاك ورقة صغيرة، المتصفح بيوريها في كل طلب. واللي ياخد الورقة دي، بقى انت.",
+   "en": "You carry a small ticket that the browser shows with every request. Whoever takes that ticket becomes you."
+  },
+  {
+   "id": "title",
+   "say": "فالنهارده: إيه اللي بيحصل بعد الدخول؟ ال sessions، وال tokens، والدخول بحساب Google.",
+   "speak": "فالنهارده: إيه اللي بيحصل بعد الدخول؟ ال sessions، وال tokens، والدخول بحساب جوجل.",
+   "en": "So today: what happens after login? Sessions, tokens, and signing in with Google."
+  },
+  {
+   "id": "web1",
+   "say": "الويب بينسى. كل طلب بيوصل لل server، كأنه من واحد أول مرة يشوفه.",
+   "en": "The web forgets. Every request reaches the server as if from somebody it has never seen."
+  },
+  {
+   "id": "web2",
+   "say": "فبعد ما تدخل، ال server بيعمل رقم عشوائي طويل، ويكتب عنده: الرقم ده يبقى سارة.",
+   "en": "So after login, the server makes a long random number and notes: this number is Sara."
+  },
+  {
+   "id": "web3",
+   "say": "والرقم ده بيتحط في cookie. والمتصفح بيبعتها لوحده مع كل طلب. زي رقم الدولاب في النادي.",
+   "en": "The number goes into a cookie, and the browser sends it by itself with every request. Like a locker number at the gym."
+  },
+  {
+   "id": "rand1",
+   "say": "طب لو الرقم بيزيد واحد كل مرة؟ أنا رقمي ألف، يبقى اللي قبلي تسعمية تسعة وتسعين.",
+   "en": "What if the number just goes up by one? Mine is one thousand, so the one before me is nine hundred ninety-nine."
+  },
+  {
+   "id": "rand2",
+   "say": "وبكده دخلت على حساب غيري. فلازم يكون عشوائي وطويل، من مصدر عشوائي كويس. زي اللي شفناه مع ال TRNG.",
+   "speak": "وبكده دخلت على حساب غيري. فلازم يكون عشوائي وطويل، من مصدر عشوائي كويس.",
+   "en": "And I am in somebody else's account. So it must be random and long, from a good random source."
+  },
+  {
+   "id": "steal1",
+   "say": "بس مش لازم أخمن. ممكن أسرق. أول طريق: الشبكة. لو الموقع من غير TLS، ال cookie ماشية مكشوفة.",
+   "speak": "بس مش لازم أخمن. ممكن أسرق. أول طريق: الشبكة. لو الموقع من غير تي إل إس، ال cookie ماشية مكشوفة.",
+   "en": "But I need not guess. I can steal. The first way is the network: without TLS the cookie travels in the open."
+  },
+  {
+   "id": "steal2",
+   "say": "الطريق التاني: كود خبيث جوه الصفحة نفسها، بيقرا ال cookie ويبعتها. اسمه XSS.",
+   "speak": "الطريق التاني: كود خبيث جوه الصفحة نفسها، بيقرا ال cookie ويبعتها. اسمه إكس إس إس.",
+   "en": "The second: malicious code inside the page itself reads the cookie and sends it away. It is called XSS."
+  },
+  {
+   "id": "steal3",
+   "say": "والتالت: برنامج على جهازك بينسخ ملفات المتصفح كلها. وده بقى تجارة كاملة.",
+   "en": "The third: a program on your machine copies all the browser's files. That is now a whole trade."
+  },
+  {
+   "id": "steal4",
+   "say": "ولاحظ المصيبة: ال cookie بتيجي بعد ال MFA. فاللي سرقها، مش محتاج password ولا كود.",
+   "speak": "ولاحظ المصيبة: ال cookie بتيجي بعد ال إم إف إيه. فاللي سرقها، مش محتاج password ولا كود.",
+   "en": "Notice the disaster: the cookie comes after MFA. Whoever steals it needs no password and no code."
+  },
+  {
+   "id": "flag1",
+   "say": "فالدفاع طبقات. علامة اسمها Secure: متتبعتش غير على خط مشفر.",
+   "en": "So the defence comes in layers. A flag called Secure: only send it over an encrypted line."
+  },
+  {
+   "id": "flag2",
+   "say": "وعلامة HttpOnly: كود الصفحة ميقدرش يقراها. و SameSite: متتبعتش لو الطلب جاي من موقع تاني.",
+   "speak": "وعلامة إتش تي تي بي أونلي: كود الصفحة ميقدرش يقراها. وعلامة سيم سايت: متتبعتش لو الطلب جاي من موقع تاني.",
+   "en": "HttpOnly: the page's code cannot read it. SameSite: do not send it when the request comes from another site."
+  },
+  {
+   "id": "flag3",
+   "say": "والأهم: عمر قصير. وعند أي حاجة خطيرة، زي تحويل فلوس، اطلب إثبات من جديد.",
+   "en": "Most of all, a short life. And for anything dangerous, like moving money, ask for proof again."
+  },
+  {
+   "id": "flag4",
+   "say": "وزرار الخروج لازم يمسح الرقم من ال server. مش بس من المتصفح.",
+   "en": "And the logout button must erase the number on the server, not only in the browser."
+  },
+  {
+   "id": "tok1",
+   "say": "فيه طريقة تانية: ال token الموقع. بدل رقم ملوش معنى، ورقة مكتوب فيها: دي سارة، لحد الساعة خمسة.",
+   "en": "There is another way: the signed token. Instead of a meaningless number, a paper that says: this is Sara, until five o'clock."
+  },
+  {
+   "id": "tok2",
+   "say": "وتحتها توقيع. فأي server عنده المفتاح العلني، يتأكد لوحده. من غير ما يسأل حد.",
+   "en": "With a signature under it. So any server that has the public key can check it alone, asking nobody."
+  },
+  {
+   "id": "tok3",
+   "say": "ده سريع. بس تمنه إنك صعب تسحبها. الورقة سليمة لحد ما وقتها يخلص.",
+   "en": "That is fast. The price is that it is hard to take back. The paper is valid until its time runs out."
+  },
+  {
+   "id": "tok4",
+   "say": "عشان كده بنعمل اتنين. token قصير خمس دقايق، وواحد طويل بنجدد بيه، ونقدر نلغيه.",
+   "en": "So we make two: a short token for five minutes, and a long one to renew it with, which we can cancel."
+  },
+  {
+   "id": "sso1",
+   "say": "نيجي للزرار المشهور: ادخل بحساب Google. الموقع الصغير ده، هياخد ال password بتاعت Google؟",
+   "speak": "نيجي للزرار المشهور: ادخل بحساب جوجل. الموقع الصغير ده، هياخد ال password بتاعت جوجل؟",
+   "en": "Now the famous button: sign in with Google. Does this little site get your Google password?"
+  },
+  {
+   "id": "sso2",
+   "say": "لأ. ودي الفكرة كلها. تعالى نمشي مع الطلب.",
+   "en": "No. That is the whole idea. Let us walk with the request."
+  },
+  {
+   "id": "sso3",
+   "say": "الموقع بيوديك عند Google. وانت بتدخل هناك، في صفحة Google نفسها.",
+   "speak": "الموقع بيوديك عند جوجل. وانت بتدخل هناك، في صفحة جوجل نفسها.",
+   "en": "The site takes you to Google, and you log in there, on Google's own page."
+  },
+  {
+   "id": "sso4",
+   "say": "وGoogle بتسألك: الموقع ده عايز اسمك وإيميلك. موافق؟",
+   "speak": "وجوجل بتسألك: الموقع ده عايز اسمك وإيميلك. موافق؟",
+   "en": "Google asks: this site wants your name and email. Do you agree?"
+  },
+  {
+   "id": "sso5",
+   "say": "وبترجع للموقع ومعاك كود مؤقت، يتستخدم مرة واحدة.",
+   "en": "You return to the site with a temporary code that works once."
+  },
+  {
+   "id": "sso6",
+   "say": "والموقع، من ورا الستارة، بيبدل الكود ده ب token موقع من Google، مكتوب فيه انت مين.",
+   "speak": "والموقع، من ورا الستارة، بيبدل الكود ده ب token موقع من جوجل، مكتوب فيه انت مين.",
+   "en": "Behind the curtain the site swaps that code for a token signed by Google that says who you are."
+  },
+  {
+   "id": "sso7",
+   "say": "طب لو حد خطف الكود في السكة؟ الموقع بعت من الأول بصمة رقم سري. واللي يبدل الكود، لازم يطلع الرقم نفسه.",
+   "en": "What if somebody grabs the code on the way? At the start the site sent the hash of a secret number. Whoever swaps the code must show the number itself."
+  },
+  {
+   "id": "sso8",
+   "say": "دي اسمها PKCE. وبقت مطلوبة في التوصيات الحديثة.",
+   "speak": "دي اسمها بيكسي. وبقت مطلوبة في التوصيات الحديثة.",
+   "en": "This is called PKCE, and current guidance asks for it."
+  },
+  {
+   "id": "names1",
+   "say": "وفيه اسمين الناس بتخلطهم. OAuth معناها: التطبيق ده مسموحله يعمل كذا نيابة عني.",
+   "speak": "وفيه اسمين الناس بتخلطهم. أوث معناها: التطبيق ده مسموحله يعمل كذا نيابة عني.",
+   "en": "Two names are often mixed up. OAuth means: this app is allowed to do this on my behalf."
+  },
+  {
+   "id": "names2",
+   "say": "و OpenID Connect فوقيها، معناها: وده اسم اللي دخل. واحد للصلاحية، وواحد للهوية.",
+   "speak": "وأوبن آي دي كونكت فوقيها، معناها: وده اسم اللي دخل. واحد للصلاحية، وواحد للهوية.",
+   "en": "OpenID Connect on top of it means: and this is who logged in. One is about permission, one about identity."
+  },
+  {
+   "id": "kerb1",
+   "say": "وفي الشركات فيه نظام أقدم، من التمانينات، ولسه شغال: Kerberos.",
+   "speak": "وفي الشركات فيه نظام أقدم، من التمانينات، ولسه شغال: كيربيروس.",
+   "en": "Inside companies there is an older system, from the eighties, still running: Kerberos."
+  },
+  {
+   "id": "kerb2",
+   "say": "زي الملاهي. بتوري بطاقتك مرة على البوابة، وتاخد تذكرة. وبالتذكرة دي تاخد تذكرة لكل لعبة.",
+   "en": "Like a fun fair: you show your card once at the gate and get a ticket. With it you get a ticket for each ride."
+  },
+  {
+   "id": "kerb3",
+   "say": "والميزة إن ال password متمشيش على الشبكة خالص. والعيب إن البوابة نفسها لو وقعت، كله وقع.",
+   "en": "The advantage: the password never crosses the network. The weakness: if the gate itself falls, everything falls."
+  },
+  {
+   "id": "risk1",
+   "say": "ونفس الكلام على Google. باب واحد قوي، أحسن من خمسين باب ضعيف. بس لو الباب ده اتفتح، كله اتفتح.",
+   "speak": "ونفس الكلام على جوجل. باب واحد قوي، أحسن من خمسين باب ضعيف. بس لو الباب ده اتفتح، كله اتفتح.",
+   "en": "The same goes for Google. One strong door beats fifty weak ones. But if that door opens, all of them open."
+  },
+  {
+   "id": "bind1",
+   "say": "وآخر فكرة، وأقربها لينا. ال token اللي معانا دلوقتي زي الفلوس: اللي ماسكها، يصرفها.",
+   "en": "One last idea, the closest to us. Today's token is like cash: whoever holds it can spend it."
+  },
+  {
+   "id": "bind2",
+   "say": "الحل نربطها بمفتاح جوه شريحة في جهازك. فكل طلب معاه توقيع جديد.",
+   "en": "The answer is to bind it to a key inside a chip in your device, so every request carries a fresh signature."
+  },
+  {
+   "id": "bind3",
+   "say": "ولو حد نسخ ال token لجهازه، ملهاش قيمة. لأن المفتاح مبيتنسخش.",
+   "en": "If somebody copies the token to their own machine it is worthless, because the key cannot be copied."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. بعد الدخول، ال session هي هويتك. فاحميها زي ال password: عشوائية، ومشفرة، وعمرها قصير.",
+   "en": "To sum up: after login the session is your identity. Protect it like a password: random, encrypted, short-lived."
+  },
+  {
+   "id": "recap2",
+   "say": "وفي الدخول الموحد، ال password بتفضل عند جهة واحدة، والباقي بياخد ورقة موقعة.",
+   "en": "With single sign-on the password stays with one party, and the rest get a signed paper."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة تحت. وبعدها افتح ال lab، واسرق session من كل طريقة، وشوف أنهي علامة بتوقفها.",
+   "en": "Go through the questions below. Then open the lab, steal a session in each way, and see which flag stops it."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "steal4",
+   "q": "Malware copies your session cookie. You have MFA. What does the thief need to enter?",
+   "options": [
+    "Your password",
+    "Your code",
+    "Both",
+    "Nothing more"
+   ],
+   "answer": 3,
+   "why": "The cookie is issued after MFA, so it already stands for a finished login."
+  },
+  {
+   "after": "sso3",
+   "q": "You click \"Sign in with Google\" on a small site. Who sees your Google password?",
+   "options": [
+    "The small site",
+    "Only Google",
+    "Both",
+    "Your internet provider"
+   ],
+   "answer": 1,
+   "why": "You type it on Google's own page. The site receives a signed statement about you."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a04-1",
+   "q": "What does the HttpOnly flag do?",
+   "options": [
+    "Encrypts the cookie",
+    "Stops the page's scripts from reading the cookie",
+    "Makes the cookie last longer",
+    "Blocks other sites"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It takes away the simplest way for injected code to steal a session."
+  },
+  {
+   "id": "a04-2",
+   "q": "What is the main price of a self-contained signed token?",
+   "options": [
+    "It needs a database for every check",
+    "It is hard to cancel before it expires",
+    "It cannot carry a name",
+    "It is not signed"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "That is why it is kept short-lived, with a longer token to renew it that can be cancelled."
+  },
+  {
+   "id": "a04-3",
+   "q": "OAuth and OpenID Connect: which is which?",
+   "options": [
+    "Both only encrypt",
+    "OAuth is about permission, OpenID Connect adds identity",
+    "OAuth is about identity only",
+    "They are two names for one thing"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "OAuth lets an app act for you. OpenID Connect also tells it who you are."
+  },
+  {
+   "id": "a04-4",
+   "q": "What does PKCE protect?",
+   "options": [
+    "The password database",
+    "The temporary code, if somebody intercepts it",
+    "The fingerprint",
+    "The private key of the site"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Whoever redeems the code must show the secret whose hash was sent at the start."
+  },
+  {
+   "id": "a04-5",
+   "q": "Why bind a token to a key in a chip?",
+   "options": [
+    "To make it shorter",
+    "So that a copied token is useless on another machine",
+    "To avoid TLS",
+    "To let several people share it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Each request needs a fresh signature by a key that cannot be copied."
+  }
+ ]
+}

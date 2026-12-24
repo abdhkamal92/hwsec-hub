@@ -1,0 +1,316 @@
+{
+ "id": "15.5",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "كارت AI شغال، ومفيش حد مخترقه. وفجأة دقة الموديل وقعت من تمانين في المية لأقل من واحد.",
+   "speak": "كارت إيه آي شغال، ومفيش حد مخترقه. وفجأة دقة الموديل وقعت من تمانين في المية لأقل من واحد.",
+   "en": "An AI card is running and nobody has hacked it. Suddenly the model's accuracy falls from eighty per cent to less than one."
+  },
+  {
+   "id": "hook2",
+   "say": "والسبب؟ bit واحدة اتقلبت في ال memory. وجارك في ال cloud هو اللي قلبها.",
+   "en": "The cause? One bit flipped in memory. And your neighbour in the cloud flipped it."
+  },
+  {
+   "id": "title",
+   "say": "لحد دلوقتي هاجمنا الموديل بالكلام والصور. النهارده ننزل تحت: الشريحة اللي شايلاه.",
+   "en": "So far we attacked models with words and pictures. Today we go below: to the chip that carries them."
+  },
+  {
+   "id": "val1",
+   "say": "ليه الشريحة هدف؟ لأن ال weights ملف، تمنه ممكن يبقى ملايين. وهو لازم يكون مفتوح في ال memory عشان يشتغل.",
+   "en": "Why is the chip a target? The weights are a file that may be worth millions, and it must lie open in memory to work."
+  },
+  {
+   "id": "val2",
+   "say": "وكمان أسرار الناس: كل سؤال سألته، بيعدي من هنا.",
+   "en": "And people's secrets too: every question you asked passes through here."
+  },
+  {
+   "id": "map1",
+   "say": "نرسم الطريق. ال weights على ال disk، وبعدين ال memory، وبعدين ال GPU، وبعدين النتيجة.",
+   "speak": "نرسم الطريق. ال weights على ال disk، وبعدين ال memory، وبعدين ال جي بي يو، وبعدين النتيجة.",
+   "en": "Let us draw the path. The weights are on the disk, then in memory, then in the GPU, and then comes the result."
+  },
+  {
+   "id": "map2",
+   "say": "عند كل محطة، هجوم نعرفه من الموديولز اللي فاتت. مفيش سحر جديد.",
+   "en": "At each stop there is an attack we know from earlier modules. No new magic."
+  },
+  {
+   "id": "st1",
+   "say": "أول هجوم: السرقة من غير ما تفتح أي ملف. هوائي فوق الشريحة.",
+   "en": "The first attack: theft without opening any file. An antenna above the chip."
+  },
+  {
+   "id": "st2",
+   "say": "كل طبقة في الشبكة ليها شكل في الإشارة. طبقة كبيرة، أطول. ونوع مختلف، إيقاع مختلف.",
+   "en": "Every layer of the network has its own shape in the signal. A big layer is longer, a different type has a different rhythm."
+  },
+  {
+   "id": "st3",
+   "say": "في 2024، باحثين عملوها على شريحة AI تجارية من Google، للأجهزة الصغيرة. طبقة ورا طبقة.",
+   "speak": "في ألفين أربعة وعشرين، باحثين عملوها على شريحة إيه آي تجارية من جوجل، للأجهزة الصغيرة. طبقة ورا طبقة.",
+   "en": "In 2024 researchers did it on a commercial Google AI chip for small devices, layer after layer."
+  },
+  {
+   "id": "st4",
+   "say": "ورجعوا تركيب الموديل بدقة فوق تسعة وتسعين في المية. التركيب، مش ال weights كلها.",
+   "en": "They recovered the structure of the model with over ninety-nine per cent accuracy. The structure, not all of the weights."
+  },
+  {
+   "id": "st5",
+   "say": "ومع التركيب، المهاجم يدرب نسخة قريبة جدًا. وفر على نفسه أصعب جزء.",
+   "en": "With the structure, the attacker trains a very close copy, and has been spared the hardest part."
+  },
+  {
+   "id": "wt1",
+   "say": "وال weights نفسها؟ دي نفس حكاية ال AES. الشريحة بتضرب رقم معروف، في رقم سري.",
+   "speak": "وال weights نفسها؟ دي نفس حكاية ال إيه إي إس. الشريحة بتضرب رقم معروف، في رقم سري.",
+   "en": "And the weights themselves? The same story as AES. The chip multiplies a known number by a secret one."
+  },
+  {
+   "id": "wt2",
+   "say": "الدخل انت اللي بتبعته. وال weight ثابت. فالقياس والتخمين والارتباط، شغالين بالظبط.",
+   "en": "You send the input, and the weight is fixed. So measuring, guessing and correlating work just the same."
+  },
+  {
+   "id": "wt3",
+   "say": "الفرق إن ال AES فيه ستاشر byte. وهنا ملايين. فالهجوم ممكن على شبكة صغيرة، ومتعب جدًا على موديل ضخم.",
+   "speak": "الفرق إن ال إيه إي إس فيه ستاشر byte. وهنا ملايين. فالهجوم ممكن على شبكة صغيرة، ومتعب جدًا على موديل ضخم.",
+   "en": "The difference is that AES has sixteen bytes and here there are millions. So it is feasible on a small network and very laborious on a huge one."
+  },
+  {
+   "id": "rh1",
+   "say": "تاني هجوم، وده بتاع أول الفيديو: Rowhammer، على memory ال GPU.",
+   "speak": "تاني هجوم، وده بتاع أول الفيديو: Rowhammer، على memory ال جي بي يو.",
+   "en": "The second attack, the one from the start: Rowhammer, on GPU memory."
+  },
+  {
+   "id": "rh2",
+   "say": "فاكر؟ تقرا صفين بسرعة، فالصف اللي في النص يتقلب فيه bit.",
+   "en": "Remember? Read two rows quickly and a bit flips in the row between them."
+  },
+  {
+   "id": "rh3",
+   "say": "في 2025، باحثين عملوها على كارت NVIDIA حقيقي. وقلبوا تمن bits.",
+   "speak": "في ألفين خمسة وعشرين، باحثين عملوها على كارت إنفيديا حقيقي. وقلبوا تمن bits.",
+   "en": "In 2025 researchers did it on a real NVIDIA card and flipped eight bits."
+  },
+  {
+   "id": "rh4",
+   "say": "وتمنهم كفاية. لأن ال weight رقم عشري: فيه exponent. اقلب أعلى bit فيه، والرقم يبقى أكبر بآلاف المرات.",
+   "en": "And that is enough. A weight is a floating-point number with an exponent. Flip its top bit and the number becomes many thousands of times bigger."
+  },
+  {
+   "id": "rh5",
+   "say": "رقم واحد مجنون في النص، بيبوظ كل اللي بعده. فالموديل كله بيخرف.",
+   "en": "One mad number in the middle spoils everything after it, and the whole model talks nonsense."
+  },
+  {
+   "id": "rh6",
+   "say": "والأسوأ من الخراب الواضح، خراب هادي. bit متختارة بعناية، تعمل backdoor، والدقة تفضل زي ما هي.",
+   "en": "Worse than obvious damage is quiet damage: a carefully chosen bit makes a backdoor while the accuracy stays the same."
+  },
+  {
+   "id": "rh7",
+   "say": "الدفاع: ECC. بتصلح bit واحدة. بتكلف شوية سرعة ومساحة، بس شغلها.",
+   "speak": "الدفاع: إي سي سي. بتصلح bit واحدة. بتكلف شوية سرعة ومساحة، بس شغلها.",
+   "en": "The defence is ECC, which corrects a single bit. It costs some speed and space, but turn it on."
+  },
+  {
+   "id": "lo1",
+   "say": "تالت هجوم: البواقي. برنامج خلص على ال GPU، وساب داتا في ال memory الداخلية.",
+   "speak": "تالت هجوم: البواقي. برنامج خلص على ال جي بي يو، وساب داتا في ال memory الداخلية.",
+   "en": "The third attack: leftovers. A program finished on the GPU and left data in its local memory."
+  },
+  {
+   "id": "lo2",
+   "say": "البرنامج اللي بعده، بتاع حد تاني، قرا البواقي دي. وفيها أجزاء من كلام موديل.",
+   "en": "The next program, somebody else's, read those leftovers. They held parts of a model's conversation."
+  },
+  {
+   "id": "lo3",
+   "say": "وده اتلقى فعلًا في كروت من كذا شركة، واتنشر في 2024. والإصلاح بسيط: امسح قبل ما تسلم.",
+   "speak": "وده اتلقى فعلًا في كروت من كذا شركة، واتنشر في ألفين أربعة وعشرين. والإصلاح بسيط: امسح قبل ما تسلم.",
+   "en": "This was really found in cards from several vendors and published in 2024. The fix is simple: wipe before handing over."
+  },
+  {
+   "id": "lo4",
+   "say": "نفس قاعدة الشرايح: أي مورد بيتشارك، يتنضف بين كل اتنين.",
+   "en": "The same rule as in chips: any shared resource is cleaned between two users."
+  },
+  {
+   "id": "cc1",
+   "say": "دلوقتي الدفاع الكبير: confidential computing، بس لل GPU.",
+   "speak": "دلوقتي الدفاع الكبير: confidential computing، بس لل جي بي يو.",
+   "en": "Now the big defence: confidential computing, for the GPU."
+  },
+  {
+   "id": "cc2",
+   "say": "ال processor وال GPU بيتعرفوا على بعض بشهادات، وبيتفقوا على مفتاح. والكلام بينهم مشفر.",
+   "speak": "ال processor وال جي بي يو بيتعرفوا على بعض بشهادات، وبيتفقوا على مفتاح. والكلام بينهم مشفر.",
+   "en": "The processor and the GPU identify each other with certificates and agree on a key, and what passes between them is encrypted."
+  },
+  {
+   "id": "cc3",
+   "say": "والمستخدم بيراجع ال attestation: الكارت حقيقي؟ وال firmware سليم؟ وبعدها بس، يبعت الداتا.",
+   "en": "The user checks the attestation: is the card genuine, is the firmware right? Only then is the data sent."
+  },
+  {
+   "id": "cc4",
+   "say": "والتكلفة؟ على كارت حديث، دراسة قاست أقل من سبعة في المية في المتوسط. لأن التقيل جوه ال GPU، والتشفير على الباب بس.",
+   "speak": "والتكلفة؟ على كارت حديث، دراسة قاست أقل من سبعة في المية في المتوسط. لأن التقيل جوه ال جي بي يو، والتشفير على الباب بس.",
+   "en": "The cost? On a modern card one study measured under seven per cent on average, because the heavy work is inside the GPU and the encryption is only at the door."
+  },
+  {
+   "id": "cc5",
+   "say": "وحدوده زي ما شفنا: هجوم لوحة ال memory في 2025، طلع مفاتيح ال attestation بتاعت ال processor. فالكارت بيثق في حد مكشوف.",
+   "speak": "وحدوده زي ما شفنا: هجوم لوحة ال memory في ألفين خمسة وعشرين، طلع مفاتيح ال attestation بتاعت ال processor. فالكارت بيثق في حد مكشوف.",
+   "en": "And its limits, as we saw: the 2025 memory-board attack pulled out the processor's attestation keys, so the card was trusting somebody exposed."
+  },
+  {
+   "id": "edge1",
+   "say": "وعلى الأجهزة الصغيرة؟ كاميرا في الشارع، فيها موديل، واللي عايز يسرقه ماسكها في إيده.",
+   "en": "And small devices? A camera in the street holds a model, and the thief holds the camera."
+  },
+  {
+   "id": "edge2",
+   "say": "شفر ال weights على ال flash، بمفتاح من PUF. وفك التشفير جوه المسرع، على سلك خاص. زي ما عملنا مع المفاتيح.",
+   "speak": "شفر ال weights على ال flash، بمفتاح من puff. وفك التشفير جوه المسرع، على سلك خاص. زي ما عملنا مع المفاتيح.",
+   "en": "Encrypt the weights in flash with a key from a PUF, and decrypt inside the accelerator, over a private wire, as we did with keys."
+  },
+  {
+   "id": "edge3",
+   "say": "ووقع الموديل. الشريحة متشغلش weights مش موقعة. وده secure boot، بس للموديل.",
+   "en": "And sign the model. The chip does not run unsigned weights. That is secure boot, for the model."
+  },
+  {
+   "id": "chk",
+   "say": "ووقت الشغل: checksum على ال weights كل شوية. وسؤال تعرف إجابته، تسأله كل ساعة. لو الإجابة اتغيرت، فيه حاجة.",
+   "en": "While it runs: a checksum over the weights every so often, and a question whose answer you know, asked every hour. If the answer changes, something happened."
+  },
+  {
+   "id": "an",
+   "say": "ولمصممين ال analog: فيه شرايح بتحسب جوه ال memory نفسها، بالتيار. ال weight بقى conductance. فالتسريب والحرارة والتقادم، بقوا security.",
+   "speak": "ولمصممين الأنالوج: فيه شرايح بتحسب جوه ال memory نفسها، بالتيار. ال weight بقى conductance. فالتسريب والحرارة والتقادم، بقوا security.",
+   "en": "For analog designers: some chips compute inside the memory itself, with current. The weight becomes a conductance, so leakage, temperature and ageing become security."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. موديل ال AI في الآخر أرقام في memory. فبيتسرق، وبيتقلب، وبيتسرب، زي أي مفتاح.",
+   "speak": "نلخص. موديل ال إيه آي في الآخر أرقام في memory. فبيتسرق، وبيتقلب، وبيتسرب، زي أي مفتاح.",
+   "en": "To sum up: an AI model is in the end numbers in memory. So it can be stolen, flipped and leaked, like any key."
+  },
+  {
+   "id": "recap2",
+   "say": "والدفاع موجود: ECC، وتنضيف، وتوقيع، وتشفير، و attestation. كله من الموديولز اللي فاتت.",
+   "speak": "والدفاع موجود: إي سي سي، وتنضيف، وتوقيع، وتشفير، و attestation. كله من الموديولز اللي فاتت.",
+   "en": "And the defence exists: ECC, cleaning, signing, encryption and attestation. All of it from the earlier modules."
+  },
+  {
+   "id": "lab",
+   "say": "افتح ال lab، واقلب bit واحدة في weight. وشوف أنهي bit بتعدي في هدوء، وأنهي واحدة بتوقع كل حاجة.",
+   "en": "Open the lab and flip one bit in a weight. See which bit passes quietly and which brings everything down."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "rh4",
+   "q": "Which bit of a floating-point weight does the most damage when it flips?",
+   "options": [
+    "The lowest bit of the fraction",
+    "The top bit of the exponent",
+    "The sign",
+    "They are all equal"
+   ],
+   "answer": 1,
+   "why": "It can multiply the value by a huge factor."
+  },
+  {
+   "after": "wt2",
+   "q": "Why can power analysis recover weights from a small network?",
+   "options": [
+    "Weights are written on the screen",
+    "A known input is multiplied by a fixed secret number",
+    "The network is slow",
+    "Weights are random"
+   ],
+   "answer": 1,
+   "why": "It is the same setting as a known plaintext and a secret AES key."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a155-1",
+   "q": "What did the 2024 antenna attack recover from a commercial AI chip?",
+   "options": [
+    "The user's password",
+    "The structure and settings of the model's layers",
+    "Every weight",
+    "The chip's price"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "That spares the attacker the hardest part of copying the model."
+  },
+  {
+   "id": "a155-2",
+   "q": "What is the fix for data left in GPU memory?",
+   "options": [
+    "A bigger GPU",
+    "Clearing memory between users",
+    "A longer prompt",
+    "Turning off the fan"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Any shared resource must be cleaned before it is handed over."
+  },
+  {
+   "id": "a155-3",
+   "q": "Why is the overhead of a confidential GPU small in many workloads?",
+   "options": [
+    "It uses no encryption",
+    "Encryption happens at the door, and the heavy work stays inside",
+    "The model is smaller",
+    "It skips layers"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Transfers cost more. Computation inside runs at normal speed."
+  },
+  {
+   "id": "a155-4",
+   "q": "How do you stop a stolen camera from giving away its model?",
+   "options": [
+    "Hide the camera",
+    "Encrypt the weights with a device key and decrypt inside the accelerator",
+    "Use a longer cable",
+    "Delete the model daily"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Then the flash holds only ciphertext."
+  },
+  {
+   "id": "a155-5",
+   "q": "What catches a flipped weight while the system runs?",
+   "options": [
+    "A new logo",
+    "ECC, a checksum over the weights, and a known test question",
+    "A faster clock",
+    "More users"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The model itself keeps answering confidently, only wrongly."
+  }
+ ]
+}

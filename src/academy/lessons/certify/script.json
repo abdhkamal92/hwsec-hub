@@ -1,0 +1,320 @@
+{
+ "id": "14.4",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "الشريحة معاها شهادة أمان من أعلى مستوى. وبعد سنة، باحثين كسروها. الشهادة كانت مزورة؟",
+   "en": "A chip has a security certificate of the highest level. A year later researchers broke it. Was the certificate a fake?"
+  },
+  {
+   "id": "hook2",
+   "say": "لأ. الشهادة سليمة. بس مقالتش اللي انت فاكرها قالته.",
+   "en": "No. The certificate is fine. It just did not say what you thought it said."
+  },
+  {
+   "id": "title",
+   "say": "فتعالى نقرا الشهادات صح. بتثبت إيه، ومبتثبتش إيه، وتسأل عن إيه؟",
+   "en": "So let us learn to read certificates. What do they prove, what do they not, and what should you ask?"
+  },
+  {
+   "id": "why1",
+   "say": "ليه أصلًا فيه شهادات؟ لأن البنك مش هيفتح كل شريحة بنفسه. محتاج حد محايد يختبرها.",
+   "en": "Why have certificates at all? Because a bank will not open every chip itself. It needs a neutral party to test it."
+  },
+  {
+   "id": "why2",
+   "say": "تلات أطراف. الشركة اللي بتصمم، ومعمل مستقل بيهاجم، وجهة حكومية بتراجع وتوقع.",
+   "en": "Three parties: the company that designs, an independent lab that attacks, and a public body that reviews and signs."
+  },
+  {
+   "id": "cc1",
+   "say": "أشهر نظام اسمه Common Criteria. وفيه ورقة أهم من الشهادة نفسها: ال Security Target.",
+   "en": "The best known system is Common Criteria, and it has a paper more important than the certificate: the Security Target."
+  },
+  {
+   "id": "cc2",
+   "say": "الشركة بتكتب فيها: ده المنتج، ودي حدوده، وده المهاجم اللي بندافع ضده.",
+   "en": "In it the company writes: this is the product, these are its borders, and this is the attacker we defend against."
+  },
+  {
+   "id": "cc3",
+   "say": "والمعمل بيختبر اللي مكتوب، وبس. فلو كتبت: المهاجم معندوش وصول للجهاز، محدش هيجرب ال glitch.",
+   "en": "And the lab tests what is written, and only that. Write that the attacker has no access to the device, and nobody will try a glitch."
+  },
+  {
+   "id": "cc4",
+   "say": "عشان كده فيه حاجة اسمها protection profile. متطلبات موحدة لنوع منتج كامل، زي كروت البنك. فالشركة متختارش الأسهل.",
+   "en": "That is why there are protection profiles: common requirements for a whole kind of product, like bank cards, so a company cannot pick the easy ones."
+  },
+  {
+   "id": "eal1",
+   "say": "وبعدها الرقم المشهور: EAL، من واحد لسبعة.",
+   "speak": "وبعدها الرقم المشهور: إي إيه إل، من واحد لسبعة.",
+   "en": "Then the famous number: EAL, from one to seven."
+  },
+  {
+   "id": "eal2",
+   "say": "وأغلب الناس فاكراه مستوى القوة. هو مستوى التدقيق. راجعنا قد إيه، مش الشريحة قوية قد إيه.",
+   "en": "Most people think it is the level of strength. It is the level of scrutiny: how much was checked, not how strong the chip is."
+  },
+  {
+   "id": "eal3",
+   "say": "زي امتحان. خمسة يعني سألنا أسئلة أكتر، وشفنا التصميم من جوه. مش يعني الإجابات أصعب.",
+   "en": "Like an exam: level five means more questions and a look inside the design, not that the product is harder to break."
+  },
+  {
+   "id": "van1",
+   "say": "السطر اللي يهمك فعلًا اسمه AVA_VAN. ده تحليل الثغرات. من واحد لخمسة.",
+   "speak": "السطر اللي يهمك فعلًا اسمه إيه في إيه فان. ده تحليل الثغرات. من واحد لخمسة.",
+   "en": "The line you really care about is called AVA_VAN, the vulnerability analysis, from one to five."
+  },
+  {
+   "id": "van2",
+   "say": "خمسة معناها: المعمل هاجم بخبراء، وأدوات غالية، ووقت. وده اللي بنطلبه لكروت البنوك.",
+   "en": "Five means the lab attacked with experts, expensive tools and time. That is what we ask of bank cards."
+  },
+  {
+   "id": "van3",
+   "say": "وبيحسبوها بالنقط. الهجوم أخد وقت قد إيه؟ محتاج خبرة قد إيه؟ كام عينة؟ ومعدات بكام؟",
+   "en": "They count it in points. How long did the attack take? How much skill, how many samples, how costly the tools?"
+  },
+  {
+   "id": "van4",
+   "say": "لو الهجوم محتاج نقط أكتر من الحد، يبقى نجحت. يعني: ممكن تتكسر، بس بتمن عالي.",
+   "en": "If the attack needs more points than the limit, you pass. In other words: it can be broken, but at a high price."
+  },
+  {
+   "id": "fips1",
+   "say": "النظام التاني أمريكي، FIPS 140-3. وده مخصوص لموديول التشفير.",
+   "speak": "النظام التاني أمريكي، فيبس، مية وأربعين شرطة تلاتة. وده مخصوص لموديول التشفير.",
+   "en": "The second system is American, FIPS 140-3, and is only about the cryptographic module."
+  },
+  {
+   "id": "fips2",
+   "say": "بيسأل: الخوارزميات صح؟ بتختبر نفسها وقت التشغيل؟ والصندوق بيقاوم الفتح؟ أربع مستويات.",
+   "en": "It asks: are the algorithms right? Does it test itself at start-up? Does the box resist opening? Four levels."
+  },
+  {
+   "id": "fips3",
+   "say": "وخد بالك من التاريخ. الشهادات القديمة، 140-2، اتنقلت للأرشيف في سبتمبر 2026.",
+   "speak": "وخد بالك من التاريخ. شهادات النسخة القديمة، اتنقلت للأرشيف في سبتمبر اللي فات، ألفين ستة وعشرين.",
+   "en": "And mind the date. The older certificates, 140-2, moved to the historical list in September 2026."
+  },
+  {
+   "id": "fips4",
+   "say": "مش معناها إنها اتكسرت. بس لو بتبيع لجهة أمريكية، اسأل عن الجديدة.",
+   "en": "That does not mean they are broken. But if you sell to a US agency, ask about the new one."
+  },
+  {
+   "id": "iot1",
+   "say": "طب جهاز صغير بعشرة دولار؟ التقييم الكامل ممكن ياخد شهور، ويتكلف أكتر من المنتج نفسه.",
+   "en": "And a small ten-dollar device? A full evaluation can take months and cost more than the product earns."
+  },
+  {
+   "id": "iot2",
+   "say": "فطلعت أنظمة أخف. SESIP، و PSA Certified. نفس الفكرة، بس أقصر، ومقسمة.",
+   "speak": "فطلعت أنظمة أخف. سيسيب، و بي إس إيه Certified. نفس الفكرة، بس أقصر، ومقسمة.",
+   "en": "So lighter systems appeared: SESIP and PSA Certified. The same idea, but shorter and in pieces."
+  },
+  {
+   "id": "iot3",
+   "say": "وأحلى حاجة فيها: التركيب. الشريحة معاها شهادة، فالمنتج اللي عليها يبني فوقها، وميعيدش من الأول.",
+   "en": "Their best feature is composition. The chip has a certificate, so the product on top builds on it and does not start again."
+  },
+  {
+   "id": "eu1",
+   "say": "وفي أوروبا، النظام الموحد اسمه EUCC. مبني على Common Criteria، والشهادات بدأت تطلع من 2025.",
+   "speak": "وفي أوروبا، النظام الموحد اسمه إي يو سي سي. مبني على Common Criteria، والشهادات بدأت تطلع من ألفين خمسة وعشرين.",
+   "en": "In Europe the common scheme is EUCC. It is built on Common Criteria, and certificates can be issued since 2025."
+  },
+  {
+   "id": "eu2",
+   "say": "وفيه مستويين: substantial، و high. ومعاهم حاجة مهمة: لازم تتابع الثغرات بعد الشهادة، مش قبلها بس.",
+   "en": "It has two levels, substantial and high. And something important: you must follow up on holes after the certificate, not only before."
+  },
+  {
+   "id": "no1",
+   "say": "دلوقتي: الشهادة مبتقولش إيه؟ أول حاجة: مبتقولش إنك ركبتها صح.",
+   "en": "Now, what does a certificate not say? First: it does not say that you used the chip correctly."
+  },
+  {
+   "id": "no2",
+   "say": "الشريحة معاها كتاب إرشادات. مكتوب فيه: راجع كل نتيجة مرتين. لو ماعملتش كده، الشهادة مش ليك.",
+   "en": "The chip comes with a guidance book. It says: check every result twice. If you did not, the certificate is not for you."
+  },
+  {
+   "id": "no3",
+   "say": "تاني حاجة: مبتقولش حاجة عن بكرة. هي صورة في يوم معين، بهجمات اليوم ده.",
+   "en": "Second: it says nothing about tomorrow. It is a photograph on a certain day, with that day's attacks."
+  },
+  {
+   "id": "no4",
+   "say": "وده اللي حصل في EUCLEAK. حوالي تمانين تقييم، ومحدش قاس الخطوة الصغيرة دي.",
+   "speak": "وده اللي حصل في يو سي ليك. حوالي تمانين تقييم، ومحدش قاس الخطوة الصغيرة دي.",
+   "en": "That is what happened with EUCLEAK: about eighty evaluations, and nobody measured that small step."
+  },
+  {
+   "id": "no5",
+   "say": "تالت حاجة: ال version. الشهادة على إصدار معين. update واحد لل firmware، ومبقتش نفس المنتج.",
+   "en": "Third: the version. The certificate is for one release. One firmware update, and it is no longer the same product."
+  },
+  {
+   "id": "no6",
+   "say": "وهنا معضلة حقيقية: لقيت ثغرة. تصلحها وتخسر الشهادة، ولا تسيبها وتفضل معتمد؟",
+   "en": "Here is a real dilemma: you find a hole. Fix it and lose the certificate, or leave it and stay certified?"
+  },
+  {
+   "id": "no7",
+   "say": "الأنظمة الحديثة عاملة طريق سريع للإصلاح. فاسأل عنه من الأول.",
+   "en": "Modern schemes have a fast lane for fixes. So ask about it from the start."
+  },
+  {
+   "id": "ask1",
+   "say": "فلما مورد يقولك: احنا certified. اسأل خمس أسئلة.",
+   "en": "So when a supplier says, we are certified, ask five questions."
+  },
+  {
+   "id": "ask2",
+   "say": "أنهي نظام، وأنهي مستوى؟ وأنهي version بالظبط؟",
+   "en": "Which scheme and which level? Which version exactly?"
+  },
+  {
+   "id": "ask3",
+   "say": "مين المهاجم المكتوب في ال Security Target؟ وهل ده المهاجم بتاعي؟",
+   "en": "Who is the attacker written in the Security Target? And is that my attacker?"
+  },
+  {
+   "id": "ask4",
+   "say": "والشهادة لسه سارية؟ وفين كتاب الإرشادات؟ الشهادات دي على الإنترنت، فراجعها بنفسك.",
+   "en": "Is the certificate still valid? And where is the guidance book? These certificates are online, so check them yourself."
+  },
+  {
+   "id": "you1",
+   "say": "ولو انت اللي بتصمم؟ ابدأ بيها من أول يوم. مش في الآخر.",
+   "en": "And if you are the designer? Start with it on day one, not at the end."
+  },
+  {
+   "id": "you2",
+   "say": "المعمل هيطلب: فين المتطلبات، وفين التصميم، وفين الاختبار بتاع كل متطلب؟ لو مكتوبين من الأول، سهلة.",
+   "en": "The lab will ask: where are the requirements, the design, and the test for each requirement? If written from the start, it is easy."
+  },
+  {
+   "id": "you3",
+   "say": "لو هتكتبهم بعد ال tape-out، هتدفع مرتين. وممكن تكتشف إنك محتاج تعيد الشريحة.",
+   "en": "If you write them after tape-out you pay twice, and may find that you need a new chip."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. الشهادة بتقول: حد محايد هاجم المنتج ده، بالإصدار ده، بالمهاجم المكتوب ده.",
+   "en": "To sum up: a certificate says that somebody neutral attacked this product, in this version, as this written attacker."
+  },
+  {
+   "id": "recap2",
+   "say": "مبتقولش إنه مبيتكسرش. ومبتقولش إنك استخدمته صح. فاقرا ال Security Target.",
+   "en": "It does not say it cannot be broken, nor that you used it right. So read the Security Target."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة. وبعدها هات شهادة منتج عندك من الإنترنت، ودور على المهاجم المكتوب فيها.",
+   "en": "Go through the questions. Then find the certificate of a product you own online, and look for the attacker written in it."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "cc3",
+   "q": "The Security Target says attackers have no physical access. The lab finds no problem. What about glitching?",
+   "options": [
+    "It was tested and passed",
+    "It was not tested",
+    "It is impossible",
+    "It is always tested"
+   ],
+   "answer": 1,
+   "why": "A lab tests the claims as written."
+  },
+  {
+   "after": "eal3",
+   "q": "Product A has EAL5, product B has EAL4. Which is harder to break?",
+   "options": [
+    "A, always",
+    "B",
+    "You cannot tell from that number",
+    "They are equal"
+   ],
+   "answer": 2,
+   "why": "EAL is depth of checking. Look at the vulnerability analysis level and the written attacker."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a144-1",
+   "q": "What does AVA_VAN.5 tell you?",
+   "options": [
+    "The chip has five shields",
+    "Skilled attackers with time and costly tools were part of the test",
+    "It passed five times",
+    "It is valid five years"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is the line about resistance to attack."
+  },
+  {
+   "id": "a144-2",
+   "q": "What happens to a certificate after a firmware update?",
+   "options": [
+    "It improves",
+    "It covers the old version, so the change must be handled in the scheme",
+    "It is renewed by itself",
+    "Nothing"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Ask in advance how fixes are treated."
+  },
+  {
+   "id": "a144-3",
+   "q": "A FIPS 140-2 certificate is now on the historical list. What does that mean?",
+   "options": [
+    "The module was broken",
+    "Its validation period is over, so new purchases should look at 140-3",
+    "It is illegal",
+    "It is faster"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Agencies may still use such modules in existing systems."
+  },
+  {
+   "id": "a144-4",
+   "q": "What is the benefit of composition?",
+   "options": [
+    "Smaller chips",
+    "A product builds on the chip's certificate instead of starting again",
+    "No tests at all",
+    "Cheaper labs only"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "You still have to follow the chip's guidance."
+  },
+  {
+   "id": "a144-5",
+   "q": "When should a design team start preparing for certification?",
+   "options": [
+    "After tape-out",
+    "At the start, with requirements and tests linked",
+    "When a customer complains",
+    "Never"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Writing evidence afterwards costs twice, and may reveal a needed respin."
+  }
+ ]
+}

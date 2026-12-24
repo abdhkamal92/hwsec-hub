@@ -1,0 +1,302 @@
+{
+ "id": "11.4",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "السيرفر بتاعك في مبنى شركة تانية، في بلد تانية. وانت عايز تشغل عليه أسرارك.",
+   "en": "Your server is in another company's building, in another country. And you want to run your secrets on it."
+  },
+  {
+   "id": "hook2",
+   "say": "والأدمن بتاعهم يقدر يقرا أي memory. فإزاي تخلي مدير الجهاز نفسه، ميشوفش حاجة؟",
+   "en": "Their administrator can read any memory. So how do you make sure that even the master of the machine sees nothing?"
+  },
+  {
+   "id": "title",
+   "say": "الإجابة عيلة اسمها TEE. خمس أسماء بتسمعهم كتير. تعالى نقارنهم، ونشوف مين اتكسر وإزاي.",
+   "speak": "الإجابة عيلة اسمها تي إي إي. خمس أسماء بتسمعهم كتير. تعالى نقارنهم، ونشوف مين اتكسر وإزاي.",
+   "en": "The answer is a family called TEEs. You hear five names a lot. Let us compare them, and see which broke and how."
+  },
+  {
+   "id": "idea1",
+   "say": "الفكرة واحدة في كلهم. ال processor نفسه بيرسم حدود، وال operating system برا الحدود دي.",
+   "en": "The idea is the same in all. The processor itself draws a border, and the operating system is outside it."
+  },
+  {
+   "id": "idea2",
+   "say": "والفرق الوحيد: الحدود دي حوالين إيه؟ عالم؟ ولا تطبيق؟ ولا machine كاملة؟",
+   "en": "The only difference: what does the border surround? A world? An application? A whole machine?"
+  },
+  {
+   "id": "tz1",
+   "say": "أقدمهم TrustZone، من Arm. بيقسم ال processor لعالمين. عادي، وآمن.",
+   "speak": "أقدمهم TrustZone، من آرم. بيقسم ال processor لعالمين. عادي، وآمن.",
+   "en": "The oldest is TrustZone, from Arm. It splits the processor into two worlds: normal and secure."
+  },
+  {
+   "id": "tz2",
+   "say": "كل طلب لل memory ماشي ومعاه bit واحدة، بتقول هو من أنهي عالم. وال memory بترفض الغريب.",
+   "en": "Every memory request carries one bit that says which world it is from, and the memory refuses the stranger."
+  },
+  {
+   "id": "tz3",
+   "say": "حلو للموبايل: بصمة، ودفع، ومفاتيح. بس عالم آمن واحد بس، وكل اللي جواه بيثقوا في بعض.",
+   "en": "Good for a phone: fingerprint, payment, keys. But there is only one secure world, and everything in it trusts everything else."
+  },
+  {
+   "id": "tz4",
+   "say": "لو تطبيق واحد جواه فيه ثغرة، ممكن يقع معاه الباقي.",
+   "en": "If one application inside has a hole, the rest may fall with it."
+  },
+  {
+   "id": "tz5",
+   "say": "وهو أصلًا مش بيشفر ال memory. فاللي ماسك الجهاز وبيقيس الأسلاك، برا حساباته.",
+   "en": "And by itself it does not encrypt memory. Somebody holding the device and probing the wires is outside its plan."
+  },
+  {
+   "id": "sgx1",
+   "say": "بعده SGX، من Intel. الحدود حوالين حتة من تطبيق واحد، اسمها enclave.",
+   "speak": "بعده إس جي إكس، من إنتل. الحدود حوالين حتة من تطبيق واحد، اسمها enclave.",
+   "en": "Next is SGX, from Intel. The border surrounds a piece of one application, called an enclave."
+  },
+  {
+   "id": "sgx2",
+   "say": "صغيرة جدًا، فتراجعها سطر سطر. وال memory بتاعتها متشفرة.",
+   "en": "Very small, so you can review it line by line. And its memory is encrypted."
+  },
+  {
+   "id": "sgx3",
+   "say": "بس تعبها إنك لازم تعيد تقسيم برنامجك. وال operating system، اللي هو عدوك، هو اللي بيخدمها.",
+   "en": "The pain is that you must split your program again. And the operating system, your enemy, still serves it."
+  },
+  {
+   "id": "sgx4",
+   "say": "تخيل عدوك هو اللي بيشغلك، ويوقفك بعد كل خطوة، ويبص على ال cache. ده جنة لل side channels.",
+   "en": "Imagine your enemy runs you, stops you after every step, and looks at the cache. That is heaven for side channels."
+  },
+  {
+   "id": "vm1",
+   "say": "فالجيل الجديد كبر الحدود. machine كاملة، بال operating system بتاعك.",
+   "en": "So the new generation made the border bigger: a whole machine, with your own operating system."
+  },
+  {
+   "id": "vm2",
+   "say": "TDX من Intel، و SEV-SNP من AMD، و CCA من Arm. تلات أسماء لنفس الفكرة تقريبًا.",
+   "speak": "تي دي إكس من إنتل، و سيف إس إن بي من إيه إم دي، و سي سي إيه من آرم. تلات أسماء لنفس الفكرة تقريبًا.",
+   "en": "TDX from Intel, SEV-SNP from AMD, and CCA from Arm. Three names for almost the same idea."
+  },
+  {
+   "id": "vm3",
+   "say": "ميزتها إنك تنقل برنامجك زي ما هو. وعيبها إن اللي بتثق فيه بقى كبير: operating system كامل.",
+   "en": "The gain: you move your program as it is. The cost: what you must trust is now big, a whole operating system."
+  },
+  {
+   "id": "vm4",
+   "say": "واللي برا، ال hypervisor، لسه بيشغلك وبيقدر يطفيك. فهي بتحمي السرية، مش بتضمن إنك تفضل شغال.",
+   "en": "The hypervisor outside still runs you and can switch you off. It protects secrecy, not staying alive."
+  },
+  {
+   "id": "cmp1",
+   "say": "نحطهم على خط. كل ما الحدود تكبر، الشغل أسهل، واللي بتثق فيه أكتر. مفيش غدا مجاني.",
+   "en": "Put them on a line. The bigger the border, the easier the work and the more you must trust. No free lunch."
+  },
+  {
+   "id": "io1",
+   "say": "ومتنساش إن الحدود دي حوالين ال processor وال memory. الكيبورد، والشبكة، وال disk كلهم برا.",
+   "en": "And remember that the border surrounds processor and memory. Keyboard, network and disk are all outside."
+  },
+  {
+   "id": "io2",
+   "say": "فأي حاجة تخرج، تتشفر. وأي حاجة تدخل، تتراجع.",
+   "en": "So whatever leaves is encrypted, and whatever enters is checked."
+  },
+  {
+   "id": "bk1",
+   "say": "دلوقتي: اتكسروا إزاي؟ أول باب، side channels. السر مبيتقراش، بس أثره في ال cache بيبان.",
+   "en": "Now, how were they broken? The first door is side channels. The secret is not read, but its trace shows in the cache."
+  },
+  {
+   "id": "bk2",
+   "say": "تاني باب، الكهربا. أدمن خبيث قلل فولت ال processor من ال software، فالحسبة جوه ال enclave غلطت. والغلطة طلعت المفتاح.",
+   "en": "The second door is power. A malicious administrator lowered the processor's voltage from software, a calculation inside the enclave went wrong, and the mistake gave away the key."
+  },
+  {
+   "id": "bk3",
+   "say": "تالت باب، وأحدثهم: سلك ال memory. في 2025، باحثين حطوا لوحة صغيرة بين ال processor وال memory.",
+   "speak": "تالت باب، وأحدثهم: سلك ال memory. في ألفين خمسة وعشرين، باحثين حطوا لوحة صغيرة بين ال processor وال memory.",
+   "en": "The third door, and the newest: the memory wires. In 2025 researchers put a small board between processor and memory."
+  },
+  {
+   "id": "bk4",
+   "say": "التكلفة أقل من ألف دولار. وال memory متشفرة. فإيه اللي نفعهم؟",
+   "en": "It cost less than a thousand dollars. And the memory is encrypted. So what helped them?"
+  },
+  {
+   "id": "bk5",
+   "say": "نفس الداتا، في نفس المكان، بتطلع نفس الكلام المشفر كل مرة.",
+   "en": "The same data in the same place gives the same ciphertext every time."
+  },
+  {
+   "id": "bk6",
+   "say": "فاكر صورة ال ECB؟ نفس الدرس. لو شفت القيمة اتكررت، عرفت حاجة. ومن كام تكرار، عرفوا المفتاح.",
+   "speak": "فاكر صورة ال إي سي بي؟ نفس الدرس. لو شفت القيمة اتكررت، عرفت حاجة. ومن كام تكرار، عرفوا المفتاح.",
+   "en": "Remember the ECB picture? The same lesson. If you see a value repeat, you learned something. From enough repeats they learned the key."
+  },
+  {
+   "id": "bk7",
+   "say": "ليه المصممين عملوا كده؟ عشان السرعة والحجم. رقم جديد لكل كتابة، محتاج مكان يتخزن فيه.",
+   "en": "Why was it designed so? For speed and size. A fresh number for every write needs somewhere to be stored."
+  },
+  {
+   "id": "bk8",
+   "say": "ورد الشركات كان: الهجوم الفيزيائي برا النطاق بتاعنا. ودي مش كدبة، ده مكتوب. بس كام واحد قراه؟",
+   "en": "The vendors answered that physical attacks are out of scope. That is no lie, it is written down. But how many people read it?"
+  },
+  {
+   "id": "bk9",
+   "say": "وأخطر حاجة إن المفتاح اللي طلع، هو مفتاح ال attestation. يعني المهاجم يقدر يقول: أنا TEE سليم. وهو مش كده.",
+   "speak": "وأخطر حاجة إن المفتاح اللي طلع، هو مفتاح ال attestation. يعني المهاجم يقدر يقول: أنا تي إي إي سليم. وهو مش كده.",
+   "en": "Worst of all, the key that came out was the attestation key. The attacker can say, I am a healthy TEE, when it is not."
+  },
+  {
+   "id": "use1",
+   "say": "يبقى نستخدمها ولا لأ؟ نستخدمها، وإحنا عارفين ضد مين.",
+   "en": "So do we use them or not? We do, knowing against whom."
+  },
+  {
+   "id": "use2",
+   "say": "ضد أدمن فضولي، أو جار على نفس السيرفر، أو hypervisor مخترق: ممتازة.",
+   "en": "Against a curious administrator, a neighbour on the same server, or a hacked hypervisor: excellent."
+  },
+  {
+   "id": "use3",
+   "say": "ضد حد يقدر يفتح السيرفر ويحط لوحة جواه: لأ. فهنا محتاج تثق في المبنى نفسه.",
+   "en": "Against somebody who can open the server and insert a board: no. There you must trust the building itself."
+  },
+  {
+   "id": "use4",
+   "say": "وعلى الموبايل، حط المفاتيح في ال secure element. وال TEE للشغل اللي محتاج سرعة.",
+   "speak": "وعلى الموبايل، حط المفاتيح في ال secure element. وال تي إي إي للشغل اللي محتاج سرعة.",
+   "en": "On a phone, keep the keys in the secure element, and use the TEE for work that needs speed."
+  },
+  {
+   "id": "use5",
+   "say": "واكتب الكود اللي جوه constant time. كأن حد بيتفرج عليه، لأن فيه حد فعلًا بيتفرج.",
+   "en": "And write the code inside in constant time, as if somebody is watching. Because somebody is."
+  },
+  {
+   "id": "recap1",
+   "say": "نلخص. اسأل سؤالين عن أي TEE: الحدود حوالين إيه؟ ومين برا النطاق؟",
+   "speak": "نلخص. اسأل سؤالين عن أي تي إي إي: الحدود حوالين إيه؟ ومين برا النطاق؟",
+   "en": "To sum up: ask two questions about any TEE. What does the border surround? And who is out of scope?"
+  },
+  {
+   "id": "recap2",
+   "say": "وكل ما اللي جوه يصغر، كل ما تقدر تراجعه. فمتحطش جواها غير السر، واللي بيلمسه.",
+   "en": "The smaller the inside, the better you can review it. So put in only the secret and what touches it."
+  },
+  {
+   "id": "lab",
+   "say": "راجع الأسئلة. وفي كل حالة، حدد المهاجم الأول، وبعدها اختار التكنولوجيا.",
+   "en": "Go through the questions. In each case name the attacker first, then choose the technology."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "cmp1",
+   "q": "You move from an enclave to a confidential virtual machine. What do you gain and lose?",
+   "options": [
+    "More speed, less memory",
+    "Easier porting, but more code to trust",
+    "Nothing changes",
+    "Protection from physical attacks"
+   ],
+   "answer": 1,
+   "why": "The border now surrounds a whole operating system."
+  },
+  {
+   "after": "bk5",
+   "q": "Memory is encrypted, but the same data at the same address always gives the same ciphertext. What leaks?",
+   "options": [
+    "The key directly",
+    "When a value repeats or changes",
+    "Nothing",
+    "The address only"
+   ],
+   "answer": 1,
+   "why": "It is the ECB lesson again. With enough repeats, researchers recovered keys."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "a114-1",
+   "q": "What does TrustZone separate?",
+   "options": [
+    "Every application from every other",
+    "A normal world and one secure world",
+    "The network from the disk",
+    "Two processors"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Everything inside the secure world shares one level of trust."
+  },
+  {
+   "id": "a114-2",
+   "q": "Which attacker is out of scope for today's server TEEs, according to their vendors?",
+   "options": [
+    "A curious administrator",
+    "A neighbour on the same server",
+    "Somebody with physical access to the memory bus",
+    "A hacked hypervisor"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "This is written in their documents. Read the scope before you rely on it."
+  },
+  {
+   "id": "a114-3",
+   "q": "What does a confidential virtual machine NOT promise?",
+   "options": [
+    "Encrypted memory",
+    "That the host cannot switch it off",
+    "Isolation from other machines",
+    "Attestation"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The host still controls scheduling and power."
+  },
+  {
+   "id": "a114-4",
+   "q": "Why is a leaked attestation key so serious?",
+   "options": [
+    "It slows the server",
+    "Anybody can then claim to be a healthy TEE",
+    "It deletes the data",
+    "It changes the firmware"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The proof itself can no longer be believed."
+  },
+  {
+   "id": "a114-5",
+   "q": "What should run inside a TEE?",
+   "options": [
+    "Everything, to be safe",
+    "Only the secret and the code that touches it",
+    "Only the network driver",
+    "Nothing"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A small inside can be reviewed."
+  }
+ ]
+}
