@@ -11,5 +11,6 @@
  "threat": 5,
  "timing": 5,
  "trng": 5,
+ "trojan": 5,
  "xorpuf": 5
 }
