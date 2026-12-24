@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.11.0 — the whole Academy, and a Mac app
-- All 39 Academy lessons are ready: about three and a half hours of animated video covering the nine chapters, each with quick checks, a five-question quiz and links to its labs and book sections.
+- All 39 Academy lessons are ready: 3 hours 18 minutes of animated video covering the nine chapters, each with quick checks, a five-question quiz and links to its labs and book sections.
 - Clearer narration: a real pause after every sentence and a longer one between topics. Every line is checked by speech recognition, and lines that were unclear or ran together were recorded again.
 - macOS app (Apple silicon and Intel) with the same features. API keys are encrypted with the Mac's Keychain; news, papers and Zotero work without a browser's restrictions.
 - Academy page: continue where you stopped, or see what to watch next.
