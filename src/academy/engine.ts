@@ -79,14 +79,14 @@ export class Frame {
   box(x: number, y: number, w: number, h: number, o: { r?: number; fill?: string; stroke?: string; lw?: number; alpha?: number } = {}) {
     const { ctx } = this
     this.alpha(o.alpha ?? 1, () => {
-      ctx.beginPath(); ctx.roundRect(x, y, w, h, o.r ?? 16)
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.max(0, o.r ?? 16))
       if (o.fill) { ctx.fillStyle = o.fill; ctx.fill() }
       if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.lw ?? 3; ctx.stroke() }
     })
   }
   dot(x: number, y: number, r: number, color: string, alpha = 1) {
     const { ctx } = this
-    this.alpha(alpha, () => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill() })
+    this.alpha(alpha, () => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 7); ctx.fill() })
   }
   glow(x: number, y: number, r: number, color: string, alpha = 0.6) {
     const { ctx } = this
