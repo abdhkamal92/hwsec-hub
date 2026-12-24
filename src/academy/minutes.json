@@ -1,8 +1,10 @@
 {
+ "aesmodes": 5,
  "arbiter": 5,
  "fault": 5,
  "fuzzy": 5,
  "masking": 5,
+ "mlkem": 5,
  "pdn": 5,
  "power": 6,
  "quantum": 5,
