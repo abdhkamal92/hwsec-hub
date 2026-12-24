@@ -26,9 +26,10 @@
  "power:noise2": 2,
  "power:noise3": 2,
  "power:tvla2": 2,
+ "pubkey:mitm1": 4,
  "quantum:mos3": 4,
  "quantum:split": 4,
  "rtlbugs:fsm2": 4,
- "rtlbugs:hook": 6,
+ "rtlbugs:hook": 100,
  "spectre:recap1": 4
 }

@@ -1,7 +1,9 @@
 {
+ "a2": 5,
  "aesmodes": 5,
  "ake": 5,
  "arbiter": 5,
+ "attest": 5,
  "bootchain": 5,
  "confid": 5,
  "fault": 5,
@@ -21,6 +23,7 @@
  "power": 6,
  "presi": 5,
  "props": 5,
+ "pubkey": 5,
  "quantum": 5,
  "ropuf": 5,
  "rowhammer": 5,
