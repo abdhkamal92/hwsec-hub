@@ -36,5 +36,6 @@
  "trng": 5,
  "trojan": 5,
  "wall": 5,
- "xorpuf": 5
+ "xorpuf": 5,
+ "zk": 5
 }
