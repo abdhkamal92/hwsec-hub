@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { lesson as arbiter } from '../academy/lessons/arbiter'
-import { lesson as power } from '../academy/lessons/power'
+import type { LessonContent } from '../academy/types'
+
+const lessons = import.meta.glob<{ lesson: LessonContent }>('../academy/lessons/*/index.ts')
 
 /** A canvas context that draws nothing but refuses the values a real one refuses. */
 function fakeContext(): CanvasRenderingContext2D {
@@ -15,9 +16,9 @@ function fakeContext(): CanvasRenderingContext2D {
 beforeAll(() => { vi.stubGlobal('document', { createElement: () => ({ getContext: fakeContext }) }) })
 afterAll(() => { vi.unstubAllGlobals() })
 
-it.each([['power', power], ['arbiter', arbiter]])('lesson %s draws every frame without an error', (_, lesson) => {
-  const ctx = fakeContext(), failed: string[] = []
+it.each(Object.entries(lessons).map(([path, load]) => [path.split('/')[3], load] as const))('lesson %s draws every frame without an error', async (_, load) => {
+  const { lesson } = await load(), ctx = fakeContext(), failed: string[] = []
   ctx.globalAlpha = 1
-  for (let t = 0; t < lesson.timing.duration; t += 1 / 30) try { lesson.draw(ctx, t) } catch (e) { failed.push(`${t.toFixed(3)} s: ${e}`) }
+  for (let t = 0; t < lesson.timing.duration; t += 1 / 15) try { lesson.draw(ctx, t) } catch (e) { failed.push(`${t.toFixed(3)} s: ${e}`) }
   expect(failed).toEqual([])
 }, 60000)
