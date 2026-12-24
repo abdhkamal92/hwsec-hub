@@ -1,8 +1,20 @@
 {
+ "aesmodes:aes6b": 4,
+ "aesmodes:aes9": 6,
  "arbiter:met3": 2,
+ "hashes:crc": 4,
+ "lockdown:sen1": 5,
+ "masking:meas1": 6,
+ "mlkem:dec4": 100,
+ "mlkem:enc1": 3,
+ "mlkem:lwe1": 4,
+ "mlkem:lwe4": 4,
  "power:def3": 2,
  "power:dpa3": 2,
  "power:noise2": 2,
  "power:noise3": 2,
- "power:tvla2": 2
+ "power:tvla2": 2,
+ "quantum:mos3": 4,
+ "quantum:split": 4,
+ "spectre:recap1": 4
 }
