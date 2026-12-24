@@ -77,7 +77,7 @@ A lesson lives in `src/academy/lessons/<name>/`: `script.json` (narration, capti
 
 1. Write `script.json`, then `node scripts/academy/draft_timing.mjs <name>` for estimated timings, and draw the scenes.
 2. `python scripts/academy/voice.py <name>` records the voice and writes `public/academy/<name>.mp3` and the real timings. Setup is described at the top of the script. A normal laptop CPU works, slowly; nothing is paid for.
-3. Add `load` and `audio` to the lesson in `src/academy/plan.ts`.
+3. The script adds the lesson to `src/academy/minutes.json`, and the app then offers it. Titles, order and summaries are in `src/academy/plan.ts`.
 4. Optional: `node scripts/academy/film.mjs <name> out.mp4` exports an MP4.
 
 The narration is synthetic. It is made with [VoiceTut-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS) (Apache-2.0) using one of its built-in speakers. Its audio codec is Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. That codec licence needs an extra agreement above 100,000 users a year; read it before selling anything built on these recordings.

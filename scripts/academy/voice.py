@@ -10,7 +10,8 @@ Usage:
 Every line is cached by its text, voice and seed, so editing one line re-records only that line. Each take is checked
 (speech.py): speech recognition must hear the script back, and no sentence may run into the next. A line that fails gets
 up to three takes and the best one is kept; the ones still below par are listed at the end. To force another take, use
---take <lesson>:<cue>=<seed>; takes are remembered in takes.json.
+--take <lesson>:<cue>=<seed>; takes are remembered in takes.json. Seeds from 100 up record each sentence on its own and
+join them with a pause: use them for a line whose sentences run together in every ordinary take.
 """
 import argparse, hashlib, json, pathlib, subprocess, sys, time
 
@@ -18,7 +19,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from speech import Listener, heard, run_on, widen  # noqa: E402
+from speech import FULL_STOP, Listener, heard, run_on, units, widen  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SR = 24000
@@ -97,8 +98,17 @@ class Studio:
             import torch
 
             self.tts = self.tts or load_voice()
-            torch.manual_seed(seed)
-            sf.write(wav, self.tts.synthesize(text, speaker=self.a.speaker, num_step=self.a.steps), SR)
+            sentences = [""]
+            for piece, mark in units(text):
+                sentences[-1] = f"{sentences[-1]} {piece}".strip()
+                if mark == "." and seed >= 100:
+                    sentences.append("")
+            parts = []
+            for sentence in sentences:
+                torch.manual_seed(seed)
+                x = np.asarray(self.tts.synthesize(sentence, speaker=self.a.speaker, num_step=self.a.steps), dtype="float32").reshape(-1)
+                parts += [x] if seed < 100 else [level(trim(x)), np.zeros(int(FULL_STOP * SR), "float32")]
+            sf.write(wav, np.concatenate(parts), SR)
         x, note = sf.read(wav, dtype="float32")[0], wav.with_suffix(".txt")
         if not note.exists():
             self.ear = self.ear or Listener()

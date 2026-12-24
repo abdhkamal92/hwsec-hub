@@ -10,6 +10,7 @@
  "quantum": 5,
  "ropuf": 5,
  "rowhammer": 5,
+ "stack3d": 5,
  "threat": 5,
  "timing": 5,
  "trng": 5,
