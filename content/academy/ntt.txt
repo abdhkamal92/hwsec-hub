@@ -7,6 +7,7 @@ title | النهارده هنبني قلب ال hardware بتاع ML-KEM. ضرب
 mul1 | الشغل كله ضرب polynomials. كل واحد ميتين ستة وخمسين رقم. | All the work is multiplying polynomials, each with 256 numbers.
 mul2 | بالطريقة العادية، كل رقم من الأول في كل رقم من التاني. خمسة وستين ألف ضربة. لضربة polynomial واحدة. | The ordinary way: every number of the first with every number of the second. Sixty-five thousand multiplications, for a single product.
 mul3 | ومحتاجين كذا واحدة من دول في كل تبادل مفاتيح. فلازم طريقة أذكى. | And we need several of these in every key exchange. So we need a smarter way.
+mul4 | ومتنساش إن ده لازم يشتغل على chip بتمنه كام جنيه، مش بس على server. | And do not forget that this must run on a chip that costs a few pounds, not only on a server.
 ## The FFT trick
 fft1 | لو اشتغلت في الإشارات، انت عارف الحل. ال convolution في الزمن، بتبقى ضرب بسيط في التردد. | If you have worked with signals, you know the answer. A convolution in time becomes a simple product in frequency.
 fft2 | فهنعمل نفس الحاجة. نحول الاتنين، نضرب كل رقم في اللي قصاده، ونرجع. | So we do the same: transform both, multiply each number with its partner, and come back.
@@ -16,12 +17,14 @@ fft5 | الرقم ده سبعتاشر. وده السبب اللي خلاهم ي�
 ## The butterfly
 but1 | والوحدة الأساسية اسمها butterfly. رقمين داخلين، ورقمين طالعين. | The basic unit is called a butterfly. Two numbers in, two numbers out.
 but2 | اضرب اللي تحت في ثابت. وبعدين فوق زائد تحت، وفوق ناقص تحت. خلصت. | Multiply the lower one by a constant. Then top plus bottom, and top minus bottom. Done.
+but2b | شكلها زي جناحات الفراشة على الورق، ومن هنا جه الاسم. | On paper it looks like the wings of a butterfly, and that is where the name comes from.
 but3 | مية تمانية وعشرين butterfly في كل طبقة، وسبع طبقات. في الأول الأزواج بعيدة، وكل طبقة بتقرب للنص. | There are 128 butterflies in every layer, and seven layers. At first the pairs are far apart, and each layer brings them to half the distance.
 but4 | والمجموع كله للعملية؟ حوالي تلات آلاف وستمية ضربة، بدل خمسة وستين ألف. تمنتاشر مرة أقل. | The total for the whole operation? About 3600 multiplications in place of sixty-five thousand. Eighteen times fewer.
 but5 | واحنا جربناها على أرقام عشوائية، قدام الطريقة الطويلة. نفس النتيجة، رقم رقم. | We tried it on random numbers against the long way. The same result, number by number.
 ## The remainder without dividing
 red1 | فاضلة حتة واحدة. بعد كل ضربة، الرقم بيخرج برا الساعة. فمحتاجين باقي القسمة على q. ومن غير قسمة. | One piece remains. After every multiplication the number leaves the clock. We need the remainder after q, without dividing.
 red2 | ليه من غير قسمة؟ لأنها بطيئة، وكبيرة في المساحة، والأهم، وقتها بيفضح الرقم. | Why without dividing? Because it is slow, it is large in area, and most of all, its time gives the number away.
+red3 | والهجوم ده اتعمل فعلًا سنة ألفين أربعة وعشرين، على الكود الرسمي نفسه. | And that attack really happened in 2024, on the reference code itself.
 bar1 | الحل الأول اسمه Barrett. بدل ما تقسم على q، اضرب في مقلوبها. | The first solution is called Barrett. Instead of dividing by q, multiply by its inverse.
 bar2 | المقلوب كسر، فنكبره. نضربه في اتنين أُس أربعة وعشرين، يطلع خمس آلاف تسعة وتلاتين. رقم ثابت، بنحسبه مرة واحدة في العمر. | The inverse is a fraction, so we scale it up: times two to the 24, and it becomes 5039. A constant, computed once in a lifetime.
 bar3 | في ال hardware: اضرب في الثابت، وارمي آخر أربعة وعشرين bit. ده مجرد أسلاك. كده عرفنا ال q دخلت كام مرة. | In hardware: multiply by the constant, and drop the last 24 bits. That is only wires. Now we know how many times q fits.
@@ -35,11 +38,13 @@ test2 | خلصت في ثواني، ومفيش ولا غلطة. لما تقدر �
 hw1 | وعلى الشريحة، ال butterfly الواحدة حوالي ألفين وتلتمية gate، ومعظمهم ال multipliers. وبتطلع نتيجة كل cycle. | On the chip, one butterfly is about 2300 gates, most of them in the multipliers. And it gives a result every cycle.
 hw2 | عايز أسرع؟ حط اتنين أو أربعة جنب بعض. بس ساعتها المشكلة بتبقى في الذاكرة. كل واحدة عايزة رقمين في نفس اللحظة. | Want it faster? Put two or four side by side. But then the problem moves to the memory: each wants two numbers at the same moment.
 hw3 | ومتنساش core ال SHA-3. في تصميمات كتير، هو اللي واخد المساحة، مش ال NTT. | And do not forget the SHA-3 core. In many designs it is the one that takes the area, not the NTT.
+hw4 | فلو بتخطط ال floorplan، ابدأ بالذاكرة وال SHA-3. ال butterflies هتلاقي مكانها. | So if you are planning the floorplan, begin with the memory and SHA-3. The butterflies will find their place.
 ## Where it leaks
 leak1 | نيجي للتسريب. أول واحد عرفناه، القسمة. اسمه KyberSlash. واتصلح بالضرب اللي لسه شايفينه. | Now the leaks. The first we know: the division. It is called KyberSlash, and it was fixed with the multiplication we have just seen.
 leak2 | التاني، ال power. السر داخل في كل butterfly. نفس الهجوم اللي عملناه على AES، بينفع هنا بالظبط. | The second is power. The secret enters every butterfly. The attack we did on AES works here just the same.
 leak3 | والتالت أذكى. فاكر إن Alice بتشفر تاني وتقارن، وتسكت لو غلط؟ ال power مبيسكتش. | The third is smarter. Remember that Alice encrypts again, compares, and stays silent if it is wrong? The power does not stay silent.
 leak4 | المهاجم يبعت رسالة معمولة مخصوص، ويسمع: عدت ولا وقعت؟ كل مرة bit صغير عن السر. وبعد كام ألف مرة، السر كله. | The attacker sends a specially made message, and listens: did it pass or fail? Each time, a small piece about the secret. After a few thousand, the whole secret.
+leak5 | لاحظ إنه مكسرش أي رياضة. هو بس سمع حاجة احنا كنا فاكرين إننا سكتنا عنها. | Notice that they broke no mathematics. They only heard something we thought we had kept quiet about.
 fix1 | الحماية هي masking، زي ما اتعلمنا. بس هنا أغلى. لأن نص الحساب جمع على الساعة، ونصه XOR في ال SHA-3. | The protection is masking, as we learned. But here it costs more, because half the computation is addition on the clock, and half is XOR in SHA-3.
 fix2 | والتحويل بين النوعين وانت مغطي السر، هو أغلى حتة في التصميم كله. التمن بيبقى كام ضعف. | And converting between the two while keeping the secret covered is the most expensive part of the whole design. The cost is several times over.
 ## Recap

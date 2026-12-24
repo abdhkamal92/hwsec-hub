@@ -1,0 +1,60 @@
+# 9.1
+## A needle on your wire
+hook | مهاجم شال ال package، وحط الشريحة تحت microscope. ومعاه إبرة، طرفها أصغر من شعرة بمية مرة. وعايز يحطها على السلك اللي شايل المفتاح. | An attacker removed the package and put the die under a microscope. They have a needle, its tip far finer than a hair. And they want to place it on the wire that carries the key.
+hook2 | هنا مفيش software هينقذك. اللي هينقذك هو ال layout. | No software will save you here. What will save you is the layout.
+title | النهارده دورك انت كمهندس physical design. هنبني درع، ونحط حراس، ونشوف كل واحد فيهم بيتخدع إزاي. | Today it is your turn as a physical design engineer. We build a shield, we place guards, and we see how each of them can be fooled.
+## Where they come in
+in1 | بص على الشريحة من الجنب. تحت السيليكون فيه ال transistors، وفوقهم طبقات المعدن، ورا بعض. | Look at the chip from the side. In the silicon are the transistors, and above them the layers of metal, one after another.
+in2 | من قدام، المهاجم لازم يعدي طبقات المعدن. فأول قاعدة ببلاش: خلي الأسلاك السرية تحت، في الطبقات السفلى. | From the front, the attacker must get through the metal. So the first rule is free: keep secret wires low, in the bottom layers.
+in2b | وده بيخليه يحفر حفرة ضيقة وعميقة، من غير ما يقطع أي حاجة في السكة. شغل ساعات طويلة على ماكينة غالية. | That makes them dig a deep, narrow hole without cutting anything on the way. Long hours on an expensive machine.
+in3 | ومن ورا، السيليكون نفسه شفاف للأشعة تحت الحمرا. يعني ليزر من ورا، يشوف ال transistors على طول. | From the back, the silicon itself is transparent to infrared. So a laser from behind sees the transistors directly.
+in4 | يعني باب قدام وباب ورا. وكل باب محتاج حراسة مختلفة. | So there is a front door and a back door. And each needs a different guard.
+## The living shield
+sh1 | نبدأ بالباب اللي قدام. هنغطي الشريحة بشبكة أسلاك رفيعة، في أعلى طبقة معدن. رايحة جاية، زي خيط بيغطي كل حاجة. | We start with the front door. We cover the die with a mesh of thin wires in the top metal, going back and forth like a thread that covers everything.
+sh2 | وبنعدي في كل سلك إشارة. لو حد قطع سلك عشان يدخل الإبرة، الإشارة مش هتوصل، والإنذار يشتغل. | And we send a signal through every wire. If someone cuts a wire to let the needle in, the signal does not arrive, and the alarm goes off.
+sh3 | حلو؟ فيه ثغرة. لو الإشارة ثابتة، المهاجم يوصل سلك صغير من برا بنفس القيمة، ويقطع الأصلي براحته. | Good? There is a hole. If the signal is constant, the attacker attaches a small wire carrying the same value, and cuts the original at leisure.
+sh4 | الحل: الإشارة تبقى عشوائية، وتتغير كل شوية. فلازم يخمن قيمة كل سلك، في كل لحظة. | The fix: the signal is random, and changes all the time. So they must guess the value of every wire, at every moment.
+sh5 | تمن أسلاك، يعني فرصته في مرة واحدة واحد على ميتين ستة وخمسين. بعد عشر مرات، الرقم بقى خيالي. | With eight wires, their chance in one check is one in 256. After ten checks, the number is absurd.
+sh6 | يعني قوة الدرع مش في المعدن. قوته إن محدش يعرف يتوقعه. | So the strength of the shield is not the metal. It is that nobody can predict it.
+sh7 | وعشان كده مولد الأرقام العشوائية بقى جزء من الدرع. لو وقف، الدرع بقى مجرد سلك. | That is why the random number generator is part of the shield. If it stops, the shield is only wire.
+## Two classic failures
+fail1 | وفيه غلطتين مشهورين. الأولى إنك تفحص الدرع لما الجهاز يفتح بس. المهاجم يستنى، ويقطع بعدها. | There are two famous mistakes. The first is to check the shield only at start-up. The attacker waits, and cuts afterwards.
+fail2 | والتانية إن كل الأسلاك شكلها متكرر ومنتظم. فيعرف بسهولة مين متوصل بمين، ويعمل كوبري حوالين الفتحة. | The second is to route all the wires in a regular, repeating pattern. Then it is easy to see what connects to what, and to build a bridge around the opening.
+fail3 | فخلي ال routing معقد، وامزج أسلاك الدرع مع أسلاك حقيقية. بحيث اللي يقطع، يكسر الدايرة كلها. | So make the routing tangled, and mix the shield's wires with real ones, so that whoever cuts also breaks the circuit.
+fail4 | ولو بصيت على صورة شريحة TPM حقيقية، هتشوف الخطوط المتعرجة دي مغطية مساحات كبيرة منها. | If you look at a photograph of a real TPM chip, you will see these winding lines covering large parts of it.
+## Guards for the other doors
+sen1 | والدرع ملوش أي دعوة بالباب اللي ورا. هناك محتاجين حساسات ضوء، متوزعة وسط الدايرة. | The shield does nothing for the back door. There we need light sensors, spread among the circuits.
+sen2 | الليزر بيأثر على منطقة، مش على transistor واحد. فلو حساس جنبه نور، نعرف إن فيه حد. | A laser affects an area, not one transistor. So if a sensor near it lights up, we know that somebody is there.
+sen2b | وممكن كمان الحساب يراجع نفسه. يتعمل مرتين، ولو النتيجتين مختلفتين، يبقى حد لمس حاجة. | The computation can also check itself: do it twice, and if the two results differ, somebody touched something.
+sen3 | ومعاهم حارس للكهربا، وحارس للحرارة، وحارس لل clock. وخلينا نركز على الأخير ده. | With them, a guard for the supply, a guard for temperature, and a guard for the clock. Let us focus on that last one.
+sen4 | وكل حارس فيهم ممكن يتخدع لوحده. قوتهم إنهم مختلفين، ومحتاج تخدعهم كلهم في نفس اللحظة. | Each guard can be fooled alone. Their strength is that they are different, and you must fool them all at the same moment.
+## The canary
+can1 | ال clock بتاعك عشرة nanosecond. وأبطأ path محتاج سبعة. لو المهاجم قصر cycle واحدة لستة، النتيجة هتتسجل غلط. | Your clock period is ten nanoseconds, and the slowest path needs seven. If the attacker shortens a single cycle to six, a wrong result is captured.
+can2 | فنحط path مزيف جنبه، بياخد تمانية. ملوش أي وظيفة، غير إنه يتأخر. ده ال canary. | So we put a fake path beside it that takes eight. It has no job except being late. That is the canary.
+can3 | لو ال cycle بقت سبعة ونص، الدايرة الحقيقية لسه سليمة. بس ال canary وقع، والإنذار اشتغل. عرفنا قبل ما الضرر يحصل. | If a cycle becomes seven and a half, the real circuit is still fine. But the canary falls, and the alarm goes off. We know before any damage is done.
+can4 | ولو بقت ستة، الاتنين وقعوا مع بعض. فالنتيجة دي تترمي فورًا، ومتخرجش لبرا. | If it becomes six, both fall together. So that result is thrown away at once, and never leaves.
+can5 | والحتة الصعبة هي الهامش. قريب زيادة، والشريحة البطيئة أو السخنة هتلغيه. بعيد زيادة، والجهاز هيصرخ على كل حاجة. | The hard part is the margin. Too close, and variation eats it. Too far, and the device screams at everything.
+can6 | فلازم ال canary يفضل أبطأ من الدايرة في كل ال corners. البرد والحر، والسريع والبطيء. دي sign off حقيقية. | So the canary must stay slower than the circuit in every corner: cold and hot, fast and slow. This is a real sign-off.
+can7 | وواحد مش كفاية. لأن ال glitch ممكن يضرب فرع واحد من ال clock tree. وزعهم، جنب كل path حرج. | And one is not enough, because a glitch may hit a single branch of the clock tree. Spread them, next to every critical path.
+can8 | يعني ال canary بيتعمله placement زي أي cell حساسة. جنب اللي بيحميه، وفي نفس الظروف. زي ال matching بالظبط. | So a canary is placed like any sensitive cell: beside what it protects, in the same conditions. Exactly like matching.
+## What happens next?
+act1 | الإنذار اشتغل. لو الرد إنه يكتب سطر في ال log، المهاجم هيبتسم ويكمل. | The alarm went off. If the response is to write a line in a log, the attacker smiles and carries on.
+act2 | الرد لازم يبقى أسرع منه. امسح المفاتيح، وارمي النتيجة، واعمل reset، وعد المرة دي في ذاكرة مبتتمسحش. | The response must be faster than they are. Erase the keys, drop the result, reset, and count this event in memory that cannot be erased.
+act3 | وبعد عدد معين، اقفل خالص. الشريحة اللي حد بيلعب فيها، موتها أحسن من سرها يطلع. | And after a certain number, lock for good. When someone is tampering with a chip, its death is better than its secret getting out.
+act4 | بس فكر في الإنذار الكداب كمان. جهاز بيموت لوحده في الصيف، هيرجعلك بالآلاف. | But think of false alarms as well. A device that kills itself in the summer will come back to you by the thousand.
+## The honest cost
+cost1 | وكل ده ليه تمن. الدرع بياخد أعلى طبقة معدن، ودي طبقة ال power بتاعتك. فهتتخانق مع فريق ال power grid. | All of this has a price. The shield takes the top metal, and that is your power layer. So you will fight with the power grid team.
+cost2 | فاسأل الأول: المهاجم بتاعي عنده microscope؟ لو كارت بنك، آه. لو لمبة ذكية، وفر الطبقة. | So ask first: does my attacker have a microscope? For a bank card, yes. For a smart bulb, save the layer.
+cost3 | والحلو في الحارس الداخلي زي ال canary، إنه رخيص. كام gate، وبيمسك أرخص هجوم وأكترهم انتشارًا. | The nice thing about an inside guard like the canary is that it is cheap: a few gates that catch the cheapest and most common attack.
+cost4 | فلو هتبدأ بحاجة واحدة بس في المشروع الجاي، ابدأ بيه. | So if you start with only one thing in your next project, start with that.
+## Recap
+recap1 | نلخص. قدام، درع عشوائي بيتفحص طول الوقت. ورا، حساسات ضوء. وجوه، canary جنب كل path حرج. | To sum up. In front, a random shield that is checked all the time. Behind, light sensors. Inside, a canary next to every critical path.
+recap2 | والحارس اللي مبيعملش حاجة لما يشوف الحرامي، ده ديكور. | And a guard who does nothing when he sees the thief is decoration.
+lab | افتح ال lab، وجرب تقطع سلك من الدرع، وتعمل كوبري. وشوف هتعدي كام مرة. | Open the lab, try to cut a shield wire and build a bridge, and see how many times you get past.
+? sh3 | The shield carries a constant value. How does the attacker beat it? | By heating it | *By bridging the wire with the same value and then cutting it | By slowing the clock | They cannot | Only an unpredictable, changing pattern forces a guess at every check.
+? can3 | Path 7 ns, canary 8 ns, one period is cut to 7.5 ns. What happens? | Wrong result, no alarm | *Correct result, and an alarm | Nothing at all | Wrong result and an alarm | The canary fails first, which is exactly its purpose.
+Q Why can a laser reach transistors from the back? | The back has no oxide | *Silicon is transparent to infrared light | The metal reflects it inward | The die is thinner than light | So a front-side shield gives no help there.
+Q Which free rule protects a secret wire? | Make it wide | *Route it in the lower metal layers | Route it next to a pad | Use the top metal | The attacker must then get through everything above it.
+Q What decides the strength of an active shield? | The metal's thickness | The number of layers | *How unpredictable its pattern is and how often it is checked | Its colour | A known pattern can be bridged.
+Q Why spread several canaries over the die? | For redundancy in power | *A local glitch or laser affects only nearby paths | To balance the clock | To save area | One canary in a corner sees nothing of an attack elsewhere.
+Q What must hold for the canary in every corner? | It is faster than the logic | *It is slower than the critical path | It equals the clock period | It draws no power | Otherwise a real fault can occur while the canary is silent.

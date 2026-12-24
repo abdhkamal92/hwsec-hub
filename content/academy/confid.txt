@@ -1,0 +1,58 @@
+# 10.3
+## Seventy percent of the trouble
+hook | سبعين في المية من ثغرات الأمان الخطيرة في البرامج الكبيرة، سببها نوع واحد من الغلطات. واحد بس. برنامج كتب في مكان مش بتاعه. | Seventy percent of the serious security holes in large programs come from one kind of mistake. Just one: a program touched memory that was not its own.
+hook2 | والناس بتصلحها واحدة واحدة من خمسين سنة. طب ما نخلي ال hardware يمنعها من الأساس؟ | People have been fixing them one by one for fifty years. So why not let the hardware forbid them in the first place?
+title | النهارده عن شرايح بتحمي الذاكرة بنفسها. من غلطات البرنامج، ومن صاحب السيرفر كمان. | Today is about chips that protect memory themselves: from the program's mistakes, and from the owner of the server too.
+## A pointer is only a number
+ptr1 | في C، ال pointer مجرد رقم. عنوان. مفيهوش أي معلومة عن حجم الحاجة اللي بيشاور عليها. | In C, a pointer is only a number, an address. It says nothing about the size of the thing it points to.
+ptr2 | عندك array من عشر خانات، وكتبت في الخانة رقم خمستاشر. ال processor مش هيعترض. هيكتب فوق حاجة تانية خالص. | You have an array of ten places, and you wrote to place fifteen. The processor will not object. It writes over something else entirely.
+ptr3 | والمهاجم بيختار الحاجة التانية دي. عنوان رجوع، أو bit صلاحيات. ومنها ياخد الجهاز كله. | And the attacker chooses that something else: a return address, or a permission bit. And from there they take the whole device.
+ptr4 | وفيه نوع تاني أخبث. تمسح حاجة من الذاكرة، وتفضل ماسك عنوانها. وحد تاني ياخد المكان، وانت لسه بتكتب فيه. | There is another, nastier kind. You free something, but keep its address. Somebody else gets the place, and you are still writing into it.
+## Pointers with a fence
+ch1 | أول حل اسمه CHERI. ال pointer بقى أكبر، مية تمانية وعشرين bit. ومعاه بدايته، ونهايته، ومسموحله بإيه. | The first solution is called CHERI. The pointer is larger, 128 bits. It carries its beginning, its end, and what it is allowed to do.
+ch2 | وكل مرة تقرا أو تكتب، ال hardware بيراجع. جوه السور؟ اتفضل. برا بخانة واحدة؟ البرنامج يقف فورًا. | And on every read or write, the hardware checks. Inside the fence? Go ahead. Outside by a single place? The program stops at once.
+ch3 | طب والمهاجم يزور pointer من عنده؟ هنا بقى bit مخفي، اسمه tag. ال software ميقدرش يكتبه. | And what if the attacker forges a pointer? For that there is a hidden bit, called a tag. Software cannot write it.
+ch4 | لو كتبت أي بيانات عادية فوق ال pointer، ال tag بيتمسح لوحده. وال pointer بقى ورقة ملهاش قيمة. | If you write ordinary data over the pointer, the tag clears itself. And the pointer becomes a worthless piece of paper.
+ch5 | وتقدر تصغر الصلاحيات، بس عمرك ما تكبرها. زي مفتاح أوضة، متقدرش تعمل منه مفتاح العمارة. | You can shrink the rights, but never enlarge them. From the key of one room you cannot make the key of the building.
+ch6 | وده مش حلم. Arm عملت منه processor حقيقي للتجارب. وفيه نسخة صغيرة لل microcontrollers، اسمها CHERIoT. | And it is not a dream. Arm built a real processor with it for trials. And there is a small version for microcontrollers, called CHERIoT.
+ch7 | والأحلى إنك مش بتعيد كتابة البرنامج. معظم الكود بيتعمله compile من جديد، وبيشتغل، ومعاه الحماية. | Best of all, you do not rewrite the program. Most code is compiled again, and it runs, with the protection included.
+ch8 | والتمن؟ ال pointers بقت الضعف في الحجم، و processor جديد. فالانتقال هياخد سنين. | And the price? Pointers are twice as large, and you need a new processor. So the move will take years.
+## Colours instead of fences
+mte1 | الحل التاني أرخص. اسمه memory tagging. بنلون الذاكرة. كل ستاشر byte ليهم لون، من ستاشر لون. | The second solution is cheaper. It is called memory tagging. We colour the memory: every sixteen bytes get a colour, out of sixteen colours.
+mte2 | وال pointer كمان ليه لون. لو اللونين زي بعض، عدي. لو مختلفين، يبقى فيه غلطة. | The pointer has a colour too. If the two match, pass. If they differ, something is wrong.
+mte3 | لو عديت حدود ال array، هتلاقي جارك لونه مختلف. ولو استخدمت حاجة اتمسحت، لونها اتغير خلاص. | If you run past the end of the array, your neighbour has another colour. And if you use something that was freed, its colour has already changed.
+mte4 | بس فيه احتمال. واحد على ستاشر إن اللون يطلع صح بالصدفة. فده بيمسك معظم الهجمات، مش كلها. | But there is a chance: one in sixteen that the colour matches by accident. So it catches most attacks, not all.
+mte5 | وفي ألفين خمسة وعشرين، Apple شغلته طول الوقت في iPhone 17. يعني ملايين الناس شايلين الفكرة دي في جيبهم. | In 2025, Apple turned it on permanently in the iPhone 17. So millions of people carry this idea in their pocket.
+mte6 | ولمهندس ال hardware، الشغل في التفاصيل. الألوان دي محتاجة مكان في الذاكرة، والمقارنة لازم متبقاش على ال critical path. | For the hardware engineer the work is in the details. The colours need space in memory, and the comparison must stay off the critical path.
+## When you do not own the machine
+cc1 | لحد هنا بنحمي البرنامج من نفسه. طب ولو الخطر هو صاحب الجهاز؟ انت مشغل برنامجك في cloud. | So far we protected the program from itself. But what if the danger is the owner of the machine? You run your program in a cloud.
+cc2 | المدير هناك يقدر يقرا أي ذاكرة، ويوقف أي برنامج، وياخد نسخة منه وهو شغال. | The administrator there can read any memory, stop any program, and copy it while it runs.
+cc3 | الحل confidential computing. ال processor نفسه بيشفر ذاكرة ال machine بتاعتك. واللي بيدير السيرفر، بيشوف أرقام عشوائية. | The answer is confidential computing. The processor itself encrypts your machine's memory. Whoever manages the server sees random numbers.
+cc4 | وقبل ما تبعت بياناتك، بتطلب attestation. إثبات موقع من ال hardware، إن الكود اللي هناك هو كودك، ومحدش لمسه. | And before you send your data, you ask for an attestation: a proof signed by the hardware that the code there is yours, untouched.
+cc5 | طابق؟ تبعت المفتاح. مش مطابق؟ مفيش ولا byte يخرج من عندك. | It matches? You send the key. It does not? Not a byte leaves you.
+cc6 | لاحظ إن دي هي ال attestation اللي عملناها في module أربعة. nonce، وقياس، وتوقيع. | Notice that this is the attestation we built in module four: a nonce, a measurement, and a signature.
+gpu1 | والموضوع وصل لل GPU كمان. لأن ال AI models بملايين الدولارات، وماشية على أجهزة ناس تانية. | This has reached the GPU too, because AI models worth millions of dollars run on other people's machines.
+gpu2 | فال CPU وال GPU بيثبتوا نفسهم لبعض، والطريق بينهم متشفر. و Nvidia بتقول إن التأخير تقريبًا صفر. وده رقمها هي. | So the CPU and the GPU prove themselves to each other, and the road between them is encrypted. Nvidia says the slowdown is almost zero. That is its own figure.
+## Fifty dollars
+lim1 | يبقى خلاص، ال cloud ميقدرش يشوف حاجة؟ استنى. ال software بتاعه ميقدرش. بس هو ماسك السيرفر في إيده. | So the cloud can see nothing? Wait. Its software cannot. But it holds the server in its hands.
+lim2 | في ألفين خمسة وعشرين، باحثين حطوا كارت صغير بين ال processor والذاكرة. تمنه أقل من خمسين دولار. | In 2025, researchers placed a small board between the processor and the memory. It cost less than fifty dollars.
+lim3 | ومنه قدروا يلعبوا في ذاكرة أحدث servers. وطلعوا مفاتيح المفروض محدش يشوفها. | With it they could tamper with the memory of modern servers. And similar work pulled out keys nobody should ever see.
+lim4 | ليه نجحت؟ لأن الذاكرة كانت متشفرة، بس من غير ختم قوي، ومن غير عداد. نفس الرقم في نفس المكان، بيتشفر زي ما هو. | Why did it work? Because the memory was encrypted, but without a strong seal and without a counter. The same value in the same place encrypts the same way.
+lim5 | افتكر ال ECB، وافتكر ال freshness. نفس الدرس من module اتنين، بس على سيرفر بمية ألف دولار. | Remember ECB, and remember freshness. The same lesson from module two, but on a very expensive server.
+lim6 | والمصممين كانوا عارفين. الختم والعداد بياكلوا سرعة ومساحة، فاختاروا يسيبوهم. ده قرار هندسي، وتمنه بان بعدين. | And the designers knew. The seal and the counter eat speed and space, so they chose to leave them out. It was an engineering decision, and its price showed later.
+## Choose with open eyes
+sum1 | فإزاي تستخدم الحاجات دي صح؟ اسأل: أنا خايف من مين؟ | So how do you use these correctly? Ask: whom am I afraid of?
+sum2 | من غلطة في الكود بتاعي؟ CHERI أو tagging. من موظف في ال cloud قاعد على keyboard؟ confidential computing. | Of a mistake in my own code? CHERI or tagging. Of a cloud employee at a keyboard? Confidential computing.
+sum3 | من نفس الموظف، بس معاه مفك وكارت؟ هنا لسه الحماية ناقصة. وقولها بصراحة في ال threat model. | Of that same employee, with a screwdriver and a board? There the protection is still incomplete. Say so honestly in the threat model.
+sum4 | لأن أسوأ حاجة مش إن الحماية ناقصة. أسوأ حاجة إنك فاكرها كاملة. | Because the worst thing is not that a protection is incomplete. The worst thing is believing it is complete.
+## Recap
+recap1 | نلخص. CHERI بيحط سور حوالين كل pointer. وال tagging بيلون الذاكرة، أرخص بس بالاحتمالات. | To sum up. CHERI puts a fence around every pointer. Tagging colours the memory: cheaper, but it works by chance.
+recap2 | وال confidential computing بيخبيك من software السيرفر، مش من إيد صاحبه. | And confidential computing hides you from the server's software, not from its owner's hands.
+next | ولو بتصمم ذاكرة، افتكر الجملة دي: تشفير من غير ختم وعداد، نص حماية. | And if you design memory, remember this sentence: encryption without a seal and a counter is half a protection.
+? ch4 | An attacker overwrites a CHERI pointer with chosen bytes. What happens? | It points where they want | *The hidden tag clears, and the pointer becomes unusable | The memory is erased | Nothing changes | Only valid derivations keep the tag.
+? lim4 | Memory was encrypted, yet the interposer attacks worked. What was missing? | A longer key | *Integrity and freshness for each line | A faster bus | A password | Deterministic encryption without a counter allows replay and comparison.
+Q What information does a CHERI pointer carry beyond the address? | A password | *Bounds and permissions | A timestamp | The owner's name | The hardware checks them on each access.
+Q A 4-bit memory tag misses a random bad access with probability | 1 in 4 | *1 in 16 | 1 in 256 | 0 | Sixteen colours, so tagging is probabilistic.
+Q What should you do before sending data to a confidential VM? | Restart it | *Verify its attestation | Encrypt it twice | Call the provider | The proof shows which code runs in it.
+Q Against whom does confidential computing help most? | A burglar with a soldering iron | *A malicious or hacked operator's software | A mistake in your own code | Quantum computers | Physical access and side channels remain.
+Q Why did designers leave out integrity trees for server memory? | They did not know | *They cost capacity, bandwidth and latency | They are patented | They need new DRAM cells | It was a trade-off, and the attacks showed its price.
