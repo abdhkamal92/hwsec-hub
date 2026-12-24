@@ -1,0 +1,48 @@
+import { CheckCircle2, Clock3, Play } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { LESSONS, MODULES } from '../academy/plan'
+import { useAcademyProgress } from '../academy/progress'
+import type { LessonMeta } from '../academy/types'
+
+const ready = LESSONS.filter((l) => l.load)
+
+export default function AcademyPage() {
+  const progress = useAcademyProgress()
+  const done = ready.filter((l) => progress[l.id]?.done).length
+  const row = (l: LessonMeta, hue: string) => {
+    const p = progress[l.id]
+    if (!l.load) return (
+      <div key={l.id} className="flex items-center gap-3 px-1 py-2 text-ink-400">
+        <span className="w-9 shrink-0 font-mono text-xs">{l.id}</span><span className="min-w-0 flex-1 text-sm">{l.title}</span><span className="shrink-0 text-xs">planned</span>
+      </div>
+    )
+    return (
+      <Link key={l.id} to={`/academy/${l.id}`} className="my-1 flex items-center gap-3 rounded-xl border px-3 py-3 hover:bg-white/[.04]" style={{ borderColor: hue + '66', background: hue + '14' }}>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full" style={{ background: hue, color: '#120c07' }}>{p?.done ? <CheckCircle2 size={20} /> : <Play size={18} fill="currentColor" className="ml-0.5" />}</span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug">{l.title}</span>
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-ink-400"><span className="inline-flex items-center gap-1"><Clock3 size={12} /> {l.minutes} min</span>{p?.quiz !== undefined && <span>quiz {Math.round(p.quiz * 100)} %</span>}{!p?.done && (p?.t ?? 0) > 5 && <span>continue</span>}</span>
+        </span>
+      </Link>
+    )
+  }
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="h1">Hardware Security Academy</h1>
+        <p className="mt-2 max-w-2xl text-ink-400">The book as short animated lessons, narrated in Egyptian Arabic with English terms. {MODULES.length} modules, {LESSONS.length} videos planned, {ready.length} ready to watch{done > 0 ? `, ${done} finished` : ''}.</p>
+      </div>
+      <section><h2 className="mb-2 text-lg font-bold">Watch now</h2><div className="grid gap-x-3 md:grid-cols-2">{MODULES.flatMap((m) => m.lessons.filter((l) => l.load).map((l) => row(l, m.hue)))}</div></section>
+      <div className="grid items-start gap-3 md:grid-cols-2">
+        {MODULES.map((m) => (
+          <section key={m.num} className="card p-4">
+            <div className="mb-2 flex items-center gap-3">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>
+              <div className="min-w-0"><h2 className="text-lg font-bold leading-snug">{m.num}. {m.title}</h2><p className="text-sm text-ink-400">{m.goal}</p></div>
+            </div>
+            {m.lessons.map((l) => row(l, m.hue))}
+          </section>
+        ))}
+      </div>
+    </div>
+  )
+}

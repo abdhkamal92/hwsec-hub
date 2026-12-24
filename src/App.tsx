@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Bot, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
+import { BookOpen, Bot, Clapperboard, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useBackendKind, useBackendSync } from './lib/store'
@@ -11,6 +11,8 @@ import { GlobalSearch } from './components/GlobalSearch'
 const HomePage = lazy(() => import('./pages/Home'))
 const BookPage = lazy(() => import('./pages/Book'))
 const ChapterPage = lazy(() => import('./pages/Chapter'))
+const AcademyPage = lazy(() => import('./pages/Academy'))
+const LessonPage = lazy(() => import('./pages/Lesson'))
 const LabsPage = lazy(() => import('./pages/Labs'))
 const LabPage = lazy(() => import('./pages/Lab'))
 const QuizPage = lazy(() => import('./pages/Quizzes'))
@@ -23,7 +25,7 @@ const ReaderPage = lazy(() => import('./pages/Reader'))
 const AssistantDock = lazy(() => import('./components/AssistantDock'))
 
 // Warm the route chunks once the first screen is idle, so opening a page never waits on a fetch.
-const PRELOAD = [() => import('./pages/Book'), () => import('./pages/Chapter'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant')]
+const PRELOAD = [() => import('./pages/Book'), () => import('./pages/Chapter'), () => import('./pages/Academy'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant')]
 function preloadRoutes() {
   const run = () => PRELOAD.reduce((p, f) => p.then(() => f().catch(() => {})), Promise.resolve() as Promise<unknown>)
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback
@@ -33,6 +35,7 @@ function preloadRoutes() {
 const NAV = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/book', label: 'Book', icon: BookOpen },
+  { to: '/academy', label: 'Academy', icon: Clapperboard },
   { to: '/labs', label: 'Labs', icon: FlaskConical },
   { to: '/quiz', label: 'Quizzes', icon: GraduationCap },
   { to: '/library', label: 'Library', icon: Library },
@@ -135,6 +138,8 @@ function Shell() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/book" element={<BookPage />} />
                 <Route path="/book/:num" element={<ChapterPage />} />
+                <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/:id" element={<LessonPage />} />
                 <Route path="/labs" element={<LabsPage />} />
                 <Route path="/labs/:id" element={<LabPage />} />
                 <Route path="/quiz" element={<QuizPage />} />
