@@ -40,7 +40,7 @@
   },
   {
    "id": "tz3",
-   "say": "حلو للموبايل: بصمة، ودفع، ومفاتيح. بس عالم آمن واحد بس، وكل اللي جواه بيثقوا في بعض.",
+   "say": "حلو للموبايل: بصمة، ودفع، ومفاتيح. بس هو عالم آمن واحد، وكل برنامج جواه لازم يثق في الباقي.",
    "en": "Good for a phone: fingerprint, payment, keys. But there is only one secure world, and everything in it trusts everything else."
   },
   {
@@ -82,7 +82,7 @@
   {
    "id": "vm2",
    "say": "TDX من Intel، و SEV-SNP من AMD، و CCA من Arm. تلات أسماء لنفس الفكرة تقريبًا.",
-   "speak": "تي دي إكس من إنتل، و سيف إس إن بي من إيه إم دي، و سي سي إيه من آرم. تلات أسماء لنفس الفكرة تقريبًا.",
+   "speak": "تي دي إكس من إنتل، و سِڤ، إس إن بي، من إيه إم دي، و سي سي إيه من آرم. تلات أسماء لنفس الفكرة تقريبًا.",
    "en": "TDX from Intel, SEV-SNP from AMD, and CCA from Arm. Three names for almost the same idea."
   },
   {

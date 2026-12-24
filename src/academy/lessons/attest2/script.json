@@ -8,7 +8,7 @@
   },
   {
    "id": "hook2",
-   "say": "إزاي؟ لأنه بعت شهادة جهاز تاني. الغلطة كانت في اللي بيراجع، مش في اللي بيوقع.",
+   "say": "إزاي؟ لأن الشهادة كانت بتاعة جهاز تاني. الغلطة كانت في اللي بيراجع، مش في اللي بيوقع.",
    "en": "How? It sent another machine's proof. The mistake was in the one who checks, not the one who signs."
   },
   {
@@ -179,7 +179,7 @@
   },
   {
    "id": "ref2",
-   "say": "كل update بيطلع hash جديد. لو القايمة متحدثتش، هترفض أجهزة سليمة. والناس هتزهق وتقفل المراجعة.",
+   "say": "كل update بيطلع hash جديد. لو القايمة قديمة، هترفض أجهزة سليمة. والناس هتزهق وتقفل المراجعة.",
    "en": "Every update produces a new hash. If the list is not updated you refuse healthy machines, and people get tired and switch the check off."
   },
   {
@@ -249,7 +249,7 @@
   },
   {
    "id": "lab",
-   "say": "افتح ال lab، وابعت أدلة جهاز تاني. وشوف أنهي مراجعة بتمسكك.",
+   "say": "افتح ال lab، وخلي جهاز تاني يرد مكانك. وشوف أنهي مراجعة بتمسكك.",
    "en": "Open the lab, send another machine's evidence, and see which check catches you."
   }
  ],
