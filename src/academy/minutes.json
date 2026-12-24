@@ -39,6 +39,7 @@
  "mlkem": 5,
  "nonce": 5,
  "ntt": 5,
+ "passkey": 5,
  "passwd": 5,
  "pdn": 5,
  "power": 6,
