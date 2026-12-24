@@ -105,7 +105,8 @@
   {
    "id": "uaf1",
    "say": "وفيه ابن عم ال overflow: use after free. البرنامج رجع الأوضة، ولسه معاه المفتاح.",
-   "en": "The overflow has a cousin: use after free. The program gave back the room and still holds the key."
+   "en": "The overflow has a cousin: use after free. The program gave back the room and still holds the key.",
+   "speak": "وفيه إبن عَمّ الأوفرفلو: use after free. البرنامج رجّع الأوضة، ولسه معاه المفتاح."
   },
   {
    "id": "uaf2",

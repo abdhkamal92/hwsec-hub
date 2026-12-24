@@ -167,7 +167,8 @@
   {
    "id": "res2",
    "say": "احتوي: افصل الأجهزة المصابة. بس متطفيهاش على طول، ال memory فيها أدلة.",
-   "en": "Contain: disconnect the infected machines. But do not switch them off at once. There is evidence in the memory."
+   "en": "Contain: disconnect the infected machines. But do not switch them off at once. There is evidence in the memory.",
+   "speak": "احتوي: افصل الأجهزة المصابة. بس ما تطفيهاش على طول، ال memory فيها أدلة."
   },
   {
    "id": "res3",
