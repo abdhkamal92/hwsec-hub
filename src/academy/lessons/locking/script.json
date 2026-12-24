@@ -3,7 +3,7 @@
  "cues": [
   {
    "id": "hook",
-   "say": "بعت تصميمك لمصنع في بلد تانية. طلبت مليون شريحة. والمصنع عمل مليون ونص.",
+   "say": "سلمت تصميمك لمصنع في بلد تانية. طلبت مليون شريحة. والمصنع عمل مليون ونص.",
    "en": "You sent your design to a factory abroad and ordered a million chips. The factory made a million and a half."
   },
   {
@@ -187,7 +187,7 @@
   },
   {
    "id": "judge3",
-   "say": "ولو قريت ورقة بتقول: قفل لا يكسر. اسأل: اتجرب ضد أنهي هجوم؟ والمهاجم معاه إيه؟",
+   "say": "ولو قريت ورقة بتقول: القفل ده مستحيل يتكسر. اسأل: اتجرب ضد أنهي هجوم؟ والمهاجم كان معاه إيه؟",
    "en": "And if you read a paper that says unbreakable lock, ask: tested against which attack? And what does the attacker have?"
   },
   {
