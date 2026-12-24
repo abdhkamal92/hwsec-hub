@@ -32,7 +32,7 @@
  "hashes:hmac4": 4,
  "hidden:sh3": 100,
  "keylife:lad4": 4,
- "keylife:life3": 6,
+ "keylife:life3": 4,
  "keylife:life6": 5,
  "keylife:own2": 5,
  "keylife:use2": 6,

@@ -101,7 +101,7 @@
   },
   {
    "id": "life3",
-   "say": "في التجهيز: المفاتيح بتدخل. وال debug بيتقفل، قبل ما أول سر يتكتب. مش بعده.",
+   "say": "في التجهيز: المفاتيح بتتكتب في الشريحة. بس ال debug بيتقفل الأول، قبل ما أول سر يتكتب. مش بعده.",
    "en": "In provisioning the keys go in. And debug is closed before the first secret is written, not after."
   },
   {
@@ -171,7 +171,7 @@
   },
   {
    "id": "own2",
-   "say": "فبنفصلهم. سر المصنع ثابت. وسر المالك بيتولد من جديد مع كل صاحب.",
+   "say": "فبنفصلهم. سر المصنع ثابت. وسر صاحب الجهاز، بيتولد من جديد كل مرة الجهاز يتباع.",
    "en": "So we separate them. The factory secret is fixed. The owner's secret is born again with each owner."
   },
   {
