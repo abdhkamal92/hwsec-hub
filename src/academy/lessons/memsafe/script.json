@@ -59,7 +59,7 @@
   },
   {
    "id": "def2",
-   "say": "لو الكلام فاض، هيدوس على الرقم ده الأول. فقبل ما نرجع، نراجعه. اتغير؟ نوقف البرنامج.",
+   "say": "لو الكلام فاض، هيدوس على الرقم ده الأول. فقبل ما نرجع، نبص عليه. اتغير؟ نوقف البرنامج.",
    "en": "If the data overflows it must step on that number first. So before returning we check it. Changed? Stop the program."
   },
   {
@@ -105,6 +105,7 @@
   {
    "id": "uaf1",
    "say": "وفيه ابن عم ال overflow: use after free. البرنامج رجع الأوضة، ولسه معاه المفتاح.",
+   "speak": "وفيه إبن عَمّ الأوفرفلو: use after free. البرنامج رجّع الأوضة، ولسه معاه المفتاح.",
    "en": "The overflow has a cousin: use after free. The program gave back the room and still holds the key."
   },
   {
@@ -137,7 +138,7 @@
   },
   {
    "id": "root5",
-   "say": "لاحظ: محدش أعاد كتابة القديم كله. بس وقفوا يزودوا جديد غلط.",
+   "say": "لاحظ: محدش كتب القديم كله من الأول. بس وقفوا يزودوا جديد غلط.",
    "en": "Notice: nobody rewrote all the old code. They only stopped adding new mistakes."
   },
   {

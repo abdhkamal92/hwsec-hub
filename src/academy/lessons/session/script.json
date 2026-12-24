@@ -160,8 +160,8 @@
   },
   {
    "id": "names2",
-   "say": "و OpenID Connect فوقيها، معناها: وده اسم اللي دخل. واحد للصلاحية، وواحد للهوية.",
-   "speak": "وأوبن آي دي كونكت فوقيها، معناها: وده اسم اللي دخل. واحد للصلاحية، وواحد للهوية.",
+   "say": "والتاني OpenID Connect. معناها: وده اسم اللي دخل. واحد للصلاحية، وواحد للهوية.",
+   "speak": "والتاني: أوبن، آي دي، كونكت. معناها: وده اسم اللي دخل. واحد للصلاحية، وواحد للهوية.",
    "en": "OpenID Connect on top of it means: and this is who logged in. One is about permission, one about identity."
   },
   {
