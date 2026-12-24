@@ -1,0 +1,58 @@
+# 3.5
+## Work nobody asked for
+hook | تخيل موظف بيفتح جواباتك ويقراها، قبل ما يبص على الاسم اللي على الظرف. وأول ما يعرف إنها مش ليه، يقفلها ويرجعها. | Picture a clerk who opens and reads your letters before checking the name on the envelope. When he sees it is not his, he closes it and puts it back.
+hook2 | رسميًا، محصلش حاجة. بس هو قرا، وانت لو بصيت على وشه، هتعرف كان مكتوب إيه. | Officially, nothing happened. But he did read it, and if you look at his face, you can tell what it said.
+title | ده بالظبط هجوم Spectre. ال processor بيعمل شغل محدش طلبه، وبيمسح النتيجة، بس الأثر بيفضل. | That is exactly the Spectre attack. The processor does work nobody asked for, erases the result, and the trace remains.
+## Why processors guess
+spec1 | الأول، ليه ال processor بيخمن؟ لأن الذاكرة بطيئة جدًا. ممكن يستنى قيمة واحدة مئات الدورات. | First, why does a processor guess? Because memory is very slow. It may wait hundreds of cycles for one value.
+spec2 | فلما يوصل ل if ومستني قيمتها، مش بيقعد فاضي. بيخمن النتيجة، وبيكمل شغل على التخمين. | So when it reaches an if and is still waiting for the value, it does not sit idle. It guesses the result and carries on.
+spec3 | لو التخمين صح، كسبنا وقت كتير. ولو غلط، بيرمي كل اللي عمله، ويرجع لنقطة البداية. | If the guess is right, we saved a lot of time. If it is wrong, it throws the work away and goes back.
+spec4 | وبيتعلم من اللي فات. لو ال if دي طلعت true ألف مرة، هيخمن true في المرة اللي بعدها. | And it learns from the past. If this if came out true a thousand times, it will guess true the next time.
+spec5 | الفكرة دي موجودة في كل processor سريع. من غيرها، جهازك هيبقى أبطأ بكتير. | This idea is in every fast processor. Without it, your machine would be much slower.
+spec6 | وال processor الحديث ممكن يسبق نفسه بمئات ال instructions. يعني فيه شغل كتير بيتعمل وهو مش متأكد. | A modern processor can run hundreds of instructions ahead of itself. So a lot of work happens while it is not sure.
+forget | المشكلة في كلمة واحدة: بيرمي. هو بيرمي النتايج من ال registers، بس مش بيرمي اللي دخل ال cache. | The problem is in one phrase: throws away. It throws the results out of the registers, but not what entered the cache.
+## The five steps
+v1 | تعالى نمشي مع الهجوم خطوة خطوة. عندنا كود بريء جدًا، بيتأكد إن المكان جوه حدود ال array قبل ما يقرا. | Let us walk through the attack step by step. We have very innocent code: it checks that an index is inside the array before reading.
+v2 | الخطوة الأولى، المهاجم بيدرب المخمن. بيبعت أماكن صح كتير، لحد ما ال processor يتعود إن الشرط دايمًا تمام. | Step one: the attacker trains the predictor. They send many valid indexes, until the processor is used to the check passing.
+v3 | الخطوة التانية، بيمسح ال cache، ويجهز جدول فاضي من ميتين ستة وخمسين سطر. ده هيبقى اللوحة اللي هنقرا منها. | Step two: they flush the cache and prepare an empty table of 256 lines. That will be the board we read from.
+v3b | السطور دي بعيدة عن بعض عن قصد. عشان لما سطر واحد يدخل ال cache، ميجيبش جاره معاه. | The lines are far apart on purpose, so that when one enters the cache it does not bring its neighbour along.
+v4 | الخطوة التالتة، بيبعت مكان برا الحدود. المكان ده بيشاور على سر في الذاكرة. | Step three: they send an index outside the bounds. It points at a secret in memory.
+v5 | ال processor مستني يعرف الحدود من الذاكرة، فبيخمن إن الشرط تمام. وبيقرا السر، وهو مش من حقه. | The processor is still waiting for the bound from memory, so it guesses the check passes. And it reads the secret it has no right to.
+v6 | الخطوة الرابعة هي الحركة الحلوة. الكود بيستخدم قيمة السر كمكان في الجدول بتاعنا، فسطر واحد بس بيدخل ال cache. | Step four is the beautiful move. The code uses the secret's value as a position in our table, so exactly one line enters the cache.
+v7 | دلوقتي ال processor اكتشف إن التخمين غلط. بيمسح كل حاجة، ومفيش error، ومفيش حد خد باله. | Now the processor discovers the guess was wrong. It erases everything. There is no error, and nobody noticed.
+v8 | الخطوة الخامسة، نقيس وقت الميتين ستة وخمسين سطر. كلهم بطيئين، إلا واحد. | Step five: time all 256 lines. They are all slow, except one.
+v9 | ورقم السطر السريع، هو قيمة السر نفسها. كده قرينا byte كامل. نكرر، ونقرا الذاكرة كلها. | And the number of the fast line is the value of the secret. We have read a whole byte. Repeat, and read all of memory.
+v10 | وعشان ال noise، بنعيد كل byte كذا مرة. بس حتى كده، بنقرا آلاف ال bytes في الثانية. | Because of noise we repeat every byte a few times. Even so, thousands of bytes per second can be read.
+## Why it is so hard
+hard1 | خد بالك إيه اللي حصل. مفيش bug في الكود. الشرط مكتوب صح، والبرنامج صح مية في المية. | Look at what happened. There is no bug in the code. The check is written correctly, and the program is completely right.
+hard2 | ومفيش bug في ال processor بالمعنى القديم كمان. كل instruction نتيجتها مطابقة للكتاب. | And there is no bug in the processor either, in the old sense. The result of every instruction matches the manual.
+hard3 | المشكلة إن الكتاب بيوصف النتايج، ومش بيوصف الوقت. والأمان كان ساكن في الحتة اللي محدش كتبها. | The problem is that the manual describes results, not time. And security was living in the part nobody had written down.
+hard4 | وده بيشتغل حتى من جوه المتصفح. JavaScript في صفحة عادية، كانت تقدر تقرا ذاكرة مش بتاعتها. | It even works from inside a browser. JavaScript on an ordinary page could read memory that was not its own.
+hard5 | عشان كده المتصفحات قللت دقة الساعة بتاعتها، وفصلت كل موقع في برنامج لوحده. | That is why browsers made their clocks less precise, and put every site in its own process.
+## The family
+fam1 | وده مش هجوم واحد. دي عيلة كاملة. وبنقسمها لنوعين كبار. | And this is not one attack. It is a whole family, and we split it into two big groups.
+fam2 | نوع Spectre بيخدع التخمين. بيخلي كود مسموح بيه يتنفذ، بس في وقت غلط أو على مكان غلط. | The Spectre type fools the prediction. It makes legal code run, but at the wrong time or on the wrong address.
+fam3 | ونوع Meltdown مختلف. ال processor بيقرا من مكان ممنوع أصلًا، وبيستخدم القيمة، قبل ما ال error يطلع. | The Meltdown type is different. The processor reads from a forbidden place and uses the value before the error is raised.
+fam4 | والتاني إصلاحه أسهل، لأنه غلطة واضحة في التصميم. الأول أصعب، لأن التخمين نفسه هو سبب السرعة. | The second is easier to fix, because it is a clear design mistake. The first is harder, because guessing is the source of the speed.
+now1 | والقصة لسه مكملة. سنة خمسة وعشرين، لقوا إن Intel بتحدث المخمن بعد شوية، مش في نفس اللحظة. | And the story goes on. In 2025, researchers found that Intel updates the predictor a little later, not at the same moment.
+now2 | فتدريب عملته وانت برنامج عادي، بيوصل بعد ما ال processor دخل ال kernel. والحماية اللي اتعملت مخصوص، اتعدت. | So training you did as a normal program arrives after the processor has entered the kernel. A protection built for exactly this was bypassed.
+now3 | ونفس السنة، أخبار شبهها من AMD ومن أبل. كل شركة عندها optimization، وكل optimization ليه أثر. | The same year brought similar news from AMD and Apple. Every company has optimisations, and every optimisation leaves a trace.
+now4 | واللي بيصمم hardware لازم يفهم الرسالة. الأداء والأمان مش قسمين منفصلين. القرار الواحد بيأثر على الاتنين. | Hardware designers must hear the message. Performance and security are not separate departments. One decision affects both.
+## Defences
+def1 | طب نعمل إيه؟ أول حل اسمه fence. instruction بتقول لل processor: قف هنا، ومتخمنش لحد ما تتأكد. | So what do we do? The first answer is a fence: an instruction that tells the processor to stop here, and not to guess until it is sure.
+def2 | تاني حل في الكود نفسه. حتى لو التخمين غلط، خلي المكان يتقص، فميخرجش برا ال array أبدًا. | The second is in the code itself. Even if the guess is wrong, clamp the index so it can never leave the array.
+def3 | وتالت حل في ال hardware. افصل ال cache وال predictor بين البرامج اللي مش بتثق في بعض. | The third is in hardware. Separate the cache and the predictor between programs that do not trust each other.
+def3b | بس الفصل ده غالي. لو قسمت ال cache على اتنين، كل واحد فيهم بقى عنده نص المساحة. | But separation is expensive. If you split the cache in two, each side is left with half the space.
+def4 | وكل حل ليه تمن من السرعة. عشان كده محدش بيشغلهم في كل حتة، بس في الأماكن الحساسة. | Every answer costs speed. That is why nobody turns them on everywhere, only in the sensitive places.
+def5 | ولو بتصمم core، اكتب من أول يوم: أنهي حالات مشتركة، ومين بيشوفها؟ وال speculation بتغير فيها إيه؟ | And if you design a core, write down from day one: which state is shared, who can see it, and what does speculation change in it?
+## Recap
+recap1 | نلخص. ال processor بيخمن عشان السرعة. وبيمسح النتيجة، بس مش بيمسح الأثر. | To sum up. The processor guesses for speed. It erases the result, but not the trace.
+recap2 | والأثر في ال cache بيتقري بالوقت. يعني Spectre هو timing attack، بس على شغل محصلش رسميًا. | And the trace in the cache is read by timing. So Spectre is a timing attack, on work that officially never happened.
+lab | افتح ال lab، ودرب المخمن بنفسك. وبعدها ابعت مكان غلط، وشوف أنهي سطر هينور. | Open the lab and train the predictor yourself. Then send a bad index, and see which line lights up.
+? spec4 | What does a wrong guess leave behind? | Wrong values in the registers | An error message | *Changes in the cache | The processor discards results, but lines that entered the cache stay there and can be timed.
+? v6 | Why does the code touch a table at a position given by the secret? | To encrypt it | *So that exactly one cache line reveals its value | To slow the victim | One of 256 lines becomes fast, and its number is the secret byte.
+Q Why do processors execute speculatively? | To save power | *To avoid waiting for slow memory | To check for bugs | To protect secrets | Without prediction the core would stall at every unresolved branch.
+Q In Spectre variant 1, what is the predictor trained to believe? | The secret is zero | *The bounds check passes | The cache is empty | The user is the kernel | After many valid indexes it predicts “in bounds”, so the bad index is used before the check finishes.
+Q What makes Spectre hard to fix? | It needs new cryptography | *Speculation itself is a source of speed | It works on one processor only | It damages the chip | The leak comes from a wanted optimisation, so every full fix costs performance.
+Q What marks a Meltdown-type attack? | It trains the branch predictor | *Data from a forbidden access is used before the fault is raised | It needs physical access | It uses a laser | The core forwards data it should not, and dependent instructions encode it in the cache.
+Q Which are defences against Spectre? | *A fence after the check | *Clamping the index | A longer key | *Separating predictor and cache state between domains | Key length does not matter here: the attacker reads the memory directly.

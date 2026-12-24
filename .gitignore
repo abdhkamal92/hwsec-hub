@@ -33,3 +33,4 @@ android/local.properties
 *.keystore
 !android/app/hwsec-debug.keystore
 *.jks
+__pycache__/

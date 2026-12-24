@@ -1,0 +1,59 @@
+# 5.3
+## PUFs that ship
+hook | ال PUF اللي في الأبحاث حاجة، واللي في المنتجات حاجة تانية. اللي بينباع فعلًا أبسط بكتير. | The PUF in research papers is one thing. The PUF in products is another. What actually ships is much simpler.
+hook2 | ممكن تكون في جيبك دلوقتي. لأنها مستخبية جوه ال memory العادية. | You may have one in your pocket right now, because it hides inside ordinary memory.
+title | هنشوف نوعين شغالين على سيليكون حقيقي. وبعدها نتعلم نقيسهم من غير ما نضحك على نفسنا. | We will see two kinds that work on real silicon, then learn to measure them without fooling ourselves.
+## The ring oscillator PUF
+ro1 | نبدأ بال ring oscillator. عدد فردي من ال inverters في حلقة. الإشارة بتلف جواها ومبتقفش. | Start with the ring oscillator: an odd number of inverters in a loop. The signal keeps going around and never stops.
+ro2 | سرعة اللف بتعتمد على تأخير كل gate. وال mismatch بيخلي كل حلقة ليها تردد خاص بيها. | How fast it goes depends on the delay of each gate, and mismatch gives every ring its own frequency.
+ro3 | ناخد حلقتين مرسومين زي بعض، ونعد النبضات بتاعتهم في نفس الوقت. اللي عد أكتر يكسب. | Take two rings drawn the same way and count their pulses over the same time. The higher count wins.
+ro3b | المقارنة دي هي ال challenge: أنهي حلقتين هنقارن؟ والرد هو bit واحد: مين كان أسرع؟ | That comparison is the challenge: which two rings do we compare? And the answer is one bit: which was faster?
+ro4 | والفرق هنا مش picosecond واحدة. العداد بيجمع الفرق على آلاف الدورات، فبيكبر ويبان. | And here the difference is not one picosecond. The counter adds it up over thousands of cycles, until it is easy to see.
+ro5 | في مثال الكتاب، فرق أقل من نص في المية في التردد، عمل فرق عشرين نبضة في العداد. | In the book's example, a frequency difference of less than half a percent made a difference of twenty counts.
+ro5b | والنافذة دي كانت عشرة microseconds بس. كل ما تزودها، الفرق بيوضح أكتر، بس القراءة بتبقى أبطأ. | And that window was only ten microseconds. A longer window makes the difference clearer, but the reading gets slower.
+ro6 | عشان كده ال RO PUF أسهل بكتير على ال FPGA من ال arbiter. | That is why the RO PUF is much easier on an FPGA than the arbiter.
+ro7 | بس خد بالك، الحلقات دي بتحس بأي نشاط جنبها. لو ال voltage نزل، ترددها كلها بينزل. | But be careful: these rings feel any activity around them. If the voltage drops, all their frequencies drop.
+ro8 | فشغل الحلقتين في نفس اللحظة. اللي يأثر على واحدة، هيأثر على التانية، والفرق يفضل زي ما هو. | So run both rings at the same moment. Whatever affects one affects the other, and the difference stays the same.
+## How many bits, really?
+rank1 | سؤال مهم. لو عندك مية تمانية وعشرين حلقة، تقدر تعمل أكتر من تمان تلاف مقارنة. يعني تمان تلاف bit؟ | An important question. With 128 rings you can make more than eight thousand comparisons. Is that eight thousand bits?
+rank2 | لأ. لو A أسرع من B، و B أسرع من C، يبقى A أسرع من C. المقارنة التالتة مجانية. | No. If A is faster than B, and B is faster than C, then A is faster than C. The third comparison is free.
+rank3 | كل المعلومة موجودة في الترتيب بس. وده بيدينا حوالي سبعمية وستاشر bit على الأكثر. | All the information is in the ranking. That gives about 716 bits at most.
+rank3b | يعني اللي يكتب إن عنده تمان تلاف bit، بالغ أكتر من عشر مرات. والمفتاح اللي طالع منها أضعف مما فاكر. | So whoever reports eight thousand bits has overstated it more than ten times, and the key made from them is weaker than they think.
+rank4 | والحل العملي إنك تختار من كل مجموعة أكبر فرق فيها. bits أقل، بس أثبت بكتير. | The practical answer is to pick the largest difference in each group. Fewer bits, but far more stable.
+rank5 | وكلمة لل layout engineers. قارن حلقتين جنب بعض، عشان ال gradient اللي على ال die يتلغي. | And a word for layout engineers: compare rings that sit next to each other, so the gradient across the die cancels out.
+## The SRAM PUF
+sram1 | النوع التاني أجمل. خلية ال SRAM عبارة عن اتنين inverters ماسكين في بعض. | The second kind is even nicer. An SRAM cell is two inverters holding on to each other.
+sram2 | أول ما الكهربا تيجي، الطرفين بيبدأوا سباق. وأقل mismatch بيقرر مين يطلع one ومين يطلع zero. | The moment power arrives, both sides start a race, and the smallest mismatch decides which one becomes a one and which a zero.
+sram3 | وأغلب الخلايا بتختار نفس القيمة كل مرة. يعني ال memory اللي عندك أصلًا، هي البصمة. | Most cells choose the same value every time. So the memory you already have is the fingerprint.
+sram4 | فيه خلايا محتارة طبعًا، ال mismatch بتاعها قريب من الصفر. دي اللي بتعمل ال noise. | Some cells are undecided of course: their mismatch is close to zero. Those are the noisy ones.
+sram4b | وعددهم بيتغير مع الحرارة ومع العمر. عشان كده لازم بعدها نصلح الأخطاء، وده موضوع الفيديو الجاي. | Their number changes with temperature and age. That is why errors must be corrected afterwards, which is the topic of the next video.
+sram5 | تلات حاجات تاخد بالك منهم. الأولى إنها weak PUF، يعني للمفاتيح بس. | Three things to watch. First, it is a weak PUF, so it is for keys only.
+sram6 | التانية إن مفيش software يقراها قبل ال hardware بتاعك. اللي يقراها، ياخد نسخة من البصمة. | Second, no software may read it before your hardware does. Whoever reads it takes a copy of the fingerprint.
+sram6b | عشان كده التصميمات المحترمة بتخلي ال hardware يقرا الأول، وبعدها يمسح المكان قبل ما أي كود يشتغل. | That is why good designs let the hardware read first, then wipe the area before any code runs.
+sram7 | والتالتة ال aging. لو خزنت نفس القيمة سنين، الخلية بتميل ناحية التانية. فخزن العكس. | Third, aging. Store the same value for years and the cell drifts toward the other side. So store the inverse.
+sram8 | والفكرة دي مش كلام أبحاث. شركات كبيرة بتبيعها جاهزة جوه الشرايح بتاعتها، لتخزين المفاتيح. | And this is not just research. Large companies sell it ready-made inside their chips, for key storage.
+fpgano | وعلى أغلب ال FPGAs الطريقة دي مش هتنفع. ال memory بتتمسح وقت التشغيل، والبصمة بتضيع. | On most FPGAs this does not work. The memory is initialised at start-up, and the fingerprint is lost.
+fpgano2 | فيه بديل اسمه butterfly PUF. اتنين latches ماسكين في بعض، بس لازم المسارات بينهم تبقى متماثلة. | There is an alternative called the butterfly PUF: two latches holding on to each other. But the paths between them must be symmetric.
+## Measuring honestly
+meas1 | نيجي للقياس. قست ألف وأربعة وعشرين bit، ومفيش ولا غلطة. تكتب إيه في البحث؟ | Now measurement. You measured 1024 bits and saw no error at all. What do you write in the paper?
+meas2 | أغلب الناس بتكتب: ال reliability مية في المية. وده مش صح. | Most people write: reliability is 100 percent. That is not correct.
+meas2b | انت أثبت حاجة واحدة بس: إن الغلطات قليلة. قليلة قد إيه؟ ده اللي لازم تحسبه. | You proved only one thing: errors are rare. How rare? That is what you must calculate.
+meas3 | فيه قاعدة سهلة اسمها rule of three. لو مشفتش غلطات، نسبة الخطأ أقل من تلاتة على عدد القياسات. | There is an easy rule called the rule of three. If you saw no errors, the error rate is below three divided by the number of measurements.
+meas4 | يعني هنا أقل من تلاتة من عشرة في المية تقريبًا. ولو عايز تثبت واحد في المليون، محتاج تلاتة مليون bit. | So here it is below about 0.3 percent. And to prove one in a million, you need three million bits.
+meas5 | وانتبه، القياسات دي لازم تكون مستقلة. ألف قياس في نفس الدقيقة، مش زي ألف قياس على مدار سنة. | And note, the measurements must be independent. A thousand in the same minute is not the same as a thousand over a year.
+chips1 | وال uniqueness ليها قصة تانية. دي بتتقاس بين الشرايح، مش جوه شريحة واحدة. | Uniqueness is another story. It is measured between chips, not inside one chip.
+chips2 | مليون bit من شريحة واحدة، بيدوك صفر معلومات عنها. لأن مفيش شريحة تانية تقارن بيها. | A million bits from one chip tell you nothing about it, because there is no second chip to compare with.
+chips3 | ومن خمس شرايح، الرقم بيبقى زائد أو ناقص تلاتة ونص في المية تقريبًا. اكتب ده جنب النتيجة. | From five chips, the number is plus or minus about three and a half points. Write that next to the result.
+chips4 | وكمان متقارنش اتنين bitstreams على نفس الشريحة، وتقول دي uniqueness. ده فرق في ال routing مش في السيليكون. | And do not compare two bitstreams on the same chip and call it uniqueness. That is a difference in routing, not in silicon.
+corner | وآخر غلطة مشهورة: القياس في درجة حرارة الأوضة بس. لازم تقيس في أسوأ حرارة، وأسوأ voltage. | One last common mistake: measuring at room temperature only. You must measure at the worst temperature and the worst voltage.
+## Recap
+recap1 | نلخص. ال RO PUF بيعد، وال SRAM PUF بتصحى على بصمتها. والاتنين هدفهم مفتاح. | To sum up. The RO PUF counts, and the SRAM PUF wakes up as its fingerprint. The goal of both is a key.
+recap2 | والرقم من غير error bar، مش نتيجة. ده مجرد رأي. | And a number without an error bar is not a result. It is just an opinion.
+lab | افتح ال lab اللي تحت. غير عدد الشرايح وعدد القياسات، وشوف الرقم بيثبت امتى. | Open the lab below. Change the number of chips and measurements, and see when the number settles.
+? rank2 | Ring A beats B, and B beats C. How much new information does comparing A with C give? | One full bit | *None | Half a bit | The order of A and C already follows. All the information is in the ranking, at most log₂(N!) bits.
+? meas3 | You measured 3000 independent bits and saw no error. What can you claim at 95 % confidence? | The error rate is zero | *The error rate is below about 0.1 % | The error rate is below 3 % | Rule of three: 3 / 3000 = 0.1 %, for the conditions you tested.
+Q Why is a ring-oscillator PUF easier on an FPGA than an arbiter PUF? | It needs no routing | *Counting over thousands of cycles makes the difference large | It uses block RAM | It has more challenges | The counter integrates a small frequency difference into many counts. The arbiter must resolve about a picosecond.
+Q What decides the power-up value of an SRAM cell? | The last value stored | The compiler | *The mismatch between its two inverters | The clock | The two sides race at power-up, and mismatch decides the winner, usually the same way each time.
+Q Which are real risks for an SRAM PUF? | *Software reads the memory before the PUF logic | *Aging moves some cells | It has too many challenges | It needs a special process | Reading start-up values copies the raw key material, and long-term stress shifts cell preference.
+Q You have one board and one million response bits. What can you say about uniqueness? | It is 50 % | It is very precise | *Nothing | It is ideal | Uniqueness compares devices. One device gives no pairs.
+Q 128 rings give 8128 pair comparisons. What limits the real number of bits? | The counter width | *The number of possible rankings | The clock speed | The temperature | Pair results are not independent. At most log₂(128!) ≈ 716 bits.

@@ -1,0 +1,59 @@
+# 3.6
+## The chip you did not design
+hook | صممت الشريحة، واختبرتها، وكل ال tests نجحت. بس إزاي تعرف إن اللي رجعلك من المصنع هو اللي انت بعته؟ | You designed the chip and tested it, and every test passed. But how do you know that what came back from the factory is what you sent?
+hook2 | انت شايف package أسود، وعليه اسمك. جواه مليارات ال transistors، ومحدش هيعدهم واحد واحد. | You see a black package with your name on it. Inside are billions of transistors, and nobody will count them one by one.
+title | النهارده عن تلات حاجات: ال hardware Trojan، وسلسلة التوريد، والأبواب اللي بننساها مفتوحة بعد الاختبار. | Today is about three things: the hardware Trojan, the supply chain, and the doors we forget open after testing.
+## Anatomy of a Trojan
+tro1 | ال Trojan تعديل صغير ومقصود في الدايرة. نايم طول الوقت، ومستني إشارة معينة عشان يصحى. | A Trojan is a small, deliberate change to the circuit. It sleeps all the time, waiting for one particular signal to wake it.
+tro2 | وليه جزئين. ال trigger، وده اللي بيقرر امتى. وال payload، وده اللي بينفذ الأذى. | It has two parts. The trigger decides when. The payload does the damage.
+tro3 | ال trigger ممكن يبقى رقم معين على ال bus، أو عداد وصل لقيمة كبيرة، أو حتى درجة حرارة. | The trigger can be a certain number on the bus, a counter that reached a large value, or even a temperature.
+tro4 | وال payload ممكن يسرب المفتاح على pin عادي، أو يقفل حماية، أو يوقف الشريحة كلها يوم ما حد يحب. | The payload can leak the key on an ordinary pin, turn off a protection, or stop the whole chip on a day somebody chooses.
+tro5 | وكل ده ممكن يكون كام gate بس، وسط مليارات. مساحته أصغر من أي حاجة تلفت نظرك. | And all of that can be a handful of gates among billions. Its area is smaller than anything that would catch your eye.
+tro6 | وال trigger الشاطر بيستنى تسلسل كامل، مش رقم واحد. زي خزنة محتاجة أربع أرقام بالترتيب. | A clever trigger waits for a whole sequence, not one number. Like a safe that needs four numbers in the right order.
+## Why testing misses it
+test1 | طب ما الاختبار هيمسكه؟ تعالى نحسبها سوا. ال trigger بيستنى رقم واحد معين من أربعة وستين bit. | Surely testing will catch it? Let us do the sum together. The trigger waits for one particular 64-bit number.
+test2 | يعني احتمال إن اختبار عشوائي يصيبه، واحد على اتنين أُس أربعة وستين. | So the chance that a random test hits it is one in two to the 64.
+test3 | لو بتجرب مليار رقم في الثانية، هتحتاج حوالي ربعمية سنة، عشان يبقى عندك فرصة خمسين في المية بس. | If you try a billion numbers per second, you need about four hundred years, just for a fifty percent chance.
+test4 | ال tests بتاعتك بتجاوب على سؤال واحد: هل الشريحة بتعمل اللي مطلوب؟ ومش بتسأل: هل بتعمل حاجة زيادة؟ | Your tests answer one question: does the chip do what is required? They do not ask: does it do anything extra?
+## Who can put it there
+life1 | مين يقدر يحطه؟ بص على رحلة الشريحة من أول الفكرة لحد إيد العميل. | Who can put it there? Look at the journey of a chip, from the idea to the customer's hand.
+life2 | فيه IP جاهز بتشتريه من برا، وأدوات EDA بتولدلك ال gates، ومصنع في بلد تانية ماسك ال layout كله. | There is IP you buy from outside, EDA tools that generate the gates for you, and a factory in another country that holds the whole layout.
+life3 | وكل سهم في الرحلة دي، هو نقطة ثقة. انت بتسلم شغلك لحد، ومصدق إنه هيرجعه زي ما هو. | Every arrow in this journey is a point of trust. You hand your work to someone and believe it will come back unchanged.
+a2 | وفيه مثال أكاديمي مرعب اسمه A2. capacitor واحد وكام gate، اتحطوا في مساحة فاضية، في مرحلة المصنع. | There is a frightening academic example called A2: one capacitor and a few gates, placed in empty space, at the factory stage.
+## Hunting for it
+hunt1 | نصطاده إزاي؟ أول طريقة، نقارن ال power وال delay مع شريحة مضمونة، اسمها golden chip. | How do we hunt it? The first way: compare power and delay with a chip we trust, called a golden chip.
+hunt2 | المشكلة إن ال process variation بيخبي الفرق الصغير. وأصلًا، منين هتجيب شريحة مضمونة؟ | The problem is that process variation hides small differences. And where will you get a chip you can trust in the first place?
+hunt3 | تاني طريقة، نفتح عينة ونصورها طبقة طبقة، ونقارنها بال layout. دقيقة جدًا، بس العينة اتدمرت. | The second way: open a sample, photograph it layer by layer, and compare with the layout. Very precise, but the sample is destroyed.
+hunt4 | وتالت طريقة، نثبت رياضيًا إن مفيش أي طريق في ال RTL يوصل المفتاح لل output. بس ده مش بيشوف اللي حصل بعد كده في المصنع. | The third: prove mathematically that no path in the RTL carries the key to an output. But that does not see what happened later in the factory.
+hunt5 | يعني كل طريقة بتشوف حتة. ومفيش واحدة منهم كفاية لوحدها. فالحل إنك توزع الثقة، ومتحطهاش كلها في إيد واحدة. | So each method sees one part, and none is enough alone. The answer is to spread your trust, not to put it all in one hand.
+hunt6 | وفيه طريقة رابعة، monitor جوه الشريحة بيراقبها وهي شغالة. بس مين يضمن إن ال monitor نفسه سليم؟ | There is a fourth way: a monitor inside the chip that watches it while it runs. But who guarantees the monitor itself is clean?
+## Fakes on the shelf
+fake1 | وفيه مشكلة أبسط وأكتر انتشارًا، وهي التقليد. شريحة قديمة اتشالت من جهاز، واتنضفت، واتباعت جديدة. | There is a simpler and more common problem: counterfeits. An old chip pulled from a device, cleaned, and sold as new.
+fake2 | أو المصنع طلع عدد أكبر من المطلوب، وباع الباقي من وراك. شرايح أصلية فعلًا، بس مش مسجلة عندك. | Or the factory made more than you ordered and sold the rest behind your back. Truly original chips, but not in your records.
+fake2b | والخطر مش فلوس بس. تخيل شريحة مستعملة عشر سنين، راكبة في جهاز طبي أو في عربية. | And the danger is not only money. Imagine a chip already used for ten years, sitting in a medical device or a car.
+fake3 | هنا ال PUF بتفيد. كل شريحة ليها بصمة، وانت مسجل البصمات اللي طلعت من عندك. أي حاجة تانية تبان فورًا. | Here the PUF helps. Every chip has a fingerprint, and you recorded the ones that left your hands. Anything else shows up at once.
+re1 | والمنافس ممكن يعمل reverse engineering. يشيل الطبقات بحمض، ويصور، ويرجع ال netlist كامل. بياخد وقت وفلوس، بس بيتعمل. | A competitor can reverse engineer it: remove the layers with acid, take pictures, and rebuild the full netlist. It costs time and money, but it is done.
+## An FPGA is a file
+fpga1 | وعلى ال FPGA الموضوع أسهل بكتير. لأن التصميم كله عبارة عن ملف، بيتحمل من flash كل ما الجهاز يفتح. | On an FPGA it is much easier, because the whole design is a file, loaded from flash every time the device starts.
+fpga2 | اللي يقدر يقرا ال flash، خد نسخة من تصميمك. واللي يقدر يكتب فيه، حط التصميم بتاعه مكانك. | Whoever can read the flash has a copy of your design. Whoever can write it puts their design in place of yours.
+fpga3 | الشركات ضافت تشفير للملف ده. بس سنة ألفين وعشرين، هجوم اسمه Starbleed فك التشفير على عيلة كاملة من Xilinx. | Companies added encryption for that file. But in 2020 an attack called Starbleed decrypted it on a whole Xilinx family.
+fpga4 | والمشكلة إن الغلطة كانت في السيليكون نفسه. يعني مفيش update يصلحها، والأجهزة دي هتفضل كده طول عمرها. | And the mistake was in the silicon itself. So no update can fix it, and those devices will stay that way for life.
+## The door we left open
+dbg1 | آخر حتة، وهي أكتر حاجة بتتنسي. وانت بتختبر الشريحة، محتاج تشوف كل حاجة جواها، وتتحكم فيها. | The last part is the most forgotten. While testing a chip, you need to see everything inside it, and control it.
+dbg2 | عشان كده فيه JTAG. بيوقف ال processor، ويقرا الذاكرة، ويكتب فيها. وده بالظبط حلم المهاجم. | That is why there is JTAG. It stops the processor, reads the memory, and writes to it. Which is exactly the attacker's dream.
+dbg3 | وفيه ال scan chain. كل ال flip flops متوصلين في طابور واحد طويل، عشان المصنع يقراهم. | And there is the scan chain: all the flip-flops connected in one long queue, so the factory can read them.
+dbg4 | لو المهاجم وقف التشفير في النص، وطلع الطابور ده، شاف الحالة الداخلية كلها، ومنها يحسب المفتاح. | If the attacker stops the encryption half way and shifts that queue out, they see the whole internal state, and compute the key from it.
+dbg5 | الحل: اقفل الأبواب دي قبل ما الجهاز ينزل السوق. fuse يتحرق، أو باسورد مختلف لكل جهاز. | The answer: lock these doors before the device ships. Burn a fuse, or use a different password for every device.
+dbg6 | ومتعتمدش على إن محدش عارف مكان ال pins. أول حاجة المهاجم بيعملها، إنه يدور عليهم. | And do not count on nobody knowing where the pins are. Finding them is the first thing an attacker does.
+dbg7 | وفيه أجهزة كتير في السوق دلوقتي، بابها مفتوح من يوم ما اتصنعت، ومحدش خد باله. | Many devices on the market today have had that door open since the day they were made, and nobody noticed.
+## Recap
+recap1 | نلخص. الاختبار بيثبت إن المطلوب شغال، ومش بيثبت إن مفيش حاجة زيادة. | To sum up. Testing proves that the required things work. It does not prove there is nothing extra.
+recap2 | اعرف انت بتثق في مين، في كل خطوة. واقفل كل باب فتحته للاختبار. | Know whom you trust at every step. And close every door you opened for testing.
+lab | افتح ال lab، وجرب تصطاد trigger نادر بأرقام عشوائية. وشوف الوقت بيزيد إزاي مع كل bit. | Open the lab and try to catch a rare trigger with random numbers. See how the time grows with every bit.
+? test4 | All functional tests pass. What does that say about a Trojan? | There is none | *Very little, its trigger was probably never hit | It is harmless | Tests check the specified behaviour. A 64-bit trigger is practically never hit by chance.
+? dbg4 | Why is an open scan chain dangerous during encryption? | It slows the clock | *It lets anyone shift out the internal state | It erases the key | The flip-flops hold intermediate cipher state, and the key can be computed from it.
+Q What are the two parts of a hardware Trojan? | Key and lock | *Trigger and payload | Clock and reset | Input and output | The trigger decides when it wakes, the payload decides what it does.
+Q Why do random tests not find a 64-bit trigger? | The tester is too slow by a factor of two | *The chance of hitting it is 1 in 2⁶⁴ per vector | It is in the package | Triggers are illegal inputs | At a billion vectors per second, a 50 % chance takes about 400 years.
+Q What limits side-channel fingerprinting against a golden chip? | *Process variation hides small Trojans | *You need a chip you can trust | It destroys the chip | It needs the secret key | Imaging is the destructive method. Fingerprinting needs a trusted reference and enough contrast.
+Q How does a PUF help against overproduced chips? | It stops the factory | It encrypts the layout | *Chips missing from your enrolment list are recognised | It slows them down | Each chip identifies itself, so an unregistered one stands out.
+Q Why could Starbleed not be patched? | The keys were lost | *The flaw is in the silicon | The vendor closed | It needs a new cipher | The configuration logic itself is at fault, and silicon in the field cannot be changed.

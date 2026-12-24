@@ -7,17 +7,23 @@ Setup (Python 3.10+, needs ffmpeg):
     pip install audioop-lts        # only on Python 3.13+
 Usage:
     python scripts/academy/voice.py power arbiter --speaker Ramy
-Every line is cached by its text, voice and seed, so editing one line re-records only that line. If a line is
-misread, give it another take with --take <lesson>:<cue>=<seed>; takes are remembered in takes.json.
+Every line is cached by its text, voice and seed, so editing one line re-records only that line. Each take is checked
+(speech.py): speech recognition must hear the script back, and no sentence may run into the next. A line that fails gets
+up to three takes and the best one is kept; the ones still below par are listed at the end. To force another take, use
+--take <lesson>:<cue>=<seed>; takes are remembered in takes.json.
 """
-import argparse, hashlib, json, pathlib, subprocess, time
+import argparse, hashlib, json, pathlib, subprocess, sys, time
 
 import numpy as np
 import soundfile as sf
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from speech import Listener, heard, run_on, widen  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SR = 24000
-LEAD, GAP, SECTION_GAP, TAIL = 0.3, 0.65, 0.6, 1.5  # seconds of silence
+GOOD, TRIES = 0.93, 3  # share of the script that must be heard back; takes per line
+LEAD, GAP, SECTION_GAP, TAIL = 0.3, 0.8, 0.6, 1.5  # seconds of silence
 
 
 def trim(x):
@@ -40,6 +46,78 @@ def level(x, target=0.085):
     return np.tanh(x * 1.05) / 1.05
 
 
+def load_voice():
+    """The model, with two shortcuts that do not change the result: the speaker's sample is encoded once, and the guided
+    and unguided passes run without padding each other."""
+    import torch
+    from omnivoice.models.omnivoice import OmniVoiceModelOutput
+    from voicetut_tts import VoiceTutTTS
+
+    gpu = torch.cuda.is_available()
+    tts = VoiceTutTTS.from_pretrained("mohammedaly22/VoiceTut-TTS", device="cuda" if gpu else "cpu", dtype="float16" if gpu else "bfloat16")
+    if gpu:
+        return tts
+    m = tts.model
+    m.audio_tokenizer.float()
+    encode, samples = m.create_voice_clone_prompt, {}
+
+    def once(**k):
+        q = (k["ref_audio"], k["ref_text"])
+        if q not in samples:
+            samples[q] = encode(**k)
+        return samples[q]
+
+    def forward(input_ids, audio_mask, attention_mask, **_):
+        b, c, length = input_ids.shape
+        embeds, out = m._prepare_embed_inputs(input_ids, audio_mask), None
+        for i in range(b):
+            n = int(attention_mask[i, 0, 0].sum())
+            h = m.llm(inputs_embeds=embeds[i : i + 1, :n], attention_mask=attention_mask[i : i + 1, :, :n, :n], return_dict=True, use_cache=False)[0]
+            logits = m.audio_heads(h).view(1, n, c, -1).permute(0, 2, 1, 3)
+            if out is None:
+                out = torch.zeros(b, c, length, logits.shape[-1], dtype=logits.dtype)
+            out[i, :, :n] = logits
+        return OmniVoiceModelOutput(loss=None, logits=out)
+
+    m.create_voice_clone_prompt, m.forward = once, forward
+    return tts
+
+
+class Studio:
+    def __init__(self, a, takes):
+        self.a, self.takes, self.tts, self.ear = a, takes, None, None
+
+    def take(self, lesson, cue, seed):
+        """One take of a line: its audio, how much of the script is heard, and how many sentences run on."""
+        text = cue.get("speak", cue["say"])
+        key = hashlib.sha256(json.dumps([text, self.a.speaker, self.a.steps, seed]).encode()).hexdigest()[:16]
+        wav = self.a.cache / f"{lesson}-{cue['id']}-{key}.wav"
+        if not wav.exists():
+            import torch
+
+            self.tts = self.tts or load_voice()
+            torch.manual_seed(seed)
+            sf.write(wav, self.tts.synthesize(text, speaker=self.a.speaker, num_step=self.a.steps), SR)
+        x, note = sf.read(wav, dtype="float32")[0], wav.with_suffix(".txt")
+        if not note.exists():
+            self.ear = self.ear or Listener()
+            note.write_text(self.ear(x))
+        said = note.read_text()
+        return x, max(heard(cue["say"], said), heard(text, said)), run_on(x, text), said
+
+    def line(self, lesson, cue):
+        """The best of up to TRIES takes."""
+        first, best = self.takes.get(f"{lesson}:{cue['id']}", 1), None
+        for seed in [first] if f"{lesson}:{cue['id']}" in self.takes and self.a.keep else range(first, first + TRIES):
+            x, score, ran, said = self.take(lesson, cue, seed)
+            rank = min(score, 0.97) - 0.05 * ran
+            if best is None or rank > best[0]:
+                best = (rank, x, score, ran, said, seed)
+            if score >= GOOD and not ran:
+                break
+        return best[1:]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lessons", nargs="+")
@@ -47,6 +125,7 @@ def main():
     ap.add_argument("--steps", type=int, default=24)
     ap.add_argument("--cache", type=pathlib.Path, default=pathlib.Path.home() / ".cache/hwsec-voice")
     ap.add_argument("--take", action="append", default=[], help="lesson:cue=seed")
+    ap.add_argument("--keep", action="store_true", help="use the takes in takes.json as they are, without trying others")
     a = ap.parse_args()
     a.cache.mkdir(parents=True, exist_ok=True)
     takes_file = ROOT / "scripts/academy/takes.json"
@@ -57,31 +136,16 @@ def main():
     if a.take:
         takes_file.write_text(json.dumps(takes, indent=1, sort_keys=True) + "\n")
 
-    tts = None
+    studio = Studio(a, takes)
     for lesson in a.lessons:
         folder = ROOT / "src/academy/lessons" / lesson
         cues = json.loads((folder / "script.json").read_text())["cues"]
-        parts, timing, now = [np.zeros(int(LEAD * SR))], {}, LEAD
+        parts, timing, now, began, poor = [np.zeros(int(LEAD * SR))], {}, LEAD, time.time(), []
         for i, c in enumerate(cues):
-            seed = takes.get(f"{lesson}:{c['id']}", 1)
-            text = c.get("speak", c["say"])
-            key = hashlib.sha256(json.dumps([text, a.speaker, a.steps, seed]).encode()).hexdigest()[:16]
-            wav = a.cache / f"{lesson}-{c['id']}-{key}.wav"
-            if not wav.exists():
-                if tts is None:
-                    import torch
-                    from voicetut_tts import VoiceTutTTS
-
-                    gpu = torch.cuda.is_available()
-                    tts = VoiceTutTTS.from_pretrained("mohammedaly22/VoiceTut-TTS", device="cuda" if gpu else "cpu", dtype="float16" if gpu else "bfloat16")
-                    if not gpu:
-                        tts.model.audio_tokenizer.float()
-                torch.manual_seed(seed)
-                t = time.time()
-                x = tts.synthesize(text, speaker=a.speaker, num_step=a.steps)
-                sf.write(wav, x, SR)
-                print(f"{lesson} {i + 1}/{len(cues)} {c['id']}: {len(x) / SR:.1f} s in {time.time() - t:.0f} s", flush=True)
-            x = level(trim(sf.read(wav, dtype="float32")[0]))
+            x, score, ran, said, seed = studio.line(lesson, c)
+            if score < GOOD or ran:
+                poor.append(f"  {c['id']} seed {seed}: heard {score:.2f}, {ran} run-on\n    {c['say']}\n    {said}")
+            x = level(widen(trim(x), c.get("speak", c["say"])))
             if i:
                 pause = GAP + (SECTION_GAP if c.get("section") else 0)
                 parts.append(np.zeros(int(pause * SR)))
@@ -95,7 +159,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "64k", str(out)], input=audio.astype("<f4").tobytes(), check=True)
         (folder / "timing.json").write_text(json.dumps({"duration": round(len(audio) / SR, 3), "voice": a.speaker, "cues": timing}) + "\n")
-        print(f"{lesson}: {len(audio) / SR / 60:.1f} min, {out.stat().st_size / 1e6:.1f} MB", flush=True)
+        print(f"{lesson}: {len(audio) / SR / 60:.1f} min, {len(poor)} of {len(cues)} lines below par, took {(time.time() - began) / 60:.0f} min", *poor, sep="\n", flush=True)
 
 
 if __name__ == "__main__":
