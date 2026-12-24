@@ -2,8 +2,13 @@
  "arbiter": 5,
  "fault": 5,
  "fuzzy": 5,
+ "masking": 5,
+ "pdn": 5,
  "power": 6,
+ "quantum": 5,
  "ropuf": 5,
+ "rowhammer": 5,
+ "threat": 5,
  "timing": 5,
  "trng": 5,
  "xorpuf": 5
