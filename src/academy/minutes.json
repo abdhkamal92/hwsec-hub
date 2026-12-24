@@ -3,6 +3,7 @@
  "fuzzy": 5,
  "power": 6,
  "ropuf": 5,
+ "timing": 5,
  "trng": 5,
  "xorpuf": 5
 }
