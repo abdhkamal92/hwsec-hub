@@ -1,7 +1,7 @@
 import { ArrowRight, CalendarClock, Clapperboard, ExternalLink, FileText, FlaskConical, Flag, GraduationCap, Library, Newspaper, Play, Sparkles, Target, Upload } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { LESSONS, MODULES } from '../academy/plan'
+import { lessonOfLab, LESSONS, MODULES } from '../academy/plan'
 import { upNext, useAcademyProgress } from '../academy/progress'
 import { LABS } from '../labs'
 import { markRead, useNews } from '../lib/news'
@@ -141,7 +141,7 @@ export default function HomePage() {
       <section className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
           { to: '/quiz', icon: GraduationCap, label: 'Take a quiz', c: 'text-violet-300' },
-          { to: '/labs', icon: FlaskConical, label: `${LABS.length} labs`, c: 'text-emerald-300' },
+          { to: '/labs', icon: FlaskConical, label: `${LABS.filter(lessonOfLab).length} labs`, c: 'text-emerald-300' },
           { to: '/library', icon: Library, label: `Library (${docs.items.length})`, c: 'text-amber-300' },
           { to: '/assistant', icon: Sparkles, label: 'Ask the AI', c: 'text-indigo-300' },
         ].map((a) => (
