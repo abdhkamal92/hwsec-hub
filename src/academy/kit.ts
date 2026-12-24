@@ -24,6 +24,17 @@ export const gauss = (i: number) => Math.sqrt(-2 * Math.log(rnd(i * 2 + 0.5) + 1
 
 export const S = (from: string, to: string, head: string, draw: (f: Frame) => void, color?: string): Scene => ({ from, to, draw(f) { if (head) f.head(head, f.k(from), color); draw(f) } })
 
+/** Scene with a caption under the picture that follows the narration. */
+export const T = (from: string, to: string, head: string, lines: [When, string, string?][], draw: (f: Frame) => void, color?: string, y = 645, size = 40): Scene => S(from, to, head, (f) => { draw(f); says(f, lines, y, size) }, color)
+/** Several pictures in one scene: the latest whose moment has come is shown, and fades in. */
+export function stage(f: Frame, parts: [string, () => void][]) {
+  for (let i = parts.length - 1; i >= 0; i--) { const k = i ? on(f, parts[i][0], 0.35) : 1; if (k > 0) { f.alpha(k, parts[i][1]); return } }
+}
+/** Has this moment come? */
+export const past = (f: Frame, w: When) => on(f, w, 0.01) > 0
+/** The part of a text that has been typed so far. */
+export const typed = (s: string, k: number) => s.slice(0, Math.round(s.length * clamp(k)))
+
 // ---- text and cards
 interface ParaOpt { size?: number; color?: string; align?: CanvasTextAlign; weight?: number; alpha?: number; mono?: boolean }
 function wrap(f: Frame, s: string, w: number, size: number, weight = 600) {
@@ -173,7 +184,7 @@ export function hbars(f: Frame, x: number, y: number, labelW: number, w: number,
 }
 
 // ---- diagrams
-type Icon = 'person' | 'thief' | 'server' | 'phone' | 'cloud' | 'car' | 'lock' | 'open' | 'key' | 'doc' | 'eye' | 'db' | 'bulb' | 'chip' | 'meter' | 'home' | 'laser' | 'shield' | 'clock' | 'factory'
+type Icon = 'person' | 'thief' | 'server' | 'phone' | 'cloud' | 'car' | 'lock' | 'open' | 'key' | 'doc' | 'eye' | 'db' | 'bulb' | 'chip' | 'meter' | 'home' | 'laser' | 'shield' | 'clock' | 'factory' | 'mail' | 'robot' | 'finger' | 'card' | 'camera' | 'usb' | 'printer' | 'laptop'
 export function icon(f: Frame, name: Icon, x: number, y: number, s: number, col: string = C.brand, alpha = 1) {
   const b = (px: number, py: number, w: number, h: number, r = 8, fill = '#17100b', lw = 6) => f.box(px, py, w, h, { r, fill, stroke: col, lw })
   const l = (...p: [number, number][]) => f.path(p, col, 6), { ctx } = f
@@ -198,6 +209,14 @@ export function icon(f: Frame, name: Icon, x: number, y: number, s: number, col:
       case 'laser': f.box(-20, -50, 40, 56, { r: 8, fill: col }); f.box(-8, 6, 16, 14, { r: 3, fill: col }); break
       case 'shield': ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(40, -32); ctx.quadraticCurveTo(40, 26, 0, 50); ctx.quadraticCurveTo(-40, 26, -40, -32); ctx.closePath(); ctx.fillStyle = col + '33'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.stroke(); break
       case 'clock': b(-40, -40, 80, 80, 40); l([0, 0], [24 * Math.cos(f.t), 24 * Math.sin(f.t)]); l([0, 0], [14 * Math.cos(f.t / 6), 14 * Math.sin(f.t / 6)]); break
+      case 'mail': b(-46, -32, 92, 64, 8); l([-44, -28], [0, 8], [44, -28]); break
+      case 'robot': b(-36, -26, 72, 58, 14); f.dot(-15, 0, 8, col); f.dot(15, 0, 8, col); l([-14, 18], [14, 18]); l([0, -28], [0, -42]); f.dot(0, -46, 7, col); break
+      case 'finger': ctx.strokeStyle = col; ctx.lineWidth = 6; for (let i = 0; i < 4; i++) { const r = 9 + i * 11; ctx.beginPath(); ctx.ellipse(0, -6, r, r * 1.2, 0, Math.PI * (0.98 - i * 0.03), Math.PI * (2.02 + i * 0.03)); ctx.stroke(); l([-r, -4], [-r + 3, 26 + i * 4]); l([r, -4], [r - 2, 34 - i * 3]) } break
+      case 'card': b(-48, -31, 96, 62, 10); f.box(-34, -12, 24, 20, { r: 4, fill: col }); l([2, 14], [34, 14]); break
+      case 'camera': b(-46, -26, 92, 58, 10); f.box(-16, -38, 32, 14, { r: 4, fill: col }); f.dot(0, 3, 19, col); f.dot(0, 3, 11, '#17100b'); break
+      case 'usb': b(-24, -14, 48, 60, 10); b(-15, -44, 30, 30, 3); f.dot(0, 18, 9, col); break
+      case 'printer': b(-46, -14, 92, 42, 8); b(-28, -44, 56, 30, 4); f.box(-28, 12, 56, 34, { r: 4, fill: col }); break
+      case 'laptop': b(-40, -36, 80, 54, 6); f.box(-54, 22, 108, 12, { r: 6, fill: col }); break
       case 'factory': ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-48, 42); ctx.lineTo(-48, -8); ctx.lineTo(-18, -28); ctx.lineTo(-18, -8); ctx.lineTo(12, -28); ctx.lineTo(12, -8); ctx.lineTo(24, -8); ctx.lineTo(26, -46); ctx.lineTo(42, -46); ctx.lineTo(46, 42); ctx.fill(); break
     }
   }))
@@ -257,4 +276,50 @@ export function gate(f: Frame, kind: 'AND' | 'XOR' | 'NOT', x: number, y: number
 export function count(f: Frame, to: number, x: number, y: number, when: When, o: { size?: number; color?: string; dur?: number; digits?: number; pre?: string; post?: string } = {}) {
   const k = on(f, when, o.dur ?? 1.2), v = to * k, d = o.digits ?? 0
   f.text(`${o.pre ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}${o.post ?? ''}`, x, y, { size: o.size ?? 90, weight: 700, color: o.color ?? C.gold, alpha: clamp(k * 4), max: 1180 })
+}
+/** A browser window. Draw its page inside with x + 20, y + 80 as the corner. */
+export function browser(f: Frame, x: number, y: number, w: number, h: number, url: string, col: string, o: { alpha?: number; bad?: number } = {}) {
+  f.alpha(o.alpha ?? 1, () => {
+    f.box(x, y, w, h, { r: 18, fill: C.panel, stroke: col, lw: 4 }); f.box(x + 14, y + 14, w - 28, 46, { r: 23, fill: '#0b0704', stroke: C.line, lw: 2 })
+    for (let i = 0; i < 3; i++) f.dot(x + 36 + i * 20, y + 37, 6, [C.red, C.gold, C.green][i])
+    const size = 28, tx = x + 108
+    f.text(url, tx, y + 38, { size, mono: true, align: 'left', color: col, max: w - 130 })
+    // One letter of the address can be marked as the wrong one.
+    if (o.bad !== undefined) { f.ctx.font = `600 ${size}px 'JetBrains Mono', Consolas, ui-monospace, monospace`; const cw = f.ctx.measureText('m').width, q = Math.min(1, (w - 130) / (cw * url.length)); f.box(tx + o.bad * cw * q - 2, y + 19, cw * q + 4, 36, { r: 6, stroke: C.red, lw: 4 }) }
+  })
+}
+/** Rows of a table. The first row is the header. */
+export function table(f: Frame, x: number, y: number, widths: number[], rowH: number, rows: [When, string[], string?][], o: { size?: number; mono?: boolean } = {}) {
+  const total = widths.reduce((a, b) => a + b, 0), size = o.size ?? 32
+  rows.forEach(([when, cols, col], r) => {
+    const k = on(f, when); if (k <= 0) return
+    f.alpha(k, () => {
+      f.box(x, y + r * rowH + 3, total, rowH - 6, { r: 12, fill: r ? C.panel : C.panel2, stroke: col ?? C.line, lw: col ? 4 : 2 })
+      let cx = x
+      cols.forEach((t, i) => { f.text(t, cx + 20, y + (r + 0.5) * rowH + 1, { size: r ? size : size * 0.92, align: 'left', mono: !!r && o.mono, color: r ? col ?? C.text : C.dim, max: widths[i] - 28 }); cx += widths[i] })
+    })
+  })
+}
+/** Speech bubble. `side` is where the speaker stands. */
+export function bubble(f: Frame, x: number, y: number, w: number, h: number, text: string, col: string, when: When, side: 'left' | 'right' = 'left', size = 34) {
+  const k = on(f, when, 0.5, back); if (k <= 0) return
+  const px = side === 'left' ? x : x + w, d = side === 'left' ? -1 : 1
+  f.push(px, y + h / 2, 0.7 + 0.3 * k, () => f.alpha(k, () => f.push(-px, -(y + h / 2), 1, () => {
+    f.ctx.fillStyle = col; f.ctx.beginPath(); f.ctx.moveTo(px, y + h / 2 - 16); f.ctx.lineTo(px + 26 * d, y + h / 2); f.ctx.lineTo(px, y + h / 2 + 16); f.ctx.fill()
+    f.box(x, y, w, h, { r: 26, fill: C.panel2, stroke: col, lw: 4 }); para(f, text, x + w / 2, y + h / 2, w - 40, { size })
+  })))
+}
+/** Neural network. Activity runs from left to right. */
+export function net(f: Frame, x: number, y: number, w: number, h: number, layers: number[], col: string, o: { r?: number; k?: number; hot?: (l: number, i: number) => string | undefined } = {}) {
+  const r = o.r ?? 15, P = (l: number, i: number): [number, number] => [x + (w * l) / (layers.length - 1), y + (h * (i + 0.5)) / layers[l]], pulse = (f.t * 0.9) % 1.4
+  layers.forEach((n, l) => { if (l) for (let i = 0; i < n; i++) for (let j = 0; j < layers[l - 1]; j++) f.path([P(l - 1, j), P(l, i)], col, 2, o.k ?? 1, { alpha: 0.12 + 0.34 * rnd(l * 97 + i * 13 + j) }) })
+  layers.forEach((n, l) => { for (let i = 0; i < n; i++) { const [a, b] = P(l, i), c = o.hot?.(l, i) ?? col, q = Math.max(0, 1 - Math.abs(pulse - l / (layers.length - 1)) * 5); if (q || c !== col) f.glow(a, b, r * 3, c, c !== col ? 0.8 : q * 0.7); f.dot(a, b, r, C.panel2); f.dot(a, b, r * 0.72, c, 0.5 + 0.5 * rnd(l * 7 + i + Math.floor(f.t * 2))) } })
+}
+/** A stop sign. */
+export function stopSign(f: Frame, x: number, y: number, r: number, o: { stickers?: number; patch?: number } = {}) {
+  const { ctx } = f
+  ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + (i * Math.PI) / 4; ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)) } ctx.closePath()
+  ctx.fillStyle = '#c62828'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = r * 0.07; ctx.stroke(); f.text('STOP', x, y, { size: r * 0.62, weight: 700, color: '#ffffff' })
+  if (o.stickers) f.alpha(o.stickers, () => { for (const [dx, dy, w, h] of [[-0.55, -0.42, 0.34, 0.16], [0.2, -0.5, 0.26, 0.18], [-0.2, 0.4, 0.5, 0.14]]) f.box(x + dx * r, y + dy * r, w * r, h * r, { r: 3, fill: '#f6eee4' }) })
+  if (o.patch) f.alpha(o.patch, () => { f.glow(x + r * 0.45, y + r * 0.45, r * 0.5, C.gold, 0.7); f.box(x + r * 0.33, y + r * 0.33, r * 0.26, r * 0.26, { r: 4, fill: C.gold }) })
 }
