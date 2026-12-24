@@ -14,6 +14,11 @@ const { duration } = JSON.parse(readFileSync(join(root, `src/academy/lessons/${n
 const frames = Math.ceil(duration * +fps), n = +workers, dir = mkdtempSync(join(tmpdir(), 'film-'))
 const browser = await chromium.launch()
 
+// The dev server reloads a page once when it bundles new dependencies, so let that happen before filming.
+const warm = await browser.newPage()
+for (let i = 0; i < 2; i++) { await warm.goto('http://localhost:5199/scripts/academy/film.html'); await warm.waitForFunction(() => window.ready); await warm.evaluate((a) => window.openLesson(a, 64), name).catch(() => {}); await warm.waitForTimeout(800) }
+await warm.close()
+
 async function part(k) {
   const page = await browser.newPage()
   await page.goto('http://localhost:5199/scripts/academy/film.html')
