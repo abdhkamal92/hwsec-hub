@@ -27,6 +27,7 @@
  "hsm": 5,
  "inject": 5,
  "isolate": 5,
+ "keylife": 5,
  "ledger": 5,
  "lockdown": 5,
  "locking": 5,
