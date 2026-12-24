@@ -98,7 +98,7 @@
   },
   {
    "id": "least2",
-   "say": "مش عشان مش بنثق في نادية. عشان يوم ما حساب نادية يتسرق، الخنادية تبقى على قدها.",
+   "say": "مش عشان مش بنثق في نادية. عشان يوم ما حساب نادية يتسرق، الخسارة تبقى على قدها.",
    "en": "Not because we distrust Nadia, but because the day Nadia's account is stolen, the loss stays small."
   },
   {
@@ -245,7 +245,7 @@
   },
   {
    "id": "lab",
-   "say": "افتح ال lab، ووزع الصلاحيات على فريق. وبعدها اسرق حساب واحد، وشوف الخنادية وصلت لفين.",
+   "say": "افتح ال lab، ووزع الصلاحيات على فريق. وبعدها اسرق حساب واحد، وشوف الخسارة وصلت لفين.",
    "en": "Open the lab and hand out permissions to a team. Then steal one account and see how far the damage goes."
   }
  ],
