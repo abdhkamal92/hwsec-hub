@@ -1,5 +1,5 @@
 import { C, clamp, lerp, type Scene, W } from '../../engine'
-import { cells, during, flow, gauss, icon, list, on, past, plot, recap, rnd, stage, T, table, title, wave } from '../../kit'
+import { cells, during, flow, gauss, icon, list, on, past, plot, recap, rnd, stage, T, table, title, wave, worked } from '../../kit'
 
 const hook = T('hook', 'hook2', 'Worked out with pen and paper', [['hook@0.4', '2010: the PlayStation 3 signing key', C.gold], ['hook2@0.3', 'it should have been random'], ['hook2@0.7', 'the same every time', C.red]], (f) => { f.box(160, 190, 380, 230, { r: 20, fill: C.panel, stroke: C.blue, lw: 6 }); f.text('console', 350, 300, { size: 54, weight: 700, color: C.blue }); icon(f, 'key', 350, 480, 100, C.gold, on(f, 'hook@0.5')); f.box(700, 170, 420, 370, { r: 12, fill: '#efe5d6' }); if (!past(f, 'hook2')) ['s₁ − s₂', '= (h₁ − h₂) / k', 'd = …'].forEach((s, i) => f.text(s, 910, 240 + i * 100, { size: 50, mono: true, color: '#3a2413', alpha: on(f, `hook@${0.4 + i * 0.18}`) })); else for (let i = 0; i < 5; i++) f.text('k = 4', 910, 220 + i * 68, { size: 50, mono: true, weight: 700, color: C.red, alpha: on(f, `hook2@${0.3 + i * 0.12}`) }) })
 const intro = title('title', 'The nonce', 'ECDSA forgives nothing', (f, k) => f.text('k', W / 2, 165, { size: 130, weight: 700, mono: true, color: C.gold, alpha: k }))
@@ -12,4 +12,15 @@ const sto = T('min1', 'euc6', 'Two real stories', [['min1@0.4', 'Minerva, 2020: 
 const fix = T('fix1', 'fix6', 'The defence', [['fix3@0.2', 'same message, same steps', C.gold], ['fix3@0.6', 'a glitch: compare right with wrong', C.red], ['fix6@0.4', 'blind it, invert, unblind', C.pink]], (f) => list(f, 150, 135, 980, [['fix1@0.1', 'A monitored random source', 'the TRNG lesson', C.blue], ['fix2@0.1', 'k = hash( key, message )', 'no randomness needed', C.gold], ['fix4@0.1', 'Mix both', 'if one fails, the other carries it', C.green], ['fix5@0.1', 'Constant time at every step', 'inverse, compare, convert', C.pink]], { h: 106, gap: 14, size: 44, num: true }), C.green, 640)
 const test = T('test', 'test', 'Test yourself', [['test@0.2', 'ten thousand signatures', C.blue], ['test@0.8', 'a slope means a problem', C.red]], (f) => { const p = plot(f, { x: 190, y: 170, w: 900, h: 350, x0: 240, x1: 256, y0: 0, y1: 1, xl: 'length of the nonce (bits)', yl: 'time' }); for (let i = 0; i < 200; i++) { const b = 256 - Math.floor(-Math.log2(rnd(i) + 1e-5)); if (b < 241) continue; f.dot(p.X(b), p.Y(clamp(0.8 - (256 - b) * 0.05 + 0.05 * gauss(i + 70))), 7, C.blue, 1) } p.line([[241, 0.07], [256, 0.82]], C.red, on(f, 'test@0.7', 1.2), 7) })
 const end = recap('recap1', 'lab', [['recap1@0.05', 'The nonce is as secret as the key', 'used twice or known: the key is gone', C.red], ['recap2@0.05', 'A few bits are enough', 'given many signatures', C.gold], ['recap2@0.55', 'Protect every step', 'not only the big one', C.green]], 'Sign twice, lose the key', ['ECDSA nonce reuse'])
-export const scenes: Scene[] = [hook, intro, eq, re, part_, lat, how, sto, fix, test, end]
+const example = worked([
+  ['ex1', 'doc', 'everything mod 11', '', 'gold'],
+  ['ex2', 'mail', 'h=2 s=7   h=9 s=6', 'the same nonce', 'blue'],
+  ['ex3', 'meter', '7 − 6 = 1,  2 − 9 = −7', '', 'blue'],
+  ['ex4', 'open', 'k = 4', '', 'red'],
+  ['ex5', 'meter', '(7 × 4 − 2) / 5', '', 'gold'],
+  ['ex6', 'key', 'd = 3', 'the secret key', 'red'],
+  ['ex7', 'thief', 'any length: same 4 steps', '', 'red'],
+  ['ex8', 'shield', 'never repeat it', '', 'green'],
+  ['ex9', 'doc', 'try it on paper', '', 'gold'],
+])
+export const scenes: Scene[] = [hook, intro, eq, re, part_, lat, how, sto, fix, test, example, end]

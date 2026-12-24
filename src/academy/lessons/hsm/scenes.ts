@@ -1,5 +1,5 @@
 import { C, lerp, type Scene, W } from '../../engine'
-import { flow, icon, mark, on, past, plot, recap, stage, T, table, title } from '../../kit'
+import { flow, icon, mark, on, past, plot, recap, stage, T, table, title, worked } from '../../kit'
 
 const hook = T('hook', 'hook2', 'One key, a billion phones', [['hook@0.3', 'it signs every update', C.gold], ['hook@0.75', 'where would you hide it?', C.red], ['hook2@0.1', 'not on a server, not in a drawer', C.red], ['hook2@0.7', 'and no single person', C.gold]], (f) => { f.glow(640, 300, 260, C.gold, 0.35); icon(f, 'key', 640, 300, 190, C.gold); for (let i = 0; i < 36; i++) { const a = (i / 36) * 6.283 + f.t * 0.08; icon(f, 'phone', 640 + 500 * Math.cos(a), 335 + 205 * Math.sin(a), 38, C.dim) } if (past(f, 'hook2')) { icon(f, 'server', 320, 330, 120, C.blue); mark(f, false, 320, 330, 80, 'hook2@0.15'); icon(f, 'usb', 960, 330, 120, C.blue); mark(f, false, 960, 330, 80, 'hook2@0.35') } })
 const intro = title('title', 'The HSM', 'a safe that works', (f, k) => { f.box(W / 2 - 110, 105, 220, 140, { r: 14, fill: C.panel2, stroke: C.gold, lw: 8, alpha: k }); f.dot(W / 2, 175, 38, C.gold, k); f.push(W / 2, 175, 1, () => f.path([[-34, 0], [34, 0]], C.panel2, 8), f.t) }, 110)
@@ -13,4 +13,13 @@ const api = T('api1', 'api5', 'Legal commands, open key', [['api1@0.6', 'PKCS#11
 const tree = T('tree1', 'cloud1', 'You meet it every day', [['tree1@0.5', "your card's PIN, checked at the bank"], ['tree2@0.5', 'root keys, switched on a few times a year', C.gold], ['tree3@0.4', 'each chip gets its identity', C.green], ['cloud1@0.5', 'who holds the administration cards?', C.red]], (f) => { ;([['card', 'bank', C.blue, 'tree1@0.3'], ['doc', 'web certificates', C.gold, 'tree2@0.1'], ['factory', 'chip factory', C.green, 'tree3@0.1'], ['cloud', 'rented HSM', C.pink, 'cloud1@0.1']] as const).forEach(([ic, l, c, w], i) => { const x = 190 + i * 300, k = on(f, w); f.box(x - 135, 190, 270, 330, { r: 22, fill: C.panel, stroke: c, lw: 5, alpha: k }); icon(f, ic, x, 320 + 5 * Math.sin(f.t * 2 + i), 140, c, k); f.text(l, x, 460, { size: 34, alpha: k, max: 250 }) }) })
 const lvl = T('lvl1', 'lvl3', 'FIPS 140-3', [['lvl1@0.5', 'four levels'], ['lvl2@0.4', 'each one resists more', C.gold], ['lvl3@0.5', 'the certificate covers the box, only', C.red]], (f) => { ;[['1', 'correct algorithms', 'lvl1@0.6'], ['2', 'opening leaves a mark', 'lvl2@0.02'], ['3', 'senses and wipes', 'lvl2@0.25'], ['4', 'resists heat and voltage', 'lvl2@0.6']].forEach(([n, l, w], i) => { const k = on(f, w), y = 480 - i * 95; f.box(150 + i * 50, y, 800 - i * 50, 82, { r: 14, fill: C.panel, stroke: [C.dim, C.blue, C.gold, C.green][i], lw: 5, alpha: k }); f.text(n, 200 + i * 50, y + 42, { size: 50, weight: 700, color: [C.dim, C.blue, C.gold, C.green][i], alpha: k }); f.text(l, 260 + i * 50, y + 42, { size: 38, align: 'left', alpha: k, max: 660 - i * 50 }) }); if (past(f, 'lvl3')) f.push(1100, 300, 1, () => { f.box(-90, -80, 180, 160, { r: 4, fill: '#fbe38a' }); f.text('admin', 0, -25, { size: 34, color: '#3b2a1a' }); f.text('1234', 0, 25, { size: 40, mono: true, color: '#3b2a1a' }) }, 0.08) }, undefined, 625)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'Born inside, split, wiped', 'if anyone comes near', C.gold], ['recap2@0.05', 'Guard the use, not only the key', 'who asked, who approved', C.green], ['recap2@0.65', 'Where is the log?', 'one that nobody can erase', C.blue]], 'Split a secret', ['Shamir: five cards'])
-export const scenes: Scene[] = [hook, intro, what, body, cer, sha, acc, api, tree, lvl, end]
+const example = worked([
+  ['ex1', 'doc', '40,000 signatures', 'normal: 100 a day', 'red'],
+  ['ex2', 'lock', 'the key is still inside', 'is that a comfort?', 'gold'],
+  ['ex3', 'mail', '40,000 papers out there', '', 'red'],
+  ['ex4', 'person', 'stop that account', 'not the whole HSM', 'blue'],
+  ['ex5', 'key', 'revoke, and make a new one', '', 'gold'],
+  ['ex6', 'meter', 'a limit: 500 a day', 'it stops by itself', 'green'],
+  ['ex7', 'shield', '40,000 becomes 500', '', 'green'],
+])
+export const scenes: Scene[] = [hook, intro, what, body, cer, sha, acc, api, tree, lvl, example, end]

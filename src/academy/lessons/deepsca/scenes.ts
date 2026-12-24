@@ -1,5 +1,5 @@
 import { C, clamp, type Scene } from '../../engine'
-import { bars, cells, skyline, icon, list, mark, net, on, past, recap, rnd, T, title, wave } from '../../kit'
+import { bars, cells, skyline, icon, list, mark, net, on, past, recap, rnd, T, title, wave, worked } from '../../kit'
 
 const tr = (u: number, s: number) => Math.sin(u * 90 + s) * 10 + Math.sin(u * 37 + s * 3) * 8 - 74 * Math.exp(-(((u - 0.45 - 0.13 * (rnd(s) - 0.5)) * 34) ** 2))
 const hook = T('hook', 'hook2', 'The network was not fooled', [['hook@0.4', 'the clock jitters', C.blue], ['hook@0.8', 'the old attack stops', C.green], ['hook2@0.5', 'and it was told nothing about it'], ['hook2@0.8', 'it found the key', C.red]], (f) => { for (let i = 0; i < 4; i++) wave(f, 120, 210 + i * 95, 560, (u) => tr(u, i + 1 + Math.floor(f.t * 0.7) * 4), [C.gold, C.blue, C.pink, C.teal][i], { lw: 4 }); if (past(f, 'hook2')) { net(f, 740, 180, 300, 340, [5, 6, 4, 2], C.brand); icon(f, 'key', 1140, 350, 110, C.gold, on(f, 'hook2@0.8')) } else if (past(f, 'hook@0.8')) mark(f, false, 950, 350, 130, 'hook@0.8') })
@@ -13,4 +13,13 @@ const trap = T('trap1', 'trap6', 'Traps', [['trap1@0.2', 'many fell into them', 
 const em = T('em1', 'em2', 'Not only power', [['em1@0.5', 'an antenna hears one area', C.pink], ['em2@0.4', 'a decap hides current, not the field', C.red]], (f) => { cells(f, 400, 170, 10, 8, 48, 46, (c, r) => { const d = Math.hypot(c - 6.5, r - 2.5); return { fill: d < 1.5 ? C.red : d < 2.8 ? C.gold + 'aa' : C.panel2, stroke: C.line } }); const x = 735 + 20 * Math.sin(f.t); f.ctx.strokeStyle = C.pink; f.ctx.lineWidth = 9; f.ctx.beginPath(); f.ctx.arc(x, 305, 64, 0, 7); f.ctx.stroke(); f.path([[x + 45, 260], [1050, 150]], C.pink, 9) }, C.pink)
 const def = T('def1', 'def6', 'The defence', [['def5@0.3', 'even before manufacturing', C.blue], ['def6@0.3', 'nothing found is not proof', C.red]], (f) => list(f, 150, 135, 980, [['def1@0.1', 'Do not rely on jitter alone', 'the cheapest thing to break now', C.red], ['def2@0.1', 'Higher-order masking and noise', 'together they multiply the price', C.teal], ['def3@0.1', 'Change the key often', 'never enough traces', C.gold], ['def4@0.1', 'Attack your own design with it', 'before somebody else does', C.green]], { h: 106, gap: 14, size: 44, num: true }), C.green, 640)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'AI took the hard work', 'aligning, choosing, combining', C.red], ['recap2@0.05', 'Masking, noise, fresh keys', 'not confusion', C.teal], ['recap2@0.6', 'Test on a device it never saw', 'or the result is a mirage', C.gold]], 'Add noise. When does it fail?', [])
-export const scenes: Scene[] = [hook, intro, old, prof, nn, mask, rank, trap, em, def, end]
+const example = worked([
+  ['ex1', 'doc', 'the rank of the right key', '', 'gold'],
+  ['ex2', 'eye', 'rank 128: guessing', '', 'blue'],
+  ['ex3', 'key', '500 traces: broken', '', 'red'],
+  ['ex4', 'person', '"so we failed?"', 'how often is the key used?', 'gold'],
+  ['ex5', 'clock', 'a new key every 50', '', 'green'],
+  ['ex6', 'shield', 'a fixed key needs masking', '', 'red'],
+  ['ex7', 'meter', 'the same number', 'success, or disaster', 'gold'],
+])
+export const scenes: Scene[] = [hook, intro, old, prof, nn, mask, rank, trap, em, def, example, end]

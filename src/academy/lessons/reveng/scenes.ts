@@ -1,5 +1,5 @@
 import { C, clamp, type Frame, type Scene } from '../../engine'
-import { actor, cells, coin, during, gate, icon, linear, list, mark, on, para, past, recap, rnd, stage, T, title, wave } from '../../kit'
+import { actor, cells, coin, during, gate, icon, linear, list, mark, on, para, past, recap, rnd, stage, T, title, wave, worked } from '../../kit'
 
 const LY = [C.gold, C.blue, C.pink, C.green, C.teal]
 const slab = (f: Frame, x: number, y: number, w: number, d: number, col: string, seed: number, a = 1) => { const p: [number, number][] = [[x - w / 2, y], [x, y - d / 2], [x + w / 2, y], [x, y + d / 2], [x - w / 2, y]]; f.alpha(a, () => { f.ctx.fillStyle = '#1a120b'; f.ctx.beginPath(); p.forEach(([a1, b], i) => (i ? f.ctx.lineTo(a1, b) : f.ctx.moveTo(a1, b))); f.ctx.fill(); f.path(p, col, 4); for (let i = 1; i < 7; i++) { const u = i / 7, l = 0.35 + 0.65 * rnd(seed * 9 + i); const [sx, sy, dx, dy] = seed % 2 ? [x - (w / 2) * (1 - u), y - (d / 2) * u, w / 2, d / 2] : [x - (w / 2) * u, y - (d / 2) * (1 - u), w / 2, d / 2]; const e = seed % 2 ? 1 : -1; if (e > 0) f.path([[sx, sy], [sx + dx * l, sy + dy * l]], col, 4); else f.path([[x - (w / 2) * (1 - u), y + (d / 2) * u], [x - (w / 2) * (1 - u) + dx * l, y + (d / 2) * u - dy * l]], col, 4) } }) }
@@ -16,4 +16,16 @@ const cost = T('cost1', 'cost1', 'The price', [['cost1@0.3', 'very expensive mac
 const def = T('def1', 'def6', 'Make it harder', [['def6@0.3', 'the design is no secret. the key is', C.gold]], (f) => { if (past(f, 'def2') && !past(f, 'def4')) { ['NAND', 'NOR'].forEach((l, i) => { const x = 370 + i * 540; f.box(x - 170, 170, 340, 330, { r: 16, fill: '#2a2119', stroke: C.brand, lw: 5 }); [0, 1, 2].forEach((j) => { f.box(x - 120 + j * 90, 200, 50, 270, { r: 4, fill: j === 1 ? C.red + '88' : C.blue + '88' }); [230, 330, 430].forEach((y) => f.box(x - 108 + j * 90, y, 26, 26, { fill: i === 0 && j === 1 && y === 330 && past(f, 'def3') ? C.gold : '#efe5d6' })) }); f.text(past(f, 'def3@0.2') ? l : '?', x, 545, { size: 50, weight: 700, color: C.gold }) }); if (past(f, 'def3')) f.text('fake contact', 640, 345, { size: 32, color: C.gold }); return } list(f, 150, 140, 980, [['def1@0.1', 'Shield and sensors', 'digging leaves a trace', C.blue], ['def2@0.1', 'Camouflage', 'NAND and NOR look the same', C.pink], ['def4@0.1', 'Masking', 'no wire holds the whole secret', C.teal], ['def5@0.1', 'A different secret in every chip', 'all this work wins one chip', C.green]], { h: 106, gap: 14, size: 44, num: true }) }, C.green, 632)
 const lyt = T('lay4', 'lay5', 'For the layout engineer', [['lay4@0.4', 'sensitive wire low, vital wires above', C.green], ['lay5@0.4', 'and the back side counts too', C.red]], (f) => { const R: [string, string][] = [['shield', C.gold], ['power, clock', C.blue], ['signals', C.dim], ['key wire', C.pink], ['silicon', C.brand]]; R.forEach(([l, c], i) => { f.box(300, 150 + i * 78, 680, 62, { r: 8, fill: c + '33', stroke: c, lw: i === 3 ? 7 : 3 }); f.text(l, 640, 182 + i * 78, { size: 38, color: c, weight: i === 3 ? 700 : 500 }) }); f.arrow(1080, 150, 1080, 250, C.red, on(f, 'lay4@0.6'), 9); mark(f, false, 1080, 300, 60, 'lay4@0.75'); if (past(f, 'lay5')) f.arrow(1080, 560, 1080, 470, C.red, on(f, 'lay5@0.3'), 9) })
 const end = recap('recap1', 'lab', [['recap1@0.05', 'Any chip can be read', 'at what price, in how much time?', C.red], ['recap2@0.05', 'Raise the price', 'layers of defence', C.gold], ['recap2@0.5', 'Lower the prize', 'a different secret in each chip', C.green]], 'Next: lock the design', [])
-export const scenes: Scene[] = [hook, intro, why, dec, lay, sem, net1, rom, prb, cost, def, lyt, end]
+const example = worked([
+  ['ex1', 'meter', '$100,000 per chip', 'an assumption', 'gold'],
+  ['ex2', 'factory', 'one key, a million devices', '', 'red'],
+  ['ex3', 'thief', '10 cents a device', '', 'red'],
+  ['ex4', 'key', 'a different key in each', '', 'green'],
+  ['ex5', 'lock', '$100,000 for one', 'who would pay?', 'green'],
+  ['ex6', 'chip', 'the same silicon', 'a smaller prize', 'blue'],
+  ['ex7', 'card', 'unless one device is rich', 'a wallet, a vault', 'gold'],
+  ['ex8', 'shield', 'there, pay for layers', '', 'green'],
+  ['ex9', 'doc', 'cost of attack, value of prize', 'side by side', 'gold'],
+  ['ex10', 'thief', 'prize < cost: they leave', '', 'green'],
+])
+export const scenes: Scene[] = [hook, intro, why, dec, lay, sem, net1, rom, prb, cost, def, lyt, example, end]

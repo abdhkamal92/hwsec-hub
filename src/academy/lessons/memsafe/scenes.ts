@@ -1,5 +1,5 @@
 import { C, type Frame, lerp, type Scene, W } from '../../engine'
-import { bars, cells, during, icon, linear, mark, on, past, recap, rnd, stage, T, title, typed } from '../../kit'
+import { bars, cells, during, icon, linear, mark, on, past, recap, rnd, stage, T, title, typed, worked } from '../../kit'
 
 /** The stack of one function: ten cells for the name, an optional canary, and the return address. `n` letters are written. */
 function frame(f: Frame, n: number, o: { canary?: boolean; y?: number; good?: string; name?: string } = {}) {
@@ -23,4 +23,12 @@ const inj = T('inj1', 'inj5', 'Data that turns into commands', [['inj1@0.5', 'no
 const cure = T('inj6', 'inj8', 'The cure: two separate lines', [['inj6@0.5', 'the command alone, the value alone', C.green], ['inj7@0.6', 'just a strange name', C.green], ['inj8@0.4', 'it returns with AI, where no wall saves us', C.gold]], (f) => { f.arrow(120, 250, 880, 250, C.blue, on(f, 'inj6@0.4'), 9); f.text('SELECT ... WHERE name = ?', 480, 210, { size: 36, mono: true, color: C.blue }); f.arrow(120, 430, 880, 430, C.gold, on(f, 'inj6@0.6'), 9); f.text("x' OR 1=1 --", 480, 390, { size: 36, mono: true, color: C.gold }); f.box(130, 325, 720, 14, { r: 7, fill: C.green, alpha: on(f, 'inj6@0.7') }); icon(f, 'db', 1030, 340, 190, C.green); f.text('0 found', 1030, 490, { size: 40, color: C.green, alpha: on(f, 'inj7@0.6') }); if (past(f, 'inj8')) icon(f, 'robot', 640, 520, 110, C.pink, on(f, 'inj8@0.3')) }, C.green)
 const rtl = T('rtl', 'sup2', 'Silicon, and other people’s code', [['rtl@0.5', 'a FIFO with no limit check', C.red], ['sup1@0.4', "other people's libraries"], ['sup2@0.4', 'a list of ingredients: the SBOM', C.green]], (f) => stage(f, [['rtl', () => { const n = Math.floor(f.t * 2.4) % 12; f.box(300, 250, 680, 130, { r: 14, stroke: C.brand, lw: 6 }); for (let i = 0; i < 8; i++) f.box(312 + i * 83, 264, 74, 102, { r: 8, fill: i < n ? C.gold + '66' : C.panel }); for (let i = 8; i < n; i++) f.box(1000 + (i - 8) * 60, 264, 50, 102, { r: 8, fill: C.red }); f.text('FIFO', 640, 210, { size: 40, color: C.brand }) }], ['sup1', () => { for (let i = 0; i < 40; i++) { const mine = i === 36, bad = past(f, 'sup2@0.5') && i === 13; f.box(170 + (i % 10) * 95, 180 + Math.floor(i / 10) * 92, 84, 80, { r: 10, fill: bad ? C.red : mine ? C.green : C.panel2, stroke: bad ? C.red : C.line, lw: 3 }) } f.text('you', 782, 496, { size: 34, color: '#0b0704', weight: 700 }) }]]))
 const end = recap('recap1', 'lab', [['recap1@0.05', 'Check the limits before you write', 'or let the language do it', C.green], ['recap2@0.05', 'Never mix data with commands', 'send them on two lines', C.gold], ['recap2@0.5', 'Trust nothing from outside', 'until you have checked it', C.blue]], 'Step on the return address', ['Buffer overflow'])
-export const scenes: Scene[] = [hook, intro, mem, ovf, def, rop, aslr, root, inj, cure, rtl, end]
+const example = worked([
+  ['ex1', 'server', '2014: Heartbleed', '', 'red'],
+  ['ex2', 'mail', '"send me back this word"', 'and its length', 'blue'],
+  ['ex3', 'thief', '1 letter, "64,000 long"', '', 'red'],
+  ['ex4', 'db', 'the neighbours came too', 'keys, passwords', 'red'],
+  ['ex5', 'eye', 'reading is enough', '', 'gold'],
+  ['ex6', 'shield', 'claimed > received? refuse', '', 'green'],
+])
+export const scenes: Scene[] = [hook, intro, mem, ovf, def, rop, aslr, root, inj, cure, rtl, example, end]

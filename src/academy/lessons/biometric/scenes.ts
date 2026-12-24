@@ -1,5 +1,5 @@
 import { C, type Frame, lerp, type Scene, W } from '../../engine'
-import { count, during, gauss, hbars, icon, list, mark, on, past, plot, recap, rnd, stage, T, title, wave } from '../../kit'
+import { count, during, gauss, hbars, icon, list, mark, on, past, plot, recap, rnd, stage, T, title, wave, worked } from '../../kit'
 
 const PTS = Array.from({ length: 14 }, (_, i) => [130 * (rnd(i * 3) - 0.5) * 1.5, 170 * (rnd(i * 3 + 1) - 0.5) * 1.5] as [number, number])
 const bell = (m: number, s: number) => (x: number) => Math.exp(-(((x - m) / s) ** 2) / 2)
@@ -25,4 +25,15 @@ const live = T('fake4', 'fake6', 'Is it alive?', [['fake4@0.4', 'depth, from tho
 const where = T('where1', 'where5', 'Where is the template stored?', [['where1@0.3', 'the most important question', C.gold], ['where2@0.4', 'stolen once, for life', C.red], ['where3@0.4', '2015: 5.6 million fingerprints', C.red], ['where4@0.6', 'only yes or no comes out', C.green], ['where5@0.5', 'it unlocks a key, the key signs', C.gold]], (f) => { if (!past(f, 'where4')) { icon(f, 'server', 640, 300, 220, past(f, 'where2@0.4') ? C.red : C.blue); for (let i = 0; i < 28; i++) { const a = i * 0.9 + (past(f, 'where2@0.4') ? 0 : f.t * 0.3), r = 210 + (i % 3) * 60 + 120 * on(f, 'where2@0.4', 3); f.push(640, 320, 1, () => icon(f, 'finger', r * Math.cos(a), 0.42 * r * Math.sin(a), 44, C.pink, 0.8)) } return } f.box(220, 170, 520, 370, { r: 30, fill: C.panel, stroke: C.green, lw: 7 }); f.text('secure chip', 480, 210, { size: 36, color: C.green }); icon(f, 'finger', 350, 370, 160, C.pink); if (past(f, 'where5')) { icon(f, 'key', 610, 370, 120, C.gold); f.arrow(440, 370, 530, 370, C.dim, 1, 6) } else f.text('=?', 600, 370, { size: 90, weight: 700, color: C.gold }); f.arrow(750, 370, 900, 370, C.green, on(f, 'where4@0.5'), 8); f.pill(past(f, 'where5@0.5') ? 'signature' : 'yes / no', 1050, 370, C.green, { size: 44, solid: true, alpha: on(f, 'where4@0.6') }) }, undefined, 630)
 const rule = T('rule1', 'rule3', 'Like a user name, not a password', [['rule1@0.4', 'it identifies you, it is not secret', C.gold], ['rule2@0.5', 'have + are: very good together', C.green], ['rule3@0.4', 'always leave another way', C.blue]], (f) => stage(f, [['rule1', () => { icon(f, 'finger', 300, 330, 220, C.pink); f.text('=', 520, 330, { size: 110, weight: 700, color: C.gold }); f.pill('user name', 850, 270, C.green, { size: 60, alpha: on(f, 'rule1@0.2') }); f.pill('password', 850, 420, C.red, { size: 60, alpha: on(f, 'rule1@0.4') }); mark(f, false, 850, 420, 100, 'rule1@0.5') }], ['rule2', () => { icon(f, 'phone', 400, 320, 260, C.blue); f.text('+', 640, 320, { size: 120, weight: 700 }); icon(f, 'finger', 880, 320, 230, C.pink); mark(f, true, 640, 480, 80, 'rule2@0.6') }], ['rule3', () => { icon(f, 'finger', 380, 320, 220, C.dim, 0.35); mark(f, false, 380, 320, 140, 'rule3@0.2'); f.arrow(540, 320, 720, 320, C.blue, on(f, 'rule3@0.4'), 8); f.pill('passcode', 920, 320, C.blue, { size: 60, solid: true, alpha: on(f, 'rule3@0.5') }) }]]))
 const end = recap('recap1', 'lab', [['recap1@0.05', 'Similar, not identical', 'two error rates: ask for both', C.gold], ['recap2@0.05', 'A fingerprint is not a secret', 'you leave it on every glass', C.red], ['recap2@0.45', 'Let it unlock a key in a chip', 'and send it to nobody', C.green]], 'Move the line yourself', ['Biometric threshold'])
-export const scenes: Scene[] = [hook, intro, work, score, num, bitsS, one, fake, live, where, rule, end]
+const example = worked([
+  ['ex1', 'phone', 'a stolen phone', 'the thief tries a finger', 'gold'],
+  ['ex2', 'finger', '5 × 1 / 50,000', '', 'blue'],
+  ['ex3', 'lock', '1 in 10,000', '', 'green'],
+  ['ex4', 'thief', 'your print, on your phone', '', 'red'],
+  ['ex5', 'meter', 'the number no longer applies', '', 'red'],
+  ['ex6', 'eye', 'chance ≠ forgery', 'ask for both numbers', 'gold'],
+  ['ex7', 'shield', 'switch it off for a while', '', 'green'],
+  ['ex8', 'key', 'a passcode is not on a glass', '', 'green'],
+  ['ex9', 'thief', 'who is the attacker?', 'the first question', 'gold'],
+])
+export const scenes: Scene[] = [hook, intro, work, score, num, bitsS, one, fake, live, where, rule, example, end]

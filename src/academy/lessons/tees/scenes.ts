@@ -1,5 +1,5 @@
 import { C, clamp, lerp, type Scene } from '../../engine'
-import { actor, bubble, cells, count, icon, list, mark, on, past, recap, rnd, T, title, wave } from '../../kit'
+import { actor, bubble, cells, count, icon, list, mark, on, past, recap, rnd, T, title, wave, worked } from '../../kit'
 
 const hook = T('hook', 'hook2', "In somebody else's building", [['hook@0.6', 'and you want to run your secrets on it', C.gold], ['hook2@0.1', 'their administrator can read any memory', C.red], ['hook2@0.6', 'can even the master see nothing?', C.gold]], (f) => { f.box(420, 160, 440, 390, { r: 18, fill: C.panel, stroke: C.brand, lw: 6 }); for (let i = 0; i < 9; i++) icon(f, 'server', 510 + (i % 3) * 130, 235 + Math.floor(i / 3) * 122, 95, i === 4 ? C.gold : C.dim); actor(f, 'person', 'you', 160, 330, 130, C.green); f.arrow(250, 330, 400, 330, C.green, on(f, 'hook@0.5'), 6); if (past(f, 'hook2')) { actor(f, 'eye', 'administrator', 1060, 330, 150, C.red); f.path([[970, 330], [690, 357]], C.red, 4, 1, { dash: [10, 10] }) } })
 const intro = title('title', 'TEEs compared', 'which broke, and how?', (f, k) => ['TrustZone', 'SGX', 'TDX', 'SEV-SNP', 'CCA'].forEach((l, i) => f.pill(l, [250, 460, 620, 810, 1010][i], 160 + 8 * Math.sin(f.t * 2 + i), [C.gold, C.blue, C.teal, C.pink, C.green][i], { size: 32, alpha: clamp(k * 6 - i) })), 96)
@@ -14,4 +14,14 @@ const rep = T('bk5', 'bk7', 'The same ciphertext again', [['bk5@0.3', 'same data
 const scope = T('bk8', 'bk9', 'Written down, rarely read', [['bk8@0.3', 'physical attacks: out of scope', C.gold], ['bk8@0.8', 'how many people read it?'], ['bk9@0.3', 'it was the attestation key', C.red], ['bk9@0.6', '"I am a healthy TEE"', C.red]], (f) => { if (!past(f, 'bk9')) { f.box(400, 160, 480, 390, { r: 12, fill: '#efe5d6' }); for (let i = 0; i < 11; i++) f.path([[440, 200 + i * 30], [i === 7 ? 700 : 840 - 60 * rnd(i), 200 + i * 30]], '#b8a88f', 5); f.box(430, 392, 420, 36, { r: 6, stroke: C.red, lw: 4 }); f.text('out of scope: physical access', 640, 411, { size: 28, color: '#3b1414' }); return } icon(f, 'thief', 330, 340, 190, C.red); bubble(f, 520, 210, 420, 130, 'I am a healthy TEE', C.green, 'bk9@0.45', 'left', 42); icon(f, 'key', 330, 500, 90, C.pink); icon(f, 'server', 1080, 350, 150, C.blue); mark(f, true, 1080, 500, 70, 'bk9@0.75') }, C.red)
 const use = T('use1', 'use5', 'So do we use them?', [['use1@0.3', 'yes, knowing against whom', C.gold], ['use2', ''], ['use5@0.3', 'constant time, as if somebody is watching', C.gold]], (f) => { const R: [string, boolean, string][] = [['curious administrator', true, 'use2@0.05'], ['neighbour on the server', true, 'use2@0.25'], ['hacked hypervisor', true, 'use2@0.5'], ['somebody opens the server', false, 'use3@0.1'], ['phone keys: secure element first', true, 'use4@0.1']]; if (!past(f, 'use2')) { f.text('?', 640, 350, { size: 260, weight: 700, color: C.gold }); return } R.forEach(([l, ok, w], i) => { const k = on(f, w), y = 145 + i * 92; f.box(200, y, 760, 80, { r: 16, fill: C.panel, stroke: ok ? C.green : C.red, lw: 4, alpha: k }); f.text(l, 235, y + 41, { size: 38, align: 'left', alpha: k }); mark(f, ok, 1040, y + 40, 52, w) }) }, undefined, 645)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'What is inside the border?', 'the smaller, the easier to review', C.teal], ['recap1@0.55', 'Who is out of scope?', 'it is written down. read it', C.red], ['recap2@0.05', 'Put in only the secret', 'and what touches it', C.gold]], 'Name the attacker first', [])
-export const scenes: Scene[] = [hook, intro, idea, tz, sgx, vm, io, bk, rep, scope, use, end]
+const example = worked([
+  ['ex1', 'cloud', "patients' data in a cloud", '', 'gold'],
+  ['ex2', 'eye', 'a curious administrator', '', 'red'],
+  ['ex3', 'lock', 'a small enclave', 'safer, months of work', 'blue'],
+  ['ex4', 'server', 'a confidential VM', 'days of work', 'teal'],
+  ['ex5', 'shield', 'start with the VM', 'keys move later', 'green'],
+  ['ex6', 'doc', 'attest first, send after', '', 'gold'],
+  ['ex7', 'thief', 'or it may be a plain machine', '', 'red'],
+  ['ex8', 'clock', 'attacker, time, technology', '', 'gold'],
+])
+export const scenes: Scene[] = [hook, intro, idea, tz, sgx, vm, io, bk, rep, scope, use, example, end]

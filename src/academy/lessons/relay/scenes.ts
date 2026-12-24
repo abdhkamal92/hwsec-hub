@@ -1,5 +1,5 @@
 import { C, type Frame, lerp, type Scene } from '../../engine'
-import { actor, bits, cells, coin, count, during, flow, icon, list, mark, on, past, recap, stage, T, title, wave } from '../../kit'
+import { actor, bits, cells, coin, count, during, flow, icon, list, mark, on, past, recap, stage, T, title, wave, worked } from '../../kit'
 
 const ear = (f: Frame, x: number, y: number, dir: number, col: string, r = 120, n = 3) => { for (let i = 0; i < n; i++) { const u = (f.t * 0.7 + i / n) % 1; f.alpha(1 - u, () => { f.ctx.strokeStyle = col; f.ctx.lineWidth = 6; f.ctx.beginPath(); f.ctx.arc(x, y, 20 + u * r, dir - 0.6, dir + 0.6); f.ctx.stroke() }) } }
 const hook = T('hook', 'hook2', 'A minute, and the car is gone', [['hook@0.3', 'two people, two bags', C.gold], ['hook@0.8', 'gone', C.red], ['hook2@0.3', 'no broken glass, no broken cipher', C.green], ['hook2@0.7', 'the car believed the key was there', C.red]], (f) => { const go = during(f, 'hook@0.72', 'hook@0.98'); f.path([[80, 480], [1200, 480]], C.line, 5); icon(f, 'home', 980, 350, 250, C.brand); icon(f, 'key', 980, 390, 70, C.gold); icon(f, 'car', 330 - go * 520, 400, 220, C.blue); icon(f, 'thief', 520, 400, 110, C.red, on(f, 'hook@0.35')); icon(f, 'thief', 790, 400, 110, C.red, on(f, 'hook@0.45')) })
@@ -12,4 +12,14 @@ const hard = T('hard1', 'hard3', 'Why it is hard', [['hard1@0.6', 'an error of 1
 const uwb = T('uwb1', 'an', 'UWB: very short pulses', [['uwb1@0.6', 'around a nanosecond', C.gold], ['uwb2@0.4', 'a clap, not a whistle', C.blue], ['uwb3@0.3', 'a secret pattern', C.green], ['uwb4@0.5', 'guess the answer before it comes', C.red], ['uwb5@0.4', 'done on real chips, in a few tries', C.red], ['uwb6@0.4', 'check the pattern strictly', C.green], ['an@0.6', 'measured in picoseconds', C.pink]], (f) => { const P = [1, -1, 1, 1, -1, 1, -1, -1, 1, 1]; const pulse = (u: number, sg = 1) => P.reduce((a, s, i) => a + (past(f, 'uwb3') ? s : i === 4 ? 1 : 0) * sg * Math.exp(-(((u - 0.05 - i * 0.1) * 130) ** 2)), 0); if (past(f, 'uwb2') && !past(f, 'uwb3')) { f.text('whistle', 200, 230, { size: 38, color: C.dim }); wave(f, 330, 230, 800, (u) => Math.sin(u * 70) * 50 * Math.sin(u * Math.PI), C.dim, { lw: 5 }); f.text('clap', 200, 430, { size: 38, color: C.gold }); wave(f, 330, 460, 800, (u) => -130 * Math.exp(-(((u - 0.4) * 120) ** 2)), C.gold, { lw: 6, n: 500 }); return } wave(f, 140, 300, 1000, (u) => -110 * pulse(u), C.gold, { lw: 6, n: 900 }); if (past(f, 'uwb4') && !past(f, 'uwb6')) { wave(f, 140, 490, 1000, (u) => -70 * P.reduce((a, _, i) => a + (coin(i + 40) ? 1 : -1) * Math.exp(-(((u - 0.02 - i * 0.1) * 130) ** 2)), 0), C.red, { lw: 5, n: 900 }); f.text('early guess', 230, 570, { size: 30, color: C.red }) } if (past(f, 'uwb6')) bits(f, P.map((p) => (p > 0 ? '+' : '−')), 150, 470, 90, { color: C.green }) }, C.gold)
 const now = T('now1', 'les', 'What you can do today', [['now1@0.4', '']], (f) => { if (past(f, 'les')) { f.text('"it is near, so it is trusted"', 640, 260, { size: 58, weight: 700, color: C.red }); f.text('how did you measure that?', 640, 410, { size: 64, weight: 700, color: C.gold, alpha: on(f, 'les@0.7') }); return } list(f, 170, 160, 940, [['now1@0.4', 'A metal box, or switch it off', 'free, today', C.green], ['now2@0.2', 'A key that sleeps', 'on the table it answers nobody', C.blue], ['now3@0.3', 'A PIN before the engine', 'a second step', C.gold]], { h: 116, gap: 22, size: 48, num: true }) }, C.green)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'The message is unchanged', 'so cryptography cannot see it', C.red], ['recap2@0.05', 'Measure the time of light', 'nobody can outrun it', C.gold]], 'Put the relay in between', ['Car key relay'])
-export const scenes: Scene[] = [hook, intro, norm, atk, cards, time, hard, uwb, now, end]
+const example = worked([
+  ['ex1', 'clock', '20 ns', 'how far?', 'gold'],
+  ['ex2', 'meter', '20 × 0.3 = 6 m', 'there and back', 'blue'],
+  ['ex3', 'open', '3 m: open', '', 'green'],
+  ['ex4', 'thief', '+ 300 ns', '', 'red'],
+  ['ex5', 'car', '320 ns = 48 m', '', 'red'],
+  ['ex6', 'lock', 'the door stays shut', 'physics gave them away', 'green'],
+  ['ex7', 'key', 'the code was right both times', '', 'gold'],
+  ['ex8', 'clock', 'how long did it take?', 'the new question', 'gold'],
+])
+export const scenes: Scene[] = [hook, intro, norm, atk, cards, time, hard, uwb, now, example, end]

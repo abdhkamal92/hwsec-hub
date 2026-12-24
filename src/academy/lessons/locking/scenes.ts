@@ -1,5 +1,5 @@
 import { C, lerp, type Scene, W } from '../../engine'
-import { cells, coin, count, flow, gate, icon, list, mark, on, past, recap, rnd, stage, T, title } from '../../kit'
+import { cells, coin, count, flow, gate, icon, list, mark, on, past, recap, rnd, stage, T, title, worked } from '../../kit'
 
 const hook = T('hook', 'hook2', 'A million and a half', [['hook@0.4', 'you ordered a million', C.green], ['hook@0.8', 'the factory made more', C.red], ['hook2@0.4', 'half the price, and you do not know', C.red]], (f) => { icon(f, 'factory', 260, 320, 220, C.brand); for (let i = 0; i < 15; i++) { const ex = i >= 10; f.chip(560 + (i % 5) * 120, 210 + Math.floor(i / 5) * 125, 70, { color: ex ? C.red : C.green }); if (ex) f.box(510 + (i % 5) * 120, 410, 100, 100, { fill: '#0b0704', alpha: 1 - on(f, 'hook@0.7') }) } if (past(f, 'hook2')) f.pill('−50 %', 1180, 460, C.red, { size: 38, solid: true }) })
 const intro = title('title', 'Logic locking', 'without the key, wrong answers', (f, k) => icon(f, 'lock', W / 2, 170, 150, C.gold, k), 104)
@@ -14,4 +14,15 @@ const arms = T('arms1', 'trade', 'The tug of war', [['arms1@0.4', 'let each ques
 const scan = T('scan', 'key3', 'In practice', [['scan@0.4', 'stop the questions: close the scan chain', C.green], ['key1@0.4', 'the key is stored in the chip', C.red], ['key2@0.4', 'one key for all: one chip gives it away', C.red], ['key3@0.4', 'a PUF: a different number per chip', C.green]], (f) => stage(f, [['scan', () => { for (let i = 0; i < 6; i++) { f.box(210 + i * 150, 270, 100, 110, { r: 12, fill: C.panel2, stroke: C.brand, lw: 5 }); f.text('FF', 260 + i * 150, 327, { size: 42 }) } f.path([[90, 440], [1190, 440]], C.red, 7, 1, { dash: [14, 12] }); f.text('scan', 130, 480, { size: 32, color: C.red }); icon(f, 'lock', 640, 440, 110, C.green, on(f, 'scan@0.8')) }], ['key1', () => { const puf = past(f, 'key3'); for (let i = 0; i < 4; i++) { const x = 220 + i * 280; f.chip(x, 290, 150, { color: puf ? C.green : C.red }); f.text(puf ? ['7f1c', 'a902', '30be', 'e4d7'][i] : 'b52e', x, 430, { size: 42, mono: true, color: puf ? C.green : C.red }); if (!puf && past(f, 'key2')) mark(f, false, x, 290, 90, `key2@${0.3 + i * 0.12}`) } if (puf) f.text('activation number', 640, 510, { size: 34, color: C.dim }) }]]))
 const judge = T('judge1', 'phd', 'So, use it?', [['judge1@0.5', 'a layer, not the solution', C.gold], ['judge3@0.4', 'against which attack? with what in hand?', C.blue], ['phd@0.4', 'an open research question', C.pink]], (f) => { if (past(f, 'phd')) { list(f, 260, 190, 760, [['phd@0.4', 'It holds', undefined, C.green], ['phd@0.55', 'It spoils the output', undefined, C.red], ['phd@0.7', 'At a fair price', undefined, C.gold]], { h: 96, gap: 24, size: 50, num: true }); return } ;([['a greedy factory', true, 'judge2@0.15'], ['a skilled team with time', false, 'judge2@0.6'], ['"unbreakable" in a paper', false, 'judge3@0.15']] as const).forEach(([l, ok, w], i) => { const k = on(f, w), y = 180 + i * 125; f.box(190, y, 780, 100, { r: 18, fill: C.panel, stroke: ok ? C.green : C.red, lw: 5, alpha: k }); f.text(l, 230, y + 51, { size: 46, align: 'left', alpha: k }); mark(f, ok, 1060, y + 50, 66, w) }) }, C.gold)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'A key inside the circuit', 'without it the result is wrong', C.gold], ['recap2@0.05', 'SAT: many keys per question', 'half and half again', C.red], ['recap2@0.55', 'Key length is not strength', 'ask how many questions it takes', C.blue]], 'Lock it, then break it', ['Logic locking and SAT'])
-export const scenes: Scene[] = [hook, intro, how, hope, atk, sat, res, arms, scan, judge, end]
+const example = worked([
+  ['ex1', 'lock', '3 bits, 8 keys', '', 'gold'],
+  ['ex2', 'chip', 'question 1: 8 → 4', '', 'blue'],
+  ['ex3', 'chip', 'question 2: 4 → 2', '', 'blue'],
+  ['ex4', 'eye', 'nothing separates them', '', 'gold'],
+  ['ex5', 'key', 'done: two questions', '', 'red'],
+  ['ex6', 'thief', '128 bits: 128 questions', 'not 2^128', 'red'],
+  ['ex7', 'shield', 'AES: no such question', '', 'green'],
+  ['ex8', 'doc', 'how many per question?', 'the only number to ask for', 'gold'],
+  ['ex9', 'chip', '"I do not know"', 'not ready for silicon', 'red'],
+])
+export const scenes: Scene[] = [hook, intro, how, hope, atk, sat, res, arms, scan, judge, example, end]

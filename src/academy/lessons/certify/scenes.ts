@@ -1,5 +1,5 @@
 import { C, type Frame, type Scene, W } from '../../engine'
-import { actor, bars, bubble, flow, skyline, icon, list, mark, on, past, recap, stage, T, title } from '../../kit'
+import { actor, bars, bubble, flow, skyline, icon, list, mark, on, past, recap, stage, T, title, worked } from '../../kit'
 
 const cert = (f: Frame, x: number, y: number, s: number, a = 1, line = 'certified') => f.alpha(a, () => { f.box(x - s * 0.7, y - s * 0.5, s * 1.4, s, { r: 10, fill: '#efe5d6', stroke: C.gold, lw: 7 }); f.text(line, x, y - s * 0.18, { size: s * 0.17, weight: 700, color: '#3a2413' }); f.path([[x - s * 0.45, y + s * 0.06], [x + s * 0.45, y + s * 0.06]], '#b8a88f', 5); f.path([[x - s * 0.45, y + s * 0.2], [x + s * 0.1, y + s * 0.2]], '#b8a88f', 5); f.dot(x + s * 0.42, y + s * 0.28, s * 0.12, C.gold) })
 const hook = T('hook', 'hook2', 'Certified, then broken', [['hook@0.4', 'the highest level', C.gold], ['hook@0.8', 'broken a year later. a fake?', C.red], ['hook2@0.3', 'the certificate is fine', C.green], ['hook2@0.7', 'it did not say what you thought', C.gold]], (f) => { cert(f, 400, 330, 330); f.chip(930, 330, 230, { color: past(f, 'hook@0.6') ? C.red : C.green }); if (past(f, 'hook@0.6')) mark(f, false, 930, 330, 130, 'hook@0.6') })
@@ -14,4 +14,11 @@ const no = T('no1', 'no7', 'What it does not say', [['no2@0.4', '"check every re
 const ask = T('ask1', 'ask4', '"We are certified"', [['ask1@0.6', 'five questions', C.gold]], (f) => { if (past(f, 'ask2')) list(f, 170, 130, 940, [['ask2@0.1', 'Which scheme, which level?', undefined, C.blue], ['ask2@0.6', 'Which version exactly?', undefined, C.teal], ['ask3@0.3', 'Who is the written attacker? Mine?', undefined, C.red], ['ask4@0.1', 'Is it still valid?', undefined, C.gold], ['ask4@0.4', 'Where is the guidance book?', undefined, C.green]], { h: 76, gap: 14, size: 42, num: true }); else { actor(f, 'person', 'supplier', 330, 340, 170, C.blue); bubble(f, 520, 220, 480, 140, 'We are certified', C.green, 1, 'left', 48) } }, undefined, 632)
 const you = T('you1', 'you3', 'If you are the designer', [['you1@0.6', 'start on day one', C.green], ['you2@0.4', 'requirement, design, test', C.gold], ['you3@0.4', 'after tape-out you pay twice', C.red]], (f) => { flow(f, [['you1@0.1', 'requirements', 200, 330, 270, 110, C.blue], ['you1@0.3', 'design', 510, 330, 200, 110, C.gold], ['you1@0.5', 'tests', 790, 330, 180, 110, C.green], ['you1@0.7', 'tape-out', 1080, 330, 220, 110, C.pink]], [['you1@0.3', 0, 1], ['you1@0.5', 1, 2], ['you1@0.7', 2, 3]], { size: 42 }); if (past(f, 'you3')) { f.path([[1080, 400], [1080, 500], [200, 500], [200, 400]], C.red, 7, on(f, 'you3@0.2', 1.4)); f.text('again', 640, 540, { size: 40, color: C.red }) } }, C.green)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'This product, this version', 'attacked as this written attacker', C.gold], ['recap2@0.05', 'Not "unbreakable"', 'and not "used correctly"', C.red], ['recap2@0.6', 'Read the Security Target', 'before the logo', C.green]], 'Find the attacker in yours', [])
-export const scenes: Scene[] = [hook, intro, why, cc, eal, van, fips, iot, no, ask, you, end]
+const example = worked([
+  ['ex1', 'doc', 'EAL5 on the front', 'do you buy?', 'gold'],
+  ['ex2', 'lock', '"in a locked room"', '', 'red'],
+  ['ex3', 'car', 'yours is in the street', '', 'red'],
+  ['ex4', 'shield', 'ask for the right attacker', '', 'green'],
+  ['ex5', 'factory', 'a good supplier has one', '', 'blue'],
+])
+export const scenes: Scene[] = [hook, intro, why, cc, eal, van, fips, iot, no, ask, you, example, end]

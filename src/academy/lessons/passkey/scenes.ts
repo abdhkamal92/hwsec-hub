@@ -1,5 +1,5 @@
 import { C, lerp, type Scene, W } from '../../engine'
-import { actor, browser, bubble, card, during, flow, icon, mark, on, packet, past, recap, rnd, S, says, seq, stage, T, title, typed } from '../../kit'
+import { actor, browser, bubble, card, during, flow, icon, mark, on, packet, past, recap, rnd, S, says, seq, stage, T, title, typed, worked } from '../../kit'
 
 const hook = T('hook', 'hook2', 'Tell me the code', [['hook@0.1', 'your login code'], ['hook@0.6', '"I am from the bank"', C.red], ['hook2@0.1', 'many people say it'], ['hook2@0.6', 'password + code = it is over', C.red]], (f) => { icon(f, 'phone', 300, 330, 260, C.brand); f.pill('Code: 482 913', 300, 315, C.gold, { size: 34, mono: true, solid: true, alpha: on(f, 'hook@0.15') }); icon(f, 'thief', 1050, 330, 180, C.red, on(f, 'hook@0.4')); bubble(f, 560, 215, 360, 130, 'I am from the bank. The code, please?', C.red, 'hook@0.55', 'right', 36); if (past(f, 'hook2')) packet(f, 390, 450, 960, 450, '482 913', C.gold, during(f, 'hook2@0.1', 'hook2@0.6'), { size: 40, mono: true, stay: true }) }, C.red)
 const intro = title('title', 'MFA and passkeys', 'which second step cannot be stolen?', (f, k) => { icon(f, 'key', W / 2, 175, 150, C.gold, k); f.glow(W / 2, 175, 140, C.gold, 0.4 * k) }, 96)
@@ -41,4 +41,13 @@ const sync = T('sync1', 'sync5', 'Where does the key live?', [['sync1@0.3', 'two
 }, undefined, 630)
 const hw = T('hw1', 'fall2', 'As strong as the weakest way', [['hw1@0.5', 'if the key leaks out of the chip, all of this falls', C.red], ['fall1@0.3', 'lost your key? send me an SMS', C.red], ['fall2@0.4', 'the thief presses that button', C.red]], (f) => { if (!past(f, 'fall1')) { f.chip(640, 340, 230, { color: C.gold }); icon(f, 'key', 640, 340, 100, C.pink); const r = 170 + 20 * Math.sin(f.t * 2); f.glow(640, 340, r * 1.5, C.gold, 0.35); return } f.box(140, 170, 420, 380, { r: 20, fill: C.panel2, stroke: C.green, lw: 8 }); icon(f, 'lock', 350, 330, 170, C.green); f.text('passkey', 350, 480, { size: 44, weight: 700, color: C.green }); f.box(760, 300, 300, 250, { r: 16, fill: '#2a1010', stroke: C.red, lw: 6 }); f.text('SMS', 910, 370, { size: 60, weight: 700, color: C.red }); f.text('back door', 910, 440, { size: 38, color: C.red }); if (past(f, 'fall2')) icon(f, 'thief', lerp(1240, 1000, on(f, 'fall2@0.2', 1.2)), 480, 130, C.gold) }, C.red)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'A code you type can be stolen', 'still better than a password alone', C.red], ['recap2@0.05', 'A passkey signs the real address', 'the fake site gains nothing', C.green], ['recap2@0.65', 'Close the weak ways beside it', 'the thief will try them', C.gold]], 'Try the fake site', ['Phishing against every method'])
-export const scenes: Scene[] = [hook, intro, mfa, sms, otp, push, phish, why, reg, use, bind, sync, hw, end]
+const example = worked([
+  ['ex1', 'person', '1,000 employees', 'a limited budget', 'gold'],
+  ['ex2', 'key', 'accounts that open accounts', '', 'gold'],
+  ['ex3', 'phone', '"I forgot my password"', 'the help desk', 'red'],
+  ['ex4', 'thief', '"I lost my key"', '', 'red'],
+  ['ex5', 'shield', 'recovery as strong as login', '', 'green'],
+  ['ex6', 'usb', 'two keys, day one', '', 'blue'],
+  ['ex7', 'meter', 'password-only accounts: 0', 'the number to watch', 'green'],
+])
+export const scenes: Scene[] = [hook, intro, mfa, sms, otp, push, phish, why, reg, use, bind, sync, hw, example, end]

@@ -328,3 +328,24 @@ export const skyline = (f: Frame, x: number, base: number, w: number, h: number,
   f.path([[x, base], [x + w, base]], C.dim, 3)
   for (let i = 0; i < n; i++) { const bh = Math.max(4, clamp(v(i)) * h); f.box(x + (i + 0.15) * (w / n), base - bh, (w / n) * 0.7, bh, { r: 4, fill: col(i) }) }
 }
+type ColourName = 'brand' | 'blue' | 'green' | 'red' | 'pink' | 'gold' | 'teal'
+/** A worked example told step by step: a trail of past steps on top, the current step large in the middle. */
+export const worked = (steps: [string, Icon, string, string, ColourName][], head = 'Worked example'): Scene => S(steps[0][0], steps[steps.length - 1][0], head, (f) => {
+  const n = steps.length, gap = Math.min(130, 1040 / n), x0 = 640 - ((n - 1) * gap) / 2
+  let now = 0
+  steps.forEach(([cue], i) => { if (past(f, cue)) now = i })
+  f.path([[x0, 165], [x0 + (n - 1) * gap, 165]], C.line, 5)
+  if (now) f.path([[x0, 165], [x0 + (now - 1 + on(f, steps[now][0], 0.8)) * gap, 165]], C[steps[now][4]], 7)
+  steps.forEach(([cue, ic, , , col], i) => {
+    const x = x0 + i * gap, k = on(f, cue, 0.7), hot = i === now, r = hot ? 40 + 3 * Math.sin(f.t * 3) : 32
+    if (hot) f.glow(x, 165, 90, C[col], 0.5 * k)
+    f.dot(x, 165, r, k > 0 ? C[col] : C.line); f.dot(x, 165, r - 5, C.panel)
+    if (k > 0) icon(f, ic, x, 165, 40, C[col], hot ? 1 : 0.65)
+  })
+  const [cue, ic, big, sub, col] = steps[now], k = on(f, cue, 0.7), drift = 8 * Math.sin(f.t * 1.3)
+  f.glow(640, 350, 260, C[col], 0.32 * k)
+  icon(f, ic, 640, 350 + drift - (1 - k) * 40, 90 + 100 * k, C[col], k)
+  for (let i = 0; i < 10; i++) { const a = i * 0.628 + f.t * 0.35, d = 165 + 22 * Math.sin(f.t * 1.7 + i * 2); f.dot(640 + Math.cos(a) * d * 1.5, 350 + Math.sin(a) * d * 0.62, 4, C[col]) }
+  f.text(big, 640, 535, { size: 62, weight: 700, color: C[col], alpha: k, max: 1160 })
+  if (sub) f.text(sub, 640, 610, { size: 42, color: C.text, alpha: on(f, `${cue}@0.35`), max: 1160 })
+}, C.gold)

@@ -1,5 +1,5 @@
 import { C, clamp, type Frame, lerp, type Scene, W } from '../../engine'
-import { browser, during, icon, linear, list, mark, on, past, recap, rnd, stage, T, title } from '../../kit'
+import { browser, during, icon, linear, list, mark, on, past, recap, rnd, stage, T, title, worked } from '../../kit'
 
 const screen = (f: Frame, x: number, y: number, s: number, red: boolean) => f.push(x, y, s, () => { f.box(-70, -50, 140, 92, { r: 10, fill: red ? '#3b0d0d' : '#0b1a14', stroke: red ? C.red : C.green, lw: 5 }); f.box(-18, 42, 36, 18, { r: 3, fill: C.line }); if (red) icon(f, 'lock', 0, -6, 50, C.red); else for (let i = 0; i < 3; i++) f.path([[-50, -24 + i * 20], [-50 + 90 * rnd(x + i), -24 + i * 20]], C.green, 5) })
 const hook = T('hook', 'hook2', '03:00', [['hook@0.3', 'pay, and we will return your files', C.red], ['hook2@0.1', 'it did not start at three', C.gold], ['hook2@0.5', 'weeks ago. nobody was looking']], (f) => { if (past(f, 'hook2')) { f.path([[120, 340], [1160, 340]], C.dim, 6); for (let i = 0; i < 22; i++) f.dot(140 + i * 46, 340, 10, i < 3 || i > 20 ? C.red : C.gold, on(f, `hook2@${0.1 + i * 0.03}`)); f.text('first email', 180, 420, { size: 34, color: C.red }); f.text('03:00', 1090, 420, { size: 34, color: C.red }); return } for (let i = 0; i < 15; i++) screen(f, 200 + (i % 5) * 220, 220 + Math.floor(i / 5) * 145, 1, on(f, `hook@${0.15 + rnd(i) * 0.3}`) > 0.5) }, C.red)
@@ -14,4 +14,13 @@ const det = T('det1', 'det6', 'Every step left a trace', [['det1@0.5', 'how coul
 const res = T('res1', 'res5', 'It happened. What now?', [['res1@0.4', 'write the plan before the fight', C.gold], ['res2', ''], ['res5@0.2', 'fear hides mistakes, and time is everything', C.red]], (f) => { if (!past(f, 'res2')) { icon(f, 'doc', 640, 340, 260, C.gold); return } list(f, 150, 145, 980, [['res2@0.05', 'Contain', 'disconnect, but keep the evidence in memory', C.red], ['res3@0.05', 'Clean', 'rebuild from scratch, change every key', C.blue], ['res4@0.05', 'Recover', 'from a clean copy, and watch', C.green], ['res4@0.6', 'Learn', 'write it down, without blame', C.gold]], { h: 104, gap: 12, size: 42, num: true }) }, C.gold, 640)
 const hw = T('hw1', 'hw2', 'At the bottom', [['hw1@0.5', 'in the firmware, reinstalling will not help', C.red], ['hw2@0.4', 'this machine really is clean', C.green]], (f) => { ;[['apps', C.dim], ['operating system', C.dim], ['firmware', C.red], ['chip', C.gold]].forEach(([l, c], i) => { const fix = past(f, 'hw2') && i > 1, y = 170 + i * 100; f.box(340, y, 600, 86, { r: 16, fill: C.panel, stroke: fix ? C.green : c, lw: 6 }); f.text(l, 640, y + 44, { size: 42, weight: 700, color: fix ? C.green : c === C.dim ? C.text : c }) }); if (past(f, 'hw2')) { mark(f, true, 1040, 413, 60, 'hw2@0.2'); mark(f, true, 1040, 513, 60, 'hw2@0.35') } else icon(f, 'thief', 1040, 413, 100, C.red, on(f, 'hw1@0.4')) }, C.gold)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'A breach is a chain', 'break one link, early', C.red], ['recap2@0.05', 'Divide, watch, keep a safe copy', 'one that nobody can reach', C.green], ['recap2@0.6', 'Rehearse the plan', 'before you need it', C.gold]], 'Next: down to the chip', [])
-export const scenes: Scene[] = [hook, intro, inn, mal, home, tls, lat, exf, det, res, hw, end]
+const example = worked([
+  ['ex1', 'shield', 'money for one thing', 'which step do you cut?', 'gold'],
+  ['ex2', 'mail', 'training', 'fewer clicks, never zero', 'gold'],
+  ['ex3', 'lock', 'a dearer firewall', 'the talk is encrypted', 'gold'],
+  ['ex4', 'db', 'a tested backup', 'a disaster becomes a hard day', 'green'],
+  ['ex5', 'thief', 'the leak remains', '', 'red'],
+  ['ex6', 'home', 'a hospital: split first', '', 'blue'],
+  ['ex7', 'eye', 'what is my worst day?', '', 'gold'],
+])
+export const scenes: Scene[] = [hook, intro, inn, mal, home, tls, lat, exf, det, res, hw, example, end]

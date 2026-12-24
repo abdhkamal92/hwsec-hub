@@ -1,5 +1,5 @@
 import { C, lerp, type Scene, W } from '../../engine'
-import { bars, card, count, flow, hbars, icon, list, mark, on, past, recap, rnd, stage, T, table, title, typed } from '../../kit'
+import { bars, card, count, flow, hbars, icon, list, mark, on, past, recap, rnd, stage, T, table, title, typed, worked } from '../../kit'
 
 const hook = T('hook', 'hook2', 'One password', [['hook@0.15', 'the biggest fuel pipeline stopped'], ['hook@0.7', 'it began with one password', C.red], ['hook2@0.1', 'an old account, no second check'], ['hook2@0.6', 'in through the door', C.red]], (f) => {
   const stop = on(f, 'hook@0.25'), y = 330
@@ -63,4 +63,12 @@ const site = T('online1', 'hw2', 'Count the attempts', [['online1@0.3', 'guessin
   ['hw1', () => { icon(f, 'phone', 280, 340, 270, C.brand); const n = Math.floor(f.since('hw1') * 0.8) % 7; f.text('•'.repeat(Math.min(n, 6)), 280, 320, { size: 50, color: C.gold }); f.chip(700, 330, 190, { color: C.green }); f.text('counter', 700, 470, { size: 38, color: C.green }); if (past(f, 'hw2')) bars(f, 850, 500, 340, 260, 60, [['hw2@0.1', '5', 6, '1 min', C.gold], ['hw2@0.25', '7', 18, '5 min', C.gold], ['hw2@0.4', '9', 60, '1 h', C.red]], 30) }],
 ]), C.green)
 const end = recap('recap1', 'lab', [['recap1@0.05', 'Slow hash, new salt', 'never the word itself', C.gold], ['recap2@0.05', 'Long, and different everywhere', 'let a manager remember', C.blue], ['recap2@0.6', 'A password alone is not enough', 'the next video adds a second proof', C.green]], 'Slow the thief down', ['Password cracking'])
-export const scenes: Scene[] = [hook, intro, who, fact, store, guess, twenty, salt, slow, months, long, stuff, site, end]
+const example = worked([
+  ['ex1', 'db', 'a million hashes', 'no salt, fast hash', 'red'],
+  ['ex2', 'thief', 'one guess, a million targets', '', 'red'],
+  ['ex3', 'person', 'same word, same fall', '', 'gold'],
+  ['ex4', 'shield', 'slow( old hash, salt )', 'today, for everybody', 'green'],
+  ['ex5', 'key', 'next login: a clean hash', '', 'blue'],
+  ['ex6', 'lock', 'protected in one day', 'nobody noticed', 'green'],
+])
+export const scenes: Scene[] = [hook, intro, who, fact, store, guess, twenty, salt, slow, months, long, stuff, site, example, end]
