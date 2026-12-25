@@ -1,53 +1,47 @@
 /**
- * Data layer. Two interchangeable backends behind one interface:
- *  - LocalBackend: IndexedDB on the device (works offline, zero setup, the default)
- *  - SupabaseBackend: Postgres + Storage + Auth (multi-user, sync across web and Android)
- * The app picks Supabase when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are set and a user is signed in.
+ * Data layer: every record and PDF lives in IndexedDB on the device, so the app works offline and needs no setup.
+ * When the build knows a Supabase project and the user signs in, cloud.ts keeps the devices in step through sync.ts.
  */
-import { createStore, del, get, keys, set } from 'idb-keyval'
+import { createStore, del, get, keys, set, update } from 'idb-keyval'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { COLLECTION_NAMES, type CollectionMap, type CollectionName } from './types'
-import { getSupabase, useSession } from './supabase'
-
-export interface DataBackend {
-  kind: 'local' | 'supabase'
-  list<K extends CollectionName>(name: K): Promise<CollectionMap[K][]>
-  upsert<K extends CollectionName>(name: K, item: CollectionMap[K]): Promise<void>
-  remove(name: CollectionName, id: string): Promise<void>
-  putFile(key: string, file: Blob): Promise<void>
-  getFileUrl(key: string): Promise<string | null>
-  getFileBlob(key: string): Promise<Blob | null>
-  deleteFile(key: string): Promise<void>
-}
 
 const dataDb = createStore('hwsec-hub', 'collections')
 const fileDb = createStore('hwsec-hub-files', 'files')
 
-class LocalBackend implements DataBackend {
-  kind = 'local' as const
+class LocalBackend {
   async list<K extends CollectionName>(name: K) {
     return ((await get(name, dataDb)) as CollectionMap[K][] | undefined) ?? []
   }
   async upsert<K extends CollectionName>(name: K, item: CollectionMap[K]) {
-    const all = await this.list(name)
-    const i = all.findIndex((x) => x.id === item.id)
-    if (i >= 0) all[i] = item
-    else all.push(item)
-    await set(name, all, dataDb)
+    await update<CollectionMap[K][]>(name, (all = []) => all.some((x) => x.id === item.id) ? all.map((x) => (x.id === item.id ? item : x)) : [...all, item], dataDb)
   }
   async remove(name: CollectionName, id: string) {
-    const all = await this.list(name)
-    await set(name, all.filter((x) => x.id !== id), dataDb)
+    await update<{ id: string }[]>(name, (all = []) => all.filter((x) => x.id !== id), dataDb)
+  }
+  /** Change a whole collection in one transaction. */
+  async change<T>(name: CollectionName, f: (all: Map<string, Record<string, unknown>>) => T): Promise<T> {
+    let out: T
+    await update<{ id: string }[]>(name, (all = []) => {
+      const m = new Map(all.map((x) => [x.id, x as unknown as Record<string, unknown>]))
+      out = f(m)
+      return [...m.values()] as unknown as { id: string }[]
+    }, dataDb)
+    return out!
   }
   async putFile(key: string, file: Blob) {
     await set(key, file, fileDb)
   }
-  async getFileBlob(key: string) {
+  async getLocalFile(key: string) {
     return ((await get(key, fileDb)) as Blob | undefined) ?? null
   }
-  async getFileUrl(key: string) {
-    const b = await this.getFileBlob(key)
-    return b ? URL.createObjectURL(b) : null
+  /** The file on this device, or fetched once from the cloud and kept. */
+  async getFileBlob(key: string) {
+    const here = await this.getLocalFile(key)
+    if (here || !download) return here
+    const b = await download(key).catch(() => null)
+    if (b) await this.putFile(key, b)
+    return b
   }
   async deleteFile(key: string) {
     await del(key, fileDb)
@@ -57,102 +51,32 @@ class LocalBackend implements DataBackend {
   }
 }
 
-// camelCase <-> snake_case so TS objects map onto conventional Postgres columns
-const toSnake = (s: string) => s.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase())
-const toCamel = (s: string) => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase())
-const mapKeys = (o: Record<string, unknown>, f: (s: string) => string) =>
-  Object.fromEntries(Object.entries(o).map(([k, v]) => [f(k), v]))
+const local = new LocalBackend()
+export const backend = () => local
 
-const TABLE: Record<CollectionName, string> = {
-  docs: 'documents',
-  phd: 'phd_items',
-  quizAttempts: 'quiz_attempts',
-  reading: 'reading_marks',
-  bookmarks: 'news_bookmarks',
-  collections: 'doc_collections',
-  highlights: 'highlights',
-}
-const BUCKET = 'library'
+/** Set by cloud.ts while signed in. */
+let download: ((key: string) => Promise<Blob | null>) | null = null
+export const setDownloader = (f: typeof download) => { download = f }
 
-class SupabaseBackend implements DataBackend {
-  kind = 'supabase' as const
-  private userId: string
-  constructor(userId: string) {
-    this.userId = userId
-  }
-  private get sb() {
-    return getSupabase()!
-  }
-  async list<K extends CollectionName>(name: K) {
-    const { data, error } = await this.sb.from(TABLE[name]).select('*').eq('owner', this.userId)
-    if (error) throw error
-    return (data ?? []).map((r) => {
-      const { owner: _o, ...rest } = r as Record<string, unknown>
-      return mapKeys(rest, toCamel) as unknown as CollectionMap[K]
-    })
-  }
-  async upsert<K extends CollectionName>(name: K, item: CollectionMap[K]) {
-    const row = { ...mapKeys(item as unknown as Record<string, unknown>, toSnake), owner: this.userId }
-    const { error } = await this.sb.from(TABLE[name]).upsert(row)
-    if (error) throw error
-  }
-  async remove(name: CollectionName, id: string) {
-    const { error } = await this.sb.from(TABLE[name]).delete().eq('id', id).eq('owner', this.userId)
-    if (error) throw error
-  }
-  private path(key: string) {
-    return `${this.userId}/${key}`
-  }
-  async putFile(key: string, file: Blob) {
-    const { error } = await this.sb.storage.from(BUCKET).upload(this.path(key), file, { upsert: true, contentType: file.type || 'application/pdf' })
-    if (error) throw error
-  }
-  async getFileUrl(key: string) {
-    const { data } = await this.sb.storage.from(BUCKET).createSignedUrl(this.path(key), 3600)
-    return data?.signedUrl ?? null
-  }
-  async getFileBlob(key: string) {
-    const { data } = await this.sb.storage.from(BUCKET).download(this.path(key))
-    return data ?? null
-  }
-  async deleteFile(key: string) {
-    await this.sb.storage.from(BUCKET).remove([this.path(key)])
-  }
-}
-
-export const localBackend = new LocalBackend()
-let current: DataBackend = localBackend
+/** Sync state, in the same transactionally safe store as the records: they are lost together or not at all. */
+export const loadShadow = <T,>() => get<T>('__sync', dataDb)
+export const saveShadow = (s: unknown) => set('__sync', s, dataDb)
 
 // --- tiny reactive layer: components subscribe to a collection and re-render on change ---
 const listeners = new Set<() => void>()
 let version = 0
-const bump = () => {
+const refresh = () => {
   version++
   listeners.forEach((l) => l())
 }
+/** Pages reload their data; used when sync brought changes in. */
+export const refreshCollections = refresh
+const writeHooks = new Set<() => void>()
+export function onLocalWrite(f: () => void) { writeHooks.add(f); return () => { writeHooks.delete(f) } }
+const bump = () => { refresh(); writeHooks.forEach((f) => f()) }
 function subscribe(l: () => void) {
   listeners.add(l)
   return () => listeners.delete(l)
-}
-
-export function setBackend(b: DataBackend) {
-  if (b.kind === current.kind && (b as unknown) === current) return
-  current = b
-  bump()
-}
-export const backend = () => current
-
-/** Keeps the active backend in sync with the auth session. Mount once at the root. */
-export function useBackendSync() {
-  const session = useSession()
-  useEffect(() => {
-    setBackend(session?.user ? new SupabaseBackend(session.user.id) : localBackend)
-  }, [session?.user?.id])
-}
-
-export function useBackendKind() {
-  useSyncExternalStore(subscribe, () => version)
-  return current.kind
 }
 
 export function useCollection<K extends CollectionName>(name: K) {
@@ -162,7 +86,7 @@ export function useCollection<K extends CollectionName>(name: K) {
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
     let alive = true
-    current
+    local
       .list(name)
       .then((r) => alive && (setItems(r), setError(null)))
       .catch((e) => alive && setError(String(e?.message ?? e)))
@@ -176,11 +100,11 @@ export function useCollection<K extends CollectionName>(name: K) {
     loading,
     error,
     upsert: async (item: CollectionMap[K]) => {
-      await current.upsert(name, item)
+      await local.upsert(name, item)
       bump()
     },
     remove: async (id: string) => {
-      await current.remove(name, id)
+      await local.remove(name, id)
       bump()
     },
   }
@@ -189,36 +113,20 @@ export function useCollection<K extends CollectionName>(name: K) {
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
 export const nowIso = () => new Date().toISOString()
 
-/** Export everything (local or cloud) to a JSON file for backup / migration. */
+/** Export everything to a JSON file for backup / migration. */
 export async function exportAll() {
   const names = COLLECTION_NAMES
-  const out: Record<string, unknown> = { exportedAt: nowIso(), backend: current.kind }
-  for (const n of names) out[n] = await current.list(n)
+  const out: Record<string, unknown> = { exportedAt: nowIso() }
+  for (const n of names) out[n] = await local.list(n)
   return out
 }
 export async function importAll(data: Record<string, unknown>) {
   const names = COLLECTION_NAMES
   for (const n of names) {
     const arr = (data[n] as CollectionMap[typeof n][]) ?? []
-    for (const it of arr) await current.upsert(n, it as never)
+    for (const it of arr) await local.upsert(n, it as never)
   }
   bump()
 }
-/** Copy local (device) data and PDFs into the signed-in cloud account. */
-export async function migrateLocalToCloud() {
-  if (current.kind !== 'supabase') throw new Error('Sign in first')
-  const names = COLLECTION_NAMES
-  let n = 0
-  for (const name of names) {
-    for (const it of await localBackend.list(name)) {
-      await current.upsert(name, it as never)
-      n++
-    }
-  }
-  for (const k of await localBackend.allFileKeys()) {
-    const b = await localBackend.getFileBlob(k)
-    if (b) await current.putFile(k, b)
-  }
-  bump()
-  return n
-}
+/** Storage key for a paper's PDF. A replaced PDF gets a new key, so other devices notice and fetch it. */
+export const fileKey = (docId: string) => `doc-${docId}-${Date.now().toString(36)}.pdf`

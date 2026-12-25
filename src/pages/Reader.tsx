@@ -66,7 +66,7 @@ export default function ReaderPage() {
       </div>
       <div ref={wrap} className="flex min-h-0 flex-1 flex-col">
         {blob === undefined ? <div className="m-4 h-96 animate-pulse rounded-xl bg-white/[.03]" />
-          : blob === null ? <div className="m-4 rounded-xl border border-white/10 p-6 text-sm text-ink-400">No PDF is attached to this item. Edit it in the Library to upload one.{doc?.notes && <p className="mt-3 whitespace-pre-wrap text-ink-200">{doc.notes}</p>}</div>
+          : blob === null ? <div className="m-4 rounded-xl border border-white/10 p-6 text-sm text-ink-400">{doc?.filePath ? 'This PDF is not on this device yet. Check the connection, and open the app on the device that has it so that it can upload.' : 'No PDF is attached to this item. Edit it in the Library to upload one.'}{doc?.notes && <p className="mt-3 whitespace-pre-wrap text-ink-200">{doc.notes}</p>}</div>
           : <Suspense fallback={<div className="m-4 h-96 animate-pulse rounded-xl bg-white/[.03]" />}><PdfViewer blob={blob} initialPage={initial} onPage={onPage} fill initialQuery={params.get('q') ?? undefined} highlights={mine} goto={goto} /></Suspense>}
       </div>
       {doc && <SelectionMenu root={wrap} source={`${doc.title}, page ${page?.p ?? '?'}`} onSave={saveHl} />}

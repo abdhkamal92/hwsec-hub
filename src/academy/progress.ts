@@ -17,7 +17,22 @@ export function saveProgress(id: string, p: Partial<LessonProgress>) {
   cache = { ...read(), [id]: { ...getProgress(id), ...p } }
   try { localStorage.setItem(ACADEMY_KEY, JSON.stringify(cache)) } catch { /* storage full: keep it for this visit */ }
   subs.forEach((f) => f())
+  hooks.forEach((f) => f())
 }
+/** For sync: change every lesson's entry at once. `onProgress` reports only what the user did. */
+export function changeProgress<T>(f: (all: Map<string, LessonProgress>) => T): T {
+  const m = new Map(Object.entries(read())), before = JSON.stringify(cache), out = f(m), next = Object.fromEntries(m)
+  if (JSON.stringify(next) !== before) {
+    cache = next
+    try { localStorage.setItem(ACADEMY_KEY, JSON.stringify(cache)) } catch { /* as above */ }
+    subs.forEach((s) => s())
+  }
+  return out
+}
+/** After a restored backup has replaced the stored value. */
+export const rereadProgress = () => { cache = null; subs.forEach((f) => f()) }
+const hooks = new Set<() => void>()
+export function onProgress(f: () => void) { hooks.add(f); return () => { hooks.delete(f) } }
 export const useAcademyProgress = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, read)
 /** What to watch: lessons already started, then the next unseen ones in order. */
 export function upNext<T extends { id: string; load?: unknown }>(lessons: T[], progress: Record<string, LessonProgress>): T[] {

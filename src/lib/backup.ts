@@ -2,8 +2,9 @@ import { Capacitor } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
+import { rereadProgress } from '../academy/progress'
 import { blobToBase64 } from './ai'
-import { backend, exportAll, importAll, localBackend } from './store'
+import { backend, exportAll, importAll } from './store'
 
 /** Device settings worth keeping besides the collections (reading positions, reader prefs, tabs…). */
 const LS_KEYS = ['hwsec.pos.book', 'hwsec.pos.docs', 'hwsec.read.prefs', 'hwsec.tabs', 'hwsec.theme', 'hwsec.news.keywords', 'hwsec.chat', 'hwsec.dock', 'hwsec.academy', 'hwsec.academy.captions']
@@ -15,7 +16,7 @@ export async function exportFull(onProgress?: (msg: string) => void): Promise<Bl
   const files: Record<string, Uint8Array> = { 'data.json': strToU8(JSON.stringify(data)) }
   const docs = (data.docs as { filePath?: string }[]) ?? []
   const keys = new Set<string>(docs.map((d) => d.filePath).filter((k): k is string => !!k))
-  if (backend().kind === 'local') (await localBackend.allFileKeys()).forEach((k) => keys.add(k))
+  ;(await backend().allFileKeys()).forEach((k) => keys.add(k))
   let i = 0
   for (const k of keys) {
     onProgress?.(`Packing file ${++i} of ${keys.size}…`)
@@ -40,6 +41,7 @@ export async function importFull(file: Blob, onProgress?: (msg: string) => void)
   }
   await importAll(data)
   for (const [k, v] of Object.entries((data.localSettings as Record<string, string>) ?? {})) localStorage.setItem(k, v)
+  rereadProgress()
   return { files: fileKeys.length }
 }
 
