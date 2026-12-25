@@ -19,7 +19,7 @@ A Hardware Security Academy: 67 animated lessons in 16 modules, from passwords t
 
 - React 19, TypeScript, Vite, Tailwind, Framer Motion, three.js / React Three Fiber, pdf.js.
 - Capacitor provides the Android shell.
-- **Data is local-first.** Without configuration everything is stored on the device in IndexedDB, and you can export/import JSON. Sign in with Supabase to sync to Postgres + Storage, with row-level security and per-user rows. A `shares` table gives a supervisor or friend read-only access.
+- **Data is local-first.** Without configuration everything is stored on the device in IndexedDB, and you can export/import JSON. Sign in to sync between devices through Supabase (see Sync).
 
 ## Run locally
 
@@ -46,26 +46,37 @@ The **Android APK** workflow builds a debug APK on every push to `main` (Actions
 
 The app is signed ad hoc, not notarised (that needs a paid Apple Developer account), so macOS blocks the first start: System Settings → Privacy & Security → **Open Anyway**. API keys are encrypted with the Keychain. To run it locally: `npm run build && cd desktop && npm ci && npm start`.
 
-## Supabase (optional, for sync and multi-user)
+## Sync (Supabase)
 
-1. Create a free project at supabase.com.
-2. In the SQL editor, run `supabase/migrations/0001_init.sql`.
-3. Copy `.env.example` to `.env.local` and fill in the URL and anon key. For the APK, add the same two values as repository secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-4. Optional server-side AI:
-   - Run `supabase functions deploy ai-proxy`.
-   - Set the secrets: `supabase secrets set AI_PROVIDER=gemini GEMINI_API_KEY=...`.
-   - In Settings → AI, choose "Supabase proxy" and paste the function URL.
-5. Sharing with a supervisor: insert a row into `shares` (`owner` = your user id, `viewer` = theirs). They then get read-only access to your rows and PDFs.
+The app always works on the device's own copy (IndexedDB). When the build knows a Supabase project and you sign in under **Settings → Sync between devices**, all devices share lesson progress, the library with its PDFs, notes, highlights, the PhD plan, quiz results, reading positions and saved news. API keys, AI chats and display settings stay on each device.
 
-## Hosting (free)
+- **Rules** (`src/lib/sync.ts`): edits to different fields are all kept. Notes changed on two devices are kept one below the other. For any other field the later edit wins. An edit beats a deletion.
+- **When**: at start, a few seconds after an edit, when the app is opened or hidden, when the connection returns, and every minute.
+- **Limits of the free plan**: 1 GB of files, 50 MB per PDF. A larger PDF stays on the device it was added on, and Settings says so.
 
-The app is a static site with a hash router, so any static host works. Import the repo on Vercel or Cloudflare Pages, set the build command to `npm run build` and the output directory to `dist`, and add the two `VITE_SUPABASE_*` variables if you use Supabase. You get a free `*.vercel.app` or `*.pages.dev` subdomain.
+Setup:
+
+1. Create a free project at supabase.com and run `supabase/migrations/0001_sync.sql` in its SQL editor.
+2. Put the project URL and the publishable (anon) key in `.env.production` and commit it. That key is made to be public; row-level security protects the data. Never put the secret (service role) key there.
+3. Authentication → URL configuration: set the site URL to the website's address.
+4. Create your account in the app, then turn off new sign-ups under Authentication → Sign in / Providers.
+
+Optional server-side AI: `supabase functions deploy ai-proxy`, `supabase secrets set AI_PROVIDER=gemini GEMINI_API_KEY=...`, then in Settings → AI choose "Supabase proxy" and paste the function URL.
+
+## Private website (Vercel)
+
+`vercel.json` holds the build settings. To keep the whole site to yourself, do this **before** importing the repo:
+
+1. Sign in at vercel.com with the GitHub account that owns the repo (Hobby plan, free, personal use).
+2. Team Settings → Deployment Protection: set the default for new projects to **Vercel Authentication** on **All Deployments**. "Standard Protection" leaves the main address public.
+3. Import the repo and deploy.
+4. Open the address in a private window: it must ask for a Vercel login.
 
 ## Costs (December 2026; check the providers' pages before relying on them)
 
 | Item | Cost |
 |---|---|
-| Hosting (Vercel / Cloudflare Pages) | Free tier |
+| Hosting (Vercel Hobby) | Free, personal use |
 | Supabase | Free tier (small database and storage quota; inactive free projects pause) |
 | GitHub Actions (APK, news, CI) | Free minutes cover this for normal use |
 | Gemini API | Free tier with rate limits. Your Gemini app subscription does **not** include API usage |

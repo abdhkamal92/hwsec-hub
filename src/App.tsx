@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen, Bot, Clapperboard, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { useBackendKind, useBackendSync } from './lib/store'
+import { useCloudSync, useSyncStatus } from './lib/cloud'
 import { useWidgetSync } from './lib/widget'
 import { installBackButton, useBackClose } from './lib/back'
 import { installShareIntake } from './lib/share'
@@ -78,9 +78,9 @@ function Brand() {
 }
 
 function Shell() {
-  useBackendSync()
+  useCloudSync()
   useWidgetSync()
-  const kind = useBackendKind()
+  const sync = useSyncStatus()
   const [theme, setTheme] = useTheme()
   const [drawer, setDrawer] = useState(false)
   const [search, setSearch] = useState(false)
@@ -109,7 +109,7 @@ function Shell() {
         <nav className="mt-4 flex-1 space-y-1">{NAV.map(link)}</nav>
         <div className="space-y-2 border-t border-white/[.06] pt-3 text-xs text-ink-400">
           <button className="btn-ghost w-full justify-start" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />} {theme === 'dark' ? 'Light' : 'Dark'} theme</button>
-          <div className="flex items-center gap-2 px-1"><span className={`h-2 w-2 rounded-full ${kind === 'supabase' ? 'bg-emerald-400' : 'bg-amber-400'}`} />{kind === 'supabase' ? 'Cloud sync (Supabase)' : 'Local on this device'}</div>
+          <div className="flex items-center gap-2 px-1"><span className={`h-2 w-2 rounded-full ${sync.state === 'off' || sync.state === 'offline' ? 'bg-amber-400' : sync.state === 'error' ? 'bg-rose-400' : 'bg-emerald-400'}`} />{{ off: 'Only on this device', offline: 'Offline, will sync later', error: 'Sync problem, see Settings', syncing: 'Syncing…', ok: 'Synced' }[sync.state]}</div>
         </div>
       </aside>
 

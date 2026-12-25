@@ -1,4 +1,4 @@
-// Shared domain types. The Supabase schema in supabase/migrations mirrors these.
+// Shared domain types. Synced as JSON (src/lib/sync.ts), so a new field needs no database change.
 
 export type DocCategory = 'paper' | 'magazine' | 'article' | 'thesis' | 'standard' | 'book' | 'slides' | 'other'
 export type ReadStatus = 'to-read' | 'reading' | 'done'

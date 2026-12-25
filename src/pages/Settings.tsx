@@ -1,4 +1,4 @@
-import { BookMarked, Cloud, Download, Info, KeyRound, LayoutGrid, LogOut, ShieldCheck, Upload } from 'lucide-react'
+import { BookMarked, Cloud, Download, Info, KeyRound, LayoutGrid, LogOut, RefreshCw, ShieldCheck, Upload } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { DEFAULT_TABS, getTabs, NAV, TABS_KEY, useTheme } from '../App'
@@ -9,7 +9,8 @@ import { secretsAreSecure } from '../lib/secure'
 import { Segmented } from '../components/ui'
 import { ZoteroSettings } from '../components/ZoteroSettings'
 import { type AiSettings, listGeminiModels, loadAi, type ProviderId, saveAi } from '../lib/ai'
-import { exportAll, importAll, migrateLocalToCloud, useBackendKind } from '../lib/store'
+import { syncNow, useSyncStatus } from '../lib/cloud'
+import { exportAll, importAll } from '../lib/store'
 import { getSupabase, supabaseConfigured, useSession } from '../lib/supabase'
 
 function Section({ title, children, icon }: { title: string; children: React.ReactNode; icon: React.ReactNode }) {
@@ -24,19 +25,19 @@ export default function SettingsPage() {
   const [models, setModels] = useState<string[]>([])
   const [msg, setMsg] = useState<string | null>(null)
   const session = useSession()
-  const kind = useBackendKind()
+  const sync = useSyncStatus()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const upd = (p: Partial<AiSettings>) => { const n = { ...ai, ...p }; setAi(n); saveAi(n) }
   const fetchModels = async () => { try { setModels(await listGeminiModels(ai.geminiKey)); setMsg(null) } catch (e) { setMsg(String((e as Error).message)) } }
   const sb = getSupabase()
-  const signIn = async (mode: 'password' | 'signup' | 'magic') => {
+  const signIn = async (mode: 'password' | 'signup') => {
     if (!sb) return
-    const r = mode === 'magic' ? await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } })
-      : mode === 'signup' ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password })
-    setMsg(r.error ? r.error.message : mode === 'magic' ? 'Check your email for the sign-in link.' : mode === 'signup' ? 'Account created. Confirm your email if required.' : 'Signed in.')
+    const r = mode === 'signup' ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password })
+    setMsg(r.error ? r.error.message : r.data.session ? 'Signed in.' : 'Account created. Open the link in the email, then sign in here.')
+    if (!r.error) setPassword('')
   }
-    const doImport = async (f: File) => { await importAll(JSON.parse(await f.text())); setMsg('Imported.') }
+  const doImport = async (f: File) => { await importAll(JSON.parse(await f.text())); setMsg('Imported.') }
   const [busy, setBusy] = useState<string | null>(null)
   const fullExport = async () => {
     try { const z = await exportFull(setBusy); setBusy('Opening the share sheet…'); await saveOrShare(z, `hardware-security-hub-backup-${new Date().toISOString().slice(0, 10)}.zip`); setMsg(`Backup ready (${(z.size / 1e6).toFixed(1)} MB). Save it to Google Drive or Files.`) }
@@ -102,29 +103,34 @@ export default function SettingsPage() {
         <ZoteroSettings />
       </Section>
 
-      <Section title="Cloud sync & accounts" icon={<Cloud size={18} />}>
-        <div className="mb-3 text-sm">Current storage: <b>{kind === 'supabase' ? 'Supabase (cloud)' : 'this device only (IndexedDB)'}</b></div>
+      <Section title="Sync between devices" icon={<Cloud size={18} />}>
         {!supabaseConfigured ? (
-          <p className="text-sm text-ink-400">Supabase is not configured in this build. Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> (see README) to enable sign-in, sync between web and Android, and sharing with your supervisor.</p>
+          <p className="text-sm text-ink-400">This build has no cloud project yet, so everything stays on this device. See “Sync” in the README.</p>
         ) : session ? (
-          <div className="space-y-3">
-            <div className="text-sm">Signed in as <b>{session.user.email}</b></div>
+          <div className="space-y-3 text-sm">
+            <div>Signed in as <b>{session.user.email}</b></div>
+            <div className={sync.state === 'error' ? 'text-rose-300' : 'text-ink-300'}>
+              {sync.state === 'syncing' ? 'Syncing…' : sync.state === 'offline' ? 'Offline. Your changes are kept here and sync when the connection returns.' : sync.state === 'error' ? `Last sync failed: ${sync.error}` : sync.at ? `Up to date, last synced ${new Date(sync.at).toLocaleTimeString()}` : ''}
+            </div>
+            {sync.tooBig.length > 0 && <div className="text-amber-300">Over 50 MB, so the PDF stays on the device it was added on: {sync.tooBig.join(', ')}</div>}
+            {sync.missing.length > 0 && <div className="text-amber-300">PDF not uploaded yet by the device that has it: {sync.missing.join(', ')}</div>}
             <div className="flex flex-wrap gap-2">
-              <button className="btn-ghost" onClick={async () => setMsg(`Copied ${await migrateLocalToCloud()} records and all PDFs from this device to the cloud.`)}><Upload size={15} /> Copy device data to cloud</button>
-              <button className="btn-ghost" onClick={() => sb?.auth.signOut()}><LogOut size={15} /> Sign out</button>
+              <button className="btn-primary" onClick={() => void syncNow()} disabled={sync.state === 'syncing'}><RefreshCw size={15} /> Sync now</button>
+              <button className="btn-ghost" onClick={() => sb?.auth.signOut({ scope: 'local' })}><LogOut size={15} /> Sign out on this device</button>
             </div>
           </div>
         ) : (
-          <div className="space-y-2">
-            <input className="input" type="email" placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <input className="input" type="password" placeholder="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void signIn('password') }}>
+            <p className="text-sm text-ink-400">Use the same account on every device. What is already on this device is kept and added to your account.</p>
+            <input className="input" type="email" autoComplete="email" placeholder="email" aria-label="Email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input className="input" type="password" autoComplete="current-password" placeholder="password" aria-label="Password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
             <div className="flex flex-wrap gap-2">
-              <button className="btn-primary" onClick={() => signIn('password')}>Sign in</button>
-              <button className="btn-ghost" onClick={() => signIn('signup')}>Create account</button>
-              <button className="btn-ghost" onClick={() => signIn('magic')} disabled={!email}>Email me a link</button>
+              <button className="btn-primary" type="submit">Sign in</button>
+              <button className="btn-ghost" type="button" onClick={(e) => { if (e.currentTarget.form?.reportValidity()) void signIn('signup') }}>Create account</button>
             </div>
-          </div>
+          </form>
         )}
+        <p className="mt-3 text-xs text-ink-400">Synced: lesson progress, library with PDFs, notes, highlights, PhD plan, quiz results, reading positions and saved news. Not synced: API keys, AI chats and display settings.</p>
       </Section>
 
       <Section title="Backup" icon={<Download size={18} />}>

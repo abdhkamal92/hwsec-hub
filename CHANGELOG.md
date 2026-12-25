@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 — one library on every device
+- Sync between phone, tablet, iPad and laptop: lesson progress, papers with their PDFs, notes, highlights, PhD plan, quiz results and reading positions. Sign in under Settings on each device. What is already on a device is kept and added.
+- Works offline: edits are kept and sync later. If two devices changed the same notes, both versions are kept.
+- Ready to run as a private website for the laptop and iPad.
+
 ## 0.12.0 — an Academy of security, with the book at its side
 - The app now revolves around the Academy: home, menu, labs, quizzes and search start from its lessons. The book is a reference beside it.
 - 28 new video lessons in six new modules: Security foundations (passwords, passkeys, biometrics, sessions, authorization, software holes, a whole breach), Trusted hardware (TPM, HSM, secure elements, TEEs, attestation), Secure SoC, Reverse engineering and IP protection, Attacks on real devices, and a closing module on AI attacks and the defence against them. 67 lessons in 16 modules.

@@ -12,7 +12,7 @@ import { dropDocText, indexDoc, indexMissing, searchText, type TextHit, useIndex
 import { findDuplicate, lookup, parseRef } from '../lib/papers'
 import { getDocPos } from '../lib/readingPos'
 import { clearIncomingShare, useIncomingShare } from '../lib/share'
-import { backend, nowIso, uid, useCollection } from '../lib/store'
+import { backend, fileKey, nowIso, uid, useCollection } from '../lib/store'
 import { type DocCategory, type DocCollection, type LibraryDoc, PAPER_NOTE_FIELDS, type PaperNotes, type ReadStatus } from '../lib/types'
 import { loadZotero } from '../lib/zotero'
 
@@ -168,7 +168,7 @@ export default function LibraryPage() {
     for (const [i, f] of pdfs.entries()) {
       const d = blank()
       const title = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim()
-      const key = `doc-${d.id}.pdf`
+      const key = fileKey(d.id)
       await backend().putFile(key, f)
       const nd: LibraryDoc = { ...d, title, category, filePath: key, fileName: f.name, fileSize: f.size, collectionIds: coll !== 'all' ? [coll] : [] }
       await docs.upsert(nd)
@@ -185,8 +185,9 @@ export default function LibraryPage() {
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [docs.items, cat, status, coll, q])
   const save = async (d: LibraryDoc, file?: File) => {
     if (file) {
-      const key = `doc-${d.id}.pdf`
+      const key = fileKey(d.id)
       await backend().putFile(key, file)
+      if (d.filePath) await backend().deleteFile(d.filePath)
       d = { ...d, filePath: key, fileName: file.name, fileSize: file.size }
       void indexDoc(d, file).catch(() => {})
     }

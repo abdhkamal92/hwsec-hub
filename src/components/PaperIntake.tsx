@@ -5,7 +5,7 @@ import { CATEGORIES } from '../lib/categories'
 import { extractPages, indexDoc } from '../lib/fulltext'
 import { downloadPdf, findDuplicate, lookup, type Meta, native, parseRef } from '../lib/papers'
 import { base64ToBlob, type SharePayload } from '../lib/share'
-import { backend, nowIso, uid } from '../lib/store'
+import { backend, fileKey, nowIso, uid } from '../lib/store'
 import type { DocCategory, DocCollection, LibraryDoc } from '../lib/types'
 import { Modal } from './Modal'
 
@@ -72,8 +72,9 @@ export function PaperIntake({ open, onClose, share, docs, collections, upsert }:
       let d: LibraryDoc = mode === 'attach' ? { ...base, updatedAt: nowIso() } : { ...base, ...fields, title: m.title || titleFromFile(c.fileName), authors: m.authors ?? '', category: category === 'paper' ? (m.category ?? 'paper') : category }
       if (coll && !d.collectionIds?.includes(coll)) d = { ...d, collectionIds: [...(d.collectionIds ?? []), coll] }
       if (blob) {
-        const key = `doc-${d.id}.pdf`
+        const key = fileKey(d.id)
         await backend().putFile(key, blob)
+        if (d.filePath) await backend().deleteFile(d.filePath)
         d = { ...d, filePath: key, fileName: c.fileName ?? `${(d.arxivId ?? d.doi ?? d.id).replace(/[^\w.-]+/g, '_')}.pdf`, fileSize: blob.size }
       }
       await upsert(d)
