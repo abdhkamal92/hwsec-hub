@@ -300,12 +300,7 @@
   {
    "id": "a151-2",
    "q": "What is model extraction?",
-   "options": [
-    "Deleting a model",
-    "Training a copy from the model's answers to many questions",
-    "Reading its source code",
-    "Compressing it"
-   ],
+   "options": ["Copying the weights file from a stolen server", "Training a copy from the model's answers to many questions", "Reading the source code that trained the model", "Compressing a model so that it fits on a phone"],
    "answer": [
     1
    ],
@@ -314,12 +309,7 @@
   {
    "id": "a151-3",
    "q": "Which question is a privacy attack on a model?",
-   "options": [
-    "How fast are you?",
-    "Was this patient in your training data?",
-    "What is 2 + 2?",
-    "Which chip do you use?"
-   ],
+   "options": ["How many layers do you have?", "Was this patient in your training data?", "Which chip are you running on?", "Can you write me a virus?"],
    "answer": [
     1
    ],
@@ -328,12 +318,7 @@
   {
    "id": "a151-4",
    "q": "What is really new compared with ordinary software?",
-   "options": [
-    "It runs on servers",
-    "There is no single line to fix, and no proof that it is never wrong",
-    "It uses memory",
-    "It can be stolen"
-   ],
+   "options": ["It runs on servers that other people own, and it can be stolen from them", "There is no single line to fix, and no proof that it is never wrong", "It needs a lot of memory, and it stops working when the memory is full", "It is written by large teams, and nobody has read all of the source code"],
    "answer": [
     1
    ],
@@ -342,12 +327,7 @@
   {
    "id": "a151-5",
    "q": "What should you write down first when protecting an AI system?",
-   "options": [
-    "The model's size",
-    "The threat model: who attacks, what they want, what they can reach",
-    "The price",
-    "The logo"
-   ],
+   "options": ["The model: how many layers it has, how it was trained, how fast it is", "The threat model: who attacks, what they want, what they can reach", "The budget: what the protection costs, who pays, and when it must be ready", "The tools: which scanner, which firewall and which filter will be bought"],
    "answer": [
     1
    ],

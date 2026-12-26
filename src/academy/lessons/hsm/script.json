@@ -267,12 +267,7 @@
   {
    "after": "acc3",
    "q": "An attacker takes over the build server that may call the HSM. What is the main danger?",
-   "options": [
-    "They read the key from the HSM",
-    "They get malware signed with the real key",
-    "They melt the HSM",
-    "None"
-   ],
+   "options": ["They can copy the signing key out of the HSM and sell it", "They get malware signed with the real key", "They can change the firmware of the HSM over the network", "They can read all the messages that were ever signed there"],
    "answer": 1,
    "why": "The HSM signs numbers. It cannot tell a good program from a bad one."
   }
@@ -281,12 +276,7 @@
   {
    "id": "a112-1",
    "q": "Why does an HSM wipe its keys when it is opened?",
-   "options": [
-    "To save power",
-    "Losing the key is better than losing control of it",
-    "To make room",
-    "Because of a bug"
-   ],
+   "options": ["An opened box could no longer keep its keys cool enough", "Losing the key is better than losing control of it", "An empty memory makes the repair of the box much faster", "The law forbids moving a key to a different building"],
    "answer": [
     1
    ],
@@ -295,12 +285,7 @@
   {
    "id": "a112-2",
    "q": "What goes wrong if one key may both wrap keys and decrypt data?",
-   "options": [
-    "It becomes slow",
-    "A secret key can be wrapped and then decrypted into the open",
-    "Signatures fail",
-    "Nothing"
-   ],
+   "options": ["The key becomes slower, because it must be loaded two times", "A secret key can be wrapped and then decrypted into the open", "Signatures made with this key can no longer be verified", "The audit log cannot tell the two operations apart"],
    "answer": [
     1
    ],
@@ -309,12 +294,7 @@
   {
    "id": "a112-3",
    "q": "Which control protects against misuse of a signing key?",
-   "options": [
-    "A stronger lid",
-    "Two-person approval and an audit log",
-    "A bigger key",
-    "A faster HSM"
-   ],
+   "options": ["A stronger lid on the machine", "Two-person approval and an audit log", "A longer key inside the machine", "A second machine of the same type"],
    "answer": [
     1
    ],
@@ -323,12 +303,7 @@
   {
    "id": "a112-4",
    "q": "What is the main difference between a TPM and an HSM?",
-   "options": [
-    "A TPM has no keys",
-    "A TPM serves one machine, an HSM serves an organisation and defends itself physically",
-    "An HSM cannot sign",
-    "They are the same"
-   ],
+   "options": ["A TPM can only create keys, an HSM can only store keys that were created somewhere else", "A TPM serves one machine, an HSM serves an organisation and defends itself physically", "A TPM is made of software, an HSM is a certified program that runs in the cloud", "A TPM protects against physical attacks, an HSM is safe only behind a locked door"],
    "answer": [
     1
    ],

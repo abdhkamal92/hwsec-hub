@@ -45,14 +45,14 @@
     {"id": "next", "say": "ولو بتصمم ذاكرة، افتكر الجملة دي: تشفير من غير ختم وعداد، نص حماية.", "en": "And if you design memory, remember this sentence: encryption without a seal and a counter is half a protection."}
   ],
   "checkpoints": [
-    {"after": "ch4", "q": "An attacker overwrites a CHERI pointer with chosen bytes. What happens?", "options": ["It points where they want", "The hidden tag clears, and the pointer becomes unusable", "The memory is erased", "Nothing changes"], "answer": 1, "why": "Only valid derivations keep the tag."},
-    {"after": "lim4", "q": "Memory was encrypted, yet the interposer attacks worked. What was missing?", "options": ["A longer key", "Integrity and freshness for each line", "A faster bus", "A password"], "answer": 1, "why": "Deterministic encryption without a counter allows replay and comparison."}
+    {"after": "ch4", "q": "An attacker overwrites a CHERI pointer with chosen bytes. What happens?", "options": ["It points to the address that the attacker has chosen", "The hidden tag clears, and the pointer becomes unusable", "The memory behind the pointer is erased to be safe", "Nothing changes, because pointers are encrypted"], "answer": 1, "why": "Only valid derivations keep the tag."},
+    {"after": "lim4", "q": "Memory was encrypted, yet the interposer attacks worked. What was missing?", "options": ["A longer key for the encryption engine", "Integrity and freshness for each line", "A faster bus that is harder to record", "A password at the start of the server"], "answer": 1, "why": "Deterministic encryption without a counter allows replay and comparison."}
   ],
   "quiz": [
     {"id": "a103-1", "q": "What information does a CHERI pointer carry beyond the address?", "options": ["A password", "Bounds and permissions", "A timestamp", "The owner's name"], "answer": [1], "why": "The hardware checks them on each access."},
     {"id": "a103-2", "q": "A 4-bit memory tag misses a random bad access with probability", "options": ["1 in 4", "1 in 16", "1 in 256", "0"], "answer": [1], "why": "Sixteen colours, so tagging is probabilistic."},
     {"id": "a103-3", "q": "What should you do before sending data to a confidential VM?", "options": ["Restart it", "Verify its attestation", "Encrypt it twice", "Call the provider"], "answer": [1], "why": "The proof shows which code runs in it."},
     {"id": "a103-4", "q": "Against whom does confidential computing help most?", "options": ["A burglar with a soldering iron", "A malicious or hacked operator's software", "A mistake in your own code", "Quantum computers"], "answer": [1], "why": "Physical access and side channels remain."},
-    {"id": "a103-5", "q": "Why did designers leave out integrity trees for server memory?", "options": ["They did not know", "They cost capacity, bandwidth and latency", "They are patented", "They need new DRAM cells"], "answer": [1], "why": "It was a trade-off, and the attacks showed its price."}
+    {"id": "a103-5", "q": "Why did designers leave out integrity trees for server memory?", "options": ["They did not know that such attacks existed", "They cost capacity, bandwidth and latency", "They are patented and too expensive to license", "They only work with memory inside the processor"], "answer": [1], "why": "It was a trade-off, and the attacks showed its price."}
   ]
 }

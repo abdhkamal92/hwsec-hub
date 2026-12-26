@@ -253,24 +253,14 @@
   {
    "after": "card3",
    "q": "A thief records the code a chip card sent for one payment. What can they do with it later?",
-   "options": [
-    "Pay again with it",
-    "Nothing, the code is valid for that payment only",
-    "Read the key from it",
-    "Withdraw cash"
-   ],
+   "options": ["Pay with it again, but only for the same amount", "Nothing, the code is valid for that payment only", "Compute the secret key of the card from the code", "Pay with it once, before the card is blocked"],
    "answer": 1,
    "why": "The code depends on the details of the purchase and on a counter."
   },
   {
    "after": "ph6",
    "q": "The counter of wrong PINs is kept in ordinary memory. How does an attacker get unlimited tries?",
-   "options": [
-    "By typing faster",
-    "By restoring an old copy of the memory",
-    "By removing the SIM",
-    "They cannot"
-   ],
+   "options": ["By typing the PINs faster than the chip can count", "By restoring an old copy of the memory", "By taking the card out before each wrong attempt", "By asking the bank to send a new card"],
    "answer": 1,
    "why": "Rolling the memory back also rolls the counter back. It must live inside the secure chip."
   }
@@ -279,12 +269,7 @@
   {
    "id": "a113-1",
    "q": "What makes a secure element different from an ordinary microcontroller?",
-   "options": [
-    "It has more memory",
-    "It is built to resist somebody who holds the chip",
-    "It has a screen",
-    "It is always faster"
-   ],
+   "options": ["It has more memory and a much faster processor inside", "It is built to resist somebody who holds the chip", "It is programmed only once and can never run new code", "It is used without a battery and has no connection at all"],
    "answer": [
     1
    ],
@@ -293,12 +278,7 @@
   {
    "id": "a113-2",
    "q": "Why can a stolen phone's storage not be attacked on a big computer?",
-   "options": [
-    "The files are too large",
-    "The key also depends on a secret that never leaves the chip",
-    "The PIN is very long",
-    "Storage is read-only"
-   ],
+   "options": ["The files are too large to be copied from the phone in time", "The key also depends on a secret that never leaves the chip", "The PIN has too many digits for any computer to try them all", "The storage erases itself as soon as it leaves the phone"],
    "answer": [
     1
    ],
@@ -307,12 +287,7 @@
   {
    "id": "a113-3",
    "q": "Why put a different key in every card?",
-   "options": [
-    "It is required by the bank",
-    "Breaking one card then breaks only that card",
-    "It makes cards cheaper",
-    "To save memory"
-   ],
+   "options": ["The bank can then read each card faster", "Breaking one card then breaks only that card", "A lost card can then be found by its key", "The cards can then be used without a PIN"],
    "answer": [
     1
    ],
@@ -335,12 +310,7 @@
   {
    "id": "a113-5",
    "q": "What did the 2024 attack on a well-known security chip show?",
-   "options": [
-    "Certification is useless",
-    "Strong chips can be broken at a high cost, so plan for it",
-    "Secure elements leak over the internet",
-    "Keys should be shared"
-   ],
+   "options": ["Certified chips are no safer than any ordinary microcontroller", "Strong chips can be broken at a high cost, so plan for it", "Security chips can be opened over the internet in a few minutes", "One key for all chips would have made the attack impossible"],
    "answer": [
     1
    ],

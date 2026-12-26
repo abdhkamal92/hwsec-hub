@@ -260,24 +260,14 @@
   {
    "after": "seal2",
    "q": "A secret is sealed to the PCR values. An attacker replaces the bootloader. What happens?",
-   "options": [
-    "The TPM deletes the disk",
-    "The PCR values differ, so the TPM refuses to open the secret",
-    "The secret opens as usual",
-    "The TPM repairs the bootloader"
-   ],
+   "options": ["The PCR values are reset, so the TPM opens the secret as usual", "The PCR values differ, so the TPM refuses to open the secret", "The TPM notices the change and restores the old bootloader", "The TPM erases the secret and the disk has to be formatted"],
    "answer": 1,
    "why": "The condition is checked inside the TPM, against registers that software cannot wipe."
   },
   {
    "after": "sniff4",
    "q": "The disk key was read from the bus. Which part failed?",
-   "options": [
-    "The cipher",
-    "The PCRs",
-    "The unprotected link between TPM and processor",
-    "The random source"
-   ],
+   "options": ["The cipher that encrypts the disk sector by sector", "The PCR values that were measured during the boot", "The unprotected link between TPM and processor", "The random source that had generated the disk key"],
    "answer": 2,
    "why": "Every block worked. The secret crossed a wire in the clear."
   }
@@ -286,12 +276,7 @@
   {
    "id": "a111-1",
    "q": "Where are most TPM-protected keys stored?",
-   "options": [
-    "All inside the TPM",
-    "On the ordinary disk, encrypted by a parent key",
-    "In the cloud",
-    "In the processor cache"
-   ],
+   "options": ["Inside the TPM, in memory that never loses its content", "On the ordinary disk, encrypted by a parent key", "In the cloud account of the person who owns the device", "In the processor's cache, until the machine is switched off"],
    "answer": [
     1
    ],
@@ -300,12 +285,7 @@
   {
    "id": "a111-2",
    "q": "How does a boot PIN help against bus sniffing?",
-   "options": [
-    "It encrypts the bus",
-    "The TPM does not release the secret without it",
-    "It hides the TPM",
-    "It speeds up the boot"
-   ],
+   "options": ["The PIN encrypts everything that travels on the bus", "The TPM does not release the secret without it", "The PIN replaces the disk key, so nothing is sent", "The PIN switches the TPM to a faster, hidden bus"],
    "answer": [
     1
    ],
@@ -314,12 +294,7 @@
   {
    "id": "a111-3",
    "q": "What is the trade-off of a firmware TPM?",
-   "options": [
-    "It is slower and bigger",
-    "No exposed wire, but it shares the processor's weaknesses",
-    "It cannot store keys",
-    "It needs a fan"
-   ],
+   "options": ["A stronger chip, but it costs more and needs its own supply", "No exposed wire, but it shares the processor's weaknesses", "No firmware bugs, but its keys can be read from the bus", "A faster start, but it cannot measure the boot process"],
    "answer": [
     1
    ],
@@ -342,12 +317,7 @@
   {
    "id": "a111-5",
    "q": "Why does a firmware update need care with sealed secrets?",
-   "options": [
-    "Updates are slow",
-    "The measurements change, so the old condition no longer holds",
-    "The TPM is erased",
-    "The PIN expires"
-   ],
+   "options": ["The update erases all of the keys that are stored inside the TPM", "The measurements change, so the old condition no longer holds", "The update takes so long that the boot PIN expires in between", "The update is signed with the same key that had sealed the secret"],
    "answer": [
     1
    ],

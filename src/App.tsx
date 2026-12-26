@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { UpdateBanner } from './components/UpdatePanel'
 import { BookOpen, Bot, Clapperboard, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
@@ -134,6 +135,7 @@ function Shell() {
       </AnimatePresence>
 
       <main className="mx-auto min-w-0 max-w-7xl overflow-x-clip px-4 pb-28 pt-6 md:px-8 md:pb-12 md:pt-8">
+        <UpdateBanner />
         <Suspense fallback={<div className="grid h-64 place-items-center text-ink-400"><div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-400 border-t-transparent" /></div>}>
           <div key={loc.pathname.split('/').slice(0, 2).join('/')} className="animate-page">
               <Routes location={loc}>

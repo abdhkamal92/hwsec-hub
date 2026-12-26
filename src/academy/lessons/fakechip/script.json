@@ -264,12 +264,7 @@
   {
    "after": "id2",
    "q": "A factory sold extra, brand-new copies of your chip. What exposes them?",
-   "options": [
-    "An ageing sensor",
-    "The missing certificate and key",
-    "A microscope",
-    "A temperature test"
-   ],
+   "options": ["A sensor that measures the chip's age", "The missing certificate and key", "An X-ray image of the package", "A functional test at high temperature"],
    "answer": 1,
    "why": "They are new and physically genuine. Only identity tells them apart."
   }
@@ -292,12 +287,7 @@
   {
    "id": "a133-2",
    "q": "Why compare two oscillators instead of measuring one?",
-   "options": [
-    "It is cheaper",
-    "The difference cancels process and temperature variation",
-    "One might be missing",
-    "To double the speed"
-   ],
+   "options": ["One of them can be used as a spare if the other one fails", "The difference cancels process and temperature variation", "Two of them age twice as fast, so the test takes less time", "The sum of the two frequencies gives a more precise clock"],
    "answer": [
     1
    ],
@@ -306,12 +296,7 @@
   {
    "id": "a133-3",
    "q": "What is a golden sample?",
-   "options": [
-    "An expensive chip",
-    "A part known to be genuine, used for comparison",
-    "A chip with gold wires",
-    "The first prototype"
-   ],
+   "options": ["The first prototype that came back from the factory", "A part known to be genuine, used for comparison", "A part with gold wires that does not corrode", "The most expensive version of a product family"],
    "answer": [
     1
    ],
@@ -320,12 +305,7 @@
   {
    "id": "a133-4",
    "q": "What weakens split manufacturing?",
-   "options": [
-    "It hides nothing",
-    "Connected cells are placed close together, so links can be guessed",
-    "It uses no transistors",
-    "The trusted factory sees everything"
-   ],
+   "options": ["The trusted factory adds the upper metal, so it sees the whole design anyway", "Connected cells are placed close together, so links can be guessed", "The transistors are not yet connected, so nobody can test them", "The two factories use different clocks, so the timing no longer closes"],
    "answer": [
     1
    ],
@@ -334,12 +314,7 @@
   {
    "id": "a133-5",
    "q": "What is the most effective everyday defence?",
-   "options": [
-    "X-raying every part",
-    "Buying from authorised sources and planning for end of life",
-    "Painting the chips",
-    "Using older chips"
-   ],
+   "options": ["Taking an X-ray of every part that arrives in the factory", "Buying from authorised sources and planning for end of life", "Buying from whichever seller has the lowest price in stock", "Marking your own chips with paint that is hard to copy"],
    "answer": [
     1
    ],

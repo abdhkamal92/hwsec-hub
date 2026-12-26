@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import { useState } from 'react'
 import type { Mcq } from '../content/quizzes'
+import { useOrder } from '../lib/shuffle'
 import { nowIso, uid, useCollection } from '../lib/store'
 
 export function QuizRun({ quizId, questions, onDone }: { quizId: string; questions: Mcq[]; onDone: (score: number) => void }) {
@@ -11,6 +12,7 @@ export function QuizRun({ quizId, questions, onDone }: { quizId: string; questio
   const [finished, setFinished] = useState(false)
   const attempts = useCollection('quizAttempts')
   const q = questions[i]
+  const order = useOrder(questions, questions.map((m) => m.options.length))
   const isCorrect = (m: Mcq) => { const s = [...(sel[m.id] ?? [])].sort().join(); return s === [...m.answer].sort().join() }
   const score = questions.filter(isCorrect).length
   const multi = q && q.answer.length > 1
@@ -39,11 +41,11 @@ export function QuizRun({ quizId, questions, onDone }: { quizId: string; questio
         <motion.div key={q.id} initial={{ x: 30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -30, opacity: 0 }}>
           <div className="text-lg font-semibold">{q.q}</div>
           <div className="mt-4 space-y-2">
-            {q.options.map((o, k) => {
-              const s = (sel[q.id] ?? []).includes(k), c = checked[q.id], right = q.answer.includes(k)
+            {order[i].map((k, at) => {
+              const o = q.options[k], s = (sel[q.id] ?? []).includes(k), c = checked[q.id], right = q.answer.includes(k)
               return (
                 <button key={k} onClick={() => pick(k)} className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${c ? (right ? 'border-emerald-400/60 bg-emerald-500/10' : s ? 'border-rose-400/60 bg-rose-500/10' : 'border-white/[.06]') : s ? 'border-indigo-400/60 bg-indigo-500/10' : 'border-white/[.07] hover:bg-white/[.04]'}`}>
-                  <span className={`grid h-6 w-6 shrink-0 place-items-center ${multi ? 'rounded-md' : 'rounded-full'} border text-xs ${s ? 'border-indigo-300 bg-indigo-500 text-[#fff]' : 'border-white/20'}`}>{String.fromCharCode(65 + k)}</span>
+                  <span className={`grid h-6 w-6 shrink-0 place-items-center ${multi ? 'rounded-md' : 'rounded-full'} border text-xs ${s ? 'border-indigo-300 bg-indigo-500 text-[#fff]' : 'border-white/20'}`}>{String.fromCharCode(65 + at)}</span>
                   <span className="flex-1">{o}</span>
                   {c && right && <CheckCircle2 size={18} className="text-emerald-300" />}{c && s && !right && <XCircle size={18} className="text-rose-300" />}
                 </button>

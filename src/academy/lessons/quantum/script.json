@@ -47,14 +47,14 @@
     {"id": "lab", "say": "افتح ال lab، وحط أرقام مشروعك انت. وشوف الساعة بتقولك إيه.", "en": "Open the lab, enter the numbers of your own project, and see what the clock tells you."}
   ],
   "checkpoints": [
-    {"after": "split", "q": "Which of these must be replaced because of Shor?", "options": ["AES-256", "SHA-256", "ECDSA signatures", "HMAC"], "answer": 2, "why": "Shor solves factoring and discrete logarithms, which elliptic curves rest on."},
+    {"after": "split", "q": "Which of these must be replaced because of Shor?", "options": ["AES-256 encryption", "SHA-256 hashing", "ECDSA signatures", "HMAC with a long key"], "answer": 2, "why": "Shor solves factoring and discrete logarithms, which elliptic curves rest on."},
     {"after": "mos4", "q": "Secrecy 25 years, migration 10 years. A quantum computer comes in 20. Are you safe?", "options": ["Yes, 20 is more than 10", "No, 35 is more than 20", "Yes, if keys are long", "It cannot be known"], "answer": 1, "why": "Mosca: if x + y > z, data protected today will be read while it still matters."}
   ],
   "quiz": [
-    {"id": "a81-1", "q": "What does \"harvest now, decrypt later\" attack?", "options": ["Future traffic", "Traffic recorded today that must stay secret for years", "Only firmware", "Symmetric keys"], "answer": [1], "why": "The recording costs little, and the decryption can wait."},
-    {"id": "a81-2", "q": "What does Grover do to AES-256?", "options": ["Breaks it", "Nothing at all", "Reduces its theoretical strength to 128 bits", "Makes it slower"], "answer": [2], "why": "A square-root speed-up, still far out of reach."},
-    {"id": "a81-3", "q": "What is ML-KEM for?", "options": ["Signing firmware", "Establishing a shared key", "Hashing", "Random numbers"], "answer": [1], "why": "It takes the place of Diffie–Hellman."},
-    {"id": "a81-4", "q": "Why use a hybrid key exchange?", "options": ["It is smaller", "Security holds if either of the two algorithms survives", "It is faster", "It avoids certificates"], "answer": [1], "why": "New schemes are young, old ones have a known future threat."},
-    {"id": "a81-5", "q": "Which part of a chip should get post-quantum signatures first?", "options": ["The user interface", "The boot ROM's firmware check", "The cache", "The radio"], "answer": [1], "why": "It cannot be updated and may still run in 2045."}
+    {"id": "a81-1", "q": "What does \"harvest now, decrypt later\" attack?", "options": ["Messages that will be sent after a quantum computer exists", "Traffic recorded today that must stay secret for years", "Firmware updates that are signed and installed on the same day", "Symmetric keys that are never sent over any network"], "answer": [1], "why": "The recording costs little, and the decryption can wait."},
+    {"id": "a81-2", "q": "What does Grover do to AES-256?", "options": ["Breaks it completely in a few hours", "Nothing, it works only on public keys", "Reduces its theoretical strength to 128 bits", "Doubles the time of every encryption"], "answer": [2], "why": "A square-root speed-up, still far out of reach."},
+    {"id": "a81-3", "q": "What is ML-KEM for?", "options": ["Signing firmware images", "Establishing a shared key", "Hashing long messages", "Producing random numbers"], "answer": [1], "why": "It takes the place of Diffie–Hellman."},
+    {"id": "a81-4", "q": "Why use a hybrid key exchange?", "options": ["It is smaller and faster than either of the two alone", "Security holds if either of the two algorithms survives", "It avoids the need for a certificate on the server", "It lets old clients connect without any software update"], "answer": [1], "why": "New schemes are young, old ones have a known future threat."},
+    {"id": "a81-5", "q": "Which part of a chip should get post-quantum signatures first?", "options": ["The login screen of the user interface", "The boot ROM's firmware check", "The encryption of the cache memory", "The checksum in the radio's packets"], "answer": [1], "why": "It cannot be updated and may still run in 2045."}
   ]
 }

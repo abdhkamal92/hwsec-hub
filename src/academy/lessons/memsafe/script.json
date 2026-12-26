@@ -267,12 +267,7 @@
   {
    "after": "inj5",
    "q": "What is the real cause of SQL injection?",
-   "options": [
-    "A short password",
-    "Data and commands share one line with nothing between them",
-    "A slow database",
-    "Missing encryption"
-   ],
+   "options": ["The password of the database was too short", "Data and commands share one line with nothing between them", "The connection to the database was not encrypted", "The database had more tables than the page needs"],
    "answer": 1,
    "why": "That is why the cure is to send the command and the value separately."
   }
@@ -281,12 +276,7 @@
   {
    "id": "a06-1",
    "q": "What does a stack canary do?",
-   "options": [
-    "Encrypts the stack",
-    "Detects that something before the return address was overwritten",
-    "Stops all bugs",
-    "Makes code faster"
-   ],
+   "options": ["Encrypts the return address while the function runs", "Detects that something before the return address was overwritten", "Limits how many bytes a program can write to the stack", "Moves the stack to a new random address at each call"],
    "answer": [
     1
    ],
@@ -295,12 +285,7 @@
   {
    "id": "a06-2",
    "q": "Memory is writable or executable, never both. How do attackers get around that?",
-   "options": [
-    "They cannot",
-    "By chaining pieces of code that are already there",
-    "By guessing the password",
-    "By turning off the screen"
-   ],
+   "options": ["By making the stack larger than the memory", "By chaining pieces of code that are already there", "By guessing the password of the administrator", "By waiting until the program restarts itself"],
    "answer": [
     1
    ],
@@ -309,12 +294,7 @@
   {
    "id": "a06-3",
    "q": "What made memory-safety holes in Android fall below 20 % of the total?",
-   "options": [
-    "Rewriting all old code",
-    "Writing new code in memory-safe languages",
-    "Stronger passwords",
-    "Removing the network"
-   ],
+   "options": ["Rewriting all of the old code in a new language", "Writing new code in memory-safe languages", "Scanning every app for viruses before release", "Removing the network access from system code"],
    "answer": [
     1
    ],
@@ -323,12 +303,7 @@
   {
    "id": "a06-4",
    "q": "What is the right fix for SQL injection?",
-   "options": [
-    "Ban the quote character",
-    "Send the query and the values separately",
-    "Hide error messages",
-    "Use HTTPS"
-   ],
+   "options": ["Forbid the quote character in every input", "Send the query and the values separately", "Hide the error messages from the visitors", "Use HTTPS between the browser and the site"],
    "answer": [
     1
    ],
@@ -337,12 +312,7 @@
   {
    "id": "a06-5",
    "q": "Why is a missing limit check in RTL worse than in software?",
-   "options": [
-    "It is slower",
-    "It cannot be fixed with an update after the chip is made",
-    "It never happens",
-    "It is easier to see"
-   ],
+   "options": ["It slows down every program that runs on the chip", "It cannot be fixed with an update after the chip is made", "It can only be found by a customer, never by a test", "It breaks the memory of other chips on the board"],
    "answer": [
     1
    ],

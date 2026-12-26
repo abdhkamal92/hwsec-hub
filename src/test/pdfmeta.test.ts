@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fillGaps } from '../components/PaperIntake'
-import { analysePdf, findIsbn, type Line, names, titleInText, titleLike, toIsbn13 } from '../lib/pdfmeta'
+import { analysePdf, findIsbn, type Line, names, titleInText, toIsbn13 } from '../lib/pdfmeta'
+import { titleLike } from '../lib/papers'
 import type { LibraryDoc } from '../lib/types'
 
 const page = (...ls: [size: number, text: string][]): Line[] => ls.map(([size, text], i) => ({ size, text, top: 0.1 + i * 0.02 }))

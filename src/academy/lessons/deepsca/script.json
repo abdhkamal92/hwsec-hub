@@ -247,24 +247,14 @@
   {
    "after": "net4",
    "q": "Why does clock jitter not stop a convolutional network?",
-   "options": [
-    "It removes the noise",
-    "Its filters find the pattern wherever it moves",
-    "It knows the clock",
-    "It reads the key directly"
-   ],
+   "options": ["It measures the clock first and then removes the jitter", "Its filters find the pattern wherever it moves", "It averages all the traces until the jitter is gone", "It reads the key from one point, which jitter cannot move"],
    "answer": 1,
    "why": "Like recognising a cat anywhere in a photo."
   },
   {
    "after": "rank4",
    "q": "A network guesses a key byte with 1 % accuracy. Is that a leak?",
-   "options": [
-    "No, 1 % is failure",
-    "Yes, random guessing would give about 0.4 %",
-    "It cannot be known",
-    "Only above 50 %"
-   ],
+   "options": ["No, 99 % of its answers are still wrong", "Yes, random guessing would give about 0.4 %", "No, a leak needs an accuracy above 50 %", "Yes, random guessing would give exactly 0 %"],
    "answer": 1,
    "why": "With 256 values chance is 1/256. Many measurements turn a small edge into the key."
   }
@@ -273,12 +263,7 @@
   {
    "id": "a143-1",
    "q": "What does a profiled attack need first?",
-   "options": [
-    "The victim's password",
-    "A similar device whose key the attacker knows",
-    "A quantum computer",
-    "The layout files"
-   ],
+   "options": ["The password of the person who owns the device", "A similar device whose key the attacker knows", "A quantum computer to test all of the keys", "The complete layout files from the manufacturer"],
    "answer": [
     1
    ],
@@ -287,12 +272,7 @@
   {
    "id": "a143-2",
    "q": "What is the right measure of success?",
-   "options": [
-    "Training accuracy",
-    "How many measurements until the right key ranks first",
-    "Number of layers",
-    "Time to train"
-   ],
+   "options": ["The accuracy that was reached on the training set", "How many measurements until the right key ranks first", "The number of layers and weights in the network", "How long the training took on a given GPU"],
    "answer": [
     1
    ],
@@ -301,12 +281,7 @@
   {
    "id": "a143-3",
    "q": "A result is trained and tested on one device. What is the danger?",
-   "options": [
-    "It is too slow",
-    "It may have learned that device and not the leak",
-    "It uses too much memory",
-    "None"
-   ],
+   "options": ["It may need more memory than the lab has", "It may have learned that device and not the leak", "It may work better on other devices than on this one", "It may take too many hours to train again"],
    "answer": [
     1
    ],
@@ -315,12 +290,7 @@
   {
    "id": "a143-4",
    "q": "Which statement about masking is right?",
-   "options": [
-    "Deep learning makes it useless",
-    "It still raises the cost, but no expert is needed to combine the points",
-    "It stops every attack",
-    "It only works on GPUs"
-   ],
+   "options": ["It becomes useless, since a network removes the mask from every single trace", "It still raises the cost, but no expert is needed to combine the points", "It stops every network, because the shares are random and carry no information", "It works only if the attacker does not know that masking is being used"],
    "answer": [
     1
    ],
@@ -329,12 +299,7 @@
   {
    "id": "a143-5",
    "q": "Your network finds no leak in your chip. What may you conclude?",
-   "options": [
-    "The chip is secure",
-    "This network, with this data, found none",
-    "The chip has no key",
-    "Masking is unnecessary"
-   ],
+   "options": ["The chip has no leak and can be sold", "This network, with this data, found none", "The masking in the chip is not needed", "No other network can find a leak either"],
    "answer": [
     1
    ],

@@ -108,9 +108,9 @@ export default function LessonPage() {
     <div ref={top} className="mx-auto max-w-4xl scroll-mt-24 space-y-5">
       <Link to={`/academy#m-${mod.num}`} className="text-sm text-ink-400 hover:text-ink-100">← Module {mod.num}: {mod.title}</Link>
       <div><h1 className="text-2xl font-bold tracking-tight md:text-3xl">{l.title}</h1>{complete && <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300"><CheckCircle2 size={17} /> Lesson finished</div>}</div>
-      <nav aria-label="Steps of this lesson" className="grid grid-cols-3 gap-1 rounded-2xl border border-white/[.07] bg-ink-900 p-1">
+      <nav aria-label="Steps of this lesson" className="grid grid-cols-[1fr_1fr_1.6fr] gap-1 rounded-2xl border border-white/[.07] bg-ink-900 p-1">
         {STEPS.map(([s, label, Icon]) => (
-          <button key={s} onClick={() => go(s)} aria-current={step === s ? 'step' : undefined} className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl px-2 text-sm font-semibold leading-tight transition ${step === s ? 'bg-indigo-500 text-[#fff]' : 'text-ink-300 hover:bg-white/[.05]'}`}>
+          <button key={s} onClick={() => go(s)} aria-current={step === s ? 'step' : undefined} className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl whitespace-nowrap px-1 text-sm font-semibold leading-tight transition ${step === s ? 'bg-indigo-500 text-[#fff]' : 'text-ink-300 hover:bg-white/[.05]'}`}>
             {ok[s] ? <CheckCircle2 size={17} aria-label="done" className={`shrink-0 ${step === s ? '' : 'text-emerald-300'}`} /> : <Icon size={16} className="shrink-0" />}{label}
           </button>
         ))}

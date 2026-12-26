@@ -46,14 +46,14 @@
     {"id": "lab", "say": "افتح ال lab، وخلي Eve تغير الاسم. وبعدين شغل SIGMA، وشوف Bob بيرفض ليه.", "en": "Open the lab and let Eve change the name. Then turn SIGMA on, and see why Bob refuses."}
   ],
   "checkpoints": [
-    {"after": "mis5", "q": "Alice's key equals Bob's key. Is the exchange correct?", "options": ["Yes, that is the goal", "Not necessarily, they may disagree about who the other side is", "Only with RSA", "No, keys must differ"], "answer": 1, "why": "Key secrecy can hold while agreement on identities fails."},
-    {"after": "sig3", "q": "Why can Eve not claim the session under SIGMA?", "options": ["She has no signature key", "She cannot compute the MAC over her name without the shared key", "Her name is too long", "Bob knows her voice"], "answer": 1, "why": "The MAC ties each identity to that very key."}
+    {"after": "mis5", "q": "Alice's key equals Bob's key. Is the exchange correct?", "options": ["Yes, since only the two of them can compute that key", "Not necessarily, they may disagree about who the other side is", "Yes, as long as the key is long enough and random", "No, a correct exchange always gives two different keys"], "answer": 1, "why": "Key secrecy can hold while agreement on identities fails."},
+    {"after": "sig3", "q": "Why can Eve not claim the session under SIGMA?", "options": ["She does not own any signature key that Bob could accept", "She cannot compute the MAC over her name without the shared key", "She cannot repeat a signature that Alice made before", "She does not know the prime number that they both used"], "answer": 1, "why": "The MAC ties each identity to that very key."}
   ],
   "quiz": [
-    {"id": "a62-1", "q": "What does signing the transcript protect against?", "options": ["Slow radios", "Any change to earlier messages, including downgrades", "Side channels", "Lost packets"], "answer": [1], "why": "Every byte exchanged is covered by one hash."},
+    {"id": "a62-1", "q": "What does signing the transcript protect against?", "options": ["Reading of the messages by somebody who records them", "Any change to earlier messages, including downgrades", "Theft of a device's long-term key at a later time", "Loss of packets on a slow or noisy radio link"], "answer": [1], "why": "Every byte exchanged is covered by one hash."},
     {"id": "a62-2", "q": "A long-term key leaks. What does forward secrecy guarantee?", "options": ["The device is safe", "Future sessions stay secret", "Recorded past sessions stay secret", "The key can be recovered"], "answer": [2], "why": "Session keys came from fresh values that were erased."},
     {"id": "a62-3", "q": "What dominates the energy budget of a small sensor?", "options": ["Hashing", "The radio", "The clock", "The sensor itself"], "answer": [1], "why": "So protocols for constrained devices save bytes first."},
     {"id": "a62-4", "q": "How large is EDHOC's smallest exchange?", "options": ["About 10 kB", "About 3 kB", "About 100 bytes", "4 bytes"], "answer": [2], "why": "It uses key identifiers and short MACs in place of certificates and signatures."},
-    {"id": "a62-5", "q": "The device key comes from a PUF. What limits the identity's strength?", "options": ["The protocol's length", "The entropy of the PUF response", "The radio", "The gateway"], "answer": [1], "why": "No protocol adds entropy that the key does not have."}
+    {"id": "a62-5", "q": "The device key comes from a PUF. What limits the identity's strength?", "options": ["The length of the protocol", "The entropy of the PUF response", "The range of the radio link", "The speed of the gateway"], "answer": [1], "why": "No protocol adds entropy that the key does not have."}
   ]
 }

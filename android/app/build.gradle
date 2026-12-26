@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "io.github.abdhkamal92.hwsechub"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1300
-        versionName "0.13.0"
+        versionCode 1400
+        versionName "0.14.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

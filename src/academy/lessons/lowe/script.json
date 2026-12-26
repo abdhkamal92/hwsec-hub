@@ -52,9 +52,9 @@
   ],
   "quiz": [
     {"id": "a61-1", "q": "What can the Dolev–Yao attacker not do?", "options": ["Drop messages", "Replay messages", "Decrypt without the key", "Take part as a legal user"], "answer": [2], "why": "Perfect cryptography is assumed, so the model finds purely logical flaws."},
-    {"id": "a61-2", "q": "What does Bob wrongly believe at the end of the attack?", "options": ["That Ivan is Alice's friend", "That he shares secrets with Alice alone", "That the key is old", "That the message was lost"], "answer": [1], "why": "Alice never spoke to Bob, and Ivan knows both numbers."},
-    {"id": "a61-3", "q": "What general rule does the fix follow?", "options": ["Encrypt twice", "Put a name in the message if the name matters to its meaning", "Use longer keys", "Send fewer messages"], "answer": [1], "why": "Implicit identity is what every misbinding attack exploits."},
-    {"id": "a61-4", "q": "A tool reports no attack. What should you check first?", "options": ["The size of the key", "Which goals and scenarios were modelled", "The colour of the output", "The CPU"], "answer": [1], "why": "A weak goal hides attacks, and the proof covers only the model."},
+    {"id": "a61-2", "q": "What does Bob wrongly believe at the end of the attack?", "options": ["That he shares secrets with Ivan alone", "That he shares secrets with Alice alone", "That Alice has lost her private key", "That the message was never delivered"], "answer": [1], "why": "Alice never spoke to Bob, and Ivan knows both numbers."},
+    {"id": "a61-3", "q": "What general rule does the fix follow?", "options": ["Encrypt every message twice if it carries a secret in it", "Put a name in the message if the name matters to its meaning", "Use a longer nonce if the attacker can record the messages", "Send fewer messages if the network is not trusted at all"], "answer": [1], "why": "Implicit identity is what every misbinding attack exploits."},
+    {"id": "a61-4", "q": "A tool reports no attack. What should you check first?", "options": ["How long the keys and the nonces were", "Which goals and scenarios were modelled", "How much memory the tool has used", "Whether the newest version was installed"], "answer": [1], "why": "A weak goal hides attacks, and the proof covers only the model."},
     {"id": "a61-5", "q": "How long did the flaw stay unnoticed?", "options": ["One year", "Five years", "Seventeen years", "It was known from the start"], "answer": [2], "why": "Published in 1978, broken by Lowe in 1995."}
   ]
 }

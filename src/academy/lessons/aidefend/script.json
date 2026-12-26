@@ -261,24 +261,14 @@
   {
    "after": "l1b",
    "q": "One number in the weights file was changed by an attacker. Which layer stops it?",
-   "options": [
-    "The doctor's passkey",
-    "The signature check on the model",
-    "The log",
-    "ECC"
-   ],
+   "options": ["The doctor's passkey at login", "The signature check on the model", "The log of all past answers", "The limit on what the model sends"],
    "answer": 1,
    "why": "Treat the model like firmware: unsigned or altered weights do not run."
   },
   {
    "after": "test4",
    "q": "The model obeys a hidden order in a file. Why is no data lost?",
-   "options": [
-    "The model is too clever",
-    "It has no way to send anything out",
-    "The file was deleted",
-    "The order was polite"
-   ],
+   "options": ["It recognised the order as an attack", "It has no way to send anything out", "The file was deleted before it was read", "The order was written in another language"],
    "answer": 1,
    "why": "The design assumed the model would be fooled."
   }
@@ -287,12 +277,7 @@
   {
    "id": "a156-1",
    "q": "What does a signature on a model prove?",
-   "options": [
-    "That its answers are right",
-    "That it is exactly the model that was signed",
-    "That it has no backdoor",
-    "That it is fast"
-   ],
+   "options": ["That its answers are correct and safe to use", "That it is exactly the model that was signed", "That it was tested and has no backdoor in it", "That nobody else has a copy of the model"],
    "answer": [
     1
    ],
@@ -301,12 +286,7 @@
   {
    "id": "a156-2",
    "q": "What does attestation add to that?",
-   "options": [
-    "The accuracy",
-    "Proof of which model and firmware are running, and where",
-    "A faster GPU",
-    "Consent of the patient"
-   ],
+   "options": ["Proof that the model's answers are accurate", "Proof of which model and firmware are running, and where", "Proof that the patient agreed to the analysis", "Proof that the model has never been copied"],
    "answer": [
     1
    ],
@@ -315,12 +295,7 @@
   {
    "id": "a156-3",
    "q": "What does a camera that signs its pictures prove?",
-   "options": [
-    "That the scene is honest",
-    "That the picture came from this camera and was not changed since",
-    "That the photographer is known",
-    "That no AI exists"
-   ],
+   "options": ["That the scene in front of the camera was real and not staged", "That the picture came from this camera and was not changed since", "That the person who took the picture is who they say they are", "That no AI tool can produce a picture that looks like this one"],
    "answer": [
     1
    ],
@@ -329,12 +304,7 @@
   {
    "id": "a156-4",
    "q": "Which design survives a fooled model?",
-   "options": [
-    "One with a better prompt",
-    "One where code outside the model limits what can be done",
-    "One with a larger model",
-    "One without logs"
-   ],
+   "options": ["One where the prompt tells the model to refuse bad requests", "One where code outside the model limits what can be done", "One where a second copy of the model repeats each answer", "One where the model is larger and trained on more examples"],
    "answer": [
     1
    ],
@@ -343,12 +313,7 @@
   {
    "id": "a156-5",
    "q": "What did AI change most about security, according to this course?",
-   "options": [
-    "The rules",
-    "The speed and price of attacks",
-    "The laws of physics",
-    "Nothing at all"
-   ],
+   "options": ["The laws of cryptography", "The speed and price of attacks", "The meaning of a threat model", "The need for a root of trust"],
    "answer": [
     1
    ],

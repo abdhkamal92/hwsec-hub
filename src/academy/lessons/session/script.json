@@ -288,12 +288,7 @@
   {
    "id": "a04-1",
    "q": "What does the HttpOnly flag do?",
-   "options": [
-    "Encrypts the cookie",
-    "Stops the page's scripts from reading the cookie",
-    "Makes the cookie last longer",
-    "Blocks other sites"
-   ],
+   "options": ["Encrypts the cookie before it is stored on the disk", "Stops the page's scripts from reading the cookie", "Allows the cookie to be sent over HTTPS only", "Deletes the cookie when the browser is closed"],
    "answer": [
     1
    ],
@@ -316,12 +311,7 @@
   {
    "id": "a04-3",
    "q": "OAuth and OpenID Connect: which is which?",
-   "options": [
-    "Both only encrypt",
-    "OAuth is about permission, OpenID Connect adds identity",
-    "OAuth is about identity only",
-    "They are two names for one thing"
-   ],
+   "options": ["OAuth is about identity, OpenID Connect adds encryption", "OAuth is about permission, OpenID Connect adds identity", "OAuth is for phones only, OpenID Connect is for websites", "Both are names for the same thing, in two versions"],
    "answer": [
     1
    ],
@@ -330,12 +320,7 @@
   {
    "id": "a04-4",
    "q": "What does PKCE protect?",
-   "options": [
-    "The password database",
-    "The temporary code, if somebody intercepts it",
-    "The fingerprint",
-    "The private key of the site"
-   ],
+   "options": ["The user's password, while it is being typed", "The temporary code, if somebody intercepts it", "The private key with which the site signs tokens", "The cookie, after the user has logged in"],
    "answer": [
     1
    ],
@@ -344,12 +329,7 @@
   {
    "id": "a04-5",
    "q": "Why bind a token to a key in a chip?",
-   "options": [
-    "To make it shorter",
-    "So that a copied token is useless on another machine",
-    "To avoid TLS",
-    "To let several people share it"
-   ],
+   "options": ["So that the token stays valid for a longer time", "So that a copied token is useless on another machine", "So that the site no longer needs to use HTTPS", "So that several people can share one account"],
    "answer": [
     1
    ],

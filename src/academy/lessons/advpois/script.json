@@ -242,24 +242,14 @@
   {
    "after": "line4",
    "q": "Why is it easier to fool a model on a large picture than on two numbers?",
-   "options": [
-    "Pictures are blurry",
-    "There are many more directions, so one of them reaches the line quickly",
-    "Pictures load slowly",
-    "It is not easier"
-   ],
+   "options": ["Pictures are blurry, so the model already has to guess most of the time", "There are many more directions, so one of them reaches the line quickly", "Pictures take longer to load, so the model has less time to decide", "Pictures are compressed, so the model never sees the true values"],
    "answer": 1,
    "why": "Many tiny changes add up in the worst direction."
   },
   {
    "after": "poi4",
    "q": "A poisoned model scores 99 % on your test. Why did the test not find the backdoor?",
-   "options": [
-    "The test was too short",
-    "The trigger never appeared in the test",
-    "The accuracy was too low",
-    "Backdoors delete tests"
-   ],
+   "options": ["The test had too few pictures", "The trigger never appeared in the test", "The accuracy was still too low", "The backdoor deleted the results"],
    "answer": 1,
    "why": "Just like a hardware Trojan that waits for a rare trigger."
   }
@@ -268,12 +258,7 @@
   {
    "id": "a152-1",
    "q": "What tool finds the direction of an adversarial change?",
-   "options": [
-    "Random guessing",
-    "The same gradient that is used in training, reversed",
-    "A microscope",
-    "A hash function"
-   ],
+   "options": ["Trying random changes until one of them happens to work", "The same gradient that is used in training, reversed", "An electron microscope image of the accelerator's memory", "A hash function applied to the pixels of the picture"],
    "answer": [
     1
    ],
@@ -282,12 +267,7 @@
   {
    "id": "a152-2",
    "q": "What did the 2025 poisoning study find?",
-   "options": [
-    "A fixed share of the data is needed",
-    "A roughly constant number of documents was enough across model sizes",
-    "Poisoning is impossible",
-    "Only small models are affected"
-   ],
+   "options": ["A fixed percentage of the training data was always needed", "A roughly constant number of documents was enough across model sizes", "Models with more parameters could not be poisoned at all", "Poison only worked when it was added after training"],
    "answer": [
     1
    ],
@@ -296,12 +276,7 @@
   {
    "id": "a152-3",
    "q": "What is the danger of some old model file formats?",
-   "options": [
-    "They are too large",
-    "Opening them can run code",
-    "They lose accuracy",
-    "They need a GPU"
-   ],
+   "options": ["They waste disk space", "Opening them can run code", "They lose accuracy", "They need a special GPU"],
    "answer": [
     1
    ],
@@ -310,12 +285,7 @@
   {
    "id": "a152-4",
    "q": "Which defence does not depend on the model being right?",
-   "options": [
-    "A bigger model",
-    "Cross-checking with other sensors and a map",
-    "A longer prompt",
-    "Hiding the gradient"
-   ],
+   "options": ["Training a larger model on more pictures", "Cross-checking with other sensors and a map", "Hiding the model's gradient from the public", "Asking the same model a second time"],
    "answer": [
     1
    ],
@@ -324,12 +294,7 @@
   {
    "id": "a152-5",
    "q": "What does a hash of the training data give you?",
-   "options": [
-    "Better accuracy",
-    "Proof of exactly what the model was trained on",
-    "Smaller data",
-    "Faster training"
-   ],
+   "options": ["Proof that the training data contains no poison", "Proof of exactly what the model was trained on", "A model that gives more accurate answers", "A smaller data set that trains much faster"],
    "answer": [
     1
    ],

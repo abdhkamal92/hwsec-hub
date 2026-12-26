@@ -5,7 +5,7 @@
  * only an identifier or the title is sent.
  */
 import { openPdf } from './fulltext'
-import { byIsbn, byTitle, lookup, type Meta, normDoi, type PaperRef } from './papers'
+import { byIsbn, byTitle, lookup, type Meta, normDoi, type PaperRef, words } from './papers'
 import type { DocCategory } from './types'
 
 /** One printed line of a page: its text, font size and distance from the top, as a fraction of the page height. */
@@ -17,8 +17,6 @@ export interface PdfFacts {
 }
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
-const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter((w) => w.length > 2)
-
 /** Share of the words of `title` that occur in `text`. Guards against a DOI that belongs to a cited paper. */
 export function titleInText(title: string, text: string) {
   const w = words(title)
@@ -26,13 +24,6 @@ export function titleInText(title: string, text: string) {
   const all = new Set(words(text))
   return w.filter((x) => all.has(x)).length / w.length
 }
-/** 0 to 1: how alike two titles are, by shared words. */
-export function titleLike(a: string, b: string) {
-  const x = new Set(words(a)); const y = new Set(words(b))
-  const both = [...x].filter((w) => y.has(w)).length
-  return both ? (2 * both) / (x.size + y.size) : 0
-}
-
 /** The valid ISBN-13 for an ISBN-10 or ISBN-13 (check digit verified), or undefined. */
 export function toIsbn13(raw: string): string | undefined {
   const s = raw.replace(/[^\dXx]/g, '').toUpperCase()
@@ -198,7 +189,12 @@ export async function describePdf(blob: Blob, fileName: string, hint?: DocCatego
       if (m && r.doi) wrongDoi = true
     }
     if (!web && isbn) web = ok(await byIsbn(isbn))
-    if (!web && f.title) { const m = await byTitle(f.title, category === 'book'); web = m?.title && titleLike(m.title, f.title) >= 0.9 ? m : null }
+    if (!web && f.title) {
+      // short titles are shared by many works, so one of the record's authors must be named in the file too
+      const m = await byTitle(f.title, category === 'book')
+      const printed = new Set(words(text))
+      if (m?.authors?.split(/[,;]/).some((a) => { const w = words(a); return w.length > 0 && printed.has(w[w.length - 1]) })) web = m
+    }
   }
   const local: Meta = { title: f.title, authors: f.authors || undefined, year: f.year, venue: f.venue, abstract: f.abstract, arxivId: f.arxivId, isbn, sources: ['the PDF'] }
   if (!wrongDoi && category !== 'book') local.doi = f.doi

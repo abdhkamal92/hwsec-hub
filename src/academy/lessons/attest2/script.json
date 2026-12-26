@@ -269,12 +269,7 @@
   {
    "after": "relay2",
    "q": "A hacked machine forwards evidence from a healthy one. Which measure stops this?",
-   "options": [
-    "A longer hash",
-    "Binding the evidence to the key of this connection",
-    "A second signature by the same chip",
-    "A faster network"
-   ],
+   "options": ["Asking for a longer hash of the firmware image", "Binding the evidence to the key of this connection", "Asking the healthy machine to sign the evidence twice", "Asking for the evidence more often during the day"],
    "answer": 1,
    "why": "Then evidence copied from elsewhere does not match the channel."
   }
@@ -297,12 +292,7 @@
   {
    "id": "a115-2",
    "q": "Why must evidence include the debug setting?",
-   "options": [
-    "For statistics",
-    "Right code with debug open can still be read by anybody",
-    "Debug changes the hash of the code",
-    "It is required for speed"
-   ],
+   "options": ["Debug mode makes the program too slow to be trusted", "Right code with debug open can still be read by anybody", "Debug mode changes the hash, so the check would fail", "The vendor needs it for statistics about its customers"],
    "answer": [
     1
    ],
@@ -339,12 +329,7 @@
   {
    "id": "a115-5",
    "q": "What is the strongest way to use an attestation result?",
-   "options": [
-    "Write it in a log",
-    "Release the secret only if the check succeeds",
-    "Show a green icon",
-    "Ask the user"
-   ],
+   "options": ["Write the result in a log for later", "Release the secret only if the check succeeds", "Show the user a green or a red icon", "Send an email when the check fails"],
    "answer": [
     1
    ],

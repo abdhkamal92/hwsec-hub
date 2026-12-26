@@ -36,7 +36,7 @@ async function getText(url: string, accept = 'application/json'): Promise<{ stat
     const r = await nativeRequest({ url, headers: { accept } })
     return { status: r.status, text: r.data }
   }
-  const r = await fetch(url, { headers: { accept } })
+  const r = await fetch(url, { headers: { accept }, signal: AbortSignal.timeout(12_000) })
   return { status: r.status, text: await r.text() }
 }
 const getJson = async (url: string) => { const r = await getText(url); if (r.status >= 400) throw new Error(`${r.status}`); return JSON.parse(r.text) }
@@ -69,25 +69,35 @@ const invertAbstract = (inv?: Record<string, number[]>) => {
   return words.join(' ')
 }
 
+export const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter((w) => w.length > 2)
+/** 0 to 1: how alike two titles are, by shared words. */
+export function titleLike(a: string, b: string) {
+  const x = new Set(words(a)); const y = new Set(words(b))
+  const both = [...x].filter((w) => y.has(w)).length
+  return both ? (2 * both) / (x.size + y.size) : 0
+}
+
 interface CrossrefWork {
   DOI?: string; title?: string[]; subtitle?: string[]; author?: { given?: string; family?: string; name?: string }[]; issued?: { 'date-parts'?: number[][] }
   'container-title'?: string[]; publisher?: string; abstract?: string; type?: string
 }
 const fromCrossref = (m: CrossrefWork, doi?: string): Meta => ({
-      title: m.title?.[0], authors: (m.author ?? []).map((a) => a.name ?? `${a.given ?? ''} ${a.family ?? ''}`.trim()).join(', '),
+      title: m.title?.[0], authors: (m.author ?? []).map((a) => a.name ?? `${a.given ?? ''} ${a.family ?? ''}`.trim()).filter(Boolean).join(', '),
       year: m.issued?.['date-parts']?.[0]?.[0], venue: m['container-title']?.[0] ?? m.publisher, doi,
       abstract: m.abstract?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-      category: m.type === 'dissertation' ? 'thesis' : m.type === 'standard' ? 'standard' : m.type?.includes('book') ? 'book' : 'paper',
+      category: m.type === 'dissertation' ? 'thesis' : m.type === 'standard' ? 'standard' : /^(book|monograph|edited-book|reference-book|book-set)$/.test(m.type ?? '') ? 'book' : 'paper',
       sources: ['Crossref'],
 })
 async function crossref(doi: string): Promise<Meta | null> {
   try { return fromCrossref((await getJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`)).message, doi) } catch { return null }
 }
-/** The best Crossref match for a title. The caller must compare the titles: Crossref always answers something. */
+/** The Crossref record with (nearly) this title, or null. Among equals, a paper beats a chapter or a thesis. */
 export async function byTitle(title: string, book = false): Promise<Meta | null> {
   try {
-    const q = `query.bibliographic=${encodeURIComponent(title.slice(0, 250))}&rows=1${book ? '&filter=type:book,type:monograph,type:edited-book' : ''}`
-    const w = (await getJson(`https://api.crossref.org/works?${q}`)).message.items?.[0] as CrossrefWork | undefined
+    const q = `query.bibliographic=${encodeURIComponent(title.slice(0, 250))}&rows=8${book ? '&filter=type:book,type:monograph,type:edited-book' : ''}`
+    const items = (await getJson(`https://api.crossref.org/works?${q}`)).message.items as CrossrefWork[]
+    const rank = (w: CrossrefWork) => titleLike(w.title?.[0] ?? '', title) + (/journal-article|proceedings-article|^book$|monograph/.test(w.type ?? '') ? 0.02 : 0) + (w.author?.length ? 0.01 : 0)
+    const w = items.filter((x) => titleLike(x.title?.[0] ?? '', title) >= 0.9).sort((x, y) => rank(y) - rank(x))[0]
     if (!w) return null
     const doi = normDoi(w.DOI)
     return merge(fromCrossref(w, doi), doi ? { doi, url: `https://doi.org/${doi}`, sources: [] } : null)
@@ -98,7 +108,7 @@ export async function byIsbn(isbn: string): Promise<Meta | null> {
   let ol: Meta | null = null
   try {
     const b = (await getJson(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`))[`ISBN:${isbn}`]
-    if (b) ol = { title: b.subtitle ? `${b.title}: ${b.subtitle}` : b.title, authors: (b.authors ?? []).map((a: { name: string }) => a.name).join(', '), year: Number(String(b.publish_date ?? '').match(/\d{4}/)?.[0]) || undefined, venue: b.publishers?.[0]?.name, url: b.url, sources: ['Open Library'] }
+    if (b) ol = { title: b.subtitle ? `${b.title}: ${b.subtitle}` : b.title, authors: (b.authors ?? []).map((a: { name: string }) => a.name).join(', '), year: Number(String(b.publish_date ?? '').match(/\d{4}/)?.[0]) || undefined, venue: b.publishers?.[0]?.name, url: b.url?.replace(/^http:/, 'https:'), sources: ['Open Library'] }
   } catch { /* not there or offline */ }
   let cr: Meta | null = null
   try {
@@ -150,7 +160,7 @@ const merge = (...ms: (Meta | null)[]): Meta => {
     if (!m) continue
     for (const [k, v] of Object.entries(m)) {
       if (k === 'sources') out.sources.push(...(v as string[]))
-      else if (v !== undefined && v !== '' && (out as Record<string, unknown>)[k] === undefined) (out as Record<string, unknown>)[k] = v
+      else if (v !== undefined && v !== null && v !== '' && (out as Record<string, unknown>)[k] === undefined) (out as Record<string, unknown>)[k] = v
     }
   }
   return out

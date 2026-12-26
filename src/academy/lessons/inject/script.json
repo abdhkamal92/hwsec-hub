@@ -256,12 +256,7 @@
   {
    "after": "how5",
    "q": "SQL injection has a clean cure. Why does prompt injection not have the same one?",
-   "options": [
-    "Models are slow",
-    "Instructions and data reach the model as one stream of text",
-    "SQL is older",
-    "It has the same cure"
-   ],
+   "options": ["Models are too slow to check every word of their input", "Instructions and data reach the model as one stream of text", "Models are newer than databases, so the cure is not yet known to all", "Models store no data, so there is nothing that could be protected"],
    "answer": 1,
    "why": "There is no separate channel that the model is guaranteed to respect."
   },
@@ -282,12 +277,7 @@
   {
    "id": "a153-1",
    "q": "What is indirect prompt injection?",
-   "options": [
-    "The user types a forbidden question",
-    "The attack hides in content that the model reads for an innocent user",
-    "Somebody steals the weights",
-    "A power glitch"
-   ],
+   "options": ["The user types a forbidden question in another language", "The attack hides in content that the model reads for an innocent user", "Somebody steals the weights and trains a harmful copy of them", "The provider changes the model without telling its customers"],
    "answer": [
     1
    ],
@@ -296,12 +286,7 @@
   {
    "id": "a153-2",
    "q": "A filter stops 99 % of injected text. Why is it not enough by itself?",
-   "options": [
-    "It is too slow",
-    "An attacker can try again and again at no cost",
-    "It blocks users",
-    "It is illegal"
-   ],
+   "options": ["The filter makes every answer slower for the users", "An attacker can try again and again at no cost", "The remaining 1 % is made of harmless text only", "The filter has to be trained again for each user"],
    "answer": [
     1
    ],
@@ -310,12 +295,7 @@
   {
    "id": "a153-3",
    "q": "Who should decide whether a payment is allowed?",
-   "options": [
-    "The model",
-    "Ordinary code with fixed rules, outside the model",
-    "The email's sender",
-    "Nobody"
-   ],
+   "options": ["The model, after it has been told to be careful", "Ordinary code with fixed rules, outside the model", "The sender of the email that asks for the payment", "A second model that reads the first one's answer"],
    "answer": [
     1
    ],
@@ -324,12 +304,7 @@
   {
    "id": "a153-4",
    "q": "Why limit human approvals to a few important steps?",
-   "options": [
-    "People are expensive",
-    "Too many requests are approved without reading",
-    "Approvals are slow to log",
-    "Models dislike them"
-   ],
+   "options": ["People take too long, so the model forgets its task", "Too many requests are approved without reading", "Every approval has to be stored in a log for years", "The model learns from approvals and stops asking"],
    "answer": [
     1
    ],

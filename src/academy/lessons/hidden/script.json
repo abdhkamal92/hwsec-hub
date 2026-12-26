@@ -46,14 +46,14 @@
     {"id": "lab", "say": "افتح ال lab، ووزع مرتبك على تلات servers. وشوف كل واحد فيهم شايف إيه.", "en": "Open the lab, split your salary over three servers, and see what each of them sees."}
   ],
   "checkpoints": [
-    {"after": "sh3", "q": "One server holds one of three shares. What does it know?", "options": ["A third of the salary", "Nothing, the share is uniformly random", "The average", "The first digit"], "answer": 1, "why": "Even two shares together are random, only all three give the value."},
-    {"after": "fhe3", "q": "Why can a plain lattice scheme not compute forever?", "options": ["The key expires", "Noise grows with each operation until the answer is lost", "The server gets tired", "The numbers run out"], "answer": 1, "why": "Bootstrapping resets the noise, at a high price."}
+    {"after": "sh3", "q": "One server holds one of three shares. What does it know?", "options": ["A third of the digits of the salary", "Nothing, the share is uniformly random", "A rough estimate of the salary", "The average of all the salaries"], "answer": 1, "why": "Even two shares together are random, only all three give the value."},
+    {"after": "fhe3", "q": "Why can a plain lattice scheme not compute forever?", "options": ["The key wears out and has to be replaced after some use", "Noise grows with each operation until the answer is lost", "Ciphertexts become shorter until nothing remains of them", "The server learns a little of the data at every step"], "answer": 1, "why": "Bootstrapping resets the noise, at a high price."}
   ],
   "quiz": [
-    {"id": "a101-1", "q": "In MPC, what limits the speed of multiplications?", "options": ["The processor", "Rounds of messages on the network", "The key length", "The disk"], "answer": [1], "why": "Every multiplication of secrets needs communication."},
+    {"id": "a101-1", "q": "In MPC, what limits the speed of multiplications?", "options": ["The clock frequency of the processors", "Rounds of messages on the network", "The length of the secret keys used", "The size of the database on the disk"], "answer": [1], "why": "Every multiplication of secrets needs communication."},
     {"id": "a101-2", "q": "Multiplying two Paillier ciphertexts gives an encryption of", "options": ["the product", "the sum", "the difference", "nothing"], "answer": [1], "why": "It is homomorphic for addition only."},
     {"id": "a101-3", "q": "What must hold for three-server secret sharing to be private?", "options": ["The servers are fast", "They do not all collude", "They are encrypted", "They belong to you"], "answer": [1], "why": "All three shares together reveal the value."},
-    {"id": "a101-4", "q": "Why are FHE accelerators memory machines?", "options": ["They store keys", "Ciphertexts are huge, so moving data dominates", "They have no logic", "They use DRAM cells for computing"], "answer": [1], "why": "Large SRAM and stacked memory matter as much as the multipliers."},
+    {"id": "a101-4", "q": "Why are FHE accelerators memory machines?", "options": ["They have to store one key for every user", "Ciphertexts are huge, so moving data dominates", "Their logic is built out of DRAM cells", "They compute each result twice to be safe"], "answer": [1], "why": "Large SRAM and stacked memory matter as much as the multipliers."},
     {"id": "a101-5", "q": "You trust the chip maker but not the cloud operator, and the job is huge. What fits?", "options": ["FHE", "MPC", "A TEE", "Paillier"], "answer": [2], "why": "Low overhead, at the price of trusting the hardware."}
   ]
 }

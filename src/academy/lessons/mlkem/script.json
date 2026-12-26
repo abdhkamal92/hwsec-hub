@@ -45,14 +45,14 @@
     {"id": "lab", "say": "افتح ال lab، وزود ال noise بالراحة. وشوف امتى Alice هتبدأ تقرا غلط.", "en": "Open the lab, and raise the noise slowly. See when Alice starts to read wrongly."}
   ],
   "checkpoints": [
-    {"after": "lwe4", "q": "Why does solving the equations by elimination fail?", "options": ["There are too few equations", "Each step adds and multiplies the errors until they cover the answer", "The numbers are secret", "It needs a prime"], "answer": 1, "why": "Exact equations are easy. The noise grows with every combination."},
+    {"after": "lwe4", "q": "Why does solving the equations by elimination fail?", "options": ["There are fewer equations than there are unknown numbers", "Each step adds and multiplies the errors until they cover the answer", "Each step needs the private key in order to continue at all", "The numbers are too large for an ordinary computer to store"], "answer": 1, "why": "Exact equations are easy. The noise grows with every combination."},
     {"after": "dec4", "q": "The result is 1700, with q = 3329. Which bit was sent?", "options": ["0", "1", "It cannot be known", "Both"], "answer": 1, "why": "1700 is close to half of q, 1665, so it is a one."}
   ],
   "quiz": [
     {"id": "a82-1", "q": "What is public in ML-KEM?", "options": ["s and A", "A and t", "s and the noise", "Only the seed of s"], "answer": [1], "why": "t is A times s plus noise, and getting back to s is the hard problem."},
-    {"id": "a82-2", "q": "Why does decryption work?", "options": ["The noise is removed first", "Both sides computed the same large term, so it cancels", "Alice guesses", "The key is short"], "answer": [1], "why": "What remains is the bit plus a small noise."},
-    {"id": "a82-3", "q": "What happens if the noise is chosen too small?", "options": ["Decryption fails", "The equations become easy to solve", "The key grows", "Nothing"], "answer": [1], "why": "The noise is what makes the problem hard."},
-    {"id": "a82-4", "q": "Why use polynomials in place of numbers?", "options": ["They are more secure", "They shrink the keys and the matrix", "They need no noise", "They avoid multiplication"], "answer": [1], "why": "256 coefficients travel together, so a 3 by 3 matrix is enough."},
-    {"id": "a82-5", "q": "Is LWE proven to be impossible for quantum computers?", "options": ["Yes", "No, but no fast method is known after years of effort", "Only for q = 3329", "It has already been broken"], "answer": [1], "why": "The same kind of confidence that RSA had, against the known attacks."}
+    {"id": "a82-2", "q": "Why does decryption work?", "options": ["Alice removes the noise first, because she knows how it was made", "Both sides computed the same large term, so it cancels", "Alice tries both values of each bit until the checksum is correct", "Both sides added exactly the same noise, so nothing of it remains"], "answer": [1], "why": "What remains is the bit plus a small noise."},
+    {"id": "a82-3", "q": "What happens if the noise is chosen too small?", "options": ["Decryption fails more often", "The equations become easy to solve", "The public key becomes longer", "The two sides get different keys"], "answer": [1], "why": "The noise is what makes the problem hard."},
+    {"id": "a82-4", "q": "Why use polynomials in place of numbers?", "options": ["They are proven to be more secure", "They shrink the keys and the matrix", "They remove the need for any noise", "They avoid multiplication completely"], "answer": [1], "why": "256 coefficients travel together, so a 3 by 3 matrix is enough."},
+    {"id": "a82-5", "q": "Is LWE proven to be impossible for quantum computers?", "options": ["Yes, this was proven when it became a standard", "No, but no fast method is known after years of effort", "Yes, but only when q is a prime such as 3329", "No, a quantum computer has already broken it"], "answer": [1], "why": "The same kind of confidence that RSA had, against the known attacks."}
   ]
 }

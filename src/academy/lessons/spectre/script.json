@@ -47,13 +47,13 @@
   ],
   "checkpoints": [
     {"after": "spec4", "q": "What does a wrong guess leave behind?", "options": ["Wrong values in the registers", "An error message", "Changes in the cache"], "answer": 2, "why": "The processor discards results, but lines that entered the cache stay there and can be timed."},
-    {"after": "v6", "q": "Why does the code touch a table at a position given by the secret?", "options": ["To encrypt it", "So that exactly one cache line reveals its value", "To slow the victim"], "answer": 1, "why": "One of 256 lines becomes fast, and its number is the secret byte."}
+    {"after": "v6", "q": "Why does the code touch a table at a position given by the secret?", "options": ["So that the value is overwritten before the processor notices it", "So that exactly one cache line reveals its value", "So that the branch predictor learns the value for the next run"], "answer": 1, "why": "One of 256 lines becomes fast, and its number is the secret byte."}
   ],
   "quiz": [
-    {"id": "a35-1", "q": "Why do processors execute speculatively?", "options": ["To save power", "To avoid waiting for slow memory", "To check for bugs", "To protect secrets"], "answer": [1], "why": "Without prediction the core would stall at every unresolved branch."},
+    {"id": "a35-1", "q": "Why do processors execute speculatively?", "options": ["To use less energy per instruction", "To avoid waiting for slow memory", "To find programming errors early", "To hide secrets from other programs"], "answer": [1], "why": "Without prediction the core would stall at every unresolved branch."},
     {"id": "a35-2", "q": "In Spectre variant 1, what is the predictor trained to believe?", "options": ["The secret is zero", "The bounds check passes", "The cache is empty", "The user is the kernel"], "answer": [1], "why": "After many valid indexes it predicts “in bounds”, so the bad index is used before the check finishes."},
     {"id": "a35-3", "q": "What makes Spectre hard to fix?", "options": ["It needs new cryptography", "Speculation itself is a source of speed", "It works on one processor only", "It damages the chip"], "answer": [1], "why": "The leak comes from a wanted optimisation, so every full fix costs performance."},
-    {"id": "a35-4", "q": "What marks a Meltdown-type attack?", "options": ["It trains the branch predictor", "Data from a forbidden access is used before the fault is raised", "It needs physical access", "It uses a laser"], "answer": [1], "why": "The core forwards data it should not, and dependent instructions encode it in the cache."},
+    {"id": "a35-4", "q": "What marks a Meltdown-type attack?", "options": ["It trains the branch predictor of another program with chosen jumps", "Data from a forbidden access is used before the fault is raised", "It needs physical access to the pins of the processor while it runs", "It changes the forbidden data in memory before anybody can read it"], "answer": [1], "why": "The core forwards data it should not, and dependent instructions encode it in the cache."},
     {"id": "a35-5", "q": "Which are defences against Spectre?", "options": ["A fence after the check", "Clamping the index", "A longer key", "Separating predictor and cache state between domains"], "answer": [0, 1, 3], "why": "Key length does not matter here: the attacker reads the memory directly."}
   ]
 }

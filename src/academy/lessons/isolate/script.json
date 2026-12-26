@@ -260,12 +260,7 @@
   {
    "after": "dep3",
    "q": "Ordinary code programs a DMA channel. Which badge should the channel's requests carry?",
-   "options": [
-    "The manager's badge",
-    "The badge of the code that programmed it",
-    "No badge",
-    "The display's badge"
-   ],
+   "options": ["The badge of the manager of the bus", "The badge of the code that programmed it", "The badge of the device it writes to", "No badge at all, since it is hardware"],
    "answer": 1,
    "why": "Otherwise the DMA uses its own power for somebody else's request."
   }
@@ -274,12 +269,7 @@
   {
    "id": "a122-1",
    "q": "What is aliasing in a memory map?",
-   "options": [
-    "Two chips with one name",
-    "One memory reachable at two addresses, with a guard on only one",
-    "A slow bus",
-    "A kind of encryption"
-   ],
+   "options": ["Two chips on the board that have received the same name by mistake", "One memory reachable at two addresses, with a guard on only one", "One guard that protects two memories with the same set of rules", "A copy of the memory that is kept in case the original one fails"],
    "answer": [
     1
    ],
@@ -288,12 +278,7 @@
   {
    "id": "a122-2",
    "q": "Why does a firewall need a lock bit?",
-   "options": [
-    "To save power",
-    "So later software cannot change the rules",
-    "To speed up the bus",
-    "To count errors"
-   ],
+   "options": ["So that the rules survive a loss of power", "So later software cannot change the rules", "So that two firewalls cannot be active at once", "So that the bus does not wait for the rules"],
    "answer": [
     1
    ],
@@ -302,12 +287,7 @@
   {
    "id": "a122-3",
    "q": "A key register can be overwritten one byte at a time. Why is that bad?",
-   "options": [
-    "It is slow",
-    "The remaining bytes can be guessed one by one",
-    "It wears out",
-    "It is not"
-   ],
+   "options": ["The processor needs four accesses for one word", "The remaining bytes can be guessed one by one", "The register wears out after too many writes", "The other bytes are erased at the same time"],
    "answer": [
     1
    ],
@@ -330,12 +310,7 @@
   {
    "id": "a122-5",
    "q": "What does an IOMMU do?",
-   "options": [
-    "Encrypts the disk",
-    "Limits which memory each device can see",
-    "Cools the chip",
-    "Speeds up the processor"
-   ],
+   "options": ["Encrypts the data on its way to the disk", "Limits which memory each device can see", "Assigns an internet address to each device", "Stores the keys that the devices share"],
    "answer": [
     1
    ],

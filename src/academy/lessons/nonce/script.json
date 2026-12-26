@@ -269,24 +269,14 @@
   {
    "after": "re2",
    "q": "Two signatures from the same key have the same r value. What does that mean?",
-   "options": [
-    "The messages are equal",
-    "The nonce was reused, so the key can be computed",
-    "The key is strong",
-    "Nothing"
-   ],
+   "options": ["The two messages are equal, so nothing is lost", "The nonce was reused, so the key can be computed", "The key is strong, because the result is stable", "The curve is too small, so it must be replaced"],
    "answer": 1,
    "why": "r depends only on the nonce. Two equations then have two unknowns."
   },
   {
    "after": "how3",
    "q": "Signatures with a short nonce finish a little sooner. Why is that enough for an attack?",
-   "options": [
-    "The time shows the message",
-    "Many small hints about nonces add up in a lattice",
-    "It wears out the chip",
-    "It is not enough"
-   ],
+   "options": ["The running time reveals the content of the message", "Many small hints about nonces add up in a lattice", "A short nonce can be read directly from the signature", "The device always uses the shortest nonce it has seen"],
    "answer": 1,
    "why": "Each hint is tiny, but hundreds of them single out the key."
   }
@@ -309,12 +299,7 @@
   {
    "id": "a142-2",
    "q": "Which step was unprotected in the EUCLEAK attack?",
-   "options": [
-    "The hash",
-    "The inversion of the nonce",
-    "The random source",
-    "The USB link"
-   ],
+   "options": ["The hash of the message", "The inversion of the nonce", "The random number source", "The check of the user's touch"],
    "answer": [
     1
    ],
@@ -323,12 +308,7 @@
   {
    "id": "a142-3",
    "q": "What is the weakness of a purely deterministic nonce?",
-   "options": [
-    "It repeats for different messages",
-    "Faults can be compared, because the same message repeats the same steps",
-    "It is too long",
-    "It needs the internet"
-   ],
+   "options": ["It repeats for different messages, which reveals the key after two signatures", "Faults can be compared, because the same message repeats the same steps", "It is longer than the order of the curve, so it has to be cut before use", "It can be computed by everybody who has seen the message and the public key"],
    "answer": [
     1
    ],
@@ -337,12 +317,7 @@
   {
    "id": "a142-4",
    "q": "What does blinding the inversion do?",
-   "options": [
-    "Makes it faster",
-    "Hides the nonce behind a random factor during the step",
-    "Removes the nonce",
-    "Encrypts the message"
-   ],
+   "options": ["Repeats the step several times and compares the results", "Hides the nonce behind a random factor during the step", "Removes the nonce from the signature before it is sent", "Replaces the nonce with a hash of the private key"],
    "answer": [
     1
    ],
@@ -351,12 +326,7 @@
   {
    "id": "a142-5",
    "q": "What was the PlayStation 3 mistake?",
-   "options": [
-    "A short key",
-    "The same nonce for every signature",
-    "A stolen laptop",
-    "A weak hash"
-   ],
+   "options": ["A private key that was too short", "The same nonce for every signature", "A hash function with collisions", "A certificate that had expired"],
    "answer": [
     1
    ],

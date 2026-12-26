@@ -255,12 +255,7 @@
   {
    "after": "net2",
    "q": "After imaging all the layers, what do you have?",
-   "options": [
-    "The source code",
-    "A netlist of gates without names",
-    "The key",
-    "The data sheet"
-   ],
+   "options": ["The source code, with all its comments", "A netlist of gates without names", "The keys that were stored in the flash", "The data sheet with the names of pins"],
    "answer": 1,
    "why": "Understanding what the gates do is the hardest part."
   },
@@ -281,12 +276,7 @@
   {
    "id": "a131-1",
    "q": "What does a focused ion beam (FIB) allow?",
-   "options": [
-    "Reading the screen",
-    "Digging to a wire, adding metal and cutting connections",
-    "Faster clocks",
-    "Erasing flash remotely"
-   ],
+   "options": ["Reading the charge in a flash cell from outside of the package", "Digging to a wire, adding metal and cutting connections", "Raising the clock frequency of one block above its limit", "Taking a picture of all metal layers in a single exposure"],
    "answer": [
     1
    ],
@@ -295,12 +285,7 @@
   {
    "id": "a131-2",
    "q": "Why can an attack come from the back of the chip?",
-   "options": [
-    "The back is thinner by law",
-    "Silicon is transparent to infrared, and the top shield does not cover it",
-    "The keys are stored there",
-    "It is colder"
-   ],
+   "options": ["The back carries the supply, so every signal can be measured from there", "Silicon is transparent to infrared, and the top shield does not cover it", "The back is made of glass, which can be removed without special tools", "The keys are stored near the back, where the substrate is the thinnest"],
    "answer": [
     1
    ],
@@ -309,12 +294,7 @@
   {
    "id": "a131-3",
    "q": "Why is a mask ROM easier to read than SRAM?",
-   "options": [
-    "It is larger",
-    "Its content is part of the physical layout",
-    "It is warmer",
-    "It has no address"
-   ],
+   "options": ["Its cells are larger than any SRAM cell", "Its content is part of the physical layout", "Its content is sent out at every start", "Its address lines are left unprotected"],
    "answer": [
     1
    ],
@@ -323,12 +303,7 @@
   {
    "id": "a131-4",
    "q": "What is IC camouflaging?",
-   "options": [
-    "Painting the package",
-    "Making different gates look the same from above",
-    "Hiding the logo",
-    "Encrypting the bus"
-   ],
+   "options": ["Covering the package with a second logo", "Making different gates look the same from above", "Encrypting the bus between two blocks", "Adding more metal layers above the logic"],
    "answer": [
     1
    ],
@@ -337,12 +312,7 @@
   {
    "id": "a131-5",
    "q": "Which assumption is unsafe?",
-   "options": [
-    "The key is the only secret",
-    "Nobody will learn how the design works",
-    "Labs can be rented",
-    "Attackers have time"
-   ],
+   "options": ["An attacker can rent a well-equipped lab", "Nobody will learn how the design works", "An attacker can buy several of the chips", "An attacker can spend months on one design"],
    "answer": [
     1
    ],

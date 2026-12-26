@@ -5,6 +5,7 @@ import { useBackClose } from '../lib/back'
 import { enterLandscape, leaveLandscape } from '../lib/landscape'
 import { Clock } from './clock'
 import { H, W } from './engine'
+import { useOrder } from '../lib/shuffle'
 import { getProgress, saveProgress } from './progress'
 import type { Checkpoint, LessonContent } from './types'
 
@@ -27,6 +28,7 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
   const [ask, setAsk] = useState<Checkpoint | null>(null)
   const [pick, setPick] = useState<number | null>(null)
   const [error, setError] = useState('')
+  const [order] = useOrder(ask, [ask?.options.length ?? 0])
   const asked = useRef(new Set<string>())
   const finished = useRef(false)
   const doneRef = useRef(onDone); doneRef.current = onDone
@@ -42,9 +44,14 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
   const [turns, setTurns] = useState(false)
   useEffect(() => {
     if (!full) return
-    let on = true
-    void enterLandscape(host, () => { if (on) setFull(false) }).then((ok) => { if (on) setTurns(ok) })
-    return () => { on = false; setTurns(false); void leaveLandscape() }
+    let on = true, late: ReturnType<typeof setTimeout> | undefined
+    void enterLandscape(host, () => { if (on) setFull(false) }).then((ok) => {
+      if (!on) return
+      setTurns(ok)
+      // some phones accept the request and stay upright; tablets may keep their orientation on purpose
+      late = setTimeout(() => { if (innerHeight > innerWidth && innerWidth < 600) setTurns(false) }, 900)
+    })
+    return () => { on = false; clearTimeout(late); setTurns(false); void leaveLandscape() }
   }, [full, host])
   const [portrait, setPortrait] = useState(() => innerHeight > innerWidth)
   useEffect(() => { const f = () => setPortrait(innerHeight > innerWidth); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
@@ -181,7 +188,8 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
   </div>
 
   return (
-    <div ref={slot}>
+    // on a laptop the picture gives up some width so that the controls stay on the screen
+    <div ref={slot} className="md:mx-auto md:max-w-[max(26rem,calc((100dvh-22rem)*16/9))]">
       {createPortal(
         <div data-academy-player onPointerMove={full ? (e) => { if (e.pointerType === 'mouse') setBar(true) } : undefined} style={frame} className={`flex flex-col bg-[#0d0906] text-[#f6eee4] ${full ? '' : '-mx-4 overflow-hidden md:mx-0 md:rounded-2xl md:border md:border-white/10'}`}>
           <div className={`relative ${full ? 'min-h-0 flex-1' : ''}`}>
@@ -201,8 +209,8 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
                 <div className="text-xs font-semibold text-[#e6b273]">Quick check</div>
                 <div className="mt-1 text-base font-semibold">{ask.q}</div>
                 <div className="mt-3 space-y-2">
-                  {ask.options.map((o, i) => (
-                    <button key={i} disabled={pick !== null} onClick={() => setPick(i)} className={`block w-full rounded-xl border px-4 py-2.5 text-left text-sm ${pick === null ? 'border-[#4a3829] hover:bg-[#ffffff0d]' : i === ask.answer ? 'border-[#34d399] bg-[#34d39922]' : i === pick ? 'border-[#f87171] bg-[#f8717122]' : 'border-[#4a3829] opacity-60'}`}>{o}</button>
+                  {order.map((i) => (
+                    <button key={i} disabled={pick !== null} onClick={() => setPick(i)} className={`block w-full rounded-xl border px-4 py-2.5 text-left text-sm ${pick === null ? 'border-[#4a3829] hover:bg-[#ffffff0d]' : i === ask.answer ? 'border-[#34d399] bg-[#34d39922]' : i === pick ? 'border-[#f87171] bg-[#f8717122]' : 'border-[#4a3829] opacity-60'}`}>{ask.options[i]}</button>
                   ))}
                 </div>
                 {pick !== null && <p className="mt-3 text-sm text-[#cbb59c]"><b className="text-[#f6eee4]">{pick === ask.answer ? 'Correct. ' : 'Not quite. '}</b>{ask.why}</p>}
