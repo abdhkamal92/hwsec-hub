@@ -65,7 +65,7 @@ export function DailyCheck({ days }: { days: number }) {
           return (
             <button key={k} role="checkbox" aria-checked={on} disabled={!!mine} onClick={() => setSel(multi ? (on ? sel.filter((x) => x !== k) : [...sel, k]) : on ? [] : [k])}
               className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left text-sm ${mine ? (good ? 'border-emerald-400/60 bg-emerald-500/10' : on ? 'border-rose-400/60 bg-rose-500/10' : 'border-white/[.06] text-ink-400') : on ? 'border-indigo-400/70 bg-indigo-500/15' : 'border-white/10 hover:bg-white/[.04]'}`}>
-              <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border ${on ? 'border-indigo-300 bg-indigo-500 text-[#fff]' : 'border-white/30'}`}>{on && <Check size={14} strokeWidth={3} />}</span>
+              <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border ${on ? 'border-indigo-300 bg-indigo-500 text-onaccent' : 'border-white/30'}`}>{on && <Check size={14} strokeWidth={3} />}</span>
               <span className="flex-1">{q.options[k]}</span>
               {mine && good && <CheckCircle2 size={18} className="shrink-0 text-emerald-300" />}{mine && on && !good && <XCircle size={18} className="shrink-0 text-rose-300" />}
             </button>

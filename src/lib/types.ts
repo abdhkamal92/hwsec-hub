@@ -133,6 +133,26 @@ export interface Bookmark {
   createdAt: string
 }
 
+export interface CourseLesson { id: string; title: string; sec: number } // YouTube id for a video; sec 0: length unknown
+/**
+ * What the user did in a course or book they follow. For one they added, also what it consists of; the built-in ones
+ * are in content/courses.json. `done` and `at` are keyed by lesson, so ticks made on two devices are all kept.
+ */
+export interface CourseRecord {
+  id: string // YouTube playlist or video id, or a random id
+  kind?: 'video' | 'book' | 'other'
+  title?: string
+  author?: string
+  url?: string
+  lessons?: CourseLesson[] // also set when a built-in playlist was read again
+  done: Record<string, string> // lesson id -> day it was finished
+  at: Record<string, number> // lesson id -> second reached
+  last?: string // lesson opened last
+  hidden?: boolean // a built-in course the user removed
+  createdAt: string
+  updatedAt: string
+}
+
 export interface CollectionMap {
   docs: LibraryDoc
   phd: PhdItem
@@ -143,6 +163,7 @@ export interface CollectionMap {
   highlights: Highlight
   journal: LogEntry
   daily: DailyRecord
+  courses: CourseRecord
 }
 export type CollectionName = keyof CollectionMap
-export const COLLECTION_NAMES: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks', 'collections', 'highlights', 'journal', 'daily']
+export const COLLECTION_NAMES: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks', 'collections', 'highlights', 'journal', 'daily', 'courses']

@@ -67,7 +67,7 @@ ipcMain.handle('secret', (event, op, key, value) => {
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1280, height: 860, minWidth: 380, minHeight: 560, backgroundColor: '#0b0806', show: false,
+    width: 1280, height: 860, minWidth: 380, minHeight: 560, backgroundColor: '#181516', show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
   win.once('ready-to-show', () => win.show())

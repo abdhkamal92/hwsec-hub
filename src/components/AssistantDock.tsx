@@ -57,7 +57,7 @@ export default function AssistantDock() {
     <>
       {!open && (
         <button onClick={() => setOpen(true)} aria-label="Ask the AI assistant about this page"
-          className="dock-fab fixed bottom-[calc(env(safe-area-inset-bottom)+76px)] right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-indigo-300 via-indigo-500 to-indigo-800 text-[#fff] shadow-glow md:bottom-6 md:right-6 md:h-14 md:w-14">
+          className="dock-fab fixed bottom-[calc(env(safe-area-inset-bottom)+76px)] right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-indigo-300 via-indigo-400 to-indigo-500 text-onaccent shadow-glow md:bottom-6 md:right-6 md:h-14 md:w-14">
           <Sparkles size={22} />
         </button>
       )}

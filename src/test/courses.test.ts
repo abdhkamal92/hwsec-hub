@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import { allCourses, doneCount, nextLesson, shortTitles, youtubeLink } from '../lib/courses'
+import { mergeRecord, type Obj } from '../lib/sync'
+import type { CourseRecord } from '../lib/types'
+import { activeDays } from '../pages/phdUtil'
+
+const rec = (p: Partial<CourseRecord> & { id: string }): CourseRecord => ({ done: {}, at: {}, createdAt: '2026-12-26', updatedAt: '2026-12-26', ...p })
+const [austin, book, elzero] = allCourses([])
+
+describe('built-in courses', () => {
+  it('have every lesson once, with a length for each video', () => {
+    expect([austin, book, elzero].map((c) => c.lessons.length)).toEqual([7, 14, 152])
+    for (const c of [austin, elzero]) for (const l of c.lessons) { expect(l.id).toMatch(/^[\w-]{11}$/); expect(l.sec).toBeGreaterThan(60) }
+    for (const c of allCourses([])) expect(new Set(c.lessons.map((l) => l.id)).size).toBe(c.lessons.length)
+  })
+  it('can be hidden, and keep ticks', () => {
+    expect(allCourses([rec({ id: austin.id, hidden: true })]).map((c) => c.id)).not.toContain(austin.id)
+    expect(doneCount(allCourses([rec({ id: austin.id, done: { [austin.lessons[0].id]: '2026-12-26', gone: '2026-12-26' } })])[0])).toBe(1)
+  })
+})
+it('continues where the user is, then returns to what was skipped', () => {
+  const [a, b, c] = austin.lessons.map((l) => l.id), at = (done: string[], last?: string) => nextLesson({ ...austin, last, done: Object.fromEntries(done.map((d) => [d, 'x'])) })?.id
+  expect(at([])).toBe(a)
+  expect(at([], b)).toBe(b)
+  expect(at([b], b)).toBe(c)
+  expect(at(austin.lessons.slice(1).map((l) => l.id), austin.lessons[6].id)).toBe(a)
+  expect(at(austin.lessons.map((l) => l.id))).toBeUndefined()
+})
+it('shortens repeated titles only when something is left', () => {
+  expect(shortTitles(elzero.lessons.map((l) => l.title))[20]).toBe('Lists')
+  expect(shortTitles(austin.lessons.map((l) => l.title))[3]).toBe('Side Channel Attacks')
+  expect(shortTitles(book.lessons.map((l) => l.title))[5]).toBe('Bench Time: Fault Injection Lab')
+  expect(shortTitles(['Lecture 1', 'Lecture 2'])).toEqual(['Lecture 1', 'Lecture 2'])
+  expect(shortTitles(['Alpha', 'Beta'])).toEqual(['Alpha', 'Beta'])
+})
+it('reads YouTube links', () => {
+  expect(youtubeLink('https://www.youtube.com/playlist?list=PLPokM2qEmTDClgPTX_GOLeMZkuf7o38yS')).toEqual({ list: 'PLPokM2qEmTDClgPTX_GOLeMZkuf7o38yS', video: undefined })
+  expect(youtubeLink('youtu.be/6EtTyaI2TKc?t=3')).toEqual({ list: undefined, video: '6EtTyaI2TKc' })
+  expect(youtubeLink('https://m.youtube.com/watch?v=6EtTyaI2TKc&list=RD6EtTyaI2TKc')).toEqual({ list: undefined, video: '6EtTyaI2TKc' })
+  expect(youtubeLink('https://nostarch.com/hardwarehacking')).toBeNull()
+  expect(youtubeLink('')).toBeNull()
+})
+it('keeps ticks from two devices, and an untick', () => {
+  const base = rec({ id: 'x', done: { a: '1' } }), merge = (m: Partial<CourseRecord>, t: Partial<CourseRecord>) => mergeRecord(base as unknown as Obj, { ...base, ...m } as unknown as Obj, { ...base, ...t } as unknown as Obj).done
+  expect(merge({ done: { a: '1', b: '2' } }, { done: { a: '1', c: '3' } })).toEqual({ a: '1', b: '2', c: '3' })
+  expect(merge({ done: {} }, { done: { a: '1', c: '3' } })).toEqual({ c: '3' })
+})
+it('counts a day with a finished lesson as an active day', () => {
+  expect([...activeDays([], [], [{ done: { a: '2026-12-26' } }])]).toEqual(['2026-12-26'])
+})

@@ -110,6 +110,12 @@ export function useCollection<K extends CollectionName>(name: K) {
   }
 }
 
+/** Change one record from its stored state, so that quick changes one after the other are all kept. */
+export async function changeRecord<K extends CollectionName>(name: K, id: string, f: (old: CollectionMap[K] | undefined) => CollectionMap[K]) {
+  await local.change(name, (all) => { all.set(id, f(all.get(id) as unknown as CollectionMap[K] | undefined) as unknown as Record<string, unknown>) })
+  bump()
+}
+
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
 export const nowIso = () => new Date().toISOString()
 

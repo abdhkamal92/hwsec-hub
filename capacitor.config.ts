@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
   appId: 'io.github.abdhkamal92.hwsechub',
   appName: 'Hardware Security Hub',
   webDir: 'dist',
-  backgroundColor: '#0b0806',
+  backgroundColor: '#181516',
   android: { allowMixedContent: false },
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0 — your courses in one place, in a brighter colour
+- Courses and books I follow, in the Academy: Todd Austin's Hardware Security Tutorial (7 videos), Osama Elzero's Mastering Python (152 videos) and The Hardware Hacking Handbook (14 chapters). Each video or chapter has a checkbox. Progress shows on Home, counts for your days in a row, and syncs between your devices.
+- Videos play inside the app, continue where you stopped and are ticked when they end. Each one also has its YouTube link.
+- Add more yourself: paste the link of a YouTube playlist or video and the list is filled in. For other courses and books, type the lessons or chapters.
+- New colours: apricot instead of brown, on a lighter neutral background, in the dark and the light theme.
+
 ## 0.15.0 — your PhD first, every day
 - Home starts with your PhD: progress against the plan's own dates, each phase, the next milestone, and the task to work on today with its steps to tick. Below it: a paper to discuss, the Academy, and a door to every section.
 - Daily check on Home: one "what would you do?" case and two concept questions with check boxes, chosen from the lessons you opened. A wrong answer comes back two days later. Days in a row are counted.

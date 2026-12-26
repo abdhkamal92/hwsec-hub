@@ -14,6 +14,7 @@ const BookPage = lazy(() => import('./pages/Book'))
 const BookContentsPage = lazy(() => import('./pages/BookContents'))
 const ChapterPage = lazy(() => import('./pages/Chapter'))
 const AcademyPage = lazy(() => import('./pages/Academy'))
+const CoursePage = lazy(() => import('./pages/Course'))
 const LessonPage = lazy(() => import('./pages/Lesson'))
 const ModuleReviewPage = lazy(() => import('./pages/ModuleReview'))
 const FinalPage = lazy(() => import('./pages/Final'))
@@ -29,7 +30,7 @@ const ReaderPage = lazy(() => import('./pages/Reader'))
 const AssistantDock = lazy(() => import('./components/AssistantDock'))
 
 // Warm the route chunks once the first screen is idle, so opening a page never waits on a fetch.
-const PRELOAD = [() => import('./pages/Academy'), () => import('./pages/Lesson'), () => import('./pages/ModuleReview'), () => import('./pages/Final'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant'), () => import('./pages/Book'), () => import('./pages/BookContents'), () => import('./pages/Chapter')]
+const PRELOAD = [() => import('./pages/Academy'), () => import('./pages/Lesson'), () => import('./pages/Course'), () => import('./pages/ModuleReview'), () => import('./pages/Final'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant'), () => import('./pages/Book'), () => import('./pages/BookContents'), () => import('./pages/Chapter')]
 function preloadRoutes() {
   const run = () => PRELOAD.reduce((p, f) => p.then(() => f().catch(() => {})), Promise.resolve() as Promise<unknown>)
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback
@@ -65,7 +66,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.classList.toggle('light', theme === 'light')
     localStorage.setItem('hwsec.theme', theme)
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'light' ? '#faf6f0' : '#0b0806')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'light' ? '#fff9f3' : '#181516')
   }, [theme])
   return [theme, setTheme] as const
 }
@@ -147,6 +148,7 @@ function Shell() {
                 <Route path="/academy" element={<AcademyPage />} />
                 <Route path="/academy/module/:num" element={<ModuleReviewPage />} />
                 <Route path="/academy/final" element={<FinalPage />} />
+                <Route path="/academy/course/:id" element={<CoursePage />} />
                 <Route path="/academy/:id" element={<LessonPage />} />
                 <Route path="/labs" element={<LabsPage />} />
                 <Route path="/labs/:id" element={<LabPage />} />
