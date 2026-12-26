@@ -1,6 +1,7 @@
 # Changelog
 
-## 0.17.0 — magazine articles to read
+## 0.17.0 — magazine articles to read, and course tracking up front
+- Each course and book on the Academy page now shows how many are finished, the time left, the day you last finished one, and the next three with a checkbox, so you can track without opening it.
 - A new list in the Academy with hardware security articles from your IEEE magazines: magazine, issue, page and why to read it, with a checkbox for each. It starts with five articles; three more arrive every two weeks, on the website and in the app, without an update. Home shows the next three. Sign in under Settings to receive them. The PDFs stay on your laptop.
 
 ## 0.16.0 — your courses in one place, in a brighter colour

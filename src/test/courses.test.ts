@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allCourses, ARTICLES, articlesToRead, doneCount, nextLesson, shortTitles, youtubeLink } from '../lib/courses'
+import { allCourses, ARTICLES, articlesToRead, doneCount, lastDone, nextLesson, nextLessons, shortTitles, youtubeLink } from '../lib/courses'
 import { mergeRecord, type Obj } from '../lib/sync'
 import type { CourseRecord } from '../lib/types'
 import { activeDays } from '../pages/phdUtil'
@@ -39,6 +39,12 @@ it('continues where the user is, then returns to what was skipped', () => {
   expect(at([b], b)).toBe(c)
   expect(at(austin.lessons.slice(1).map((l) => l.id), austin.lessons[6].id)).toBe(a)
   expect(at(austin.lessons.map((l) => l.id))).toBeUndefined()
+})
+it('lists the next lessons from where the user is, then what was skipped', () => {
+  const ids = austin.lessons.map((l) => l.id), c = { ...austin, last: ids[4], done: { [ids[4]]: '2026-12-25', [ids[1]]: '2026-12-26', gone: '2027-01-01' } }
+  expect(nextLessons(c, 3).map((l) => l.id)).toEqual([ids[5], ids[6], ids[0]])
+  expect(lastDone(c)).toBe('2026-12-26')
+  expect(lastDone(austin)).toBeUndefined()
 })
 it('shortens repeated titles only when something is left', () => {
   expect(shortTitles(elzero.lessons.map((l) => l.title))[20]).toBe('Lists')

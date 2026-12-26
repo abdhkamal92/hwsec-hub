@@ -49,6 +49,12 @@ export function nextLesson(c: Course): CourseLesson | undefined {
   const i = c.lessons.findIndex((l) => l.id === c.last), open = (l: CourseLesson) => !c.done[l.id]
   return c.lessons.slice(Math.max(i, 0)).find(open) ?? c.lessons.find(open)
 }
+/** The next few to do, in order, starting at the one to continue. */
+export function nextLessons(c: Course, n: number): CourseLesson[] {
+  const first = nextLesson(c), i = first ? c.lessons.indexOf(first) : 0
+  return [...c.lessons.slice(i), ...c.lessons.slice(0, i)].filter((l) => !c.done[l.id]).slice(0, n)
+}
+export const lastDone = (c: Course) => c.lessons.map((l) => c.done[l.id] ?? '').sort().at(-1) || undefined
 export const secondsLeft = (c: Course) => c.lessons.reduce((s, l) => s + (c.done[l.id] ? 0 : l.sec), 0)
 export const isVideo = (c: Course) => c.kind === 'video'
 export const lessonUrl = (c: Course, l: CourseLesson) => (isVideo(c) ? `https://www.youtube.com/watch?v=${l.id}${isPlaylist(c) ? `&list=${c.id}` : ''}` : c.url)
