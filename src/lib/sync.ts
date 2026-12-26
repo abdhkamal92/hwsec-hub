@@ -35,6 +35,8 @@ export interface Shadow {
   uploaded: Record<string, 1>
   /** Files to delete from the cloud. */
   trash: string[]
+  /** Collections this device knew at its last sync. */
+  known?: string[]
 }
 /** Titles of papers whose PDF is over the size limit, or has not reached the cloud from the device that has it. */
 export interface SyncResult { changed: string[]; tooBig: string[]; missing: string[] }
@@ -86,6 +88,9 @@ export async function syncOnce(o: { sources: Source[]; remote: Remote; files: Fi
   const { sources, remote, files, shadow: s, save } = o
   const byName = new Map(sources.map((x) => [x.name, x]))
   const changed = new Set<string>()
+  // Rows of a collection that an older version of the app did not know were passed over: read everything once more.
+  if (sources.some((x) => !s.known?.includes(x.name))) s.cursor = 0
+  s.known = sources.map((x) => x.name)
 
   const pullAll = async () => {
     for (;;) {

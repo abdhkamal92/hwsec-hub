@@ -8,6 +8,11 @@
 :root.light { color-scheme: light;
   --ink-950: 250 246 240; --ink-900: 255 255 255; --ink-850: 244 237 227; --ink-800: 237 227 213; --ink-700: 226 212 193; --ink-600: 205 185 160;
   --ink-500: 156 134 112; --ink-400: 111 90 71; --ink-300: 79 61 46; --ink-200: 51 38 28; --ink-100: 28 20 14; --fg: 28 20 14; }
+/* the pale accent texts are made for the dark theme */
+:root.light .text-emerald-300 { color: #047857; }
+:root.light .text-amber-300 { color: #b45309; }
+:root.light .text-rose-300 { color: #be123c; }
+:root.light .text-indigo-300 { color: #9a612a; }
 :root.light body::before { opacity: .5; }
 html, body, #root { height: 100%; }
 html, body { overflow-x: clip; max-width: 100%; }

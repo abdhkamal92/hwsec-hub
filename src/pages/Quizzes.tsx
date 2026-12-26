@@ -56,7 +56,7 @@ export default function QuizPage() {
       <div className="mx-auto max-w-3xl space-y-4">
         <Link to="/quiz" className="text-sm text-ink-400">← All quizzes</Link>
         <h1 className="h1">{c.title}</h1>
-        <p className="text-sm text-ink-400">Extra practice from chapter {n} of the reference book</p>
+        <p className="text-sm text-ink-400">Extra practice from chapter {n} of the book</p>
         <Segmented value={mode} onChange={setMode} options={[{ value: 'quiz', label: `Quiz (${QUIZZES[n]?.length ?? 0})` }, { value: 'cards', label: 'Flashcards' }]} />
         {mode === 'quiz' ? (
           <div className="card p-6">
@@ -93,7 +93,7 @@ export default function QuizPage() {
         })}
       </div>
       <details className="card p-4">
-        <summary className="cursor-pointer font-semibold">Extra practice: quizzes and flashcards from the reference book</summary>
+        <summary className="cursor-pointer font-semibold">Extra practice: quizzes and flashcards from the book</summary>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {BOOK.chapters.map((c) => {
             const b = best(`ch${c.num}`)

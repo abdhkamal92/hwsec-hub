@@ -1,17 +1,18 @@
 # HWSec Hub
 
-A Hardware Security Academy: 67 animated lessons in 16 modules, from passwords to attacks on AI, with interactive labs, reviews and a final exam. Around it: a reference book, a research library, a PhD tracker and a daily news feed. Web, Android and macOS come from one codebase.
+A Hardware Security Academy: 67 animated lessons in 16 modules, from passwords to attacks on AI, with interactive labs, reviews and a final exam. Around it: a PhD tracker, a book shelf, a research library and a daily news feed. Web, Android and macOS come from one codebase.
 
 ## What's inside
 
 | Module | What it does |
 |---|---|
 | **Academy** | 16 modules of motion-graphics videos, 5 to 8 minutes each, narrated in Egyptian Arabic with English terms. Each lesson continues with an in-depth reading and a "Try it yourself" step: an exercise with its solution, a quiz, labs and sources. Each module ends with attack-and-solution examples and all its questions. A final section holds case studies, use cases, a security test plan and an exam. |
-| **Reference book** | *Hardware Security: Zero to Hero (Ed. 2.1)*, all 9 chapters, parsed from the book text. Each has Read, Labs, Self-check, Problems (with Appendix A solutions) and References tabs, full-text search, and reading progress. |
+| **Home** | Starts with the PhD: progress against the plan, today's task with its steps. Then the daily check (one case, two concept questions, wrong answers return), a paper to discuss, the Academy and links to everything else. |
+| **Books** | A shelf with the uploaded books and the user's own book, which open where the reader stopped. *Hardware Security: Zero to Hero (Ed. 2.1)*, all 9 chapters, parsed from the book text. Each has Read, Labs, Self-check, Problems (with Appendix A solutions) and References tabs, full-text search, and reading progress. |
 | **Labs (62)** | All 23 book animations (A1–A23) plus extras. The labs run real computation in the browser: AES (ECB vs CTR, nonce reuse), ECDSA secure boot with PCRs and anti-rollback, Diffie–Hellman with a man in the middle, toy RSA, CPA on simulated AES traces (HW/HD, masking, traces-needed formula), timing and clock-glitch attacks, Spectre, Trojans, arbiter-PUF race and logistic-regression modelling, a fuzzy extractor, TRNG min-entropy, Paillier, Schnorr ZK (including nonce-reuse key extraction), MPC, differential privacy, Lowe's attack, SIGMA misbinding, Merkle anchoring, GLIFT, BMC, glitch-extended probing, NTT butterflies (checked against schoolbook at n=256), Barrett/Montgomery (exhaustively checked), LWE, PQC sizes, A2 Trojan, PDN filtering, timing canaries. For the lessons beyond the book: password cracking, phishing, biometric thresholds, sessions, permissions, buffer overflow, TPM sealing, Shamir sharing, attestation relay, chip lifecycle, bus firewall, undervolted RSA, SAT attack on logic locking, ageing oscillators, car relay, ECDSA nonce reuse, adversarial examples, agent permissions and bit flips in a model. 3D scenes: stack of trust, Rowhammer DRAM bank, active shield vs laser/FIB. |
 | **Quizzes** | Authored MCQs per chapter with explanations, flashcards built from the self-checks and starred problems, a mixed exam, and score history. |
 | **Library** | Import by DOI/arXiv id (Crossref, then DataCite), upload PDFs with their details filled in from the file and open catalogues, categories (paper, magazine, article, thesis, standard, book, slides), tags, status, notes, an in-app PDF viewer, Ask AI about a PDF, and an "Open in NotebookLM" link. |
-| **PhD tracker** | Tasks and milestones with dependencies, shown as a Gantt chart (dependency arrows, today line), a timeline, milestones and a list. Shows the next actionable item. Comes with an editable relative-date template. |
+| **PhD tracker** | This week, Board (drag and drop), Gantt (drag bars, move what depends on them, undo), Milestones with readiness and checklists, Journal with hours and a weekly report, and a searchable list. Items have steps, dependencies, linked papers and a stopwatch. Comes with an editable relative-date template. |
 | **News** | Updated daily by a GitHub Action: arXiv cs.CR, IACR ePrint, NVD CVEs (hardware keywords), and the Project Zero, Trail of Bits, Schneier, bunnie and Cloudflare Research blogs. Supports relevance ranking, bookmarks, AI summary and add-to-library. |
 | **AI assistant** | Chat with a chapter as context, or attach a PDF. Gemini (free tier) or Claude, behind one provider interface. Calls can optionally go through a Supabase Edge Function so keys never reach the browser. |
 
@@ -50,7 +51,7 @@ The app is signed ad hoc, not notarised (that needs a paid Apple Developer accou
 
 ## Sync (Supabase)
 
-The app always works on the device's own copy (IndexedDB). When the build knows a Supabase project and you sign in under **Settings → Sync between devices**, all devices share lesson progress, the library with its PDFs, notes, highlights, the PhD plan, quiz results, reading positions and saved news. API keys, AI chats and display settings stay on each device.
+The app always works on the device's own copy (IndexedDB). When the build knows a Supabase project and you sign in under **Settings → Sync between devices**, all devices share lesson progress, the library with its PDFs, notes, highlights, the PhD plan, quiz results, reading positions, the PhD journal, daily answers and saved news. API keys, AI chats and display settings stay on each device.
 
 - **Rules** (`src/lib/sync.ts`): edits to different fields are all kept. Notes changed on two devices are kept one below the other. For any other field the later edit wins. An edit beats a deletion.
 - **When**: at start, a few seconds after an edit, when the app is opened or hidden, when the connection returns, and every minute.

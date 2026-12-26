@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0 — your PhD first, every day
+- Home starts with your PhD: progress against the plan's own dates, each phase, the next milestone, and the task to work on today with its steps to tick. Below it: a paper to discuss, the Academy, and a door to every section.
+- Daily check on Home: one "what would you do?" case and two concept questions with check boxes, chosen from the lessons you opened. A wrong answer comes back two days later. Days in a row are counted.
+- Paper of the day: pick a paper and answer one question at a time; the answers become its reading notes. Or let the AI question you about it. It also suggests one new paper close to your topic.
+- PhD tracker, rebuilt: This week, Board (drag the cards), Gantt (drag the bars, then move everything that waits for them, or undo), Milestones with a checklist and how ready the work before them is, and a Journal with hours, active days and a weekly report to copy for your supervisor. Tasks have steps, linked papers and a stopwatch.
+- "Reference book" is now "Books": a shelf with your book and the ones you added. Tap a book and it opens where you stopped.
+- Fixed: "today" changed two or three hours late in Egypt, and dates could move by one day around the change to summer time.
+
 ## 0.14.0 — read, try, and update in place
 - Every lesson now has three steps: watch the video, read further, try it yourself. All 67 lessons have a new in-depth reading with worked numbers, and an exercise with its solution. A lesson counts as finished after the video and the reading; a watched video has its own check mark in the list.
 - Previous and Next lead to the neighbouring lesson, across modules. Labs moved to "Try it yourself".

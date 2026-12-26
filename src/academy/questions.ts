@@ -9,6 +9,9 @@ export async function moduleQuestions(): Promise<Record<number, Mcq[]>> {
   return Object.fromEntries(MODULES.map((m, i) => [m.num, lists[i].flat()]))
 }
 
+/** The questions of one lesson, by its folder name. */
+export const lessonQuestions = async (name: string): Promise<Mcq[]> => (await SCRIPTS[`./lessons/${name}/script.json`]?.())?.quiz ?? []
+
 /** `per` random questions from each module, in module order. */
 export async function finalExam(per = 2): Promise<Mcq[]> {
   const by = await moduleQuestions()

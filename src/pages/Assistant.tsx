@@ -6,7 +6,7 @@ import { Answer } from '../components/Answer'
 import { PaperIntake } from '../components/PaperIntake'
 import { BOOK } from '../content/book'
 import { AiError, aiReady, type Attachment, blobToBase64, chat, type ChatMsg, loadAi, onAiStatus, SYSTEM_PROMPT } from '../lib/ai'
-import { CHAPTER_PRESETS, chapterContext, COMPARE_PRESET, DOC_PRESETS, docsContext, deleteThread, loadThread, NOTES_PROMPT, type Preset, recentThreads, saveThread, threadKey } from '../lib/aiContext'
+import { CHAPTER_PRESETS, chapterContext, COMPARE_PRESET, DISCUSS_PRESET, DOC_PRESETS, docsContext, deleteThread, loadThread, NOTES_PROMPT, type Preset, recentThreads, saveThread, threadKey } from '../lib/aiContext'
 import { backend, nowIso, useCollection } from '../lib/store'
 import { PAPER_NOTE_FIELDS, type PaperNotes } from '../lib/types'
 
@@ -30,6 +30,7 @@ export default function AssistantPage() {
   const [aiStatus, setAiStatus] = useState('')
   const [intake, setIntake] = useState(false)
   const collections = useCollection('collections')
+  const [loadedKey, setLoadedKey] = useState('')
   const [withPdf, setWithPdf] = useState(false)
   const [lastPages, setLastPages] = useState<Record<string, number[]>>({})
   const [history, setHistory] = useState<{ key: string; title: string; at: string }[] | null>(null)
@@ -40,16 +41,17 @@ export default function AssistantPage() {
 
   useEffect(() => { onAiStatus(setAiStatus); return () => onAiStatus(undefined) }, [])
   // each context (paper, comparison, chapter, general) keeps its own conversation
-  useEffect(() => { let live = true; loadThread(key).then((t) => { if (live) setMsgs(t?.msgs ?? []) }); return () => { live = false } }, [key])
+  useEffect(() => { let live = true; loadThread(key).then((t) => { if (live) { setMsgs(t?.msgs ?? []); setLoadedKey(key) } }); return () => { live = false } }, [key])
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }) }, [msgs, busy])
-  // ?preset=compare from the library selection
+  // ?preset=compare from the library selection, ?preset=discuss from Home (an earlier discussion is continued, not restarted)
   const autoRan = useRef(false)
   useEffect(() => {
-    if (autoRan.current || docs.loading || params.get('preset') !== 'compare' || ctxDocs.length < 2 || !aiReady()) return
+    const preset = params.get('preset') === 'compare' ? COMPARE_PRESET : params.get('preset') === 'discuss' ? DISCUSS_PRESET : null
+    if (autoRan.current || docs.loading || loadedKey !== key || !preset || ctxDocs.length < (preset === COMPARE_PRESET ? 2 : 1) || !aiReady()) return
     autoRan.current = true
     setParams({ docs: docIds.join(',') }, { replace: true })
-    void send(COMPARE_PRESET.prompt)
-  }, [docs.loading, ctxDocs.length]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (preset === COMPARE_PRESET || !msgs.length) void send(preset.prompt)
+  }, [docs.loading, ctxDocs.length, loadedKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const s = loadAi()
   const send = async (text = input, preset?: Preset) => {
@@ -103,7 +105,7 @@ export default function AssistantPage() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <select className="input w-auto max-w-full" value={chapterN ?? ''} onChange={(e) => setChapterN(e.target.value ? Number(e.target.value) : null)} aria-label="Chapter context">
-          <option value="">No reference chapter</option>
+          <option value="">No book chapter</option>
           {BOOK.chapters.map((c) => <option key={c.num} value={c.num}>Ch {c.num} {c.title.slice(0, 36)}</option>)}
         </select>
         <select className="input w-auto max-w-xs" value="" onChange={(e) => e.target.value && setDocIds([...new Set([...docIds, e.target.value])].slice(0, 5))} aria-label="Add a paper">
@@ -139,7 +141,7 @@ export default function AssistantPage() {
           <div className="grid h-full place-items-center">
             <div className="max-w-xl text-center">
               <Bot size={36} className="mx-auto text-indigo-300" />
-              <p className="mt-2 text-ink-300">{ctxDocs.length ? 'Ask anything about the attached paper(s); answers cite pages you can tap.' : 'Attach a paper or pick a reference chapter for grounded answers, or start with one of these:'}</p>
+              <p className="mt-2 text-ink-300">{ctxDocs.length ? 'Ask anything about the attached paper(s); answers cite pages you can tap.' : 'Attach a paper or pick a book chapter for grounded answers, or start with one of these:'}</p>
               {!ctxDocs.length && !chapterN && <div className="mt-4 grid gap-2">{SUGGEST.map((q) => <button key={q} onClick={() => send(q)} disabled={!aiReady()} className="rounded-xl border border-white/[.07] p-3 text-left text-sm hover:bg-white/[.04]">{q}</button>)}</div>}
             </div>
           </div>
