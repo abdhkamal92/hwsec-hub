@@ -23,7 +23,7 @@ export default function CoursePage() {
   const titles = shortTitles(c.lessons.map((l) => l.title)), n = doneCount(c), all = c.lessons.length, next = nextLesson(c), left = secondsLeft(c), video = isVideo(c)
   const no = (l: CourseLesson) => c.lessons.indexOf(l) + 1
   const open = (l: CourseLesson) => { void setLast(c.id, l.id); setParams({ l: l.id }, { replace: true }) }
-  const needle = q.trim().toLowerCase(), shown = c.lessons.filter((l) => !needle || l.title.toLowerCase().includes(needle) || String(no(l)) === needle)
+  const needle = q.trim().toLowerCase(), shown = c.lessons.filter((l) => !needle || `${l.title} ${l.note ?? ''}`.toLowerCase().includes(needle) || String(no(l)) === needle)
   const after = current && c.lessons[no(current)]
   const mark = Math.min(all, Math.floor(Number(upTo)))
   const refresh = async () => {
@@ -61,7 +61,7 @@ export default function CoursePage() {
         <ul>
           {shown.map((l) => {
             const day = c.done[l.id], title = titles[no(l) - 1], at = c.at[l.id]
-            const text = <><span className={`block text-sm leading-snug ${day ? 'text-ink-400' : 'font-semibold'}`} dir="auto">{no(l)}. {title}</span><span className="block text-xs text-ink-400">{[l.sec > 0 && clock(l.sec), day ? `finished ${showDay(day)}` : at > 0 && `stopped at ${clock(at)}`].filter(Boolean).join(', ')}</span></>
+            const text = <><span className={`block text-sm leading-snug ${day ? 'text-ink-400' : 'font-semibold'}`} dir="auto">{no(l)}. {title}</span><span className="block text-xs text-ink-400">{l.note && <span className="block">{l.note}</span>}{[l.sec > 0 && clock(l.sec), day ? `finished ${showDay(day)}` : at > 0 && `stopped at ${clock(at)}`].filter(Boolean).join(', ')}</span></>
             return (
               <li key={l.id} id={`l-${l.id}`} className={`flex items-center gap-1 rounded-xl ${l === current || (!video && l.id === wanted) ? 'bg-indigo-500/15' : 'hover:bg-white/[.03]'}`}>
                 <label className="grid h-12 w-11 shrink-0 cursor-pointer place-items-center"><input type="checkbox" className="h-5 w-5 cursor-pointer accent-indigo-400" checked={!!day} onChange={(e) => void setDone(c.id, [l.id], e.target.checked)} aria-label={`Finished: ${l.title}`} /></label>

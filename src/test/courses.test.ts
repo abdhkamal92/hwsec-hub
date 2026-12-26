@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allCourses, doneCount, nextLesson, shortTitles, youtubeLink } from '../lib/courses'
+import { allCourses, ARTICLES, articlesToRead, doneCount, lastDone, nextLesson, nextLessons, shortTitles, youtubeLink } from '../lib/courses'
 import { mergeRecord, type Obj } from '../lib/sync'
 import type { CourseRecord } from '../lib/types'
 import { activeDays } from '../pages/phdUtil'
@@ -18,6 +18,20 @@ describe('built-in courses', () => {
     expect(doneCount(allCourses([rec({ id: austin.id, done: { [austin.lessons[0].id]: '2026-12-26', gone: '2026-12-26' } })])[0])).toBe(1)
   })
 })
+it('lists magazine articles with where to find each, and no link', () => {
+  const list = allCourses([]).find((c) => c.id === 'magazine-articles')!
+  expect(list.url).toBe('')
+  for (const l of list.lessons) expect(l.note).toMatch(/^.+, page \d+\. .+/)
+})
+it('adds the articles that arrive by sync, once, new ones first, and keeps ticks', () => {
+  const list = (records: CourseRecord[]) => allCourses(records).find((c) => c.id === ARTICLES)!, built = list([]).lessons
+  const sent = rec({ id: 'magazine-picks', lessons: [built[0], { id: 'new', title: 'New one', sec: 0, note: 'CAS Magazine, page 3. Why.', added: '2027-01-09' }] })
+  expect(list([sent]).lessons.map((l) => l.id)).toEqual([...built.map((l) => l.id), 'new'])
+  expect(allCourses([sent]).length).toBe(allCourses([]).length)
+  const all = [sent, rec({ id: ARTICLES, done: { [built[0].id]: '2027-01-10' } })]
+  expect(doneCount(list(all))).toBe(1)
+  expect(articlesToRead(allCourses(all)).map((l) => l.id)).toEqual(['new', ...built.slice(1).map((l) => l.id)])
+})
 it('continues where the user is, then returns to what was skipped', () => {
   const [a, b, c] = austin.lessons.map((l) => l.id), at = (done: string[], last?: string) => nextLesson({ ...austin, last, done: Object.fromEntries(done.map((d) => [d, 'x'])) })?.id
   expect(at([])).toBe(a)
@@ -25,6 +39,12 @@ it('continues where the user is, then returns to what was skipped', () => {
   expect(at([b], b)).toBe(c)
   expect(at(austin.lessons.slice(1).map((l) => l.id), austin.lessons[6].id)).toBe(a)
   expect(at(austin.lessons.map((l) => l.id))).toBeUndefined()
+})
+it('lists the next lessons from where the user is, then what was skipped', () => {
+  const ids = austin.lessons.map((l) => l.id), c = { ...austin, last: ids[4], done: { [ids[4]]: '2026-12-25', [ids[1]]: '2026-12-26', gone: '2027-01-01' } }
+  expect(nextLessons(c, 3).map((l) => l.id)).toEqual([ids[5], ids[6], ids[0]])
+  expect(lastDone(c)).toBe('2026-12-26')
+  expect(lastDone(austin)).toBeUndefined()
 })
 it('shortens repeated titles only when something is left', () => {
   expect(shortTitles(elzero.lessons.map((l) => l.title))[20]).toBe('Lists')

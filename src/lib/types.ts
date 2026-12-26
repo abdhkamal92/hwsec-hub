@@ -133,7 +133,7 @@ export interface Bookmark {
   createdAt: string
 }
 
-export interface CourseLesson { id: string; title: string; sec: number } // YouTube id for a video; sec 0: length unknown
+export interface CourseLesson { id: string; title: string; sec: number; note?: string; added?: string } // YouTube id for a video; sec 0: length unknown; note: where an article is and why to read it; added: the day it was sent
 /**
  * What the user did in a course or book they follow. For one they added, also what it consists of; the built-in ones
  * are in content/courses.json. `done` and `at` are keyed by lesson, so ticks made on two devices are all kept.
