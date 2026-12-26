@@ -22,10 +22,11 @@ async function pdfjs() {
   return pdfjsP
 }
 
+export const openPdf = async (blob: Blob) => (await pdfjs()).getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise
+
 /** Text of every page (or the first `maxPages`). */
 export async function extractPages(blob: Blob, maxPages = Infinity): Promise<string[]> {
-  const lib = await pdfjs()
-  const doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise
+  const doc = await openPdf(blob)
   try {
     const out: string[] = []
     for (let p = 1; p <= Math.min(doc.numPages, maxPages); p++) {

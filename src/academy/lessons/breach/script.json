@@ -251,12 +251,7 @@
   {
    "after": "tls4",
    "q": "A page has a padlock in the browser. What do you know?",
-   "options": [
-    "The company is honest",
-    "The line is protected and the site controls that address",
-    "The page has no malware",
-    "The site was inspected"
-   ],
+   "options": ["The company behind the page is honest and was checked", "The line is protected and the site controls that address", "The page was inspected and contains no harmful content", "Nobody can see which site you are visiting at the moment"],
    "answer": 1,
    "why": "TLS protects the line and names the address. A scam site can have a valid certificate too."
   },
@@ -291,12 +286,7 @@
   {
    "id": "a07-2",
    "q": "What limits an attacker who already controls one machine?",
-   "options": [
-    "A longer Wi-Fi password",
-    "Network segments and least privilege",
-    "A padlock in the browser",
-    "A faster computer"
-   ],
+   "options": ["A longer Wi-Fi password in the office", "Network segments and least privilege", "A padlock in every browser window", "A newer version of the mail program"],
    "answer": [
     1
    ],
@@ -305,12 +295,7 @@
   {
    "id": "a07-3",
    "q": "What makes a backup survive ransomware?",
-   "options": [
-    "It is on the same server",
-    "It is offline or cannot be deleted, and it was tested",
-    "It is encrypted by the attacker",
-    "It is very large"
-   ],
+   "options": ["It is on the same server, so that it is always up to date", "It is offline or cannot be deleted, and it was tested", "It is stored twice in the same folder, under two names", "It is made every hour by the account that users work with"],
    "answer": [
     1
    ],
@@ -319,12 +304,7 @@
   {
    "id": "a07-4",
    "q": "Why not simply switch an infected machine off?",
-   "options": [
-    "It wastes power",
-    "Evidence in its memory is lost",
-    "It spreads the malware",
-    "It is illegal"
-   ],
+   "options": ["The malware spreads faster", "Evidence in its memory is lost", "The disk is then encrypted", "The backup is deleted too"],
    "answer": [
     1
    ],
@@ -333,12 +313,7 @@
   {
    "id": "a07-5",
    "q": "When does reinstalling the system not remove an attacker?",
-   "options": [
-    "When the disk is new",
-    "When they reached the firmware below it",
-    "When the password is long",
-    "Never"
-   ],
+   "options": ["When the disk is encrypted with a long password", "When they reached the firmware below it", "When the machine was offline during the attack", "When the system is installed from a USB stick"],
    "answer": [
     1
    ],

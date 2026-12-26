@@ -256,12 +256,7 @@
   {
    "after": "lad4",
    "q": "The network key leaks from a key ladder. Which other keys fall?",
-   "options": [
-    "All of them",
-    "The root only",
-    "None of its neighbours",
-    "The storage key"
-   ],
+   "options": ["All the other keys of the chip", "The root key at the top only", "None of its neighbours", "The storage key next to it"],
    "answer": 2,
    "why": "Each rung is derived one way with its own label, so you cannot climb or cross."
   }
@@ -270,12 +265,7 @@
   {
    "id": "a121-1",
    "q": "Why should a chip generate its own key?",
-   "options": [
-    "It is faster",
-    "Then nobody in the factory ever sees the secret",
-    "The key is shorter",
-    "It saves fuses"
-   ],
+   "options": ["The key can then be shorter without losing any strength", "Then nobody in the factory ever sees the secret", "The factory can then keep a copy for later repairs", "All the chips of one wafer then share the same key"],
    "answer": [
     1
    ],
@@ -284,12 +274,7 @@
   {
    "id": "a121-2",
    "q": "The lifecycle state is stored as one bit. What is the risk?",
-   "options": [
-    "It uses power",
-    "One glitch can move the chip back to an open stage",
-    "It is hard to read",
-    "None"
-   ],
+   "options": ["The bit uses more power in one state than in the other", "One glitch can move the chip back to an open stage", "The software cannot read a single bit from the fuses", "The stage can no longer be moved forward by the factory"],
    "answer": [
     1
    ],
@@ -298,12 +283,7 @@
   {
    "id": "a121-3",
    "q": "A boot-signing key leaks after a million devices were sold. What must the design already have?",
-   "options": [
-    "A second slot and a fuse to cancel the first key",
-    "A bigger battery",
-    "Debug access",
-    "A new logo"
-   ],
+   "options": ["A second slot and a fuse to cancel the first key", "A server that can block the million devices one by one", "A debug port through which the new key can be written", "A longer key, so that the leaked one is of no use"],
    "answer": [
     0
    ],
@@ -312,12 +292,7 @@
   {
    "id": "a121-4",
    "q": "What is crypto erase?",
-   "options": [
-    "Overwriting the disk seven times",
-    "Erasing only the key that encrypts everything",
-    "Burning the chip",
-    "Formatting"
-   ],
+   "options": ["Overwriting the whole disk several times", "Erasing only the key that encrypts everything", "Destroying the chip with a high voltage", "Formatting the disk and starting again"],
    "answer": [
     1
    ],
@@ -326,12 +301,7 @@
   {
    "id": "a121-5",
    "q": "How does an HSM at the factory limit overproduction?",
-   "options": [
-    "It films the staff",
-    "It issues only the agreed number of certificates",
-    "It slows the line",
-    "It tests the chips"
-   ],
+   "options": ["It records every chip that leaves the building", "It issues only the agreed number of certificates", "It slows the production line at the right time", "It tests the chips and rejects the extra ones"],
    "answer": [
     1
    ],

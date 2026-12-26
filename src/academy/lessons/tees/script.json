@@ -257,12 +257,7 @@
   {
    "after": "bk5",
    "q": "Memory is encrypted, but the same data at the same address always gives the same ciphertext. What leaks?",
-   "options": [
-    "The key directly",
-    "When a value repeats or changes",
-    "Nothing",
-    "The address only"
-   ],
+   "options": ["The key, after a value has been written often enough", "When a value repeats or changes", "The plaintext of the first block, but nothing else", "Nothing, because the attacker does not have the key"],
    "answer": 1,
    "why": "It is the ECB lesson again. With enough repeats, researchers recovered keys."
   }
@@ -285,12 +280,7 @@
   {
    "id": "a114-2",
    "q": "Which attacker is out of scope for today's server TEEs, according to their vendors?",
-   "options": [
-    "A curious administrator",
-    "A neighbour on the same server",
-    "Somebody with physical access to the memory bus",
-    "A hacked hypervisor"
-   ],
+   "options": ["An administrator who is curious about the customers' data", "A neighbour who rents another machine on the same server", "Somebody with physical access to the memory bus", "A hypervisor that was taken over through a software hole"],
    "answer": [
     2
    ],
@@ -313,12 +303,7 @@
   {
    "id": "a114-4",
    "q": "Why is a leaked attestation key so serious?",
-   "options": [
-    "It slows the server",
-    "Anybody can then claim to be a healthy TEE",
-    "It deletes the data",
-    "It changes the firmware"
-   ],
+   "options": ["The server becomes slower, because it needs a new key", "Anybody can then claim to be a healthy TEE", "The data in all of the other TEEs is erased for safety", "The firmware can no longer be updated by the vendor"],
    "answer": [
     1
    ],
@@ -327,12 +312,7 @@
   {
    "id": "a114-5",
    "q": "What should run inside a TEE?",
-   "options": [
-    "Everything, to be safe",
-    "Only the secret and the code that touches it",
-    "Only the network driver",
-    "Nothing"
-   ],
+   "options": ["Everything, so that nothing is left outside unprotected", "Only the secret and the code that touches it", "The network driver, because all of the data goes through it", "The operating system, so that it can guard the secret"],
    "answer": [
     1
    ],

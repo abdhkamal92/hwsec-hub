@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0 — read, try, and update in place
+- Every lesson now has three steps: watch the video, read further, try it yourself. All 67 lessons have a new in-depth reading with worked numbers, and an exercise with its solution. A lesson counts as finished after the video and the reading; a watched video has its own check mark in the list.
+- Previous and Next lead to the neighbouring lesson, across modules. Labs moved to "Try it yourself".
+- Player: volume control, click the picture to pause, full screen that turns with the phone and keeps the play button in the middle.
+- Quizzes: the options are in a new random order each time. Before, the second option was right in 82 % of the lesson questions. Wrong options were rewritten so that the longest one no longer gives the answer away.
+- Library: Add paper and Add book take PDF files, several at once. Title, authors, year, journal, DOI or ISBN, pages and abstract are filled in from the file and from open catalogues, and you can correct them before saving.
+- Android: new versions are offered inside the app and install over the old one, so nothing is deleted. Install this version once by hand, over the installed app, and sign in under Settings.
+
 ## 0.13.0 — one library on every device
 - Sync between phone, tablet, iPad and laptop: lesson progress, papers with their PDFs, notes, highlights, PhD plan, quiz results and reading positions. Sign in under Settings on each device. What is already on a device is kept and added.
 - Works offline: edits are kept and sync later. If two devices changed the same notes, both versions are kept.

@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
-import { Bot, FileText, History, Loader2, Send, Settings, Sparkles, Trash2, User, X } from 'lucide-react'
+import { Bot, FileText, History, Loader2, Send, Settings, Sparkles, Trash2, Upload, User, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Answer } from '../components/Answer'
+import { PaperIntake } from '../components/PaperIntake'
 import { BOOK } from '../content/book'
 import { AiError, aiReady, type Attachment, blobToBase64, chat, type ChatMsg, loadAi, onAiStatus, SYSTEM_PROMPT } from '../lib/ai'
 import { CHAPTER_PRESETS, chapterContext, COMPARE_PRESET, DOC_PRESETS, docsContext, deleteThread, loadThread, NOTES_PROMPT, type Preset, recentThreads, saveThread, threadKey } from '../lib/aiContext'
@@ -27,6 +28,8 @@ export default function AssistantPage() {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [aiStatus, setAiStatus] = useState('')
+  const [intake, setIntake] = useState(false)
+  const collections = useCollection('collections')
   const [withPdf, setWithPdf] = useState(false)
   const [lastPages, setLastPages] = useState<Record<string, number[]>>({})
   const [history, setHistory] = useState<{ key: string; title: string; at: string }[] | null>(null)
@@ -107,6 +110,7 @@ export default function AssistantPage() {
           <option value="">{docIds.length ? '+ add paper to compare' : '+ attach a paper'}</option>
           {docs.items.filter((d) => !docIds.includes(d.id)).map((d) => <option key={d.id} value={d.id}>📄 {d.title.slice(0, 60)}</option>)}
         </select>
+        <button className="btn-ghost px-2.5" onClick={() => setIntake(true)}><Upload size={15} /> Upload PDF</button>
         <button className="btn-ghost px-2.5" onClick={async () => setHistory(history ? null : await recentThreads())}><History size={15} /> Chats</button>
         {msgs.length > 0 && <button className="btn-ghost px-2.5" onClick={async () => { setMsgs([]); await deleteThread(key) }}><Trash2 size={15} /> Clear</button>}
       </div>
@@ -159,6 +163,7 @@ export default function AssistantPage() {
         <textarea className="input min-h-[46px] flex-1 resize-none" rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send() } }} placeholder="Ask anything… (Shift+Enter for a new line)" disabled={!aiReady()} />
         <button className="btn-primary" disabled={busy || !input.trim() || !aiReady()} aria-label="Send"><Send size={16} /></button>
       </form>
+      <PaperIntake open={intake} onClose={() => setIntake(false)} docs={docs.items} collections={collections.items} upsert={docs.upsert} onAdded={(d) => setDocIds((ids) => [...new Set([...ids, d.id])].slice(0, 5))} />
     </div>
   )
 }

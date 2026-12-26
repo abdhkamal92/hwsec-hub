@@ -261,12 +261,7 @@
   {
    "after": "eal3",
    "q": "Product A has EAL5, product B has EAL4. Which is harder to break?",
-   "options": [
-    "A, always",
-    "B",
-    "You cannot tell from that number",
-    "They are equal"
-   ],
+   "options": ["Product A, because its level is higher", "Product B, because its level is lower", "You cannot tell from that number", "Neither, both levels mean the same"],
    "answer": 2,
    "why": "EAL is depth of checking. Look at the vulnerability analysis level and the written attacker."
   }
@@ -275,12 +270,7 @@
   {
    "id": "a144-1",
    "q": "What does AVA_VAN.5 tell you?",
-   "options": [
-    "The chip has five shields",
-    "Skilled attackers with time and costly tools were part of the test",
-    "It passed five times",
-    "It is valid five years"
-   ],
+   "options": ["The chip has five independent layers of protection against probing and lasers", "Skilled attackers with time and costly tools were part of the test", "The chip passed the same penetration test five times, in five different labs", "The certificate is valid for five years and then has to be renewed by the lab"],
    "answer": [
     1
    ],
@@ -289,12 +279,7 @@
   {
    "id": "a144-2",
    "q": "What happens to a certificate after a firmware update?",
-   "options": [
-    "It improves",
-    "It covers the old version, so the change must be handled in the scheme",
-    "It is renewed by itself",
-    "Nothing"
-   ],
+   "options": ["It is renewed by itself, as long as the vendor signs the update with the same key", "It covers the old version, so the change must be handled in the scheme", "It covers every later version too, because the hardware underneath did not change", "It rises by one level when the update fixes a hole that the lab had not found"],
    "answer": [
     1
    ],
@@ -303,12 +288,7 @@
   {
    "id": "a144-3",
    "q": "A FIPS 140-2 certificate is now on the historical list. What does that mean?",
-   "options": [
-    "The module was broken",
-    "Its validation period is over, so new purchases should look at 140-3",
-    "It is illegal",
-    "It is faster"
-   ],
+   "options": ["The module was broken, and everybody who uses it must replace it within a month", "Its validation period is over, so new purchases should look at 140-3", "The module is so well proven that it needs no further tests under FIPS 140-3", "The lab that tested the module closed, so nobody can say whether it was secure"],
    "answer": [
     1
    ],
@@ -317,12 +297,7 @@
   {
    "id": "a144-4",
    "q": "What is the benefit of composition?",
-   "options": [
-    "Smaller chips",
-    "A product builds on the chip's certificate instead of starting again",
-    "No tests at all",
-    "Cheaper labs only"
-   ],
+   "options": ["A product with two certified chips gets the sum of their two levels", "A product builds on the chip's certificate instead of starting again", "A product that uses a certified chip needs no evaluation of its own", "A product can be tested in any lab, even in one without a licence"],
    "answer": [
     1
    ],
@@ -331,12 +306,7 @@
   {
    "id": "a144-5",
    "q": "When should a design team start preparing for certification?",
-   "options": [
-    "After tape-out",
-    "At the start, with requirements and tests linked",
-    "When a customer complains",
-    "Never"
-   ],
+   "options": ["After tape-out, when real chips can be measured", "At the start, with requirements and tests linked", "When the first customer asks for a certificate", "After the first year of sales, if no attack appears"],
    "answer": [
     1
    ],

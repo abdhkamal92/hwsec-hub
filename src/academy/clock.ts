@@ -24,7 +24,7 @@ export class Clock {
       // Small drift is absorbed gently so motion stays smooth; a real jump (stall, seek) snaps.
       this.base = Math.abs(err) > 0.15 ? a.currentTime : est + err * 0.15; this.stamp = performance.now()
     }
-    const waiting = !!a && a.readyState < 3
+    const waiting = !!a && a.readyState < 3 && !a.ended // at its end the audio has no next frame, but the picture still finishes
     if (waiting) { this.stamp = performance.now(); return this.base }
     return Math.min(this.duration, this.base + ((performance.now() - this.stamp) / 1000) * this.rate)
   }
@@ -38,5 +38,13 @@ export class Clock {
     if (this.audio) this.audio.currentTime = this.base
   }
   setRate(r: number) { this.base = this.now(); this.stamp = performance.now(); this.rate = r; if (this.audio) this.audio.playbackRate = r }
+  /** False where the system alone sets the level (iPhone and iPad ignore `volume`); muting works everywhere. */
+  setVolume(v: number) {
+    const a = this.audio
+    if (!a) return true
+    a.muted = v === 0
+    if (v > 0) a.volume = v
+    return v === 0 || Math.abs(a.volume - v) < 0.01
+  }
   destroy() { this.pause() }
 }

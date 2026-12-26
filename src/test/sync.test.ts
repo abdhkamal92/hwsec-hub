@@ -135,3 +135,9 @@ describe('sync', () => {
     expect(mergeRecord(base, { structured: { problem: 'p', idea: 'mine' } }, { structured: { problem: 'p2', idea: '' } })).toEqual({ structured: { problem: 'p2', idea: 'mine' } })
   })
 })
+
+describe('lesson progress from two devices', () => {
+  it('keeps "watched" from one and "read" from the other', () => {
+    expect(mergeLesson({ t: 0 }, { t: 90, done: true }, { t: 0, read: true })).toEqual({ t: 90, done: true, read: true })
+  })
+})

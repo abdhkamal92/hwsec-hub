@@ -262,12 +262,7 @@
   {
    "after": "score3",
    "q": "You raise the threshold of a fingerprint reader. What happens?",
-   "options": [
-    "Both errors fall",
-    "Fewer strangers get in, but the owner is refused more often",
-    "More strangers get in",
-    "Nothing changes"
-   ],
+   "options": ["Both kinds of error become less frequent at once", "Fewer strangers get in, but the owner is refused more often", "More strangers get in, but the owner is refused less often", "Nothing changes until the finger is enrolled again"],
    "answer": 1,
    "why": "The two curves overlap, so moving the line trades one error for the other."
   },
@@ -288,12 +283,7 @@
   {
    "id": "a03-1",
    "q": "What is a biometric template?",
-   "options": [
-    "A photo of the finger",
-    "A set of extracted features used for comparison",
-    "A hash of the PIN",
-    "A silicone copy"
-   ],
+   "options": ["A photograph of the finger, kept for later", "A set of extracted features used for comparison", "A hash of the PIN, mixed with the finger", "A silicone copy made at the factory"],
    "answer": [
     1
    ],
@@ -302,12 +292,7 @@
   {
    "id": "a03-2",
    "q": "Why does a phone ask for the passcode after five failed fingerprints?",
-   "options": [
-    "To save battery",
-    "Because the false match rate allows only a few tries",
-    "Because the sensor heats up",
-    "By law"
-   ],
+   "options": ["Because the sensor needs time to cool down again", "Because the false match rate allows only a few tries", "Because the stored template is deleted after five tries", "Because the finger may have changed since enrolment"],
    "answer": [
     1
    ],
@@ -316,12 +301,7 @@
   {
    "id": "a03-3",
    "q": "What does liveness detection answer?",
-   "options": [
-    "Is this the right person?",
-    "Is this a real, present body and not a copy?",
-    "Is the network up?",
-    "Is the template encrypted?"
-   ],
+   "options": ["Is this the right person for this account?", "Is this a real, present body and not a copy?", "Is the stored template still encrypted?", "Is the picture sharp enough to compare?"],
    "answer": [
     1
    ],
@@ -330,12 +310,7 @@
   {
    "id": "a03-4",
    "q": "Where should a phone keep the template?",
-   "options": [
-    "On a central server",
-    "In the app's files",
-    "Inside a secure chip that only answers yes or no",
-    "In the cloud backup"
-   ],
+   "options": ["On a central server that the phone asks at each login", "In the app's own files, protected by the screen lock", "Inside a secure chip that only answers yes or no", "In the cloud backup, so that a new phone can use it"],
    "answer": [
     2
    ],

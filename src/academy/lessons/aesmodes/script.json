@@ -47,14 +47,14 @@
     {"id": "lab", "say": "افتح ال lab، وشفر الصورة بالطريقتين. وشوف الفرق بعينك بين ECB و CTR.", "speak": "افتح ال lab، وشفر الصورة بالطريقتين. وشوف الفرق بعينك بين إي سي بي و سي تي آر.", "en": "Open the lab and encrypt the picture both ways. See with your own eyes the difference between ECB and CTR."}
   ],
   "checkpoints": [
-    {"after": "mode4", "q": "Why does the shape survive ECB encryption?", "options": ["AES is weak", "Equal blocks encrypt to equal blocks", "The key is too short"], "answer": 1, "why": "ECB has no counter and no chaining, so repeated content stays repeated."},
-    {"after": "non2", "q": "A device restarts and its GCM nonce counter returns to zero. What happens?", "options": ["Nothing, the key is still secret", "It only gets slower", "Two messages share a key stream, and the key cancels"], "answer": 2, "why": "The same nonce with the same key gives the same key stream."}
+    {"after": "mode4", "q": "Why does the shape survive ECB encryption?", "options": ["AES is weak on short inputs", "Equal blocks encrypt to equal blocks", "The key is reused for each block"], "answer": 1, "why": "ECB has no counter and no chaining, so repeated content stays repeated."},
+    {"after": "non2", "q": "A device restarts and its GCM nonce counter returns to zero. What happens?", "options": ["Nothing, because the key itself is still secret", "Old messages can no longer be decrypted by anybody", "Two messages share a key stream, and the key cancels"], "answer": 2, "why": "The same nonce with the same key gives the same key stream."}
   ],
   "quiz": [
-    {"id": "a21-1", "q": "When is the one-time pad unbreakable?", "options": ["When the key is 256 bits", "When the key is random, as long as the message, and used once", "When it is computed in hardware", "Always"], "answer": [1], "why": "Break any one of the three conditions and the proof is gone."},
+    {"id": "a21-1", "q": "When is the one-time pad unbreakable?", "options": ["When the key has 256 bits and comes from a strong password", "When the key is random, as long as the message, and used once", "When it is computed in hardware and never leaves the chip", "When the same random key is used for all the messages"], "answer": [1], "why": "Break any one of the three conditions and the proof is gone."},
     {"id": "a21-2", "q": "Which AES step is only wiring in hardware?", "options": ["SubBytes", "ShiftRows", "MixColumns", "AddRoundKey"], "answer": [1], "why": "It only moves bytes to other positions."},
-    {"id": "a21-3", "q": "Which AES step dominates area and leakage?", "options": ["ShiftRows", "The S-box in SubBytes", "AddRoundKey", "The counter"], "answer": [1], "why": "It is the only non-linear step."},
-    {"id": "a21-4", "q": "What does the tag in AEAD give you?", "options": ["More confidentiality", "Detection of any change to the message", "A shorter key", "Speed"], "answer": [1], "why": "The receiver releases the plaintext only if the tag verifies."},
-    {"id": "a21-5", "q": "In CTR mode, Mallory flips one ciphertext bit. What does the receiver get?", "options": ["Random garbage", "An error", "The plaintext with that same bit flipped", "Nothing"], "answer": [2], "why": "CTR alone is malleable, which is why it needs a tag."}
+    {"id": "a21-3", "q": "Which AES step dominates area and leakage?", "options": ["The byte moves in ShiftRows", "The S-box in SubBytes", "The XOR in AddRoundKey", "The round counter"], "answer": [1], "why": "It is the only non-linear step."},
+    {"id": "a21-4", "q": "What does the tag in AEAD give you?", "options": ["Stronger secrecy for the message", "Detection of any change to the message", "Recovery of a damaged message", "Proof of when it was sent"], "answer": [1], "why": "The receiver releases the plaintext only if the tag verifies."},
+    {"id": "a21-5", "q": "In CTR mode, Mallory flips one ciphertext bit. What does the receiver get?", "options": ["Random garbage in the whole block", "An error from the cipher itself", "The plaintext with that same bit flipped", "The original plaintext, unchanged"], "answer": [2], "why": "CTR alone is malleable, which is why it needs a tag."}
   ]
 }

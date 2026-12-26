@@ -47,14 +47,14 @@
     {"id": "lab", "say": "افتح ال lab، والعب دور الكداب في المغارة. وشوف هتعيش كام جولة.", "en": "Open the lab, play the liar in the cave, and see how many rounds you survive."}
   ],
   "checkpoints": [
-    {"after": "cave5", "q": "A liar survives one round with chance 1/2. What about 20 rounds?", "options": ["1 in 40", "About 1 in a million", "1 in 2", "Certain"], "answer": 1, "why": "One half to the power twenty."},
-    {"after": "bud1", "q": "The same noisy question is answered 1000 times with fresh noise. What happens?", "options": ["Privacy improves", "The average reveals the true answer", "Nothing", "The noise grows"], "answer": 1, "why": "Repeated answers must be refused, cached or charged to a budget."}
+    {"after": "cave5", "q": "A liar survives one round with chance 1/2. What about 20 rounds?", "options": ["About 1 in 40", "About 1 in a million", "About 1 in 400", "Still 1 in 2"], "answer": 1, "why": "One half to the power twenty."},
+    {"after": "bud1", "q": "The same noisy question is answered 1000 times with fresh noise. What happens?", "options": ["The privacy improves with every answer", "The average reveals the true answer", "The noise grows until nothing is left", "The true answer stays hidden forever"], "answer": 1, "why": "Repeated answers must be refused, cached or charged to a budget."}
   ],
   "quiz": [
     {"id": "a102-1", "q": "In Schnorr's protocol, what hides x inside s = r + c·x?", "options": ["The hash", "The random r", "The challenge c", "The generator g"], "answer": [1], "why": "r covers it like a one-time mask, so it must never repeat."},
-    {"id": "a102-2", "q": "What replaces the verifier's challenge in a one-message proof?", "options": ["A clock", "A hash of the commitment", "A password", "The CA"], "answer": [1], "why": "The Fiat–Shamir trick turns a conversation into a signature."},
-    {"id": "a102-3", "q": "A small epsilon means", "options": ["strong privacy and a noisy answer", "weak privacy", "an exact answer", "no noise"], "answer": [0], "why": "It is a trade-off that policy has to choose."},
-    {"id": "a102-4", "q": "Two harmless counts revealed one house. How?", "options": ["The database leaked", "By subtracting one from the other", "By guessing", "By hacking a meter"], "answer": [1], "why": "A differencing attack. Noise on each answer breaks it."},
-    {"id": "a102-5", "q": "What could zero knowledge add to a PUF-based identity?", "options": ["More entropy", "Proof of being an enrolled device without saying which one", "A faster PUF", "Fewer bit errors"], "answer": [1], "why": "It removes the tracking problem, though the cost on a small node is an open obstacle."}
+    {"id": "a102-2", "q": "What replaces the verifier's challenge in a one-message proof?", "options": ["The current time of day", "A hash of the commitment", "A password they both know", "A signature by the CA"], "answer": [1], "why": "The Fiat–Shamir trick turns a conversation into a signature."},
+    {"id": "a102-3", "q": "A small epsilon means", "options": ["strong privacy and a noisy answer", "weak privacy and an exact answer", "strong privacy and an exact answer", "weak privacy and a noisy answer"], "answer": [0], "why": "It is a trade-off that policy has to choose."},
+    {"id": "a102-4", "q": "Two harmless counts revealed one house. How?", "options": ["By guessing the value of one house", "By subtracting one from the other", "By reading the noise of the answers", "By repeating the same count twice"], "answer": [1], "why": "A differencing attack. Noise on each answer breaks it."},
+    {"id": "a102-5", "q": "What could zero knowledge add to a PUF-based identity?", "options": ["A longer response, without having to add any more PUF cells", "Proof of being an enrolled device without saying which one", "A key that stays the same even when the PUF is noisy", "A way to enrol a device again without the factory"], "answer": [1], "why": "It removes the tracking problem, though the cost on a small node is an open obstacle."}
   ]
 }

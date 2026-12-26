@@ -274,12 +274,7 @@
   {
    "after": "slow2",
    "q": "Why do we want a slow password hash?",
-   "options": [
-    "It saves energy",
-    "You pay once, the attacker pays for every guess",
-    "It makes the hash longer",
-    "It hides the salt"
-   ],
+   "options": ["You save energy, because the server computes less often", "You pay once, the attacker pays for every guess", "You get a longer hash, which is harder to guess", "You no longer need a salt for each of the users"],
    "answer": 1,
    "why": "One login costs you a fraction of a second. The attacker needs billions of tries."
   }
@@ -330,12 +325,7 @@
   {
    "id": "a01-4",
    "q": "What is credential stuffing?",
-   "options": [
-    "Guessing every possible word",
-    "Trying leaked email and password pairs on other sites",
-    "Filling the database with fake users",
-    "Reading the password from memory"
-   ],
+   "options": ["Trying every possible combination of letters and digits", "Trying leaked email and password pairs on other sites", "Filling a site's database with thousands of invented users", "Reading the password from the memory of a running program"],
    "answer": [
     1
    ],
@@ -344,12 +334,7 @@
   {
    "id": "a01-5",
    "q": "Why is a six-digit phone PIN acceptable?",
-   "options": [
-    "Six digits are a lot",
-    "A chip counts and slows the attempts, and guessing cannot move off the device",
-    "Nobody steals phones",
-    "The PIN is stored in the cloud"
-   ],
+   "options": ["A million values are more than any computer can try within a human lifetime", "A chip counts and slows the attempts, and guessing cannot move off the device", "The phone sends every attempt to the vendor, who checks who is holding it", "The PIN is mixed with a salt, so a copy of the storage cannot be guessed"],
    "answer": [
     1
    ],

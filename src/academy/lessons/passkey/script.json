@@ -281,12 +281,7 @@
   {
    "id": "a02-1",
    "q": "Why can a one-time code be phished?",
-   "options": [
-    "It is too short",
-    "Nothing in it says which site it is for",
-    "It never expires",
-    "It is sent in clear text"
-   ],
+   "options": ["It is short enough to be guessed in a few tries", "Nothing in it says which site it is for", "It stays valid until the user changes the password", "It is always sent over the network in clear text"],
    "answer": [
     1
    ],
@@ -309,12 +304,7 @@
   {
    "id": "a02-3",
    "q": "What stops MFA fatigue?",
-   "options": [
-    "Sending more requests",
-    "Typing a number shown on the login screen",
-    "A longer password",
-    "A louder ringtone"
-   ],
+   "options": ["Sending the request to two phones at once", "Typing a number shown on the login screen", "Asking for a longer password at the login", "Making the notification sound much louder"],
    "answer": [
     1
    ],
@@ -323,12 +313,7 @@
   {
    "id": "a02-4",
    "q": "What is true of a synced passkey?",
-   "options": [
-    "It never leaves the first chip",
-    "It is as safe as the account that syncs it",
-    "It is not phishing-resistant",
-    "It needs an SMS"
-   ],
+   "options": ["It never leaves the chip in which it was created", "It is as safe as the account that syncs it", "It can be phished as easily as a one-time code", "It works only while the phone has a signal"],
    "answer": [
     1
    ],

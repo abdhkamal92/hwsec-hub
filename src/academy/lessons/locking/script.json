@@ -262,24 +262,14 @@
   {
    "after": "atk2",
    "q": "What does the SAT attack need besides the locked netlist?",
-   "options": [
-    "The key",
-    "A working chip that it can question",
-    "The factory's password",
-    "A laser"
-   ],
+   "options": ["The locking key of one other chip", "A working chip that it can question", "A list of the factory's passwords", "A laser and a decapsulated die"],
    "answer": 1,
    "why": "The working chip tells the attacker which answer is right."
   },
   {
    "after": "arms3",
    "q": "A lock makes each wrong key fail on only one input. What is the cost of that?",
-   "options": [
-    "It is slow to build",
-    "A stolen chip works almost perfectly with a wrong key",
-    "It needs no key",
-    "It breaks the scan chain"
-   ],
+   "options": ["The lock needs far more gates than the design it protects", "A stolen chip works almost perfectly with a wrong key", "A legal customer has to enter the key at every start", "The scan chain has to stay open for the tests in the field"],
    "answer": 1,
    "why": "It resists the SAT attack but hardly protects anything."
   }
@@ -288,12 +278,7 @@
   {
    "id": "a132-1",
    "q": "What does the SAT attack look for in each step?",
-   "options": [
-    "The longest wire",
-    "An input on which two remaining keys disagree",
-    "The key in memory",
-    "A weak password"
-   ],
+   "options": ["The longest wire between two of the key gates", "An input on which two remaining keys disagree", "An input on which the locked chip gives no output", "The place in memory where the key is stored"],
    "answer": [
     1
    ],
@@ -302,12 +287,7 @@
   {
    "id": "a132-2",
    "q": "When does the attack stop?",
-   "options": [
-    "After 128 steps",
-    "When no input separates the remaining keys",
-    "When the chip fails",
-    "After trying every key"
-   ],
+   "options": ["After 128 steps, one for each bit of the key", "When no input separates the remaining keys", "When every possible key has been tried once", "When the working chip refuses to answer"],
    "answer": [
     1
    ],
@@ -316,12 +296,7 @@
   {
    "id": "a132-3",
    "q": "Why is a 128-bit locking key not 128-bit security?",
-   "options": [
-    "The key is written too late",
-    "One question can remove a large share of the keys",
-    "XOR gates are slow",
-    "It is, exactly"
-   ],
+   "options": ["The key is stored in fuses, and fuses have fewer than 128 bits", "One question can remove a large share of the keys", "XOR gates are symmetric, so one half of the key is always zero", "The factory tests the chip with a much shorter key than 128 bits"],
    "answer": [
     1
    ],
@@ -330,12 +305,7 @@
   {
    "id": "a132-4",
    "q": "Every chip uses the same locking key. What is the risk?",
-   "options": [
-    "None",
-    "Extracting it from one chip unlocks them all",
-    "The chips become slower",
-    "The factory loses money"
-   ],
+   "options": ["A chip stops when two of them are used near each other", "Extracting it from one chip unlocks them all", "The key is worn out sooner, because all chips read it", "The chips can no longer be tested before they are sold"],
    "answer": [
     1
    ],

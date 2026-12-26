@@ -261,12 +261,7 @@
   {
    "after": "wt2",
    "q": "Why can power analysis recover weights from a small network?",
-   "options": [
-    "Weights are written on the screen",
-    "A known input is multiplied by a fixed secret number",
-    "The network is slow",
-    "Weights are random"
-   ],
+   "options": ["The weights appear on the memory bus as text", "A known input is multiplied by a fixed secret number", "The network always gives the same answer", "The weights are chosen at random at start-up"],
    "answer": 1,
    "why": "It is the same setting as a known plaintext and a secret AES key."
   }
@@ -275,12 +270,7 @@
   {
    "id": "a155-1",
    "q": "What did the 2024 antenna attack recover from a commercial AI chip?",
-   "options": [
-    "The user's password",
-    "The structure and settings of the model's layers",
-    "Every weight",
-    "The chip's price"
-   ],
+   "options": ["The password of the user who ran it", "The structure and settings of the model's layers", "The exact value of every single weight", "The pictures used to train the model"],
    "answer": [
     1
    ],
@@ -289,12 +279,7 @@
   {
    "id": "a155-2",
    "q": "What is the fix for data left in GPU memory?",
-   "options": [
-    "A bigger GPU",
-    "Clearing memory between users",
-    "A longer prompt",
-    "Turning off the fan"
-   ],
+   "options": ["Buying a GPU with more memory", "Clearing memory between users", "Giving each user a password", "Lowering the memory clock"],
    "answer": [
     1
    ],
@@ -303,12 +288,7 @@
   {
    "id": "a155-3",
    "q": "Why is the overhead of a confidential GPU small in many workloads?",
-   "options": [
-    "It uses no encryption",
-    "Encryption happens at the door, and the heavy work stays inside",
-    "The model is smaller",
-    "It skips layers"
-   ],
+   "options": ["It checks the user only once and then encrypts nothing at all", "Encryption happens at the door, and the heavy work stays inside", "It runs a smaller copy of the model that gives similar answers", "It skips the layers of the network that hold secret weights"],
    "answer": [
     1
    ],
@@ -317,12 +297,7 @@
   {
    "id": "a155-4",
    "q": "How do you stop a stolen camera from giving away its model?",
-   "options": [
-    "Hide the camera",
-    "Encrypt the weights with a device key and decrypt inside the accelerator",
-    "Use a longer cable",
-    "Delete the model daily"
-   ],
+   "options": ["Store the weights in a hidden folder and rename the file at each start", "Encrypt the weights with a device key and decrypt inside the accelerator", "Compress the weights so that a copied file is too small to be useful", "Download the model again every day and delete it in the evening"],
    "answer": [
     1
    ],
@@ -331,12 +306,7 @@
   {
    "id": "a155-5",
    "q": "What catches a flipped weight while the system runs?",
-   "options": [
-    "A new logo",
-    "ECC, a checksum over the weights, and a known test question",
-    "A faster clock",
-    "More users"
-   ],
+   "options": ["A faster clock, more memory, and a second copy of the weights file", "ECC, a checksum over the weights, and a known test question", "A longer training run, more data, and a higher test accuracy", "A password on the server, a firewall, and a daily backup"],
    "answer": [
     1
    ],

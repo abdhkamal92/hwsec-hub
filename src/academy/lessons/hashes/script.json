@@ -46,13 +46,13 @@
   ],
   "checkpoints": [
     {"after": "bday4", "q": "How strong is a 256-bit hash against collisions?", "options": ["256 bits", "128 bits", "23 bits"], "answer": 1, "why": "The number of pairs grows with the square of the tries, so half the exponent is enough."},
-    {"after": "mac4", "q": "Why is hashing the key followed by the message with SHA-256 not a safe MAC?", "options": ["It is slow", "The key is visible", "The digest is the internal state, so anyone can continue from it"], "answer": 2, "why": "This is the length-extension attack. HMAC's outer hash closes it."}
+    {"after": "mac4", "q": "Why is hashing the key followed by the message with SHA-256 not a safe MAC?", "options": ["SHA-256 is too slow for messages that are longer than one block", "The key can be read directly from the first bytes of the digest", "The digest is the internal state, so anyone can continue from it"], "answer": 2, "why": "This is the length-extension attack. HMAC's outer hash closes it."}
   ],
   "quiz": [
-    {"id": "a22-1", "q": "Which property fails first for a weakening hash?", "options": ["One-wayness", "Collision resistance", "Speed", "Key secrecy"], "answer": [1], "why": "It has the cheapest generic attack, about 2 to the half of the length."},
-    {"id": "a22-2", "q": "Why is a CRC useless against an attacker?", "options": ["It is only 16 bits", "It is linear and has no key, so it can be recomputed", "It is secret", "It is slow"], "answer": [1], "why": "It detects noise, not intent."},
+    {"id": "a22-1", "q": "Which property fails first for a weakening hash?", "options": ["Resistance to finding an input", "Collision resistance", "Fixed length of the output", "Speed on long messages"], "answer": [1], "why": "It has the cheapest generic attack, about 2 to the half of the length."},
+    {"id": "a22-2", "q": "Why is a CRC useless against an attacker?", "options": ["It has only 16 or 32 bits, so two messages can collide by accident", "It is linear and has no key, so it can be recomputed", "It is secret, so the receiver has no way to check it independently", "It detects single-bit errors only, and attackers change many bits"], "answer": [1], "why": "It detects noise, not intent."},
     {"id": "a22-3", "q": "In one SHA-256 round, how many registers are really computed?", "options": ["8", "6", "2", "64"], "answer": [2], "why": "Six of the eight simply take their neighbour's value."},
-    {"id": "a22-4", "q": "What limits the clock of a SHA-256 core?", "options": ["The rotations", "The long chain of 32-bit additions", "The constant ROM", "The padding"], "answer": [1], "why": "Rotations are wiring. Seven operands must be added in one cycle."},
+    {"id": "a22-4", "q": "What limits the clock of a SHA-256 core?", "options": ["The rotations of 32-bit words", "The long chain of 32-bit additions", "The table of round constants", "The padding of the last block"], "answer": [1], "why": "Rotations are wiring. Seven operands must be added in one cycle."},
     {"id": "a22-5", "q": "What should turn a PUF response into keys?", "options": ["Nothing, use it directly", "A CRC", "Error correction, then a KDF", "MD5"], "answer": [2], "why": "A response is secret but noisy and biased. A KDF makes it uniform and splits it by purpose."}
   ]
 }

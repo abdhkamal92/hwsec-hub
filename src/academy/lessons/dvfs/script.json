@@ -247,24 +247,14 @@
   {
    "after": "path4",
    "q": "You lower the voltage slowly at a fixed clock. Which operation tends to fail first?",
-   "options": [
-    "A register move",
-    "Multiplication, because its path is long",
-    "Nothing",
-    "All at the same moment"
-   ],
+   "options": ["A move between two registers, because it is so frequent", "Multiplication, because its path is long", "A jump, because the processor has to guess its target", "All of them at the same moment, since the clock is shared"],
    "answer": 1,
    "why": "The longest path has the least time to spare."
   },
   {
    "after": "rsa4",
    "q": "One half of a fast RSA signature was computed wrongly. What can the attacker do with it?",
-   "options": [
-    "Nothing",
-    "Find a secret prime with a common divisor",
-    "Read the memory",
-    "Slow the server"
-   ],
+   "options": ["Nothing, because half a signature is not valid", "Find a secret prime with a common divisor", "Sign other messages, but only for one hour", "Read the message that was being signed"],
    "answer": 1,
    "why": "The error is a multiple of one prime only, so the gcd with the public modulus reveals it."
   }
@@ -273,12 +263,7 @@
   {
    "id": "a123-1",
    "q": "Why did encrypted and checked memory not stop Plundervolt?",
-   "options": [
-    "The key was short",
-    "The fault happened inside the processor, before anything was written",
-    "Memory was too slow",
-    "It was switched off"
-   ],
+   "options": ["The key of the memory encryption was too short for a modern attack", "The fault happened inside the processor, before anything was written", "The check was only made once, when the enclave was first started", "The attacker could switch the encryption off with the same register"],
    "answer": [
     1
    ],
@@ -287,12 +272,7 @@
   {
    "id": "a123-2",
    "q": "What does Hertzbleed turn into a timing attack?",
-   "options": [
-    "Network delay",
-    "Power consumption that depends on data",
-    "Disk noise",
-    "Password length"
-   ],
+   "options": ["The delay of the network between two servers", "Power consumption that depends on data", "The noise of the disk when a file is read", "The number of characters in a password"],
    "answer": [
     1
    ],
@@ -301,12 +281,7 @@
   {
    "id": "a123-3",
    "q": "Constant-time code runs in the same number of cycles. Why can it still leak?",
-   "options": [
-    "Cycles are counted wrongly",
-    "The length of a cycle can change with the data",
-    "It does not leak",
-    "The code is too long"
-   ],
+   "options": ["The cycle counter is wrong when the processor is busy", "The length of a cycle can change with the data", "The code may be replaced by a newer version", "The number of cycles is a secret as well"],
    "answer": [
     1
    ],
@@ -315,12 +290,7 @@
   {
    "id": "a123-4",
    "q": "What is the best place to enforce a safe voltage limit?",
-   "options": [
-    "The operating system",
-    "Hardware, with a limit software cannot cross",
-    "The user's manual",
-    "The network"
-   ],
+   "options": ["The operating system, with a check in the driver", "Hardware, with a limit software cannot cross", "The user's manual, with a clear warning in it", "The application, before each secret operation"],
    "answer": [
     1
    ],
@@ -329,12 +299,7 @@
   {
    "id": "a123-5",
    "q": "What should software do with an RSA signature before sending it?",
-   "options": [
-    "Print it",
-    "Verify it, and drop it if wrong",
-    "Encrypt it twice",
-    "Wait one second"
-   ],
+   "options": ["Encrypt it with the public key", "Verify it, and drop it if wrong", "Compute it again at a lower voltage", "Wait a random time before sending"],
    "answer": [
     1
    ],

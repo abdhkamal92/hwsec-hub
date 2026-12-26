@@ -250,24 +250,14 @@
   {
    "after": "vo4",
    "q": "Your manager calls and urgently asks for a transfer. The voice sounds right. What is the best response?",
-   "options": [
-    "Listen carefully for errors",
-    "Hang up and call back on a number you already know",
-    "Ask for a video call",
-    "Send half"
-   ],
+   "options": ["Listen carefully for errors in the voice", "Hang up and call back on a number you already know", "Ask for a video call on the same line", "Ask a question about the last meeting"],
    "answer": 1,
    "why": "A procedure does not depend on whether the fake is good."
   },
   {
    "after": "no1",
    "q": "Somebody claims that an AI has broken AES-128. What is the best first reaction?",
-   "options": [
-    "Change to a shorter key",
-    "Ask for the published evidence, since there is no pattern to learn",
-    "Stop using encryption",
-    "Believe it"
-   ],
+   "options": ["Move to a longer key at once, since every cipher learns from data", "Ask for the published evidence, since there is no pattern to learn", "Stop using encryption until the claim has been investigated", "Test it by asking a chatbot to decrypt one of your own files"],
    "answer": 1,
    "why": "Attacks go around the cipher: people, code and leakage."
   }
@@ -276,12 +266,7 @@
   {
    "id": "a154-1",
    "q": "What is the main effect of AI on attacks so far?",
-   "options": [
-    "It broke modern ciphers",
-    "It lowered their cost and raised their number",
-    "It replaced all hackers",
-    "None"
-   ],
+   "options": ["It broke the ciphers that banks use", "It lowered their cost and raised their number", "It made physical access unnecessary", "It replaced human attackers entirely"],
    "answer": [
     1
    ],
@@ -290,12 +275,7 @@
   {
    "id": "a154-2",
    "q": "Why is \"look for spelling mistakes\" poor advice today?",
-   "options": [
-    "People cannot spell",
-    "Generated messages have no mistakes and use real details",
-    "Mail programs correct them",
-    "It never worked"
-   ],
+   "options": ["Real companies make just as many mistakes", "Generated messages have no mistakes and use real details", "Mail programs correct them before you can see", "Attackers now send only pictures and no text"],
    "answer": [
     1
    ],
@@ -304,12 +284,7 @@
   {
    "id": "a154-3",
    "q": "What did the 2025 DARPA competition show?",
-   "options": [
-    "Machines cannot read code",
-    "Automatic systems found and patched many planted and some real holes",
-    "Attackers always win",
-    "Patching costs millions per bug"
-   ],
+   "options": ["Automatic systems could find planted holes but could not patch any", "Automatic systems found and patched many planted and some real holes", "Human teams were cheaper and faster than every automatic system", "Attack tools improved so much that patching has become pointless"],
    "answer": [
     1
    ],
@@ -332,12 +307,7 @@
   {
    "id": "a154-5",
    "q": "Which advantage does the defender have?",
-   "options": [
-    "More computers",
-    "Access to the design and time before release",
-    "Better weather",
-    "Secret algorithms"
-   ],
+   "options": ["More computers than any attacker", "Access to the design and time before release", "Secret algorithms nobody can read", "Laws that attackers have to obey"],
    "answer": [
     1
    ],

@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { useEffect } from 'react'
 import { LESSONS } from '../academy/plan'
-import { useAcademyProgress } from '../academy/progress'
+import { lessonDone, useAcademyProgress } from '../academy/progress'
 import { nextPhdItem } from '../pages/phdUtil'
 import type { NewsItem, PhdItem } from './types'
 import { useCollection } from './store'
@@ -43,7 +43,7 @@ export function useWidgetSync() {
   const news = useNews()
   useEffect(() => {
     if (!Capacitor.isNativePlatform() || phd.loading) return
-    const data = widgetSummary(phd.items, LESSONS.filter((l) => progress[l.id]?.done).length, news.items)
+    const data = widgetSummary(phd.items, LESSONS.filter((l) => lessonDone(progress[l.id])).length, news.items)
     Bridge.update({ data: JSON.stringify(data) }).catch(() => {})
   }, [phd.items, phd.loading, progress, news.items])
 }

@@ -7,11 +7,13 @@ import { moduleQuestions } from '../academy/questions'
 import { type Example, EXAMPLES } from '../academy/review'
 import { QuizRun } from '../components/QuizRun'
 import type { Mcq } from '../content/quizzes'
+import { useOrder } from '../lib/shuffle'
 
 /** One attack: choose first, then the solution opens step by step. */
 function ExampleCard({ ex, n, hue, onSolved }: { ex: Example; n: number; hue: string; onSolved: () => void }) {
   const [pick, setPick] = useState<number | null>(null)
   const [shown, setShown] = useState(1)
+  const [order] = useOrder(ex, [ex.options.length])
   const lesson = LESSONS.find((l) => l.id === ex.lesson)
   const next = () => { setShown(shown + 1); if (shown + 1 === ex.steps.length) onSolved() }
   return (
@@ -20,8 +22,8 @@ function ExampleCard({ ex, n, hue, onSolved }: { ex: Example; n: number; hue: st
       <p className="mt-3 text-ink-200">{ex.scene}</p>
       <p className="mt-3 font-semibold">{ex.ask}</p>
       <div className="mt-3 space-y-2">
-        {ex.options.map((o, i) => {
-          const done = pick !== null, right = i === ex.answer
+        {order.map((i) => {
+          const o = ex.options[i], done = pick !== null, right = i === ex.answer
           return (
             <button key={o} disabled={done} onClick={() => setPick(i)} className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm ${done ? (right ? 'border-emerald-400/60 bg-emerald-500/10' : i === pick ? 'border-rose-400/60 bg-rose-500/10' : 'border-white/[.06] opacity-60') : 'border-white/[.1] hover:bg-white/[.04]'}`}>
               <span className="flex-1">{o}</span>{done && right && <CheckCircle2 size={18} className="shrink-0 text-emerald-300" />}{done && i === pick && !right && <XCircle size={18} className="shrink-0 text-rose-300" />}

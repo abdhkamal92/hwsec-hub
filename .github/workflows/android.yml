@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write # proves to the update server that a build comes from this workflow on main
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -58,3 +59,7 @@ jobs:
           gh release create apk-latest hwsec-hub-debug.apk --prerelease --target "$GITHUB_SHA" \
             --title "Latest APK (main @ ${GITHUB_SHA::7})" \
             --notes "Debug APK built automatically from the latest commit on main. Install on Android: download, open, allow installs from this source."
+      # The update button inside the app. Only a new version number in package.json and build.gradle reaches the phones.
+      - name: Publish to the in-app updater
+        if: github.ref == 'refs/heads/main'
+        run: node scripts/publish-app.mjs hwsec-hub-debug.apk

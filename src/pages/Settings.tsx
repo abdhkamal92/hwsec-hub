@@ -1,4 +1,6 @@
 import { BookMarked, Cloud, Download, Info, KeyRound, LayoutGrid, LogOut, RefreshCw, ShieldCheck, Upload } from 'lucide-react'
+import { UpdatePanel } from '../components/UpdatePanel'
+import { canUpdate } from '../lib/update'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { DEFAULT_TABS, getTabs, NAV, TABS_KEY, useTheme } from '../App'
@@ -148,6 +150,7 @@ export default function SettingsPage() {
         </details>
       </Section>
 
+      {canUpdate && <Section title="App updates" icon={<RefreshCw size={18} />}><UpdatePanel /></Section>}
       <Section title={`About · version ${__APP_VERSION__}`} icon={<Info size={18} />}>
         <div className="max-h-80 space-y-1 overflow-y-auto text-sm text-ink-300">
           {changelog.split('\n').filter((l) => l.trim() && !l.startsWith('# ')).map((l, i) => l.startsWith('## ') ? <div key={i} className="pt-2 font-display font-bold text-ink-100">{l.slice(3)}</div> : <div key={i} className="pl-3">{l.replace(/^- /, '• ')}</div>)}

@@ -284,12 +284,7 @@
   {
    "id": "a141-1",
    "q": "What wrong assumption does a relay attack use?",
-   "options": [
-    "That keys are random",
-    "That whoever can answer must be near",
-    "That cars have batteries",
-    "That codes expire"
-   ],
+   "options": ["That a random code cannot be guessed", "That whoever can answer must be near", "That a cipher cannot be broken quickly", "That a code expires after its first use"],
    "answer": [
     1
    ],
@@ -312,12 +307,7 @@
   {
    "id": "a141-3",
    "q": "Why must the key's reply time be fixed and known?",
-   "options": [
-    "To save battery",
-    "A microsecond of unknown delay equals hundreds of metres",
-    "To hide the key",
-    "So the car can sleep"
-   ],
+   "options": ["An unknown delay lets the attacker compute the key", "A microsecond of unknown delay equals hundreds of metres", "A long delay lets the car's receiver fall asleep", "A variable delay costs more energy than the battery has"],
    "answer": [
     1
    ],
@@ -326,12 +316,7 @@
   {
    "id": "a141-4",
    "q": "Why is the UWB pulse pattern secret?",
-   "options": [
-    "To save spectrum",
-    "So an attacker cannot send a pulse early and look nearer",
-    "To make it louder",
-    "It is not secret"
-   ],
+   "options": ["So that other cars nearby do not answer by mistake", "So an attacker cannot send a pulse early and look nearer", "So that the pulses can be heard over a longer distance", "So that the key saves energy when it is not needed"],
    "answer": [
     1
    ],
@@ -340,12 +325,7 @@
   {
    "id": "a141-5",
    "q": "What did the old transport cards teach?",
-   "options": [
-    "Secret ciphers are safer",
-    "A secret cipher is an unreviewed cipher",
-    "Cards need batteries",
-    "Relays are impossible"
-   ],
+   "options": ["A secret cipher takes longer to break", "A secret cipher is an unreviewed cipher", "A card without a battery is not secure", "A shorter range makes a cipher stronger"],
    "answer": [
     1
    ],

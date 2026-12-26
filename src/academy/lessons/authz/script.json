@@ -265,12 +265,7 @@
   {
    "after": "dep3",
    "q": "A print service may read every file. You ask it for a secret file and it prints it. What should have been checked?",
-   "options": [
-    "The printer's password",
-    "The permission of the person who asked",
-    "The size of the file",
-    "The network cable"
-   ],
+   "options": ["The password of the print service", "The permission of the person who asked", "The permission of the print service", "The size and the type of the file"],
    "answer": 1,
    "why": "This is the confused deputy: it used its own power for somebody else's request."
   }
@@ -279,12 +274,7 @@
   {
    "id": "a05-1",
    "q": "What is the practical gain of roles (RBAC)?",
-   "options": [
-    "Every person gets a unique rule",
-    "Permissions follow the job, so a move changes one line",
-    "No reviews are needed",
-    "It replaces passwords"
-   ],
+   "options": ["Every person gets a rule of their own, which is easier to check", "Permissions follow the job, so a move changes one line", "Nobody needs a password, because the role is proof enough", "Permissions never change, so no reviews are needed any more"],
    "answer": [
     1
    ],
@@ -307,12 +297,7 @@
   {
    "id": "a05-3",
    "q": "Why least privilege, even for people you trust?",
-   "options": [
-    "It is cheaper",
-    "A stolen account then does limited damage",
-    "It speeds up the network",
-    "It is easier to type"
-   ],
+   "options": ["Fewer permissions make the network faster", "A stolen account then does limited damage", "People then need fewer passwords to remember", "It proves that you do not trust them"],
    "answer": [
     1
    ],
@@ -321,12 +306,7 @@
   {
    "id": "a05-4",
    "q": "What does zero trust change?",
-   "options": [
-    "It removes logins",
-    "Being inside the network no longer counts as proof",
-    "It trusts only the firewall",
-    "It is a product to install"
-   ],
+   "options": ["Users log in once and are trusted for the whole day", "Being inside the network no longer counts as proof", "The firewall becomes the only thing that is trusted", "Nobody can reach any service from outside the building"],
    "answer": [
     1
    ],

@@ -47,13 +47,13 @@
   ],
   "checkpoints": [
     {"after": "meas5", "q": "Malware runs, then tries to restore the old PCR value. Can it?", "options": ["Yes, it writes the old value", "No, a PCR can only be extended", "Yes, after a delay", "Only with the server's help"], "answer": 1, "why": "The new value always hashes the old one in, so nothing can be taken out."},
-    {"after": "quote5", "q": "Why does the server send a new nonce each time?", "options": ["To encrypt the answer", "So an old, clean quote cannot be replayed", "To save bandwidth", "To pick the key"], "answer": 1, "why": "Without freshness the device could attest its own past."}
+    {"after": "quote5", "q": "Why does the server send a new nonce each time?", "options": ["So that nobody on the network can read the quote", "So an old, clean quote cannot be replayed", "So that the device can choose a new signing key", "So that the server can measure the network delay"], "answer": 1, "why": "Without freshness the device could attest its own past."}
   ],
   "quiz": [
-    {"id": "a44-1", "q": "How does measured boot differ from secure boot?", "options": ["It is faster", "It records what ran instead of refusing it", "It needs no hash", "It encrypts the firmware"], "answer": [1], "why": "A verifier decides later. Most platforms do both."},
+    {"id": "a44-1", "q": "How does measured boot differ from secure boot?", "options": ["It stops the start when a hash is wrong", "It records what ran instead of refusing it", "It encrypts the firmware before running it", "It checks the firmware only once a year"], "answer": [1], "why": "A verifier decides later. Most platforms do both."},
     {"id": "a44-2", "q": "In DICE, what happens when the firmware changes?", "options": ["The device refuses to start", "All derived secrets and keys change", "The UDS is erased", "Nothing"], "answer": [1], "why": "The measurement is mixed into the secret handed to the next stage."},
-    {"id": "a44-3", "q": "Which weakness does a discrete TPM have?", "options": ["It is too slow", "The bus between it and the processor can be probed", "It has no key", "It cannot sign"], "answer": [1], "why": "The wires on the board are outside its boundary."},
-    {"id": "a44-4", "q": "Why do side channels still reach into a TEE?", "options": ["The TEE has no key", "It shares caches and power with the rest of the processor", "It is encrypted", "It is small"], "answer": [1], "why": "Isolation is logical, while the physics is shared."},
+    {"id": "a44-3", "q": "Which weakness does a discrete TPM have?", "options": ["It cannot sign anything without the processor's help", "The bus between it and the processor can be probed", "It forgets its keys whenever the power is removed", "It is trusted only as long as the disk is encrypted"], "answer": [1], "why": "The wires on the board are outside its boundary."},
+    {"id": "a44-4", "q": "Why do side channels still reach into a TEE?", "options": ["It has no memory encryption, so its data is in the clear", "It shares caches and power with the rest of the processor", "It runs with the same rights as the operating system", "It uses weaker ciphers than the rest of the system does"], "answer": [1], "why": "Isolation is logical, while the physics is shared."},
     {"id": "a44-5", "q": "What does a chip certificate not cover?", "options": ["The chip", "The tested configuration", "How your product uses the chip", "The attacker level"], "answer": [2], "why": "It covers a defined target, configuration and attacker."}
   ]
 }
