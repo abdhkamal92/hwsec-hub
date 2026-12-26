@@ -88,7 +88,7 @@ export default function ChapterPage() {
     <div className="space-y-6">
       <div className="relative overflow-hidden rounded-3xl border border-white/[.06] p-6 md:p-8" style={{ background: `radial-gradient(600px 240px at 90% 0%, ${art.hue}33, transparent), linear-gradient(180deg, rgb(var(--ink-900)), rgb(var(--ink-950)))` }}>
         <div className="flex items-center justify-between text-sm">
-          <Link to="/book" className="text-ink-400 hover:text-ink-100">← All chapters</Link>
+          <Link to="/book/contents" className="text-ink-400 hover:text-ink-100">← All chapters</Link>
           <div className="flex gap-2">
             {n > 1 && <button className="btn-ghost px-2" onClick={() => nav(`/book/${n - 1}`)} aria-label="Previous chapter"><ChevronLeft size={16} /></button>}
             {n < 9 && <button className="btn-ghost px-2" onClick={() => nav(`/book/${n + 1}`)} aria-label="Next chapter"><ChevronRight size={16} /></button>}

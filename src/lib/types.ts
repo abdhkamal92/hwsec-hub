@@ -73,7 +73,26 @@ export interface PhdItem {
   due: string // ISO date
   progress: number // 0..100
   dependsOn: string[]
+  steps?: PhdStep[] // when present, they set `progress`
+  docIds?: string[] // papers in the library
+  doneAt?: string // ISO date
   createdAt: string
+  updatedAt: string
+}
+
+export interface PhdStep { id: string; text: string; done: boolean }
+
+export type LogKind = 'work' | 'idea' | 'decision' | 'blocker' | 'meeting'
+/** One line of the PhD journal. */
+export interface LogEntry { id: string; date: string; kind: LogKind; text: string; minutes?: number; itemId?: string; createdAt: string; updatedAt: string }
+
+/** The daily check: one record per day, so devices that answer on the same day share it. */
+export interface DailyRecord {
+  id: string // yyyy-mm-dd
+  qs: string[] // question references, see lib/daily.ts
+  answers: Record<string, number[]>
+  right: Record<string, boolean>
+  doneAt?: string
   updatedAt: string
 }
 
@@ -122,6 +141,8 @@ export interface CollectionMap {
   bookmarks: Bookmark
   collections: DocCollection
   highlights: Highlight
+  journal: LogEntry
+  daily: DailyRecord
 }
 export type CollectionName = keyof CollectionMap
-export const COLLECTION_NAMES: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks', 'collections', 'highlights']
+export const COLLECTION_NAMES: CollectionName[] = ['docs', 'phd', 'quizAttempts', 'reading', 'bookmarks', 'collections', 'highlights', 'journal', 'daily']

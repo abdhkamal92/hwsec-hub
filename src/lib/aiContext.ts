@@ -55,7 +55,9 @@ export async function recentThreads() { return ((await get('__index', db)) as { 
 
 /* ---- preset prompts ---- */
 export interface Preset { id: string; label: string; prompt: string }
+export const DISCUSS_PRESET: Preset = { id: 'discuss', label: 'Discuss it with me', prompt: 'Let us discuss this paper like a supervisor and a PhD student. Ask me one question at a time, starting with the problem and the threat model, then the method, the evidence and the limits, and finally how it could serve my own research. Wait for my answer, say plainly what is right, wrong or missing in it and cite the page, then ask the next question. Start now with the first question only.' }
 export const DOC_PRESETS: Preset[] = [
+  DISCUSS_PRESET,
   { id: 'summary', label: 'Summarise', prompt: 'Summarise this paper for a hardware-security PhD researcher: problem, threat model, method, key results (with numbers), and what is genuinely new. Cite pages.' },
   { id: 'novelty', label: 'Extract novelty', prompt: 'What exactly is novel here compared with prior work the paper cites? List each claimed contribution, the evidence for it (cite pages), and whether the evidence is convincing.' },
   { id: 'critique', label: 'Critique method', prompt: 'Critique the methodology as a demanding reviewer at CHES/HOST would: threat-model gaps, unrealistic assumptions, missing baselines, statistical weaknesses, reproducibility. Cite pages. End with the 3 questions you would ask the authors.' },

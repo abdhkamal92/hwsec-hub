@@ -157,7 +157,7 @@ export default function SettingsPage() {
         </div>
       </Section>
 
-      <div className="text-center text-xs text-ink-500">Hardware Security Hub · reference book “Hardware Security: Zero to Hero” © its author</div>
+      <div className="text-center text-xs text-ink-500">Hardware Security Hub · book “Hardware Security: Zero to Hero” © its author</div>
     </div>
   )
 }

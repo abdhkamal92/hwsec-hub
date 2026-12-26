@@ -1,153 +1,108 @@
-import { ArrowRight, CalendarClock, Clapperboard, ExternalLink, FileText, FlaskConical, Flag, GraduationCap, Library, Newspaper, Play, Sparkles, Target, Upload } from 'lucide-react'
-import { useMemo } from 'react'
+import { ArrowRight, BookOpen, Flame, FlaskConical, GraduationCap, Library, Newspaper, Play, Plus, Sparkles } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { lessonOfLab, LESSONS, MODULES } from '../academy/plan'
+import { LESSONS, MODULES } from '../academy/plan'
 import { lessonDone, lessonStarted, upNext, useAcademyProgress } from '../academy/progress'
+import { DailyCheck } from '../components/DailyCheck'
+import { PaperTalk } from '../components/PaperTalk'
+import { ItemModal } from '../components/phd/ItemModal'
+import { ItemWork } from '../components/phd/ItemWork'
+import { Overview } from '../components/phd/Overview'
+import { usePhd } from '../components/phd/usePhd'
+import { Bar } from '../components/ui'
 import { LABS } from '../labs'
+import { useFocus } from '../lib/focus'
 import { markRead, useNews } from '../lib/news'
-import { getDocPos } from '../lib/readingPos'
 import { useCollection } from '../lib/store'
-import { daysBetween, nextPhdItem, today } from './phdUtil'
+import type { PhdItem } from '../lib/types'
+import { template } from './phdTemplate'
+import { activeDays, addDays, dueLabel, nextPhdItem, showDay, streak, today } from './phdUtil'
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening' }
-const dueLabel = (due: string) => { const d = daysBetween(today(), due); return d < 0 ? `${-d} days overdue` : d === 0 ? 'due today' : `in ${d} days` }
 
-/** Daily dashboard: the next lesson, where you stopped reading, what is next in the PhD, what is new in the field. */
+/** The day's page: the PhD first, then a short check, a paper to discuss, the Academy, and a door to everything else. */
 export default function HomePage() {
-  const progress = useAcademyProgress()
-  const attempts = useCollection('quizAttempts')
-  const phd = useCollection('phd')
-  const docs = useCollection('docs')
-  const news = useNews()
-  const done = LESSONS.filter((l) => lessonDone(progress[l.id])).length
-  const pct = Math.round((done / LESSONS.length) * 100)
-  const lesson = upNext(LESSONS, progress)[0] ?? LESSONS[0]
-  const mod = MODULES.find((m) => m.lessons.includes(lesson))!
-  const started = lessonStarted(progress[lesson.id])
-  const avg = attempts.items.length ? attempts.items.reduce((a, x) => a + x.score / x.total, 0) / attempts.items.length : null
-  const next = nextPhdItem(phd.items)
-  const milestone = useMemo(() => phd.items.filter((i) => i.kind === 'milestone' && i.status !== 'done').sort((a, b) => a.due.localeCompare(b.due))[0], [phd.items])
-  const docPos = getDocPos()
-  const lastDoc = docPos ? docs.items.find((d) => d.id === docPos.docId) : undefined
-  const fresh = useMemo(() => {
-    const unread = news.items.filter((n) => !news.isRead(n))
-    const ranked = [...unread.filter((n) => news.isNew(n)), ...unread.filter((n) => !news.isNew(n))]
-    return ranked.slice(0, 4)
-  }, [news])
-  const newCount = news.items.filter((n) => news.isNew(n)).length
-  const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  const phd = usePhd(), daily = useCollection('daily'), docs = useCollection('docs'), attempts = useCollection('quizAttempts')
+  const progress = useAcademyProgress(), news = useNews(), { focus } = useFocus()
+  const [open, setOpen] = useState<PhdItem | null>(null)
+  const now = today(), days = useMemo(() => activeDays(daily.items, phd.journal), [daily.items, phd.journal]), row = streak(days, now)
+  // what is being timed, else what was started, else what the plan says comes next
+  const task = phd.items.find((i) => i.id === focus?.itemId && i.status !== 'done') ?? phd.items.filter((i) => i.status === 'in-progress').sort((a, b) => a.due.localeCompare(b.due))[0] ?? nextPhdItem(phd.items)
+  const done = LESSONS.filter((l) => lessonDone(progress[l.id])).length, pct = Math.round((done / LESSONS.length) * 100)
+  const lesson = upNext(LESSONS, progress)[0] ?? LESSONS[0], mod = MODULES.find((m) => m.lessons.includes(lesson))!
+  const avg = attempts.items.length ? Math.round((attempts.items.reduce((a, x) => a + x.score / x.total, 0) / attempts.items.length) * 100) : null
+  const books = docs.items.filter((d) => d.category === 'book').length + 1, fresh = news.items.filter((n) => !news.isRead(n)).slice(0, 3), newCount = news.items.filter(news.isNew).length
 
   return (
     <div className="space-y-5">
-      <section className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <div className="text-xs text-ink-400">{date}</div>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">{greet()}</h1>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div><div className="text-xs text-ink-400">{showDay(now, { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1 className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">{greet()}</h1></div>
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1.5">{Array.from({ length: 7 }, (_, k) => addDays(now, k - 6)).map((d) => <span key={d} title={`${showDay(d)}${days.has(d) ? ': active' : ''}`} className="text-center"><span className={`block h-3 w-3 rounded-full ${days.has(d) ? 'bg-emerald-400' : d === now ? 'border-2 border-amber-400' : 'bg-white/10'}`} /><span className="text-[10px] text-ink-400">{showDay(d, { weekday: 'narrow' })}</span></span>)}</div>
+          <span className="flex items-center gap-1 text-sm font-semibold"><Flame size={16} className={row ? 'text-amber-300' : 'text-ink-500'} /> {row} day{row === 1 ? '' : 's'}</span>
         </div>
-        <div className="flex gap-2 text-xs">
-          <span className="chip"><Clapperboard size={12} /> {done} of {LESSONS.length} lessons</span>
-          {avg !== null && <span className="chip"><GraduationCap size={12} /> quiz {Math.round(avg * 100)}%</span>}
-        </div>
-      </section>
+      </header>
 
-      {/* Continue */}
-      <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <Link to={`/academy/${lesson.id}`} className="card card-hover relative overflow-hidden p-4">
-          <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full" style={{ background: `radial-gradient(circle, ${mod.hue}40, transparent 70%)` }} />
-          <div className="relative flex items-center gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{ background: mod.hue, color: '#120c07' }}><Play size={24} fill="currentColor" className="ml-1" /></span>
-            <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-ink-300">{started ? 'Continue the Academy' : done ? 'Next in the Academy' : 'Start the Academy'}</div>
-              <div className="mt-1 line-clamp-2 font-bold leading-snug">{lesson.title}</div>
-              <div className="mt-1 text-xs text-ink-400">Module {mod.num}: {mod.title}{lesson.minutes ? ` · ${lesson.minutes} min` : ''}</div>
-            </div>
-          </div>
-          <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: mod.hue }} /></div>
-        </Link>
-        {lastDoc && docPos ? (
-          <Link to={`/read/${lastDoc.id}`} className="card card-hover p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink-300"><FileText size={15} className="text-amber-300" /> Continue reading</div>
-            <div className="mt-2 line-clamp-2 font-bold leading-snug">{lastDoc.title}</div>
-            <div className="mt-1 text-xs text-ink-400">Page {docPos.page} of {docPos.pages}</div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full bg-amber-400" style={{ width: `${(docPos.page / docPos.pages) * 100}%` }} /></div>
-          </Link>
-        ) : (
-          <Link to="/library" className="card card-hover flex items-center gap-3 p-4">
-            <Upload size={20} className="shrink-0 text-amber-300" />
-            <div><div className="font-bold">Add books and papers</div><div className="text-xs text-ink-400">Upload PDFs from your device or Google Drive, read them here and ask the AI about them.</div></div>
-          </Link>
-        )}
-      </section>
-
-      {/* Academy */}
-      <section>
-        <div className="mb-2 flex items-end justify-between"><h2 className="text-base font-bold">Academy modules</h2><Link to="/academy" className="flex items-center gap-1 text-sm text-indigo-300">All lessons <ArrowRight size={14} /></Link></div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {MODULES.map((m) => {
-            const seen = m.lessons.filter((l) => lessonDone(progress[l.id])).length
-            return (
-              <Link key={m.num} to={`/academy#m-${m.num}`} className="card card-hover flex min-w-0 items-center gap-3 p-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lg" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-semibold leading-snug">{m.title}</div>
-                  <div className="text-xs text-ink-400">{seen} of {m.lessons.length} lessons</div>
-                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full" style={{ width: `${(seen / m.lessons.length) * 100}%`, background: m.hue }} /></div>
+      {/* two columns on a laptop; on a phone one column in the order PhD, check, paper, Academy */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-start">
+        <div className="contents lg:block lg:space-y-4">
+          <section className="card order-1 space-y-5 p-5" aria-label="PhD progress">
+            <div className="flex items-center justify-between"><h2 className="text-lg font-bold">My PhD</h2><Link to="/phd" className="flex items-center gap-1 text-sm text-indigo-300">Open the tracker <ArrowRight size={14} /></Link></div>
+            {phd.loading ? <div className="h-60 animate-pulse rounded-xl bg-white/[.03]" /> : phd.items.length === 0 ? (
+              <div className="space-y-3 rounded-xl border border-dashed border-white/15 p-5">
+                <p className="font-semibold">There is no plan yet, so there is no progress to show.</p>
+                <p className="text-sm text-ink-400">Start from a ready plan with phases, steps and milestones and change its dates, or add your first task yourself.</p>
+                <div className="flex flex-wrap gap-2"><button className="btn-primary" onClick={async () => { for (const t of template()) await phd.save(t) }}><Sparkles size={16} /> Start from a ready plan</button><Link to="/phd?add=1" className="btn-ghost"><Plus size={16} /> Add my first task</Link></div>
+              </div>
+            ) : (<>
+              <Overview phd={phd} onMilestone={setOpen} />
+              {task ? (
+                <div className="rounded-xl border border-white/[.08] bg-ink-850/60 p-4">
+                  <button className="mb-3 block w-full text-left" onClick={() => setOpen(task)}><span className="text-xs text-ink-400">Work on this today · {task.phase} · <span className={task.due < now ? 'text-rose-300' : ''}>{dueLabel(task.due)}</span></span><span className="block font-bold leading-snug hover:text-indigo-300">{task.title}</span></button>
+                  <ItemWork key={task.id} item={task} phd={phd} />
                 </div>
-              </Link>
-            )
-          })}
+              ) : <p className="text-sm text-emerald-300">Everything in the plan is done.</p>}
+            </>)}
+          </section>
+          <div className="order-3"><PaperTalk /></div>
         </div>
-      </section>
-
-      {/* PhD */}
-      <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <Link to="/phd" className="card card-hover p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-ink-300"><Target size={15} className="text-teal-300" /> Next PhD task</div>
-          {next ? (<>
-            <div className="mt-2 font-bold leading-snug">{next.title}</div>
-            <div className="mt-1 flex items-center gap-2 text-xs text-ink-400"><CalendarClock size={12} /> {next.phase} · {dueLabel(next.due)}</div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full rounded-full bg-teal-400" style={{ width: `${next.progress}%` }} /></div>
-          </>) : <div className="mt-2 text-sm text-ink-400">No open tasks. Add your plan in the PhD tracker.</div>}
-        </Link>
-        <Link to="/phd" className="card card-hover p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-ink-300"><Flag size={15} className="text-rose-300" /> Next milestone</div>
-          {milestone ? (<>
-            <div className="mt-2 font-bold leading-snug">{milestone.title}</div>
-            <div className="mt-1 text-xs text-ink-400">{milestone.due} · {dueLabel(milestone.due)}</div>
-          </>) : <div className="mt-2 text-sm text-ink-400">No milestones yet.</div>}
-        </Link>
-      </section>
-
-      {/* News */}
-      <section className="card p-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-semibold"><Newspaper size={16} className="text-amber-300" /> Latest in hardware security {newCount > 0 && <span className="chip text-[10px] text-amber-200">{newCount} new</span>}</div>
-          <Link to="/news" className="shrink-0 text-sm text-indigo-300">All news →</Link>
+        <div className="contents lg:block lg:space-y-4">
+          <div className="order-2"><DailyCheck days={row} /></div>
+          <section className="card order-4 flex flex-col gap-4 p-5" aria-label="Academy progress">
+            <div className="flex items-center justify-between"><h2 className="font-bold">Academy</h2><Link to="/academy" className="flex items-center gap-1 text-sm text-indigo-300">All lessons <ArrowRight size={14} /></Link></div>
+            <div><div className="mb-1.5 flex justify-between text-sm"><span>{done} of {LESSONS.length} lessons finished</span><b>{pct}%</b></div><Bar value={pct} className="h-2" /></div>
+            <Link to={`/academy/${lesson.id}`} className="flex items-center gap-4 rounded-xl border border-white/[.08] p-3 hover:border-indigo-400/50">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full" style={{ background: mod.hue, color: '#120c07' }}><Play size={20} fill="currentColor" className="ml-0.5" /></span>
+              <span className="min-w-0"><span className="block text-xs text-ink-400">{lessonStarted(progress[lesson.id]) ? 'Continue' : 'Next lesson'}{lesson.minutes ? ` · ${lesson.minutes} min` : ''}</span><span className="block font-bold leading-snug">{lesson.title}</span></span>
+            </Link>
+            <div>
+              <div className="mb-2 text-xs text-ink-400">Modules</div>
+              <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+                {MODULES.map((m) => { const seen = m.lessons.filter((l) => lessonDone(progress[l.id])).length; return <Link key={m.num} to={`/academy#m-${m.num}`} title={`${m.title}: ${seen} of ${m.lessons.length}`} aria-label={`${m.title}: ${seen} of ${m.lessons.length} lessons`} className="rounded-lg p-1.5 text-center text-lg hover:brightness-125" style={{ background: m.hue + '22' }}>{m.icon}<Bar value={(seen / m.lessons.length) * 100} color={m.hue} className="mt-1 h-1" /></Link> })}
+              </div>
+            </div>
+          </section>
         </div>
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-          {fresh.map((n) => (
-            <a key={n.id} href={n.url} target="_blank" rel="noreferrer" onClick={() => markRead(n.id)} className="group flex min-w-0 flex-col rounded-xl border border-white/[.07] bg-ink-850/60 p-3 transition hover:border-indigo-400/40">
-              <div className="flex items-center gap-2 text-[11px] text-ink-400"><span className="chip max-w-[60%] truncate">{n.source}</span><span>{n.published.slice(0, 10)}</span>{news.isNew(n) && <span className="font-bold text-amber-300">new</span>}</div>
-              <div className="mt-2 line-clamp-2 break-words text-sm font-semibold leading-snug">{n.title}</div>
-              <p className="mt-1 line-clamp-2 break-words text-xs leading-relaxed text-ink-400">{n.summary}</p>
-              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-semibold text-indigo-300">{n.thumb ? <><Play size={12} /> Watch</> : <><ExternalLink size={12} /> Open</>}</span>
-            </a>
-          ))}
-          {fresh.length === 0 && <div className="text-sm text-ink-400">{news.items.length ? 'You are all caught up.' : 'Loading the feed…'}</div>}
-        </div>
-      </section>
+      </div>
 
-      {/* Quick actions */}
-      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <section aria-label="Everything else" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {[
-          { to: '/quiz', icon: GraduationCap, label: 'Take a quiz', c: 'text-violet-300' },
-          { to: '/labs', icon: FlaskConical, label: `${LABS.filter(lessonOfLab).length} labs`, c: 'text-emerald-300' },
-          { to: '/library', icon: Library, label: `Library (${docs.items.length})`, c: 'text-amber-300' },
-          { to: '/assistant', icon: Sparkles, label: 'Ask the AI', c: 'text-indigo-300' },
-        ].map((a) => (
-          <Link key={a.to} to={a.to} className="card card-hover flex items-center gap-2 p-3 text-sm font-semibold"><a.icon size={16} className={a.c} /> {a.label}</Link>
-        ))}
+          { to: '/library', icon: Library, label: 'Library', sub: `${docs.items.length} item${docs.items.length === 1 ? '' : 's'}` },
+          { to: '/book', icon: BookOpen, label: 'Books', sub: `${books} on the shelf` },
+          { to: '/labs', icon: FlaskConical, label: 'Labs', sub: `${LABS.length} to try` },
+          { to: '/quiz', icon: GraduationCap, label: 'Quizzes', sub: avg === null ? 'none taken yet' : `average ${avg}%` },
+          { to: '/news', icon: Newspaper, label: 'News', sub: newCount ? `${newCount} new` : `${news.items.length} items` },
+          { to: '/assistant', icon: Sparkles, label: 'AI assistant', sub: 'ask anything' },
+        ].map((a) => <Link key={a.to} to={a.to} className="card card-hover flex items-center gap-3 p-3"><a.icon size={18} className="shrink-0 text-indigo-300" /><span className="min-w-0"><b className="block text-sm">{a.label}</b><span className="block truncate text-xs text-ink-400">{a.sub}</span></span></Link>)}
       </section>
+
+      {fresh.length > 0 && (
+        <section className="card p-4">
+          <div className="flex items-center justify-between"><h2 className="font-bold">Latest in hardware security</h2><Link to="/news" className="text-sm text-indigo-300">All news →</Link></div>
+          <div className="mt-1 divide-y divide-white/[.06]">{fresh.map((n) => <a key={n.id} href={n.url} target="_blank" rel="noreferrer" onClick={() => markRead(n.id)} className="block py-2.5 hover:text-indigo-300"><span className="line-clamp-2 text-sm font-semibold">{n.title}</span><span className="text-xs text-ink-400">{n.source} · {n.published.slice(0, 10)}</span></a>)}</div>
+        </section>
+      )}
+      <ItemModal open={open} phd={phd} docs={docs.items} onClose={() => setOpen(null)} onOpen={setOpen} />
     </div>
   )
 }

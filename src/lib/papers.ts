@@ -6,7 +6,8 @@
  * link is kept instead.
  */
 import { hasNativeHttp, nativeRequest } from './http'
-import type { LibraryDoc } from './types'
+import { nowIso, uid } from './store'
+import type { LibraryDoc, NewsItem } from './types'
 
 export const native = hasNativeHttp
 
@@ -198,4 +199,10 @@ export function findDuplicate(docs: LibraryDoc[], m: { doi?: string; arxivId?: s
     (m.arxivId && d.arxivId === m.arxivId) ||
     (m.isbn && d.isbn === m.isbn) ||
     (t.length > 20 && normTitle(d.title) === t)))
+}
+
+/** A library item made from a news item. The PDF is fetched from the Library when the user wants it. */
+export function docFromNews(n: NewsItem): LibraryDoc {
+  const ref = parseRef(n.url) ?? {}
+  return { id: uid(), title: n.title, authors: n.authors ?? '', category: n.sourceKind === 'blog' ? 'article' : 'paper', tags: n.tags, url: n.url, arxivId: ref.arxivId, doi: ref.doi, abstract: n.summary, notes: '', status: 'to-read', chapterLinks: [], createdAt: nowIso(), updatedAt: nowIso() }
 }

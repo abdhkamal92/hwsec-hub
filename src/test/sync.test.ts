@@ -52,6 +52,16 @@ describe('sync', () => {
     expect(phone.docs.size).toBe(9)
     expect(Object.fromEntries(laptop.docs)).toEqual(Object.fromEntries(phone.docs))
   })
+  it('after an update, reads what an older version of the app passed over', async () => {
+    const day = new Map<string, Obj>([['2027-01-01', { id: '2027-01-01', qs: ['a'], updatedAt: '1' }]]), other = new Map<string, Obj>([['2027-01-01', { id: '2027-01-01', qs: ['b'], updatedAt: '2' }]])
+    const run = (m: Map<string, Obj>, shadow: Shadow) => syncOnce({ sources: [{ name: 'daily', deletes: true, change: async (f) => f(m) }], remote: cloud.remote, shadow, save: async () => {}, files: { get: async () => null, remove: async () => {} } })
+    await run(day, newShadow('me'))
+    phone.edit('a', { title: 'A' })
+    await phone.sync() // does not know "daily"
+    await run(other, phone.shadow)
+    expect(other.get('2027-01-01')!.qs).toEqual(['b'])
+    expect(cloud.rows.get('daily/2027-01-01')!.data!.qs).toEqual(['b'])
+  })
   it('settles: a second sync sends nothing', async () => {
     phone.edit('a', { title: 'A', year: undefined, tags: ['x'] })
     await settle()

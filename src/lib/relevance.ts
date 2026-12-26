@@ -9,6 +9,10 @@ const STOP = new Set('the a an and or of to in on for with by is are was were be
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9+\- ]/g, ' ')
 const words = (s: string) => norm(s).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w))
 
+const DEFAULT_KEYWORDS = 'PUF, side-channel, fault injection, hardware Trojan, Rowhammer, post-quantum hardware, TEE, IoT authentication'
+export const loadKeywords = () => localStorage.getItem('hwsec.news.keywords') ?? DEFAULT_KEYWORDS
+export const splitKeywords = (s: string) => s.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean)
+
 export type Profile = Map<string, number>
 export function buildProfile(keywords: string[], docs: LibraryDoc[], phd: PhdItem[], colls: DocCollection[]): Profile {
   const p: Profile = new Map()

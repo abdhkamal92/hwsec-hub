@@ -9,11 +9,11 @@ import { searchText } from '../lib/fulltext'
 import { backend } from '../lib/store'
 import type { Highlight, LibraryDoc } from '../lib/types'
 
-interface Hit { group: 'Academy' | 'Reference book' | 'Labs' | 'Library' | 'Highlights & notes' | 'Inside PDFs'; title: string; sub?: string; to: string }
-const ICON: Record<Hit['group'], ReactNode> = { Academy: <Clapperboard size={14} />, 'Reference book': <BookOpen size={14} />, Labs: <FlaskConical size={14} />, Library: <FileText size={14} />, 'Highlights & notes': <Highlighter size={14} />, 'Inside PDFs': <FileSearch size={14} /> }
+interface Hit { group: 'Academy' | 'Book' | 'Labs' | 'Library' | 'Highlights & notes' | 'Inside PDFs'; title: string; sub?: string; to: string }
+const ICON: Record<Hit['group'], ReactNode> = { Academy: <Clapperboard size={14} />, 'Book': <BookOpen size={14} />, Labs: <FlaskConical size={14} />, Library: <FileText size={14} />, 'Highlights & notes': <Highlighter size={14} />, 'Inside PDFs': <FileSearch size={14} /> }
 const snip = (t: string, i: number, n: number) => (i > 50 ? '…' : '') + t.slice(Math.max(0, i - 50), i + n + 80).replace(/\s+/g, ' ').replace(/[\^_]\{([^}]*)\}/g, '$1') + '…'
 
-/** One search box over the lessons, labs, reference book, library metadata and notes, highlights, and the text of every PDF. */
+/** One search box over the lessons, labs, book, library metadata and notes, highlights, and the text of every PDF. */
 export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => void }) {
   const nav = useNavigate()
   const [q, setQ] = useState('')
@@ -33,11 +33,11 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
       for (const l of LABS) if (l.title.toLowerCase().includes(needle)) out.push({ group: 'Labs', title: l.title, sub: lessonOfLab(l)?.lesson.title, to: `/labs/${l.id}` })
       const { BOOK } = await import('../content/book')
       for (const c of BOOK.chapters) for (const s of c.sections) {
-        if (s.title.toLowerCase().includes(needle)) { out.push({ group: 'Reference book', title: `§${s.num} ${s.title}`, sub: `Chapter ${c.num}`, to: `/book/${c.num}#s-${s.num}` }); continue }
+        if (s.title.toLowerCase().includes(needle)) { out.push({ group: 'Book', title: `§${s.num} ${s.title}`, sub: `Chapter ${c.num}`, to: `/book/${c.num}#s-${s.num}` }); continue }
         for (const b of s.blocks) {
           const text = 'text' in b ? b.text : b.t === 'labels' ? b.items.join(' ') : ''
           const i = text.toLowerCase().indexOf(needle)
-          if (i >= 0) { out.push({ group: 'Reference book', title: `§${s.num} ${s.title}`, sub: snip(text, i, needle.length), to: `/book/${c.num}#s-${s.num}` }); break }
+          if (i >= 0) { out.push({ group: 'Book', title: `§${s.num} ${s.title}`, sub: snip(text, i, needle.length), to: `/book/${c.num}#s-${s.num}` }); break }
         }
       }
       const docs = await backend().list('docs') as LibraryDoc[]
@@ -76,11 +76,11 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {q.trim().length >= 2 && !busy && hits.length === 0 && <div className="p-4 text-sm text-ink-400">Nothing found for “{q}”.</div>}
-          {q.trim().length < 2 && <div className="p-4 text-sm text-ink-400">Searches lessons, lab titles, the reference book, your library (titles, abstracts, reading notes, tags), highlights and notes, and the full text of every PDF you added.</div>}
+          {q.trim().length < 2 && <div className="p-4 text-sm text-ink-400">Searches lessons, lab titles, the book, your library (titles, abstracts, reading notes, tags), highlights and notes, and the full text of every PDF you added.</div>}
           {groups.map((g) => (
             <div key={g} className="mb-3">
               <div className="flex items-center gap-1.5 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-400">{ICON[g]} {g} · {hits.filter((h) => h.group === g).length}</div>
-              {hits.filter((h) => h.group === g).slice(0, g === 'Reference book' ? 8 : 20).map((h, i) => (
+              {hits.filter((h) => h.group === g).slice(0, g === 'Book' ? 8 : 20).map((h, i) => (
                 <button key={i} className="block w-full rounded-lg px-2 py-1.5 text-left hover:bg-white/[.05]" onClick={() => { onClose(); nav(h.to) }}>
                   <div className="truncate text-sm font-semibold">{h.title}</div>
                   {h.sub && <div className="line-clamp-2 break-words text-xs text-ink-400">{h.sub}</div>}

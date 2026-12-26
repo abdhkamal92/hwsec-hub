@@ -170,3 +170,20 @@ export function Empty({ icon, title, children }: { icon: ReactNode; title: strin
     </div>
   )
 }
+
+export function Ring({ value, mark, className = 'h-32 w-32', color = '#d6954d', children }: { value: number; mark?: number; className?: string; color?: string; children?: ReactNode }) {
+  const r = 44, c = 2 * Math.PI * r, a = ((mark ?? 0) / 100) * 2 * Math.PI - Math.PI / 2
+  return (
+    <div className={`relative shrink-0 ${className}`}>
+      <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
+        <circle cx="50" cy="50" r={r} fill="none" strokeWidth="8" className="stroke-white/[.08]" />
+        <motion.circle cx="50" cy="50" r={r} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} transform="rotate(-90 50 50)" initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - Math.min(100, value) / 100) }} transition={{ duration: 0.7 }} opacity={value > 0 ? 1 : 0} />
+        {mark !== undefined && mark > 0 && <line x1={50 + 38 * Math.cos(a)} y1={50 + 38 * Math.sin(a)} x2={50 + 50 * Math.cos(a)} y2={50 + 50 * Math.sin(a)} strokeWidth="1.8" className="stroke-ink-100" />}
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
+    </div>
+  )
+}
+export function Bar({ value, color = '#d6954d', className = 'h-1.5' }: { value: number; color?: string; className?: string }) {
+  return <div className={`overflow-hidden rounded-full bg-white/[.07] ${className}`}><div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.min(100, value)}%`, background: color }} /></div>
+}

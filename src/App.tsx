@@ -11,6 +11,7 @@ import { GlobalSearch } from './components/GlobalSearch'
 
 const HomePage = lazy(() => import('./pages/Home'))
 const BookPage = lazy(() => import('./pages/Book'))
+const BookContentsPage = lazy(() => import('./pages/BookContents'))
 const ChapterPage = lazy(() => import('./pages/Chapter'))
 const AcademyPage = lazy(() => import('./pages/Academy'))
 const LessonPage = lazy(() => import('./pages/Lesson'))
@@ -28,7 +29,7 @@ const ReaderPage = lazy(() => import('./pages/Reader'))
 const AssistantDock = lazy(() => import('./components/AssistantDock'))
 
 // Warm the route chunks once the first screen is idle, so opening a page never waits on a fetch.
-const PRELOAD = [() => import('./pages/Academy'), () => import('./pages/Lesson'), () => import('./pages/ModuleReview'), () => import('./pages/Final'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant'), () => import('./pages/Book'), () => import('./pages/Chapter')]
+const PRELOAD = [() => import('./pages/Academy'), () => import('./pages/Lesson'), () => import('./pages/ModuleReview'), () => import('./pages/Final'), () => import('./pages/Labs'), () => import('./pages/Lab'), () => import('./pages/News'), () => import('./pages/Phd'), () => import('./pages/Library'), () => import('./pages/Quizzes'), () => import('./pages/Settings'), () => import('./pages/Assistant'), () => import('./pages/Book'), () => import('./pages/BookContents'), () => import('./pages/Chapter')]
 function preloadRoutes() {
   const run = () => PRELOAD.reduce((p, f) => p.then(() => f().catch(() => {})), Promise.resolve() as Promise<unknown>)
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback
@@ -37,18 +38,18 @@ function preloadRoutes() {
 
 const NAV = [
   { to: '/', label: 'Home', icon: Home },
+  { to: '/phd', label: 'PhD tracker', icon: Target },
   { to: '/academy', label: 'Academy', icon: Clapperboard },
+  { to: '/library', label: 'Library', icon: Library },
+  { to: '/book', label: 'Books', icon: BookOpen },
   { to: '/labs', label: 'Labs', icon: FlaskConical },
   { to: '/quiz', label: 'Quizzes', icon: GraduationCap },
-  { to: '/library', label: 'Library', icon: Library },
-  { to: '/phd', label: 'PhD tracker', icon: Target },
   { to: '/news', label: 'News', icon: Newspaper },
   { to: '/assistant', label: 'AI assistant', icon: Bot },
-  { to: '/book', label: 'Reference book', icon: BookOpen },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 export { NAV }
-export const DEFAULT_TABS = ['/', '/academy', '/labs', '/library']
+export const DEFAULT_TABS = ['/', '/phd', '/academy', '/library']
 export const TABS_KEY = 'hwsec.tabs'
 export function getTabs(): string[] {
   try { const t = JSON.parse(localStorage.getItem(TABS_KEY) || 'null'); return Array.isArray(t) && t.length === 4 ? t : DEFAULT_TABS } catch { return DEFAULT_TABS }
@@ -141,6 +142,7 @@ function Shell() {
               <Routes location={loc}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/book" element={<BookPage />} />
+                <Route path="/book/contents" element={<BookContentsPage />} />
                 <Route path="/book/:num" element={<ChapterPage />} />
                 <Route path="/academy" element={<AcademyPage />} />
                 <Route path="/academy/module/:num" element={<ModuleReviewPage />} />

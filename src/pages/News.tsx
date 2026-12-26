@@ -5,8 +5,8 @@ import { Empty, Segmented } from '../components/ui'
 import { aiReady, chat } from '../lib/ai'
 import { nowIso, uid, useCollection } from '../lib/store'
 import type { NewsItem } from '../lib/types'
-import { buildProfile, score } from '../lib/relevance'
-import { findDuplicate, parseRef } from '../lib/papers'
+import { buildProfile, loadKeywords, score, splitKeywords } from '../lib/relevance'
+import { docFromNews, findDuplicate } from '../lib/papers'
 import { Answer } from '../components/Answer'
 
 const KIND_LABEL: Record<NewsItem['sourceKind'], string> = { arxiv: 'arXiv', eprint: 'IACR ePrint', cve: 'CVE / NVD', blog: 'Blogs', video: 'YouTube', conference: 'Conferences' }
@@ -30,7 +30,7 @@ export default function NewsPage() {
   const [view, setView] = useState<'all' | 'new' | 'unread' | 'saved'>('all')
   const [q, setQ] = useState('')
   const [summary, setSummary] = useState<Record<string, string>>({})
-  const [custom, setCustom] = useState<string>(() => localStorage.getItem('hwsec.news.keywords') ?? 'PUF, side-channel, fault injection, hardware Trojan, Rowhammer, post-quantum hardware, TEE, IoT authentication')
+  const [custom, setCustom] = useState<string>(loadKeywords)
   const bookmarks = useCollection('bookmarks')
   const docs = useCollection('docs')
   const phd = useCollection('phd')
@@ -39,7 +39,7 @@ export default function NewsPage() {
   const [toast, setToast] = useState<string | null>(null)
   useEffect(() => markVisited, [])
   const load = () => { if (canRefreshOnDevice) refreshNews(); else location.reload() }
-  const kws = custom.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+  const kws = splitKeywords(custom)
   const profile = useMemo(() => buildProfile(kws, docs.items, phd.items, colls.items), [custom, docs.items, phd.items, colls.items]) // eslint-disable-line react-hooks/exhaustive-deps
   const scores = useMemo(() => new Map(items.map((n) => [n.id, score(n, profile)])), [items, profile])
   const rel = (n: NewsItem) => scores.get(n.id) ?? score(n, profile)
@@ -63,10 +63,9 @@ export default function NewsPage() {
     } catch (e) { setSummary((s) => ({ ...s, [n.id]: String((e as Error).message) })) }
   }
   const toLibrary = async (n: NewsItem) => {
-    const ref = parseRef(n.url) ?? {}
-    const dup = findDuplicate(docs.items, { title: n.title, arxivId: ref.arxivId, doi: ref.doi })
+    const doc = docFromNews(n), dup = findDuplicate(docs.items, doc)
     if (dup) { setToast(`Already in your library: “${dup.title.slice(0, 60)}”`); return }
-    await docs.upsert({ id: uid(), title: n.title, authors: n.authors ?? '', category: n.sourceKind === 'blog' ? 'article' : 'paper', tags: n.tags, url: n.url, arxivId: ref.arxivId, doi: ref.doi, abstract: n.summary, notes: '', status: 'to-read', chapterLinks: [], createdAt: nowIso(), updatedAt: nowIso() })
+    await docs.upsert(doc)
     setToast('Added to your library. Open it there to fetch the PDF.')
   }
 
