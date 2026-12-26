@@ -23,7 +23,7 @@ export const dueLabel = (due: string, now = today()) => {
 export const STATUS: Record<PhdStatus, { label: string; color: string }> = {
   todo: { label: 'To do', color: '#94a3b8' }, 'in-progress': { label: 'In progress', color: '#f59e0b' }, blocked: { label: 'Blocked', color: '#ef4444' }, done: { label: 'Done', color: '#22c55e' },
 }
-const PHASE_COLORS = ['#e6b273', '#3b82f6', '#22c55e', '#ec4899', '#a855f7', '#f59e0b', '#14b8a6', '#ef4444']
+const PHASE_COLORS = ['#ffc78f', '#3b82f6', '#22c55e', '#ec4899', '#a855f7', '#f59e0b', '#14b8a6', '#ef4444']
 /** Phases in the order the plan reaches them, each with a colour. */
 export function phasesOf(items: PhdItem[]) {
   const names = [...new Set([...items].sort((a, b) => a.start.localeCompare(b.start)).map((i) => i.phase))]
@@ -87,8 +87,8 @@ export function agenda(items: PhdItem[], now = today()) {
   }
 }
 
-/** Days with a finished daily check or a journal entry. */
-export const activeDays = (daily: DailyRecord[], journal: LogEntry[]) => new Set([...daily.filter((d) => d.doneAt).map((d) => d.id), ...journal.map((j) => j.date)])
+/** Days with a finished daily check, a journal entry, or a finished lesson of a followed course. */
+export const activeDays = (daily: DailyRecord[], journal: LogEntry[], courses: { done: Record<string, string> }[] = []) => new Set([...daily.filter((d) => d.doneAt).map((d) => d.id), ...journal.map((j) => j.date), ...courses.flatMap((c) => Object.values(c.done))])
 /** Days in a row up to today. A day that is not over yet does not break the row. */
 export function streak(days: Set<string>, now = today()) {
   let n = 0

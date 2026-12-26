@@ -1,6 +1,7 @@
 import { Check, CheckCircle2, Clock3, ListChecks, Play, Trophy } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { CourseShelf } from '../components/courses/CourseShelf'
 import { LESSONS, MODULES } from '../academy/plan'
 import { lessonDone, lessonStarted, upNext, useAcademyProgress } from '../academy/progress'
 import type { LessonMeta } from '../academy/types'
@@ -39,6 +40,7 @@ export default function AcademyPage() {
         <p className="mt-2 max-w-2xl text-ink-400">Learn security from the first password to attacks on real silicon and on AI, in short animated lessons narrated in Egyptian Arabic with English terms. Each lesson has three steps: watch, read in depth, try it yourself. {MODULES.length} modules, {ready.length === LESSONS.length ? `${ready.length} videos, about ${Math.round(ready.reduce((n, l) => n + l.minutes!, 0) / 6) / 10} hours` : `${LESSONS.length} videos planned, ${ready.length} ready to watch`}{done > 0 ? `, ${done} finished` : ''}.</p>
       </div>
       {next.length > 0 && <section><h2 className="mb-2 text-lg font-bold">{next.some(started) ? 'Continue' : 'Watch next'}</h2><div className="grid gap-x-3 md:grid-cols-2">{next.map((l) => row(l, MODULES.find((m) => m.lessons.includes(l))!.hue))}</div></section>}
+      <CourseShelf />
       <div className="grid items-start gap-3 md:grid-cols-2">
         {MODULES.map((m) => (
           <section key={m.num} id={`m-${m.num}`} className="card scroll-mt-24 p-4">

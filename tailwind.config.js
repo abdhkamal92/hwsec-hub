@@ -10,18 +10,19 @@ export default {
       colors: {
         ink: Object.fromEntries([950, 900, 850, 800, 700, 600, 500, 400, 300, 200, 100].map((k) => [k, `rgb(var(--ink-${k}) / <alpha-value>)`])),
         white: 'rgb(var(--fg) / <alpha-value>)',
-        // brand: the icon's light-brown -> dark-brown -> black ramp. Remapping these scales
-        // re-themes every accent in the app without touching the components.
-        indigo: { 50: '#fdf6ec', 100: '#f9e8cf', 200: '#f1cf9f', 300: '#e6b273', 400: '#d6954d', 500: '#b97a37', 600: '#9a612a', 700: '#7a4b22', 800: '#5c391c', 900: '#3f2814', 950: '#26180c' },
-        violet: { 50: '#fcf3ee', 100: '#f7e1d4', 200: '#efc2a8', 300: '#e9a27c', 400: '#dc8458', 500: '#c4683c', 600: '#a2522e', 700: '#7f3f25', 800: '#5e2f1d', 900: '#402015', 950: '#26120b' },
-        fuchsia: { 50: '#fcf3ee', 100: '#f7e1d4', 200: '#efc2a8', 300: '#e9a27c', 400: '#dc8458', 500: '#c4683c', 600: '#a2522e', 700: '#7f3f25', 800: '#5e2f1d', 900: '#402015', 950: '#26120b' },
-        teal: { 50: '#faf7ec', 100: '#f2ebcf', 200: '#e6d8a3', 300: '#d8c37a', 400: '#c6aa55', 500: '#a88d3d', 600: '#86702f', 700: '#665526', 800: '#4a3e1e', 900: '#312915', 950: '#1c170b' },
+        // brand: apricot, with coral and honey beside it. Remapping these scales re-themes every accent in the
+        // app without touching the components. Apricot is light, so text on it is `onaccent`, never white.
+        onaccent: '#2d190d',
+        indigo: { 50: '#fff8f0', 100: '#ffeedb', 200: '#ffdcb8', 300: '#ffc78f', 400: '#ffb066', 500: '#f79a4b', 600: '#cf7430', 700: '#a35722', 800: '#77401c', 900: '#4f2b15', 950: '#2d190d' },
+        violet: { 50: '#fff5f1', 100: '#ffe6dc', 200: '#ffcbb8', 300: '#ffab90', 400: '#fb8d6c', 500: '#ec7252', 600: '#c7563a', 700: '#9c422d', 800: '#723124', 900: '#4b211a', 950: '#2b130f' },
+        fuchsia: { 50: '#fff5f1', 100: '#ffe6dc', 200: '#ffcbb8', 300: '#ffab90', 400: '#fb8d6c', 500: '#ec7252', 600: '#c7563a', 700: '#9c422d', 800: '#723124', 900: '#4b211a', 950: '#2b130f' },
+        teal: { 50: '#fffaeb', 100: '#fff1c9', 200: '#fde49a', 300: '#f7d271', 400: '#e9bb4c', 500: '#cb9c34', 600: '#a07a2a', 700: '#785b23', 800: '#56421d', 900: '#392c15', 950: '#20190c' },
         // one colour per security property, as in the book's visual grammar
         conf: '#3b82f6', integ: '#22c55e', avail: '#f59e0b', auth: '#a855f7', nonrep: '#ec4899', priv: '#14b8a6', fresh: '#eab308',
         attack: '#ef4444', secret: '#fbbf24', flow: '#60a5fa',
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(230,178,115,.25), 0 8px 40px -8px rgba(185,122,55,.45)',
+        glow: '0 0 0 1px rgba(255,199,143,.25), 0 8px 40px -8px rgba(247,154,75,.40)',
       },
       keyframes: {
         dash: { to: { strokeDashoffset: '-20' } },

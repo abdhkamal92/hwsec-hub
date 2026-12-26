@@ -157,10 +157,10 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
     ? { position: 'fixed' as const, zIndex: 80, top: 0, left: 0, width: '100dvh', height: '100dvw', transform: 'translateX(100dvw) rotate(90deg)', transformOrigin: '0 0', paddingLeft: 'env(safe-area-inset-top)', paddingRight: 'env(safe-area-inset-bottom)' }
     : full ? { position: 'fixed' as const, zIndex: 80, inset: 0, paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' } : undefined
 
-  const controls = showBar && !(full && ask) && <div className={full ? 'absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0d0906] via-[#0d0906d9] to-transparent px-3 pt-6' : 'px-3 pb-2'}>
+  const controls = showBar && !(full && ask) && <div className={full ? 'absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#151213] via-[#151213d9] to-transparent px-3 pt-6' : 'px-3 pb-2'}>
     <div className="relative h-6">
-      <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-[#3a2b1f]"><div className="h-full bg-[#e6b273]" style={{ width: `${(t / timing.duration) * 100}%` }} /></div>
-      {marks.map((m) => <span key={m.id} className="absolute top-1/2 h-3 w-0.5 -translate-y-1/2 bg-[#0d0906]" style={{ left: `${(timing.cues[m.id][0] / timing.duration) * 100}%` }} />)}
+      <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-[#3a3334]"><div className="h-full bg-[#ffc78f]" style={{ width: `${(t / timing.duration) * 100}%` }} /></div>
+      {marks.map((m) => <span key={m.id} className="absolute top-1/2 h-3 w-0.5 -translate-y-1/2 bg-[#151213]" style={{ left: `${(timing.cues[m.id][0] / timing.duration) * 100}%` }} />)}
       <span className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f6eee4]" style={{ left: `${(t / timing.duration) * 100}%` }} />
       <input type="range" min={0} max={timing.duration} step={0.1} value={t} onChange={(e) => seek(+e.target.value)} aria-label="Position" aria-valuetext={`${mmss(t)} of ${mmss(timing.duration)}`} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
     </div>
@@ -168,16 +168,16 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
       <button className={btn} onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>{playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}</button>
       <button className={btn} onClick={() => seek(clock.now() - 10)} aria-label="Back 10 seconds"><RotateCcw size={19} /></button>
       <button className={btn} onClick={() => seek(clock.now() + 10)} aria-label="Forward 10 seconds"><RotateCw size={19} /></button>
-      <span className="ml-1 whitespace-nowrap font-mono text-xs text-[#a89078]">{mmss(t)} / {mmss(timing.duration)}</span>
+      <span className="ml-1 whitespace-nowrap font-mono text-xs text-[#b8aba5]">{mmss(t)} / {mmss(timing.duration)}</span>
       <span className="ml-3 hidden min-w-0 flex-1 truncate text-sm text-[#cbb59c] sm:block">{section?.section}</span>
       <span className="flex-1 sm:hidden" />
       <div className="relative flex min-w-0 max-w-11 flex-1 items-center md:max-w-none md:flex-none">
         <button className={`${btn} md:w-11 md:flex-none`} onClick={() => (levels && !matchMedia('(min-width: 768px)').matches ? setVolOpen(!volOpen) : mute())} aria-label={vol ? 'Volume' : 'Volume, muted'}>{vol === 0 ? <VolumeX size={19} /> : vol < 0.5 ? <Volume1 size={19} /> : <Volume2 size={19} />}</button>
-        {levels && <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(+e.target.value)} aria-label="Volume level" className="hidden w-24 cursor-pointer accent-[#e6b273] md:block" />}
+        {levels && <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(+e.target.value)} aria-label="Volume level" className="hidden w-24 cursor-pointer accent-[#ffc78f] md:block" />}
         {levels && volOpen && (
-          <div className="absolute bottom-12 left-1/2 z-20 flex w-52 -translate-x-1/2 items-center gap-2 rounded-xl border border-[#4a3829] bg-[#1c1510] px-2 py-1 md:hidden">
+          <div className="absolute bottom-12 left-1/2 z-20 flex w-52 -translate-x-1/2 items-center gap-2 rounded-xl border border-[#5a514f] bg-[#221e1f] px-2 py-1 md:hidden">
             <button className="grid h-10 w-10 shrink-0 place-items-center" onClick={mute} aria-label={vol ? 'Mute' : 'Unmute'}>{vol ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
-            <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(+e.target.value)} aria-label="Volume level" className="h-10 min-w-0 flex-1 accent-[#e6b273]" />
+            <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => setVol(+e.target.value)} aria-label="Volume level" className="h-10 min-w-0 flex-1 accent-[#ffc78f]" />
           </div>
         )}
       </div>
@@ -191,11 +191,11 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
     // on a laptop the picture gives up some width so that the controls stay on the screen
     <div ref={slot} className="md:mx-auto md:max-w-[max(26rem,calc((100dvh-22rem)*16/9))]">
       {createPortal(
-        <div data-academy-player onPointerMove={full ? (e) => { if (e.pointerType === 'mouse') setBar(true) } : undefined} style={frame} className={`flex flex-col bg-[#0d0906] text-[#f6eee4] ${full ? '' : '-mx-4 overflow-hidden md:mx-0 md:rounded-2xl md:border md:border-white/10'}`}>
+        <div data-academy-player onPointerMove={full ? (e) => { if (e.pointerType === 'mouse') setBar(true) } : undefined} style={frame} className={`flex flex-col bg-[#151213] text-[#f6eee4] ${full ? '' : '-mx-4 overflow-hidden md:mx-0 md:rounded-2xl md:border md:border-white/10'}`}>
           <div className={`relative ${full ? 'min-h-0 flex-1' : ''}`}>
             <canvas ref={canvas} onClick={press} aria-label={`Animated lesson. ${cue.en}`} role="img" className={`block w-full cursor-pointer ${full ? 'absolute inset-0 h-full object-contain' : 'aspect-video'}`} />
             {!playing && !ask && (
-              <button onClick={toggle} aria-label="Play" className={`absolute left-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#b97a37e6] text-[#fff] md:h-20 md:w-20 ${t > 0 || full ? 'top-1/2' : 'top-[72%]'}`}><Play size={28} className="ml-1" fill="currentColor" /></button>
+              <button onClick={toggle} aria-label="Play" className={`absolute left-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f79a4be6] text-onaccent md:h-20 md:w-20 ${t > 0 || full ? 'top-1/2' : 'top-[72%]'}`}><Play size={28} className="ml-1" fill="currentColor" /></button>
             )}
             {full && controls}
           </div>
@@ -204,17 +204,17 @@ export function Player({ id, content, audio, active = true, onDone }: { id: stri
           )}
           {error && <div className="px-4 pb-2 text-center text-sm text-[#fca5a5]">{error}</div>}
           {ask && (
-            <div className={`p-4 ${full ? 'absolute inset-0 z-10 grid content-center overflow-y-auto bg-[#0d0906f2]' : ''}`}>
+            <div className={`p-4 ${full ? 'absolute inset-0 z-10 grid content-center overflow-y-auto bg-[#151213f2]' : ''}`}>
               <div className="mx-auto w-full max-w-2xl">
-                <div className="text-xs font-semibold text-[#e6b273]">Quick check</div>
+                <div className="text-xs font-semibold text-[#ffc78f]">Quick check</div>
                 <div className="mt-1 text-base font-semibold">{ask.q}</div>
                 <div className="mt-3 space-y-2">
                   {order.map((i) => (
-                    <button key={i} disabled={pick !== null} onClick={() => setPick(i)} className={`block w-full rounded-xl border px-4 py-2.5 text-left text-sm ${pick === null ? 'border-[#4a3829] hover:bg-[#ffffff0d]' : i === ask.answer ? 'border-[#34d399] bg-[#34d39922]' : i === pick ? 'border-[#f87171] bg-[#f8717122]' : 'border-[#4a3829] opacity-60'}`}>{ask.options[i]}</button>
+                    <button key={i} disabled={pick !== null} onClick={() => setPick(i)} className={`block w-full rounded-xl border px-4 py-2.5 text-left text-sm ${pick === null ? 'border-[#5a514f] hover:bg-[#ffffff0d]' : i === ask.answer ? 'border-[#34d399] bg-[#34d39922]' : i === pick ? 'border-[#f87171] bg-[#f8717122]' : 'border-[#5a514f] opacity-60'}`}>{ask.options[i]}</button>
                   ))}
                 </div>
                 {pick !== null && <p className="mt-3 text-sm text-[#cbb59c]"><b className="text-[#f6eee4]">{pick === ask.answer ? 'Correct. ' : 'Not quite. '}</b>{ask.why}</p>}
-                <button className="mt-4 rounded-xl bg-[#b97a37] px-5 py-2.5 text-sm font-semibold text-[#fff]" onClick={() => { setAsk(null); void play() }}>{pick === null ? 'Skip' : 'Continue'}</button>
+                <button className="mt-4 rounded-xl bg-[#f79a4b] px-5 py-2.5 text-sm font-semibold text-onaccent" onClick={() => { setAsk(null); void play() }}>{pick === null ? 'Skip' : 'Continue'}</button>
               </div>
             </div>
           )}

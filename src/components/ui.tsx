@@ -39,7 +39,7 @@ export function Slider(p: { label: ReactNode; value: number; min: number; max: n
 export function Toggle(p: { label: ReactNode; checked: boolean; onChange: (v: boolean) => void; color?: string; hint?: ReactNode }) {
   return (
     <button type="button" onClick={() => p.onChange(!p.checked)} className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition ${p.checked ? 'border-white/20 bg-white/[.07]' : 'border-white/[.06] bg-transparent hover:bg-white/[.03]'}`}>
-      <span className="relative h-5 w-9 shrink-0 rounded-full transition" style={{ background: p.checked ? (p.color ?? '#b97a37') : '#4a3829' }}>
+      <span className="relative h-5 w-9 shrink-0 rounded-full transition" style={{ background: p.checked ? (p.color ?? '#f79a4b') : '#5a514f' }}>
         <motion.span layout className="absolute top-0.5 h-4 w-4 rounded-full bg-white" style={{ left: p.checked ? 18 : 2 }} />
       </span>
       <span className="min-w-0">
@@ -87,7 +87,7 @@ export function Chart(p: {
       {ticks.map((t, i) => (
         <g key={i}>
           <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#ffffff10" />
-          <text x={pad.l - 6} y={y(t) + 4} textAnchor="end" fontSize="10" fill="#a89078" fontFamily="monospace">{Math.abs(t) >= 1000 || (Math.abs(t) < 0.01 && t !== 0) ? t.toExponential(1) : +t.toFixed(2)}</text>
+          <text x={pad.l - 6} y={y(t) + 4} textAnchor="end" fontSize="10" fill="#b8aba5" fontFamily="monospace">{Math.abs(t) >= 1000 || (Math.abs(t) < 0.01 && t !== 0) ? t.toExponential(1) : +t.toFixed(2)}</text>
         </g>
       ))}
       {p.bars && p.bars.data.map((v, i) => {
@@ -111,8 +111,8 @@ export function Chart(p: {
           {m.label && <text x={x(m.x) + 4} y={pad.t + 10} fontSize="10" fill={m.color}>{m.label}</text>}
         </g>
       ))}
-      {p.xLabel && <text x={W - pad.r} y={H - 4} textAnchor="end" fontSize="10" fill="#a89078">{p.xLabel}</text>}
-      {p.yLabel && <text x={4} y={pad.t + 8} fontSize="10" fill="#a89078">{p.yLabel}</text>}
+      {p.xLabel && <text x={W - pad.r} y={H - 4} textAnchor="end" fontSize="10" fill="#b8aba5">{p.xLabel}</text>}
+      {p.yLabel && <text x={4} y={pad.t + 8} fontSize="10" fill="#b8aba5">{p.yLabel}</text>}
     </svg>
   )
 }
@@ -148,8 +148,8 @@ export function Segmented<T extends string>(p: { value: T; options: { value: T; 
   return (
     <div className="inline-flex flex-wrap rounded-xl border border-white/10 bg-ink-950/60 p-1">
       {p.options.map((o) => (
-        <button key={o.value} onClick={() => p.onChange(o.value)} className={`relative rounded-lg px-3 py-1.5 text-xs font-semibold transition ${p.value === o.value ? 'text-white' : 'text-ink-400 hover:text-ink-200'}`}>
-          {p.value === o.value && <motion.span layoutId={`seg-${p.options.map((x) => x.value).join()}`} className="absolute inset-0 rounded-lg bg-indigo-500/80" />}
+        <button key={o.value} onClick={() => p.onChange(o.value)} className={`relative rounded-lg px-3 py-1.5 text-xs font-semibold transition ${p.value === o.value ? 'text-onaccent' : 'text-ink-400 hover:text-ink-200'}`}>
+          {p.value === o.value && <motion.span layoutId={`seg-${p.options.map((x) => x.value).join()}`} className="absolute inset-0 rounded-lg bg-indigo-500" />}
           <span className="relative">{o.label}</span>
         </button>
       ))}
@@ -171,7 +171,7 @@ export function Empty({ icon, title, children }: { icon: ReactNode; title: strin
   )
 }
 
-export function Ring({ value, mark, className = 'h-32 w-32', color = '#d6954d', children }: { value: number; mark?: number; className?: string; color?: string; children?: ReactNode }) {
+export function Ring({ value, mark, className = 'h-32 w-32', color = '#ffb066', children }: { value: number; mark?: number; className?: string; color?: string; children?: ReactNode }) {
   const r = 44, c = 2 * Math.PI * r, a = ((mark ?? 0) / 100) * 2 * Math.PI - Math.PI / 2
   return (
     <div className={`relative shrink-0 ${className}`}>
@@ -184,6 +184,6 @@ export function Ring({ value, mark, className = 'h-32 w-32', color = '#d6954d', 
     </div>
   )
 }
-export function Bar({ value, color = '#d6954d', className = 'h-1.5' }: { value: number; color?: string; className?: string }) {
+export function Bar({ value, color = '#ffb066', className = 'h-1.5' }: { value: number; color?: string; className?: string }) {
   return <div className={`overflow-hidden rounded-full bg-white/[.07] ${className}`}><div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.min(100, value)}%`, background: color }} /></div>
 }

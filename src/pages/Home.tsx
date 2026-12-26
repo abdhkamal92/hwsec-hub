@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { LESSONS, MODULES } from '../academy/plan'
 import { lessonDone, lessonStarted, upNext, useAcademyProgress } from '../academy/progress'
 import { DailyCheck } from '../components/DailyCheck'
+import { CourseLines } from '../components/courses/CourseShelf'
 import { PaperTalk } from '../components/PaperTalk'
 import { ItemModal } from '../components/phd/ItemModal'
 import { ItemWork } from '../components/phd/ItemWork'
@@ -22,10 +23,10 @@ const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good mor
 
 /** The day's page: the PhD first, then a short check, a paper to discuss, the Academy, and a door to everything else. */
 export default function HomePage() {
-  const phd = usePhd(), daily = useCollection('daily'), docs = useCollection('docs'), attempts = useCollection('quizAttempts')
+  const phd = usePhd(), daily = useCollection('daily'), docs = useCollection('docs'), attempts = useCollection('quizAttempts'), courses = useCollection('courses')
   const progress = useAcademyProgress(), news = useNews(), { focus } = useFocus()
   const [open, setOpen] = useState<PhdItem | null>(null)
-  const now = today(), days = useMemo(() => activeDays(daily.items, phd.journal), [daily.items, phd.journal]), row = streak(days, now)
+  const now = today(), days = useMemo(() => activeDays(daily.items, phd.journal, courses.items), [daily.items, phd.journal, courses.items]), row = streak(days, now)
   // what is being timed, else what was started, else what the plan says comes next
   const task = phd.items.find((i) => i.id === focus?.itemId && i.status !== 'done') ?? phd.items.filter((i) => i.status === 'in-progress').sort((a, b) => a.due.localeCompare(b.due))[0] ?? nextPhdItem(phd.items)
   const done = LESSONS.filter((l) => lessonDone(progress[l.id])).length, pct = Math.round((done / LESSONS.length) * 100)
@@ -81,6 +82,7 @@ export default function HomePage() {
                 {MODULES.map((m) => { const seen = m.lessons.filter((l) => lessonDone(progress[l.id])).length; return <Link key={m.num} to={`/academy#m-${m.num}`} title={`${m.title}: ${seen} of ${m.lessons.length}`} aria-label={`${m.title}: ${seen} of ${m.lessons.length} lessons`} className="rounded-lg p-1.5 text-center text-lg hover:brightness-125" style={{ background: m.hue + '22' }}>{m.icon}<Bar value={(seen / m.lessons.length) * 100} color={m.hue} className="mt-1 h-1" /></Link> })}
               </div>
             </div>
+            <CourseLines />
           </section>
         </div>
       </div>

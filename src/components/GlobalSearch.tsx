@@ -1,16 +1,17 @@
-import { BookOpen, Clapperboard, FileSearch, FileText, FlaskConical, Highlighter, Loader2, Search, X } from 'lucide-react'
+import { BookOpen, Clapperboard, FileSearch, FileText, FlaskConical, Highlighter, ListVideo, Loader2, Search, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { lessonOfLab, LESSONS } from '../academy/plan'
 import { LABS } from '../labs'
+import { allCourses } from '../lib/courses'
 import { useBackClose } from '../lib/back'
 import { searchText } from '../lib/fulltext'
 import { backend } from '../lib/store'
 import type { Highlight, LibraryDoc } from '../lib/types'
 
-interface Hit { group: 'Academy' | 'Book' | 'Labs' | 'Library' | 'Highlights & notes' | 'Inside PDFs'; title: string; sub?: string; to: string }
-const ICON: Record<Hit['group'], ReactNode> = { Academy: <Clapperboard size={14} />, 'Book': <BookOpen size={14} />, Labs: <FlaskConical size={14} />, Library: <FileText size={14} />, 'Highlights & notes': <Highlighter size={14} />, 'Inside PDFs': <FileSearch size={14} /> }
+interface Hit { group: 'Academy' | 'Courses' | 'Book' | 'Labs' | 'Library' | 'Highlights & notes' | 'Inside PDFs'; title: string; sub?: string; to: string }
+const ICON: Record<Hit['group'], ReactNode> = { Academy: <Clapperboard size={14} />, Courses: <ListVideo size={14} />, 'Book': <BookOpen size={14} />, Labs: <FlaskConical size={14} />, Library: <FileText size={14} />, 'Highlights & notes': <Highlighter size={14} />, 'Inside PDFs': <FileSearch size={14} /> }
 const snip = (t: string, i: number, n: number) => (i > 50 ? '…' : '') + t.slice(Math.max(0, i - 50), i + n + 80).replace(/\s+/g, ' ').replace(/[\^_]\{([^}]*)\}/g, '$1') + '…'
 
 /** One search box over the lessons, labs, book, library metadata and notes, highlights, and the text of every PDF. */
@@ -31,6 +32,10 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
       const out: Hit[] = []
       for (const l of LESSONS) if (l.load && `${l.title} ${l.summary}`.toLowerCase().includes(needle)) out.push({ group: 'Academy', title: `${l.id} ${l.title}`, sub: l.summary, to: `/academy/${l.id}` })
       for (const l of LABS) if (l.title.toLowerCase().includes(needle)) out.push({ group: 'Labs', title: l.title, sub: lessonOfLab(l)?.lesson.title, to: `/labs/${l.id}` })
+      for (const c of allCourses(await backend().list('courses'))) {
+        if (`${c.title} ${c.author}`.toLowerCase().includes(needle)) out.push({ group: 'Courses', title: c.title, sub: c.author, to: `/academy/course/${c.id}` })
+        for (const l of c.lessons) if (l.title.toLowerCase().includes(needle)) out.push({ group: 'Courses', title: l.title, sub: c.title, to: `/academy/course/${c.id}?l=${l.id}` })
+      }
       const { BOOK } = await import('../content/book')
       for (const c of BOOK.chapters) for (const s of c.sections) {
         if (s.title.toLowerCase().includes(needle)) { out.push({ group: 'Book', title: `§${s.num} ${s.title}`, sub: `Chapter ${c.num}`, to: `/book/${c.num}#s-${s.num}` }); continue }

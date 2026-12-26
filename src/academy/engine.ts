@@ -9,7 +9,7 @@ export const W = 1280
 export const H = 720
 
 export const C = {
-  bg: '#0d0906', panel: '#1a130d', panel2: '#241a12', line: '#4a3829', dim: '#a89078', text: '#f6eee4', brand: '#e6b273', deep: '#b97a37',
+  bg: '#151213', panel: '#221e1f', panel2: '#2d2728', line: '#5a514f', dim: '#b8aba5', text: '#f6eee4', brand: '#ffc78f', deep: '#cf7430',
   blue: '#60a5fa', green: '#34d399', red: '#f87171', purple: '#c084fc', pink: '#f472b6', gold: '#fbbf24', teal: '#2dd4bf',
 }
 const DISPLAY = "'Space Grotesk Variable', Inter, system-ui, sans-serif"
@@ -171,7 +171,7 @@ function paintBackdrop() {
     const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, col); q.addColorStop(1, '#0d090600'); g.fillStyle = q; g.fillRect(0, 0, W, H)
   }
   // faint routing pattern
-  g.strokeStyle = '#e6b2730e'; g.lineWidth = 2
+  g.strokeStyle = '#ffc78f0e'; g.lineWidth = 2
   for (let i = 0; i < 26; i++) {
     const y = 20 + i * 28, x = (i * 397) % 1100
     g.beginPath(); g.moveTo(0, y); g.lineTo(x, y); g.lineTo(x + 28, y + 28); g.lineTo(W, y + 28); g.stroke()

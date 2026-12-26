@@ -1,5 +1,6 @@
 import { ClipboardCopy, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useCollection } from '../../lib/store'
 import type { DailyRecord, LogKind, PhdItem } from '../../lib/types'
 import { activeDays, addDays, daysBetween, hours, showDay, streak, today, weekReport } from '../../pages/phdUtil'
 import { Stat } from '../ui'
@@ -13,7 +14,7 @@ export function Journal({ phd, daily, onOpen }: { phd: Phd; daily: DailyRecord[]
   const [report, setReport] = useState<string | null>(null), [copied, setCopied] = useState(false)
   const now = today(), minutes = new Map<string, number>()
   for (const j of phd.journal) minutes.set(j.date, (minutes.get(j.date) ?? 0) + (j.minutes ?? 0))
-  const days = activeDays(daily, phd.journal), week = [...minutes].filter(([d]) => d > addDays(now, -7)).reduce((s, [, m]) => s + m, 0)
+  const days = activeDays(daily, phd.journal, useCollection('courses').items), week = [...minutes].filter(([d]) => d > addDays(now, -7)).reduce((s, [, m]) => s + m, 0)
   const start = addDays(now, -(WEEKS - 1) * 7 - ((new Date(now).getUTCDay() + 1) % 7)) // weeks start on Saturday
   const list = [...phd.journal].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
   const save = async () => { if (!text.trim()) return; await phd.log({ kind, text: text.trim(), itemId: item || undefined, minutes: min || undefined }); setText(''); setMin(0) }
