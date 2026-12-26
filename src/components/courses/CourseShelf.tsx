@@ -1,4 +1,4 @@
-import { BookOpen, ListVideo, Loader2, Plus, RotateCcw } from 'lucide-react'
+import { BookOpen, ListVideo, Loader2, Newspaper, Plus, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { type Course, clock, doneCount, isVideo, manualDraft, nextLesson, readYoutube, saveCourse, secondsLeft, setHidden, shortTitles, useCourses, youtubeLink } from '../../lib/courses'
@@ -7,7 +7,7 @@ import { Modal } from '../Modal'
 import { Bar } from '../ui'
 
 export const courseHref = (c: Course) => `/academy/course/${encodeURIComponent(c.id)}`
-export const unit = (c: Course, n: number) => `${isVideo(c) ? 'video' : c.kind === 'book' ? 'chapter' : 'lesson'}${n === 1 ? '' : 's'}`
+export const unit = (c: Course, n: number) => `${isVideo(c) ? 'video' : c.kind === 'book' ? 'chapter' : c.kind === 'articles' ? 'article' : 'lesson'}${n === 1 ? '' : 's'}`
 const nextTitle = (c: Course) => { const l = nextLesson(c); return l && { n: c.lessons.indexOf(l) + 1, title: shortTitles(c.lessons.map((x) => x.title))[c.lessons.indexOf(l)], at: c.at[l.id] } }
 
 /** The courses and books from elsewhere that the user follows, on the Academy page. */
@@ -23,7 +23,7 @@ export function CourseShelf() {
           return (
             <Link key={c.id} to={courseHref(c)} className="card card-hover flex flex-col gap-3 p-4">
               <span className="flex items-start gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-500/20 text-indigo-300">{isVideo(c) ? <ListVideo size={22} /> : <BookOpen size={20} />}</span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-500/20 text-indigo-300">{isVideo(c) ? <ListVideo size={22} /> : c.kind === 'articles' ? <Newspaper size={20} /> : <BookOpen size={20} />}</span>
                 <span className="min-w-0"><b className="block leading-snug" dir="auto">{c.title}</b><span className="block text-xs text-ink-400" dir="auto">{c.author}</span></span>
               </span>
               <span className="mt-auto block">

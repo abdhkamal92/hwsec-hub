@@ -177,5 +177,12 @@
     ["RSZEZ3WJn18", "Learn Python in Arabic #150 - Virtual Environment Part 1", 450],
     ["holkKfN7qhY", "Learn Python in Arabic #151 - Virtual Environment Part 2", 373],
     ["OwV5R8Qy1e4", "Learn Python in Arabic #152 - The End And Resources", 221]
+  ] },
+  { "id": "magazine-articles", "kind": "articles", "title": "Magazine articles to read", "author": "Picked from your IEEE magazines, three more every two weeks", "lessons": [
+    ["cas25q4-p55", "Circuits for Secure Root-of-Trust: TRNG, PUF, Attack-Resistant Cryptographic Accelerators", 0, "CAS Magazine, Q4 2025, page 55. SRAM PUF, and one circuit used as both PUF and TRNG, with silicon numbers. Mostly Intel's own designs."],
+    ["ssc25fall-p79", "Blockchains: An overview of the technology, circuit primitives, and future opportunities", 0, "Solid-State Circuits Magazine, Fall 2025, page 79. Connects PUF, TRNG and secure elements to blockchain."],
+    ["ssc24fall-p96", "Circuit-Level Techniques for Side-Channel Attack Resilience: A tutorial", 0, "Solid-State Circuits Magazine, Fall 2024, page 96. Side channels from the analog side: LDO, IVR and EM probe detectors."],
+    ["ce2607-p36", "Breaking Rules, Building Trust: A Fireside Chat With Prof. Todd Austin", 0, "ComputingEdge, July 2026, page 36. A short interview on secure processors and choosing research problems."],
+    ["cas25q1-p8", "Secure Machine Learning Hardware: Challenges and Progress", 0, "CAS Magazine, Q1 2025, page 8. A long MIT review of attacks on AI accelerators and the defences."]
   ] }
 ]

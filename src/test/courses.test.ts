@@ -18,6 +18,11 @@ describe('built-in courses', () => {
     expect(doneCount(allCourses([rec({ id: austin.id, done: { [austin.lessons[0].id]: '2026-12-26', gone: '2026-12-26' } })])[0])).toBe(1)
   })
 })
+it('lists magazine articles with where to find each, and no link', () => {
+  const list = allCourses([]).find((c) => c.id === 'magazine-articles')!
+  expect(list.url).toBe('')
+  for (const l of list.lessons) expect(l.note).toMatch(/^.+, page \d+\. .+/)
+})
 it('continues where the user is, then returns to what was skipped', () => {
   const [a, b, c] = austin.lessons.map((l) => l.id), at = (done: string[], last?: string) => nextLesson({ ...austin, last, done: Object.fromEntries(done.map((d) => [d, 'x'])) })?.id
   expect(at([])).toBe(a)

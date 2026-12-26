@@ -7,7 +7,7 @@ import { oembed, playlistVideos } from './youtube'
 /** A course or book the user follows, with what they did in it. */
 export interface Course {
   id: string
-  kind: 'video' | 'book' | 'other'
+  kind: 'video' | 'book' | 'articles' | 'other'
   title: string
   author: string
   url: string
@@ -21,8 +21,8 @@ export interface Course {
 
 const playlistUrl = (id: string) => `https://www.youtube.com/playlist?list=${id}`
 const isPlaylist = (c: { id: string; kind: string }) => c.kind === 'video' && c.id.length !== 11
-const BUILTIN: Omit<Course, 'done' | 'at' | 'own' | 'touched'>[] = (builtin as unknown as { id: string; kind?: 'book'; url?: string; title: string; author: string; lessons: [string, string, number][] }[])
-  .map((c) => ({ id: c.id, kind: c.kind ?? 'video', title: c.title, author: c.author, url: c.url ?? playlistUrl(c.id), lessons: c.lessons.map(([id, title, sec]) => ({ id, title, sec })) }))
+const BUILTIN: Omit<Course, 'done' | 'at' | 'own' | 'touched'>[] = (builtin as unknown as { id: string; kind?: 'book' | 'articles'; url?: string; title: string; author: string; lessons: [string, string, number, string?][] }[])
+  .map((c) => ({ id: c.id, kind: c.kind ?? 'video', title: c.title, author: c.author, url: c.url ?? (c.kind ? '' : playlistUrl(c.id)), lessons: c.lessons.map(([id, title, sec, note]) => ({ id, title, sec, note })) }))
 
 export function allCourses(records: CourseRecord[]): Course[] {
   const mine = new Map(records.map((r) => [r.id, r]))
