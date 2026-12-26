@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.17.0 — magazine articles to read
-- A new list in the Academy with hardware security articles from your IEEE magazines: magazine, issue, page and why to read it, with a checkbox for each. It starts with five articles; three more are added every two weeks. The PDFs stay on your laptop.
+- A new list in the Academy with hardware security articles from your IEEE magazines: magazine, issue, page and why to read it, with a checkbox for each. It starts with five articles; three more arrive every two weeks, on the website and in the app, without an update. Home shows the next three. Sign in under Settings to receive them. The PDFs stay on your laptop.
 
 ## 0.16.0 — your courses in one place, in a brighter colour
 - Courses and books I follow, in the Academy: Todd Austin's Hardware Security Tutorial (7 videos), Osama Elzero's Mastering Python (152 videos) and The Hardware Hacking Handbook (14 chapters). Each video or chapter has a checkbox. Progress shows on Home, counts for your days in a row, and syncs between your devices.

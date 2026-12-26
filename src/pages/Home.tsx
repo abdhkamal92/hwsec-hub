@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { LESSONS, MODULES } from '../academy/plan'
 import { lessonDone, lessonStarted, upNext, useAcademyProgress } from '../academy/progress'
 import { DailyCheck } from '../components/DailyCheck'
-import { CourseLines } from '../components/courses/CourseShelf'
+import { ArticlePicks, CourseLines } from '../components/courses/CourseShelf'
 import { PaperTalk } from '../components/PaperTalk'
 import { ItemModal } from '../components/phd/ItemModal'
 import { ItemWork } from '../components/phd/ItemWork'
@@ -86,6 +86,8 @@ export default function HomePage() {
           </section>
         </div>
       </div>
+
+      <ArticlePicks />
 
       <section aria-label="Everything else" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {[

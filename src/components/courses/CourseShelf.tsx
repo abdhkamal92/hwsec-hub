@@ -1,8 +1,8 @@
 import { BookOpen, ListVideo, Loader2, Newspaper, Plus, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { type Course, clock, doneCount, isVideo, manualDraft, nextLesson, readYoutube, saveCourse, secondsLeft, setHidden, shortTitles, useCourses, youtubeLink } from '../../lib/courses'
-import { hours } from '../../pages/phdUtil'
+import { ARTICLES, articlesToRead, type Course, clock, doneCount, isVideo, manualDraft, nextLesson, readYoutube, saveCourse, secondsLeft, setDone, setHidden, shortTitles, useCourses, youtubeLink } from '../../lib/courses'
+import { addDays, hours, today } from '../../pages/phdUtil'
 import { Modal } from '../Modal'
 import { Bar } from '../ui'
 
@@ -44,7 +44,7 @@ export function CourseShelf() {
 /** On Home: the courses in progress, the most recent first. */
 export function CourseLines() {
   const { courses, loading } = useCourses()
-  const open = courses.filter((c) => nextLesson(c)).sort((a, b) => b.touched.localeCompare(a.touched)).slice(0, 3)
+  const open = courses.filter((c) => c.id !== ARTICLES && nextLesson(c)).sort((a, b) => b.touched.localeCompare(a.touched)).slice(0, 3)
   if (loading || !open.length) return null
   return (
     <div>
@@ -60,6 +60,25 @@ export function CourseLines() {
         )
       })}
     </div>
+  )
+}
+
+/** On Home: the three magazine articles to read next, new ones first. */
+export function ArticlePicks() {
+  const { courses, loading } = useCourses(), open = articlesToRead(courses), recent = addDays(today(), -14)
+  if (loading || !open.length) return null
+  return (
+    <section className="card p-4" aria-label="Magazine articles to read">
+      <div className="flex items-center justify-between gap-3"><h2 className="font-bold">Magazine articles to read</h2><Link to={`/academy/course/${ARTICLES}`} className="shrink-0 text-sm text-indigo-300">All articles →</Link></div>
+      <ul className="mt-1 divide-y divide-white/[.06]">
+        {open.slice(0, 3).map((l) => (
+          <li key={l.id} className="flex items-start gap-1 py-1.5">
+            <label className="grid h-11 w-10 shrink-0 cursor-pointer place-items-center"><input type="checkbox" className="h-5 w-5 cursor-pointer accent-indigo-400" checked={false} onChange={() => void setDone(ARTICLES, [l.id], true)} aria-label={`Finished: ${l.title}`} /></label>
+            <span className="min-w-0 flex-1 py-1"><b className="block text-sm leading-snug">{(l.added ?? '') > recent && <span className="mr-1.5 rounded bg-indigo-500/25 px-1.5 py-0.5 text-xs text-indigo-200">New</span>}{l.title}</b><span className="mt-0.5 block text-xs text-ink-400">{l.note}</span></span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

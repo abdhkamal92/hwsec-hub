@@ -24,11 +24,14 @@ const isPlaylist = (c: { id: string; kind: string }) => c.kind === 'video' && c.
 const BUILTIN: Omit<Course, 'done' | 'at' | 'own' | 'touched'>[] = (builtin as unknown as { id: string; kind?: 'book' | 'articles'; url?: string; title: string; author: string; lessons: [string, string, number, string?][] }[])
   .map((c) => ({ id: c.id, kind: c.kind ?? 'video', title: c.title, author: c.author, url: c.url ?? (c.kind ? '' : playlistUrl(c.id)), lessons: c.lessons.map(([id, title, sec, note]) => ({ id, title, sec, note })) }))
 
+/** Articles sent since this version was built. They arrive by sync in a record of their own, which the app never writes, so they cannot collide with ticks. */
+export const ARTICLES = 'magazine-articles', PICKS = 'magazine-picks'
 export function allCourses(records: CourseRecord[]): Course[] {
-  const mine = new Map(records.map((r) => [r.id, r]))
+  const mine = new Map(records.map((r) => [r.id, r])), sent = mine.get(PICKS)?.lessons ?? []
+  const withSent = (id: string, l: CourseLesson[]) => (id === ARTICLES ? [...l, ...sent.filter((s) => !l.some((x) => x.id === s.id))] : l)
   const state = (r?: CourseRecord) => ({ done: r?.done ?? {}, at: r?.at ?? {}, last: r?.last, touched: r?.updatedAt ?? '' })
   return [
-    ...BUILTIN.filter((c) => !mine.get(c.id)?.hidden).map((c) => ({ ...c, lessons: mine.get(c.id)?.lessons ?? c.lessons, ...state(mine.get(c.id)), own: false })),
+    ...BUILTIN.filter((c) => !mine.get(c.id)?.hidden).map((c) => ({ ...c, lessons: withSent(c.id, mine.get(c.id)?.lessons ?? c.lessons), ...state(mine.get(c.id)), own: false })),
     ...records.filter((r) => r.title && r.lessons && !BUILTIN.some((c) => c.id === r.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt))
       .map((r) => ({ id: r.id, kind: r.kind ?? 'other', title: r.title!, author: r.author ?? '', url: r.url ?? '', lessons: r.lessons!, ...state(r), own: true })),
   ]
@@ -38,6 +41,8 @@ export function useCourses() {
   return { courses: allCourses(items), hidden: BUILTIN.filter((c) => items.some((r) => r.id === c.id && r.hidden)), loading }
 }
 
+/** Articles still to read, the latest sent first. */
+export const articlesToRead = (list: Course[]) => (list.find((c) => c.id === ARTICLES)?.lessons ?? []).filter((l) => !list.find((c) => c.id === ARTICLES)!.done[l.id]).sort((a, b) => (b.added ?? '').localeCompare(a.added ?? ''))
 export const doneCount = (c: Course) => c.lessons.filter((l) => c.done[l.id]).length
 /** The lesson to continue: the one opened last, else the first open one after it, else the first open one. */
 export function nextLesson(c: Course): CourseLesson | undefined {

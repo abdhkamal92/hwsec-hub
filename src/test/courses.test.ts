@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allCourses, doneCount, nextLesson, shortTitles, youtubeLink } from '../lib/courses'
+import { allCourses, ARTICLES, articlesToRead, doneCount, nextLesson, shortTitles, youtubeLink } from '../lib/courses'
 import { mergeRecord, type Obj } from '../lib/sync'
 import type { CourseRecord } from '../lib/types'
 import { activeDays } from '../pages/phdUtil'
@@ -22,6 +22,15 @@ it('lists magazine articles with where to find each, and no link', () => {
   const list = allCourses([]).find((c) => c.id === 'magazine-articles')!
   expect(list.url).toBe('')
   for (const l of list.lessons) expect(l.note).toMatch(/^.+, page \d+\. .+/)
+})
+it('adds the articles that arrive by sync, once, new ones first, and keeps ticks', () => {
+  const list = (records: CourseRecord[]) => allCourses(records).find((c) => c.id === ARTICLES)!, built = list([]).lessons
+  const sent = rec({ id: 'magazine-picks', lessons: [built[0], { id: 'new', title: 'New one', sec: 0, note: 'CAS Magazine, page 3. Why.', added: '2027-01-09' }] })
+  expect(list([sent]).lessons.map((l) => l.id)).toEqual([...built.map((l) => l.id), 'new'])
+  expect(allCourses([sent]).length).toBe(allCourses([]).length)
+  const all = [sent, rec({ id: ARTICLES, done: { [built[0].id]: '2027-01-10' } })]
+  expect(doneCount(list(all))).toBe(1)
+  expect(articlesToRead(allCourses(all)).map((l) => l.id)).toEqual(['new', ...built.slice(1).map((l) => l.id)])
 })
 it('continues where the user is, then returns to what was skipped', () => {
   const [a, b, c] = austin.lessons.map((l) => l.id), at = (done: string[], last?: string) => nextLesson({ ...austin, last, done: Object.fromEntries(done.map((d) => [d, 'x'])) })?.id
