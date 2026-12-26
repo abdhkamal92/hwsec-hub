@@ -1,8 +1,8 @@
 import { BookMarked, BookOpen, Bot, CheckSquare, Download, ExternalLink, FileSearch, FileText, FolderPlus, GitCompare, Link2, Loader2, Pencil, Plus, RefreshCw, Search, Square, Trash2, Upload, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Modal } from '../components/Modal'
-import { PaperIntake } from '../components/PaperIntake'
+import { fillGaps, PaperIntake } from '../components/PaperIntake'
 import { Empty, Segmented } from '../components/ui'
 import { META as BOOK } from '../content/meta'
 import { saveOrShare } from '../lib/backup'
@@ -10,6 +10,7 @@ import { CATEGORIES, COLL_COLORS, STATUS } from '../lib/categories'
 import { toBibtex, toRis } from '../lib/cite'
 import { dropDocText, indexDoc, indexMissing, searchText, type TextHit, useIndexStatus } from '../lib/fulltext'
 import { findDuplicate, lookup, parseRef } from '../lib/papers'
+import { describePdf } from '../lib/pdfmeta'
 import { getDocPos } from '../lib/readingPos'
 import { clearIncomingShare, useIncomingShare } from '../lib/share'
 import { backend, fileKey, nowIso, uid, useCollection } from '../lib/store'
@@ -17,7 +18,6 @@ import { type DocCategory, type DocCollection, type LibraryDoc, PAPER_NOTE_FIELD
 import { loadZotero } from '../lib/zotero'
 
 export { CATEGORIES }
-const blank = (): LibraryDoc => ({ id: uid(), title: '', authors: '', category: 'paper', tags: [], notes: '', status: 'to-read', chapterLinks: [], createdAt: nowIso(), updatedAt: nowIso() })
 const emptyNotes = (): PaperNotes => ({ problem: '', method: '', results: '', limitations: '', idea: '' })
 
 function DocEditor({ initial, docs, collections, onSave, onCancel }: { initial: LibraryDoc; docs: LibraryDoc[]; collections: DocCollection[]; onSave: (d: LibraryDoc, file?: File) => Promise<void>; onCancel: () => void }) {
@@ -25,11 +25,18 @@ function DocEditor({ initial, docs, collections, onSave, onCancel }: { initial: 
   const [tab, setTab] = useState<'notes' | 'details'>(initial.title ? 'notes' : 'details')
   const [file, setFile] = useState<File | undefined>()
   const [ident, setIdent] = useState('')
+  const [reading, setReading] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const set = <K extends keyof LibraryDoc>(k: K, v: LibraryDoc[K]) => setD({ ...d, [k]: v })
   const notes = d.structured ?? emptyNotes()
   const dup = findDuplicate(docs, d, d.id)
+  // a chosen PDF fills the fields that are still empty
+  const pick = async (f?: File) => {
+    if (!f) return
+    setFile(f); setErr(null); setReading(true)
+    try { const { meta } = await describePdf(f, f.name, d.category); setD((x) => fillGaps(x, meta)) } catch { setErr('The details could not be read from this file. You can still save it.') } finally { setReading(false) }
+  }
   const importId = async () => {
     const ref = parseRef(ident)
     if (!ref) return setErr('No DOI, arXiv id or link found')
@@ -38,6 +45,11 @@ function DocEditor({ initial, docs, collections, onSave, onCancel }: { initial: 
   }
   return (
     <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); if (!d.title.trim()) { setTab('details'); return setErr('Title is required') } setBusy(true); try { await onSave({ ...d, updatedAt: nowIso() }, file) } catch (er) { setErr(String((er as Error).message)) } finally { setBusy(false) } }}>
+      <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-white/15 p-3 text-sm text-ink-300 hover:bg-white/[.03]">
+        {reading ? <Loader2 size={16} className="shrink-0 animate-spin" /> : <Upload size={16} className="shrink-0" />}
+        <span className="min-w-0 flex-1 truncate">{reading ? 'Reading the details from the PDF…' : file ? `${file.name} (${(file.size / 1e6).toFixed(1)} MB), saved when you press Save` : d.fileName ? `${d.fileName}. Tap to replace it` : 'Upload the PDF of this item'}</span>
+        <input type="file" accept="application/pdf,.pdf" className="hidden" aria-label="Upload the PDF" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
+      </label>
       <Segmented value={tab} onChange={setTab} options={[{ value: 'notes', label: 'Reading notes' }, { value: 'details', label: 'Details' }]} />
       {tab === 'notes' ? (
         <div className="space-y-2.5">
@@ -60,12 +72,12 @@ function DocEditor({ initial, docs, collections, onSave, onCancel }: { initial: 
           <div><label className="label">Authors</label><input className="input" value={d.authors} onChange={(e) => set('authors', e.target.value)} /></div>
           <div className="grid grid-cols-2 gap-2">
             <div><label className="label">Year</label><input className="input" type="number" value={d.year ?? ''} onChange={(e) => set('year', e.target.value ? Number(e.target.value) : undefined)} /></div>
-            <div><label className="label">Venue</label><input className="input" value={d.venue ?? ''} onChange={(e) => set('venue', e.target.value)} placeholder="CHES, HOST…" /></div>
+            <div><label className="label">{d.category === 'book' ? 'Publisher' : 'Venue'}</label><input className="input" value={d.venue ?? ''} onChange={(e) => set('venue', e.target.value)} placeholder={d.category === 'book' ? 'Springer, Wiley…' : 'CHES, HOST…'} /></div>
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><label className="label">DOI</label><input className="input font-mono text-sm" value={d.doi ?? ''} onChange={(e) => set('doi', e.target.value.trim().toLowerCase() || undefined)} /></div>
-          <div><label className="label">arXiv id</label><input className="input font-mono text-sm" value={d.arxivId ?? ''} onChange={(e) => set('arxivId', e.target.value.trim() || undefined)} /></div>
+          <div><label className="label">{d.category === 'book' ? 'ISBN' : 'arXiv id'}</label>{d.category === 'book' ? <input className="input font-mono text-sm" value={d.isbn ?? ''} onChange={(e) => set('isbn', e.target.value.replace(/[^\dXx]/g, '') || undefined)} /> : <input className="input font-mono text-sm" value={d.arxivId ?? ''} onChange={(e) => set('arxivId', e.target.value.trim() || undefined)} />}</div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><label className="label">Category</label><select className="input" value={d.category} onChange={(e) => set('category', e.target.value as DocCategory)}>{CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
@@ -83,16 +95,9 @@ function DocEditor({ initial, docs, collections, onSave, onCancel }: { initial: 
           <div className="flex flex-wrap gap-1.5">{BOOK.chapters.map((c) => <button type="button" key={c.num} onClick={() => set('chapterLinks', d.chapterLinks.includes(c.num) ? d.chapterLinks.filter((x) => x !== c.num) : [...d.chapterLinks, c.num])} className={`chip ${d.chapterLinks.includes(c.num) ? 'border-indigo-400 text-white' : ''}`}>Ch {c.num}</button>)}</div>
         </div>
         {d.abstract && <details className="text-xs text-ink-300"><summary className="cursor-pointer text-ink-400">Abstract</summary><p className="mt-1 leading-relaxed">{d.abstract}</p></details>}
-        <div>
-          <label className="label">PDF file {d.fileName && <span className="normal-case text-ink-300">(current: {d.fileName})</span>}</label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-white/15 p-3 text-sm text-ink-300 hover:bg-white/[.03]">
-            <Upload size={16} /> {file ? `${file.name} (${(file.size / 1e6).toFixed(1)} MB)` : 'Choose a PDF to upload'}
-            <input type="file" accept="application/pdf" className="hidden" onChange={(e) => setFile(e.target.files?.[0])} />
-          </label>
-        </div>
       </>)}
       {err && <div className="text-sm text-rose-300">{err}</div>}
-      <div className="flex justify-end gap-2"><button type="button" className="btn-ghost" onClick={onCancel}>Cancel</button><button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
+      <div className="flex justify-end gap-2"><button type="button" className="btn-ghost" onClick={onCancel}>Cancel</button><button className="btn-primary" disabled={busy || reading}>{busy ? 'Saving…' : 'Save'}</button></div>
     </form>
   )
 }
@@ -135,22 +140,19 @@ export default function LibraryPage() {
   const [inPdf, setInPdf] = useState(false)
   const [textHits, setTextHits] = useState<TextHit[] | null>(null)
   const [editing, setEditing] = useState<LibraryDoc | null>(null)
-  const [intake, setIntake] = useState(false)
+  const [intake, setIntake] = useState<DocCategory | null>(null)
   const [manage, setManage] = useState(false)
   const [sel, setSel] = useState<Set<string> | null>(null)
-  const [bulk, setBulk] = useState<{ cat: DocCategory; done: number; total: number } | null>(null)
-  const bookInput = useRef<HTMLInputElement>(null)
-  const paperInput = useRef<HTMLInputElement>(null)
 
   // deep links: ?intake=share (from the share sheet), ?add=1, ?edit=<id>
   useEffect(() => {
-    if (params.get('intake') || params.get('add')) { setIntake(true); setParams({}, { replace: true }) }
+    if (params.get('intake') || params.get('add')) { setIntake(params.get('add') === 'book' ? 'book' : 'paper'); setParams({}, { replace: true }) }
   }, [params, setParams])
   useEffect(() => {
     const id = params.get('edit')
     if (id && !docs.loading) { const d = docs.items.find((x) => x.id === id); if (d) setEditing(d); setParams({}, { replace: true }) }
   }, [params, docs.loading, docs.items, setParams])
-  useEffect(() => { if (share) setIntake(true) }, [share])
+  useEffect(() => { if (share) setIntake('paper') }, [share])
   // build the full-text index for PDFs added before v0.9, in the background
   useEffect(() => { if (!docs.loading && docs.items.length) { const t = setTimeout(() => void indexMissing(docs.items), 1500); return () => clearTimeout(t) } }, [docs.loading, docs.items])
 
@@ -161,23 +163,6 @@ export default function LibraryPage() {
     return () => { live = false; clearTimeout(t) }
   }, [q, inPdf, idx.done])
 
-  const addFiles = async (files: FileList | null, category: DocCategory) => {
-    const pdfs = Array.from(files ?? []).filter((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'))
-    if (!pdfs.length) return
-    setBulk({ cat: category, done: 0, total: pdfs.length })
-    for (const [i, f] of pdfs.entries()) {
-      const d = blank()
-      const title = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim()
-      const key = fileKey(d.id)
-      await backend().putFile(key, f)
-      const nd: LibraryDoc = { ...d, title, category, filePath: key, fileName: f.name, fileSize: f.size, collectionIds: coll !== 'all' ? [coll] : [] }
-      await docs.upsert(nd)
-      void indexDoc(nd, f).catch(() => {})
-      setBulk({ cat: category, done: i + 1, total: pdfs.length })
-    }
-    setBulk(null)
-    if (category === 'book') setCat('book')
-  }
   const recent = useMemo(() => docs.items.map((d) => ({ d, pos: d.filePath ? getDocPos(d.id) : null })).filter((x) => x.pos).sort((a, b) => b.pos!.at.localeCompare(a.pos!.at)).slice(0, 3), [docs.items])
   const list = useMemo(() => docs.items
     .filter((d) => (cat === 'all' || d.category === cat) && (status === 'all' || d.status === status) && (coll === 'all' || d.collectionIds?.includes(coll)))
@@ -215,15 +200,11 @@ export default function LibraryPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><div className="eyebrow">Research library</div><h1 className="h1 mt-1">Papers, books and articles</h1></div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn-primary" onClick={() => setIntake(true)}><Plus size={16} /> Add paper</button>
-          <button className="btn-ghost" onClick={() => bookInput.current?.click()} disabled={!!bulk}><BookOpen size={16} /> Books</button>
-          <button className="btn-ghost" onClick={() => paperInput.current?.click()} disabled={!!bulk}><Upload size={16} /> PDFs</button>
+          <button className="btn-primary" onClick={() => setIntake('paper')}><Plus size={16} /> Add paper</button>
+          <button className="btn-primary" onClick={() => setIntake('book')}><BookOpen size={16} /> Add book</button>
         </div>
-        <input ref={bookInput} type="file" accept="application/pdf,.pdf" multiple className="hidden" onChange={(e) => { void addFiles(e.target.files, 'book'); e.target.value = '' }} />
-        <input ref={paperInput} type="file" accept="application/pdf,.pdf" multiple className="hidden" onChange={(e) => { void addFiles(e.target.files, 'paper'); e.target.value = '' }} />
       </div>
-      <p className="-mt-2 text-xs text-ink-400">Add by DOI, arXiv id or link (metadata and open-access PDF are fetched), share a paper from Chrome or Gmail, or pick PDFs; the Android picker also shows Google Drive.</p>
-      {bulk && <div className="card p-3 text-sm">Adding {bulk.cat === 'book' ? 'books' : 'PDFs'}… {bulk.done}/{bulk.total}<div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-indigo-400 transition-all" style={{ width: `${(bulk.done / bulk.total) * 100}%` }} /></div></div>}
+      <p className="-mt-2 text-xs text-ink-400">Upload PDFs, paste a DOI, arXiv id or link, or share a paper from Chrome or Gmail. Title, authors, year and the rest are filled in for you. The Android file picker also shows Google Drive.</p>
       {idx.running && <div className="flex items-center gap-2 text-xs text-ink-400"><Loader2 size={13} className="animate-spin" /> Indexing PDF text for search {idx.done}/{idx.total}: <span className="truncate">{idx.current}</span></div>}
 
       {recent.length > 0 && !sel && (
@@ -302,7 +283,7 @@ export default function LibraryPage() {
 
       {docs.error && <div className="text-sm text-rose-300">{docs.error}</div>}
       {list.length === 0 ? (
-        <Empty icon={<BookMarked size={32} />} title={docs.items.length ? 'Nothing matches' : 'Your library is empty'}>Add papers by DOI or arXiv id, share them from your browser, or upload PDFs. Files stay on this device and are included in the full backup.</Empty>
+        <Empty icon={<BookMarked size={32} />} title={docs.items.length ? 'Nothing matches' : 'Your library is empty'}>Upload PDFs of papers and books, add papers by DOI or arXiv id, or share them from your browser. Files stay on this device and are included in the full backup.</Empty>
       ) : (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {list.map((d) => {
@@ -328,7 +309,7 @@ export default function LibraryPage() {
                 </div>
                 {!sel && (
                   <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-                    {d.filePath && <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => open(d)}><FileText size={14} /> Read</button>}
+                    {d.filePath ? <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => open(d)}><FileText size={14} /> Read</button> : <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => setEditing(d)}><Upload size={14} /> Upload PDF</button>}
                     {d.url && <a className="btn-ghost px-2.5 py-1.5 text-xs" href={d.url} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Source</a>}
                     <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => nav(`/assistant?doc=${d.id}`)}><Bot size={14} /> Ask AI</button>
                     <button className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => setEditing(d)} aria-label="Edit and notes"><Pencil size={14} /> Notes</button>
@@ -343,7 +324,7 @@ export default function LibraryPage() {
       <Modal open={!!editing} onClose={() => setEditing(null)} title={editing && docs.items.some((x) => x.id === editing.id) ? editing.title.slice(0, 60) : 'Add document'}>
         {editing && <DocEditor key={editing.id} initial={editing} docs={docs.items} collections={collections.items} onSave={save} onCancel={() => setEditing(null)} />}
       </Modal>
-      <PaperIntake open={intake} onClose={() => { setIntake(false); clearIncomingShare() }} share={share} docs={docs.items} collections={collections.items} upsert={docs.upsert} />
+      <PaperIntake open={!!intake} kind={intake ?? 'paper'} collection={coll !== 'all' ? coll : ''} onClose={() => { setIntake(null); clearIncomingShare() }} share={share} docs={docs.items} collections={collections.items} upsert={docs.upsert} />
       <CollectionsModal open={manage} onClose={() => setManage(false)} collections={collections} docs={docs.items} />
     </div>
   )

@@ -69,17 +69,44 @@ const invertAbstract = (inv?: Record<string, number[]>) => {
   return words.join(' ')
 }
 
-async function crossref(doi: string): Promise<Meta | null> {
-  try {
-    const m = (await getJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`)).message
-    return {
-      title: m.title?.[0], authors: (m.author ?? []).map((a: { given?: string; family?: string; name?: string }) => a.name ?? `${a.given ?? ''} ${a.family ?? ''}`.trim()).join(', '),
+interface CrossrefWork {
+  DOI?: string; title?: string[]; subtitle?: string[]; author?: { given?: string; family?: string; name?: string }[]; issued?: { 'date-parts'?: number[][] }
+  'container-title'?: string[]; publisher?: string; abstract?: string; type?: string
+}
+const fromCrossref = (m: CrossrefWork, doi?: string): Meta => ({
+      title: m.title?.[0], authors: (m.author ?? []).map((a) => a.name ?? `${a.given ?? ''} ${a.family ?? ''}`.trim()).join(', '),
       year: m.issued?.['date-parts']?.[0]?.[0], venue: m['container-title']?.[0] ?? m.publisher, doi,
       abstract: m.abstract?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
       category: m.type === 'dissertation' ? 'thesis' : m.type === 'standard' ? 'standard' : m.type?.includes('book') ? 'book' : 'paper',
       sources: ['Crossref'],
-    }
+})
+async function crossref(doi: string): Promise<Meta | null> {
+  try { return fromCrossref((await getJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`)).message, doi) } catch { return null }
+}
+/** The best Crossref match for a title. The caller must compare the titles: Crossref always answers something. */
+export async function byTitle(title: string, book = false): Promise<Meta | null> {
+  try {
+    const q = `query.bibliographic=${encodeURIComponent(title.slice(0, 250))}&rows=1${book ? '&filter=type:book,type:monograph,type:edited-book' : ''}`
+    const w = (await getJson(`https://api.crossref.org/works?${q}`)).message.items?.[0] as CrossrefWork | undefined
+    if (!w) return null
+    const doi = normDoi(w.DOI)
+    return merge(fromCrossref(w, doi), doi ? { doi, url: `https://doi.org/${doi}`, sources: [] } : null)
   } catch { return null }
+}
+/** A book by ISBN-13: Open Library, completed by Crossref. */
+export async function byIsbn(isbn: string): Promise<Meta | null> {
+  let ol: Meta | null = null
+  try {
+    const b = (await getJson(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`))[`ISBN:${isbn}`]
+    if (b) ol = { title: b.subtitle ? `${b.title}: ${b.subtitle}` : b.title, authors: (b.authors ?? []).map((a: { name: string }) => a.name).join(', '), year: Number(String(b.publish_date ?? '').match(/\d{4}/)?.[0]) || undefined, venue: b.publishers?.[0]?.name, url: b.url, sources: ['Open Library'] }
+  } catch { /* not there or offline */ }
+  let cr: Meta | null = null
+  try {
+    const w = (await getJson(`https://api.crossref.org/works?filter=isbn:${isbn},type:book,type:monograph,type:edited-book&rows=1`)).message.items?.[0] as CrossrefWork | undefined
+    if (w) cr = { ...fromCrossref(w, normDoi(w.DOI)), venue: w.publisher }
+  } catch { /* same */ }
+  const m = merge(ol, cr)
+  return m.title ? { ...m, isbn, category: 'book' } : null
 }
 async function datacite(doi: string): Promise<Meta | null> {
   try {
@@ -153,11 +180,12 @@ export async function lookup(ref: PaperRef): Promise<Meta> {
 }
 
 const normTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-/** An existing library item for the same paper: same DOI, same arXiv id, or the same normalised title. */
-export function findDuplicate(docs: LibraryDoc[], m: { doi?: string; arxivId?: string; title?: string }, exceptId?: string) {
+/** An existing library item for the same paper: same DOI, same arXiv id, same ISBN, or the same normalised title. */
+export function findDuplicate(docs: LibraryDoc[], m: { doi?: string; arxivId?: string; isbn?: string; title?: string }, exceptId?: string) {
   const t = m.title ? normTitle(m.title) : ''
   return docs.find((d) => d.id !== exceptId && (
     (m.doi && normDoi(d.doi) === normDoi(m.doi)) ||
     (m.arxivId && d.arxivId === m.arxivId) ||
+    (m.isbn && d.isbn === m.isbn) ||
     (t.length > 20 && normTitle(d.title) === t)))
 }

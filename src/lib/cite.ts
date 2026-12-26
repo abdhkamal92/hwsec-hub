@@ -34,8 +34,8 @@ export function toBibtex(docs: LibraryDoc[]) {
       ['title', `{${esc(d.title)}}`],
       ['author', authorsList(d.authors).map(lastFirst).map(esc).join(' and ') || undefined],
       ['year', d.year],
-      [t === 'inproceedings' ? 'booktitle' : t === 'article' ? 'journal' : t === 'phdthesis' ? 'school' : 'howpublished', d.venue ? esc(d.venue) : undefined],
-      ['doi', d.doi],
+      [t === 'inproceedings' ? 'booktitle' : t === 'article' ? 'journal' : t === 'phdthesis' ? 'school' : t === 'book' ? 'publisher' : 'howpublished', d.venue ? esc(d.venue) : undefined],
+      ['doi', d.doi], ['isbn', d.isbn],
       ['eprint', d.arxivId], ['archivePrefix', d.arxivId ? 'arXiv' : undefined],
       ['url', d.url],
       ['keywords', d.tags.length ? d.tags.map(esc).join(', ') : undefined],
@@ -50,7 +50,7 @@ export function toRis(docs: LibraryDoc[]) {
   return docs.map((d) => [
     `TY  - ${ty(d)}`, `TI  - ${d.title}`,
     ...authorsList(d.authors).map((a) => `AU  - ${lastFirst(a)}`),
-    d.year && `PY  - ${d.year}`, d.venue && `T2  - ${d.venue}`, d.doi && `DO  - ${d.doi}`, d.url && `UR  - ${d.url}`,
+    d.year && `PY  - ${d.year}`, d.venue && `${d.category === 'book' ? 'PB' : 'T2'}  - ${d.venue}`, d.isbn && `SN  - ${d.isbn}`, d.doi && `DO  - ${d.doi}`, d.url && `UR  - ${d.url}`,
     d.abstract && `AB  - ${d.abstract}`, ...d.tags.map((t) => `KW  - ${t}`), d.notes && `N1  - ${d.notes.replace(/\n/g, ' ')}`, 'ER  - ',
   ].filter(Boolean).join('\r\n')).join('\r\n\r\n') + '\r\n'
 }

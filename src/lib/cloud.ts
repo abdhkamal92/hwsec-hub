@@ -49,11 +49,11 @@ const positions = (name: string, key: string): Source => ({
   },
   merge: (_b, mine, theirs) => (String(mine.at) > String(theirs.at) ? mine : theirs),
 })
-/** A lesson stays done and keeps its best score, whichever device they came from. */
+/** A lesson stays watched and read, and keeps its best score, whichever device they came from. */
 export function mergeLesson(b: Obj | null, mine: Obj, theirs: Obj): Obj {
   const m = mine as unknown as LessonProgress, t = theirs as unknown as LessonProgress, base = b as unknown as LessonProgress | null
   const quiz = Math.max(m.quiz ?? -1, t.quiz ?? -1)
-  return { t: m.t === base?.t ? t.t : t.t === base?.t ? m.t : Math.max(m.t, t.t), ...(m.done || t.done ? { done: true } : {}), ...(quiz >= 0 ? { quiz } : {}) }
+  return { t: m.t === base?.t ? t.t : t.t === base?.t ? m.t : Math.max(m.t, t.t), ...(m.done || t.done ? { done: true } : {}), ...(m.read || t.read ? { read: true } : {}), ...(quiz >= 0 ? { quiz } : {}) }
 }
 const SOURCES: Source[] = [
   ...COLLECTION_NAMES.map((name): Source => ({ name, deletes: true, change: (f) => backend().change(name, f) })),

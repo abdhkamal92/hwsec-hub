@@ -2,7 +2,7 @@ import { ArrowRight, CalendarClock, Clapperboard, ExternalLink, FileText, FlaskC
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { lessonOfLab, LESSONS, MODULES } from '../academy/plan'
-import { upNext, useAcademyProgress } from '../academy/progress'
+import { lessonDone, lessonStarted, upNext, useAcademyProgress } from '../academy/progress'
 import { LABS } from '../labs'
 import { markRead, useNews } from '../lib/news'
 import { getDocPos } from '../lib/readingPos'
@@ -19,11 +19,11 @@ export default function HomePage() {
   const phd = useCollection('phd')
   const docs = useCollection('docs')
   const news = useNews()
-  const done = LESSONS.filter((l) => progress[l.id]?.done).length
+  const done = LESSONS.filter((l) => lessonDone(progress[l.id])).length
   const pct = Math.round((done / LESSONS.length) * 100)
   const lesson = upNext(LESSONS, progress)[0] ?? LESSONS[0]
   const mod = MODULES.find((m) => m.lessons.includes(lesson))!
-  const started = (progress[lesson.id]?.t ?? 0) > 5
+  const started = lessonStarted(progress[lesson.id])
   const avg = attempts.items.length ? attempts.items.reduce((a, x) => a + x.score / x.total, 0) / attempts.items.length : null
   const next = nextPhdItem(phd.items)
   const milestone = useMemo(() => phd.items.filter((i) => i.kind === 'milestone' && i.status !== 'done').sort((a, b) => a.due.localeCompare(b.due))[0], [phd.items])
@@ -84,7 +84,7 @@ export default function HomePage() {
         <div className="mb-2 flex items-end justify-between"><h2 className="text-base font-bold">Academy modules</h2><Link to="/academy" className="flex items-center gap-1 text-sm text-indigo-300">All lessons <ArrowRight size={14} /></Link></div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((m) => {
-            const seen = m.lessons.filter((l) => progress[l.id]?.done).length
+            const seen = m.lessons.filter((l) => lessonDone(progress[l.id])).length
             return (
               <Link key={m.num} to={`/academy#m-${m.num}`} className="card card-hover flex min-w-0 items-center gap-3 p-3">
                 <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lg" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>

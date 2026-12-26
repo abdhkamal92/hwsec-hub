@@ -21,6 +21,8 @@ export interface LibraryDoc {
   chapterLinks: number[] // which book chapters it relates to
   doi?: string // normalised, lower case, no https://doi.org/
   arxivId?: string // e.g. 2401.01234 (no version)
+  isbn?: string // ISBN-13, digits only
+  pageCount?: number
   abstract?: string
   collectionIds?: string[]
   structured?: PaperNotes

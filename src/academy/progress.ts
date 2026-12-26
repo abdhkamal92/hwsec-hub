@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 /** Per-lesson progress, kept on the device (included in the full backup). */
 export const ACADEMY_KEY = 'hwsec.academy'
-export interface LessonProgress { t: number; done?: boolean; quiz?: number } // seconds reached, watched to the end, best quiz score 0..1
+export interface LessonProgress { t: number; done?: boolean; read?: boolean; quiz?: number } // seconds reached, watched to the end, reading finished, best quiz score 0..1
 type State = Record<string, LessonProgress>
 
 let cache: State | null = null
@@ -34,8 +34,11 @@ export const rereadProgress = () => { cache = null; subs.forEach((f) => f()) }
 const hooks = new Set<() => void>()
 export function onProgress(f: () => void) { hooks.add(f); return () => { hooks.delete(f) } }
 export const useAcademyProgress = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, read)
-/** What to watch: lessons already started, then the next unseen ones in order. */
+/** A video alone is not a lesson: it is finished once it was watched and its reading was read. */
+export const lessonDone = (p?: LessonProgress) => !!(p?.done && p.read)
+export const lessonStarted = (p?: LessonProgress) => !lessonDone(p) && (!!p?.done || !!p?.read || (p?.t ?? 0) > 5)
+/** What to study: lessons already started, then the next new ones in order. */
 export function upNext<T extends { id: string; load?: unknown }>(lessons: T[], progress: Record<string, LessonProgress>): T[] {
-  const open = lessons.filter((l) => l.load && !progress[l.id]?.done), started = (l: T) => (progress[l.id]?.t ?? 0) > 5
+  const open = lessons.filter((l) => l.load && !lessonDone(progress[l.id])), started = (l: T) => lessonStarted(progress[l.id])
   return [...open.filter(started), ...open.filter((l) => !started(l))]
 }

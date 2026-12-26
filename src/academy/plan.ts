@@ -100,3 +100,8 @@ export function lessonOfLab(lab: { id: string; section?: string }): { lesson: Le
   const all = MODULES.flatMap((module) => module.lessons.filter((l) => l.labs.includes(lab.id)).map((lesson) => ({ lesson, module })))
   return all.find((x) => !!lab.section && x.lesson.sections.includes(lab.section)) ?? all[0]
 }
+/** The lessons before and after one, across module borders. */
+export function neighbours(id: string): { prev?: LessonMeta; next?: LessonMeta } {
+  const i = LESSONS.findIndex((l) => l.id === id)
+  return i < 0 ? {} : { prev: LESSONS[i - 1], next: LESSONS[i + 1] }
+}
