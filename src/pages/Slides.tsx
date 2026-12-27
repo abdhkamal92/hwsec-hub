@@ -9,14 +9,14 @@ import { DECKS, hasSlides, slidesKey } from '../slides'
 import type { Deck, Slide } from '../slides/types'
 
 const W = 1280, H = 720
-const lessonTitle = (id?: string) => LESSONS.find((l) => l.id === id)?.title
+const lessonAt = (id?: string) => LESSONS.find((l) => l.id === id)
 
 /** One slide at its natural size. */
-function Stage({ deck, slide, n, moduleTitle }: { deck: Deck; slide: Slide; n: number; moduleTitle: string }) {
+function Stage({ deck, slide, n, moduleTitle, moduleNum }: { deck: Deck; slide: Slide; n: number; moduleTitle: string; moduleNum: number }) {
   if (slide.kind === 'cover') return <div className="deck-slide" style={{ width: W, height: H, padding: '44px 56px 36px' }}><slide.Body /></div>
   return (
     <section className="deck-slide flex flex-col" style={{ width: W, height: H, padding: '30px 56px 18px' }} aria-label={slide.title}>
-      <div style={{ fontSize: 15, color: 'var(--d-mut)' }}>{slide.lesson ? `${slide.lesson}  ${lessonTitle(slide.lesson)}` : `Module ${deck.num}: ${moduleTitle}`}</div>
+      <div style={{ fontSize: 15, color: 'var(--d-mut)' }}>{slide.lesson ? `${lessonAt(slide.lesson)?.no}  ${lessonAt(slide.lesson)?.title}` : `Module ${moduleNum}: ${moduleTitle}`}</div>
       <h2 className="font-display font-bold" style={{ fontSize: 32, lineHeight: 1.2, marginTop: 3 }}>{slide.title}</h2>
       <div className="min-h-0 flex-1" style={{ paddingTop: 18, paddingBottom: 10 }}><slide.Body /></div>
       <div className="flex justify-between gap-6" style={{ fontSize: 14, color: 'var(--d-mut)' }}>
@@ -27,17 +27,17 @@ function Stage({ deck, slide, n, moduleTitle }: { deck: Deck; slide: Slide; n: n
 }
 
 /** Every slide on its own page, in the light colours, for the browser's "Save as PDF". */
-function PrintAll({ deck, title, hue, onDone }: { deck: Deck; title: string; hue: string; onDone: () => void }) {
+function PrintAll({ deck, title, moduleNum, hue, onDone }: { deck: Deck; title: string; moduleNum: number; hue: string; onDone: () => void }) {
   useEffect(() => {
     const t = setTimeout(() => window.print(), 600), name = document.title
-    document.title = `Module ${deck.num} slides, ${title}`
+    document.title = `Module ${moduleNum} slides, ${title}`
     window.addEventListener('afterprint', onDone)
     return () => { clearTimeout(t); document.title = name; window.removeEventListener('afterprint', onDone) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   return createPortal(
     <div className="deck deck-print light-scope" style={{ ['--d-hue' as string]: hue }}>
       <style>{`@page { size: ${W}px ${H}px; margin: 0 }`}</style>
-      <OnPaper.Provider value>{deck.slides.map((s, i) => <Stage key={s.id} deck={deck} slide={s} n={i + 1} moduleTitle={title} />)}</OnPaper.Provider>
+      <OnPaper.Provider value>{deck.slides.map((s, i) => <Stage key={s.id} deck={deck} slide={s} n={i + 1} moduleTitle={title} moduleNum={moduleNum} />)}</OnPaper.Provider>
     </div>, document.body)
 }
 
@@ -53,13 +53,13 @@ export default function SlidesPage() {
   const [printing, setPrinting] = useState(false)
   const [scale, setScale] = useState(0)
   const root = useRef<HTMLDivElement>(null), area = useRef<HTMLDivElement>(null), current = useRef<HTMLButtonElement>(null)
-  const there = !!m && hasSlides(m.num)
+  const there = !!m && hasSlides(m.key)
 
   useEffect(() => { document.body.classList.add('reading-mode'); return () => document.body.classList.remove('reading-mode') }, [])
   useEffect(() => {
     let on = true
     setDeck(null); setFailed(false)
-    if (m && there) DECKS[m.num].load().then((d) => { if (on) setDeck(d) }, () => { if (on) setFailed(true) })
+    if (m && there) DECKS[m.key].load().then((d) => { if (on) setDeck(d) }, () => { if (on) setFailed(true) })
     return () => { on = false }
   }, [m, there])
   useLayoutEffect(() => {
@@ -75,11 +75,11 @@ export default function SlidesPage() {
   const count = deck?.slides.length ?? 0
   // the slide in the address wins, then the first slide of a lesson, then the place where the reader stopped
   const asked = params.get('s'), lesson = params.get('lesson')
-  const at = !deck || !m ? 0 : Math.min(count - 1, Math.max(0, asked ? (parseInt(asked, 10) || 1) - 1 : lesson ? deck.slides.findIndex((s) => s.lesson === lesson) : getProgress(slidesKey(m.num)).t))
+  const at = !deck || !m ? 0 : Math.min(count - 1, Math.max(0, asked ? (parseInt(asked, 10) || 1) - 1 : lesson ? deck.slides.findIndex((s) => s.lesson === lesson) : getProgress(slidesKey(m.key)).t))
   const go = useCallback((i: number) => { if (i >= 0 && i < count) setParams({ s: String(i + 1) }, { replace: true }) }, [count, setParams])
   useEffect(() => {
     if (!deck || !m) return
-    const key = slidesKey(m.num), last = at === count - 1
+    const key = slidesKey(m.key), last = at === count - 1
     if (getProgress(key).t !== at || (last && !getProgress(key).done)) saveProgress(key, { t: at, ...(last ? { done: true } : {}) })
     current.current?.scrollIntoView({ block: 'nearest' })
   }, [deck, m, at, count])
@@ -122,13 +122,13 @@ export default function SlidesPage() {
         {contents && !present && deck && <nav className="w-64 shrink-0 overflow-y-auto border-r border-white/10 p-2 max-md:hidden" aria-label="Slides">
           {deck.slides.map((s, i) => {
             const head = s.lesson !== deck.slides[i - 1]?.lesson
-            return <div key={s.id}>{head && <div className="px-2 pb-1 pt-3 text-xs font-semibold leading-snug text-ink-400">{s.lesson ? `${s.lesson} ${lessonTitle(s.lesson)}` : i ? 'Putting it together' : 'Overview'}</div>}
+            return <div key={s.id}>{head && <div className="px-2 pb-1 pt-3 text-xs font-semibold leading-snug text-ink-400">{s.lesson ? `${lessonAt(s.lesson)?.no} ${lessonAt(s.lesson)?.title}` : i ? 'Putting it together' : 'Overview'}</div>}
               <button ref={i === at ? current : undefined} onClick={() => go(i)} aria-current={i === at ? 'page' : undefined} className={`flex w-full gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug ${i === at ? 'font-semibold text-ink-100' : 'text-ink-300 hover:bg-white/[.05]'}`} style={i === at ? { background: m.hue + '33' } : undefined}><span className="w-5 shrink-0 text-right tabular-nums text-ink-400">{i + 1}</span><span>{s.title}</span></button></div>
           })}
         </nav>}
         <div className="flex min-w-0 flex-1 flex-col">
           <div ref={area} className="relative min-h-0 flex-1 overflow-hidden">
-            {slide && deck && scale > 0 && <div key={slide.id} className="absolute left-1/2 top-1/2" style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}><Stage deck={deck} slide={slide} n={at + 1} moduleTitle={m.title} /></div>}
+            {slide && deck && scale > 0 && <div key={slide.id} className="absolute left-1/2 top-1/2" style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}><Stage deck={deck} slide={slide} n={at + 1} moduleNum={m.num} moduleTitle={m.title} /></div>}
             {!deck && <div className="grid h-full place-items-center text-ink-400">{failed ? 'The slides could not be loaded. Check your connection and open them again.' : 'Loading the slides…'}</div>}
           </div>
           {!present && <p className="px-4 pb-1 text-center text-xs text-ink-400 md:hidden portrait:block landscape:hidden">Turn the phone sideways to read the slides.</p>}
@@ -141,6 +141,6 @@ export default function SlidesPage() {
         <button className={present ? 'btn-ghost px-2 py-1' : 'btn-primary'} disabled={at >= count - 1} onClick={() => go(at + 1)} aria-label="Next slide">{!present && 'Next'}<ChevronRight size={18} /></button>
         {present && <button className="btn-ghost px-2 py-1" onClick={togglePresent} aria-label="Leave full screen"><Minimize2 size={16} /></button>}
       </div>
-      {printing && deck && <PrintAll deck={deck} title={m.title} hue={m.hue} onDone={() => setPrinting(false)} />}
+      {printing && deck && <PrintAll moduleNum={m.num} deck={deck} title={m.title} hue={m.hue} onDone={() => setPrinting(false)} />}
     </div>, document.body)
 }

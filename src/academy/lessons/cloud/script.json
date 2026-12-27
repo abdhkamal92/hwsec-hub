@@ -1,0 +1,326 @@
+{
+ "id": "cloud",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "سنة ألفين وتسعتاشر، حد سحب بيانات أكتر من مية مليون عميل من Capital One. البيانات كانت على cloud.",
+   "en": "In two thousand and nineteen someone took the data of more than a hundred million customers of Capital One. The data was in the cloud."
+  },
+  {
+   "id": "hook2",
+   "say": "ال cloud نفسه متخترقش. اللي حصل إعدادات وصلاحيات غلط عند العميل.",
+   "en": "The cloud itself was not broken. What failed were settings and permissions on the customer’s side."
+  },
+  {
+   "id": "title",
+   "say": "عشان نفهم مين مسؤول عن إيه، نعرف ال cloud أصلا إيه.",
+   "en": "To see who is responsible for what, we first need to know what the cloud is."
+  },
+  {
+   "id": "what1",
+   "say": "ال cloud أجهزة حد تاني، في data center، بتأجرها بالساعة. وتطلبها بكود، مش بمكالمة.",
+   "en": "The cloud is someone else’s machines, in a data centre, rented by the hour, and ordered by code, not by a phone call."
+  },
+  {
+   "id": "what1b",
+   "say": "بدل ما تشتري سيرفر وتستنى يوصل، بتبعت طلب API، وبعد دقايق عندك جهاز، وبتدفع على الوقت اللي شغال فيه بس.",
+   "en": "Instead of buying a server and waiting for delivery, you send an API request, minutes later you have a machine, and you pay only while it runs.",
+   "speak": "بدل ما تشتري سيرفر وتستنى يوصل، بتبعت طلب إيه بي آي، وبعد دقايق عندك جهاز، وبتدفع على الوقت اللي شغال فيه بس."
+  },
+  {
+   "id": "what2",
+   "say": "ليه؟ بدل ما تشتري سيرفر وتستنى شهر، تطلع مية في دقيقة، وتقفلهم لما تخلص.",
+   "en": "Why? Instead of buying a server and waiting a month, you start a hundred in a minute and stop them when done."
+  },
+  {
+   "id": "what2b",
+   "say": "إزاي؟ فيه برنامج اسمه hypervisor بيقسم الجهاز الحقيقي لأجهزة وهمية، كل واحد فاكر إن ليه جهاز لوحده. هنفصلها في الموديول اللي بعده.",
+   "en": "How? A program called a hypervisor divides the real machine into virtual ones, each believing it has a machine to itself. The next module goes into it."
+  },
+  {
+   "id": "what3",
+   "say": "وازاي ده ممكن؟ جهاز كبير واحد متقسم لأجهزة افتراضية كتير، ببرنامج اسمه hypervisor. ليه درس لوحده.",
+   "en": "How is that possible? One large machine is divided into many virtual ones by a hypervisor, which has its own lesson."
+  },
+  {
+   "id": "lvl1",
+   "say": "وفيه تلات مستويات. IaaS: بيدوك جهاز افتراضي وإنت تعمل الباقي.",
+   "en": "There are three levels. Infrastructure as a service gives you a virtual machine and you do the rest."
+  },
+  {
+   "id": "lvl1b",
+   "say": "وفوقها PaaS: إنت ترفع الكود بس، والمنصة تدير نظام التشغيل وتحديثاته. وفي الآخر SaaS: برنامج جاهز، زي الإيميل.",
+   "en": "Above it is PaaS: you upload only code and the platform runs the operating system and its updates. Last is SaaS: finished software such as email."
+  },
+  {
+   "id": "lvl2",
+   "say": "PaaS: بيدوك منصة تشغل عليها الكود. و SaaS: برنامج جاهز، زي الإيميل.",
+   "en": "Platform as a service runs your code for you. Software as a service is a ready program, such as web mail."
+  },
+  {
+   "id": "parts1",
+   "say": "والقطع الأساسية: compute يعني أجهزة، و storage يعني ملفات و databases، و network، وفوق الكل IAM.",
+   "en": "The basic parts: compute, storage with files and databases, network, and over all of them identity and access management.",
+   "speak": "والقطع الأساسية: compute يعني أجهزة، و storage يعني ملفات و databases، و network، وفوق الكل آي إيه إم."
+  },
+  {
+   "id": "parts1b",
+   "say": "ال compute أجهزة بتشغل الكود. وال storage صناديق ملفات اسمها buckets، وقواعد بيانات. وال network شبكتك الخاصة وقواعدها.",
+   "en": "Compute is machines that run code. Storage is file containers called buckets, and databases. The network is your private network and its rules."
+  },
+  {
+   "id": "api1",
+   "say": "والمهم: كل حاجة بتتعمل بطلب API. اللي معاه المفاتيح يقدر يعمل أي حاجة إنت تقدر تعملها، من أي مكان.",
+   "en": "The key point: everything is done by API call. Whoever holds the keys can do anything you can, from anywhere.",
+   "speak": "والمهم: كل حاجة بتتعمل بطلب إيه بي آي. اللي معاه المفاتيح يقدر يعمل أي حاجة إنت تقدر تعملها، من أي مكان."
+  },
+  {
+   "id": "api1b",
+   "say": "يعني مفيش غرفة سيرفرات تقفل بابها. اللي معاه مفتاح صالح يقدر يمسح أو ينسخ كل حاجة من أي مكان في العالم.",
+   "en": "There is no server room door to lock. Whoever holds a valid key can delete or copy everything from anywhere in the world."
+  },
+  {
+   "id": "share1",
+   "say": "عشان كده فيه shared responsibility: المزود مسؤول عن أمان المبنى والأجهزة وال hypervisor.",
+   "en": "Hence shared responsibility: the provider secures the building, the hardware and the hypervisor."
+  },
+  {
+   "id": "share1b",
+   "say": "ال provider مسؤول عن المبنى، والكهربا، والأجهزة، وال hypervisor. إنت مش هتشوفهم أصلًا.",
+   "en": "The provider answers for the building, the power, the hardware and the hypervisor. You never even see them."
+  },
+  {
+   "id": "share2",
+   "say": "وإنت مسؤول عن: مين يقدر يعمل إيه، وإعدادات التخزين، والشبكة، والكود، والبيانات.",
+   "en": "You are responsible for who may do what, storage settings, network, code and data."
+  },
+  {
+   "id": "share3",
+   "say": "وكل ما المستوى يعلى، المزود يشيل أكتر. بس البيانات والصلاحيات بتفضل عليك.",
+   "en": "The higher the level, the more the provider carries. Data and permissions stay yours."
+  },
+  {
+   "id": "iam1",
+   "say": "IAM هو قلب الموضوع: identity، وpolicy بتقول: مسموح تعمل الفعل ده على المورد ده.",
+   "en": "Identity and access management is the heart: an identity, and a policy saying which action on which resource is allowed.",
+   "speak": "آي إيه إم هو قلب الموضوع: identity، وpolicy بتقول: مسموح تعمل الفعل ده على المورد ده."
+  },
+  {
+   "id": "iam1b",
+   "say": "كل طلب لأي حاجة في السحابة بيعدي على IAM: مين بيطلب، وعايز يعمل إيه، على إيه. ولو مفيش سطر بيسمح، مرفوض.",
+   "en": "Every request for anything in the cloud passes IAM: who asks, to do what, on which thing. If no line allows it, it is refused.",
+   "speak": "كل طلب لأي حاجة في السحابة بيعدي على آي إيه إم: مين بيطلب، وعايز يعمل إيه، على إيه. ولو مفيش سطر بيسمح، مرفوض."
+  },
+  {
+   "id": "iam2",
+   "say": "الغلطة المشهورة: policy فيها نجمة: أي فعل على أي مورد. عشان الحاجة تشتغل بسرعة.",
+   "en": "The common mistake is a star: any action on any resource, to make things work quickly."
+  },
+  {
+   "id": "iam2b",
+   "say": "النجمة دي بتتكتب عادة عشان الحاجة تشتغل بسرعة، وبعدين محدش بيرجع يضيقها.",
+   "en": "The star is usually written to make things work quickly, and then nobody comes back to narrow it."
+  },
+  {
+   "id": "iam3",
+   "say": "الأحسن: role للبرنامج نفسه، يديله مفاتيح مؤقتة، من غير ولا مفتاح مكتوب في الكود.",
+   "en": "Better: a role for the program itself, giving temporary keys, with none written in the code."
+  },
+  {
+   "id": "iam4",
+   "say": "والبني آدمين: كل واحد بحسابه، و MFA، والحساب الرئيسي متستخدموش في الشغل اليومي.",
+   "en": "For people: one account each with MFA, and never use the root account for daily work."
+  },
+  {
+   "id": "st1",
+   "say": "تاني مصيبة مشهورة: storage bucket مفتوح للعالم. حد غير إعداد واحد، والملفات بقت public.",
+   "en": "The second famous failure: a storage bucket open to the world. One setting changed and the files are public."
+  },
+  {
+   "id": "st1b",
+   "say": "والـ bucket ليه عنوان على الإنترنت. فلو الإعداد اتفتح، مش محتاج اختراق: أي حد معاه العنوان يقرا.",
+   "en": "A bucket has an address on the internet. So if the setting is open, no break-in is needed: anyone with the address can read."
+  },
+  {
+   "id": "st2",
+   "say": "الحل: block public access كإعداد عام، وتشفير، و logs لمين قرا إيه.",
+   "en": "The fix: block public access as a global setting, encrypt and log who read what."
+  },
+  {
+   "id": "st2b",
+   "say": "والتشفير هنا بيحمي من اللي يوصل للـ disk نفسه. مش من حد معاه صلاحية قراءة، ده هيقرا عادي.",
+   "en": "Encryption here protects against someone reaching the disk itself, not against someone with read permission, who reads normally."
+  },
+  {
+   "id": "log1",
+   "say": "وال logs مهمة جدًا هنا: كل طلب API ممكن يتسجل. فعلها قبل ما تحتاجها.",
+   "en": "Logs matter greatly here: every API call can be recorded. Turn them on before you need them.",
+   "speak": "وال logs مهمة جدًا هنا: كل طلب إيه بي آي ممكن يتسجل. فعلها قبل ما تحتاجها."
+  },
+  {
+   "id": "sec1",
+   "say": "وال secrets: باسورد ال database متحطوش في الكود ولا في ال git. فيه secret manager بيديه للبرنامج وقت التشغيل.",
+   "en": "Secrets: never put the database password in code or in git. A secret manager hands it to the program when it runs."
+  },
+  {
+   "id": "sec1b",
+   "say": "ولو مفتاح اتكتب في الكود واتعمله push، اعتبره اتسرق. فيه برامج بتمسح المستودعات العامة طول الوقت.",
+   "en": "If a key was written into code and pushed, treat it as stolen. Programs scan public repositories all the time."
+  },
+  {
+   "id": "meta1",
+   "say": "نرجع ل Capital One. جوه الجهاز الافتراضي فيه عنوان خاص بيدي مفاتيح ال role. اسمه metadata service.",
+   "en": "Back to Capital One. Inside a virtual machine a special address hands out the role’s keys, the metadata service."
+  },
+  {
+   "id": "meta1b",
+   "say": "العنوان ده مش على الإنترنت: الجهاز من جوه بس يقدر يسأله، عشان ياخد مفاتيح مؤقتة للـ role بتاعه من غير ما تتكتب في أي ملف.",
+   "en": "This address is not on the internet: only the machine itself can ask it, to get temporary keys for its role without writing them into any file."
+  },
+  {
+   "id": "meta2",
+   "say": "المهاجم خلى سيرفر ال firewall الغلط الإعداد يطلب العنوان ده بداله. ده اسمه SSRF.",
+   "en": "The attacker made a badly configured firewall server request that address for them. This is server-side request forgery.",
+   "speak": "المهاجم خلى سيرفر ال firewall الغلط الإعداد يطلب العنوان ده بداله. ده اسمه إس إس آر إف."
+  },
+  {
+   "id": "meta3",
+   "say": "وال role كان ليه صلاحية يقرا ملفات كتير أكتر من اللي محتاجها. فالمفاتيح فتحت كل ده.",
+   "en": "And the role could read far more files than it needed, so those keys opened all of it."
+  },
+  {
+   "id": "meta4",
+   "say": "يعني حلقتين: ثغرة تديك المفاتيح، وصلاحية واسعة. اقطع واحدة، والضرر يصغر جدًا.",
+   "en": "Two links: a flaw that yields the keys, and a wide permission. Break either and the damage shrinks greatly."
+  },
+  {
+   "id": "you1",
+   "say": "إنت هتقابله فين؟ GitHub، وخدمات AI، و database أونلاين زي Supabase. كلها cloud.",
+   "en": "Where will you meet it? GitHub, AI services, an online database such as Supabase. All are cloud.",
+   "speak": "إنت هتقابله فين؟ GitHub، وخدمات إيه آي، و database أونلاين زي Supabase. كلها cloud."
+  },
+  {
+   "id": "you2",
+   "say": "فعل MFA، واقفل المفتوح، ومفتاح لكل مشروع بأقل صلاحية، وحط حد للفاتورة.",
+   "en": "Turn on MFA, close what is open, one key per project with the least rights, and set a billing limit."
+  },
+  {
+   "id": "you2b",
+   "say": "والخطوات دي كلها بتاخد دقايق، وبتوفر عليك أيام من المشاكل.",
+   "en": "All of these take minutes and save days of trouble."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: ال cloud أجهزة بتتحكم فيها بطلبات، والهوية هي السور الحقيقي.",
+   "en": "So: the cloud is machines controlled by requests, and identity is the real wall."
+  },
+  {
+   "id": "recap2",
+   "say": "والمزود يأمن المكان، وإنت تأمن اللي حطيته فيه.",
+   "en": "The provider secures the place, you secure what you put in it."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وراجع صلاحيات حساب من حساباتك.",
+   "en": "Now read the lesson, and review the permissions of one of your own accounts."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "share2",
+   "q": "A storage bucket is set to public by mistake. Whose responsibility is that?",
+   "options": [
+    "The provider’s, since it is their disk",
+    "The customer’s, since they set the access",
+    "Nobody’s, it is a normal default",
+    "The internet provider’s"
+   ],
+   "answer": 1,
+   "why": "Configuration of your own resources is yours."
+  },
+  {
+   "after": "meta3",
+   "q": "Which measure would have shrunk the damage most?",
+   "options": [
+    "A longer domain name",
+    "A role that may read only what it needs",
+    "A larger virtual machine",
+    "A different programming language"
+   ],
+   "answer": 1,
+   "why": "Least privilege bounds what stolen keys can do."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "cloud-1",
+   "q": "In infrastructure as a service, who patches the operating system inside your virtual machine?",
+   "options": [
+    "The provider",
+    "You",
+    "The hardware vendor",
+    "Nobody, it is automatic"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The machine’s inside is yours."
+  },
+  {
+   "id": "cloud-2",
+   "q": "Why are temporary credentials from a role better than a key in a file?",
+   "options": [
+    "They are longer to type",
+    "They expire and are not stored in the code",
+    "They cannot be used over the network",
+    "They give administrator rights"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Less to steal, and it stops working soon."
+  },
+  {
+   "id": "cloud-3",
+   "q": "A cloud key appears in a public repository. First action?",
+   "options": [
+    "Delete the file and continue",
+    "Revoke and replace the key, then check its use",
+    "Rename the repository",
+    "Wait to see whether anything happens"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Assume it has been copied."
+  },
+  {
+   "id": "cloud-4",
+   "q": "What is server-side request forgery?",
+   "options": [
+    "Making a server request an address the attacker chooses",
+    "Forging the signature of a certificate",
+    "Guessing a password on a login page",
+    "Flooding a server with packets"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The server can reach places the attacker cannot."
+  },
+  {
+   "id": "cloud-5",
+   "q": "Which stays the customer’s job at every service level?",
+   "options": [
+    "The building’s power supply",
+    "Deciding who may access the data",
+    "Replacing broken disks",
+    "Patching the hypervisor"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Identity and data are always yours."
+  }
+ ]
+}

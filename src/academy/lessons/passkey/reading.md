@@ -51,4 +51,4 @@ A company turns on passkeys. The server checks the signature and the account's p
 
 ## Solution
 1. Yes. The browser's check protects a user with an honest browser on an unrelated domain. The missing server check matters when the origin is *related*: a key scoped to `company.example` may be used from any of its subdomains. An attacker who controls one forgotten subdomain, such as an old marketing page, can request a real signature there, and the server no longer notices that the origin is wrong. A server check also covers bugs in clients.
-2. The challenge. If the server does not insist on its own fresh challenge, used once, a recorded response works again. This is the freshness property of lesson 1.2.
+2. The challenge. If the server does not insist on its own fresh challenge, used once, a recorded response works again. This is the freshness property of lesson 3.2.

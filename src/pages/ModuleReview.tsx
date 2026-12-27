@@ -38,7 +38,7 @@ function ExampleCard({ ex, n, hue, onSolved }: { ex: Example; n: number; hue: st
             {ex.steps.slice(0, shown).map((s, i) => <li key={s} className="flex gap-3 text-sm text-ink-200"><span className="mt-0.5 font-mono text-xs" style={{ color: hue }}>{i + 1}</span><span>{s}</span></li>)}
           </ol>
           {shown < ex.steps.length ? <button className="btn-ghost mt-3" onClick={next}><ChevronDown size={16} /> Next step</button>
-            : lesson && <Link to={`/academy/${lesson.id}`} className="mt-3 inline-block text-sm text-indigo-300">Lesson {lesson.id}: {lesson.title}</Link>}
+            : lesson && <Link to={`/academy/${lesson.id}`} className="mt-3 inline-block text-sm text-indigo-300">Lesson {lesson.no}: {lesson.title}</Link>}
         </div>
       )}
     </section>
@@ -52,9 +52,9 @@ export default function ModuleReviewPage() {
   const [qs, setQs] = useState<Mcq[]>([])
   const [quiz, setQuiz] = useState(false)
   const [solved, setSolved] = useState<number[]>([])
-  useEffect(() => { let on = true; setQs([]); setQuiz(false); setSolved([]); moduleQuestions().then((q) => { if (on && m) setQs(q[m.num]) }); return () => { on = false } }, [m])
+  useEffect(() => { let on = true; setQs([]); setQuiz(false); setSolved([]); moduleQuestions().then((q) => { if (on && m) setQs(q[m.key]) }); return () => { on = false } }, [m])
   if (!m) return <div className="card p-8">Module not found. <Link to="/academy" className="text-indigo-300">Back to the Academy</Link></div>
-  const list = EXAMPLES[m.num], key = `review:${m.num}`, best = progress[key]?.quiz, after = MODULES[MODULES.indexOf(m) + 1]
+  const list = EXAMPLES[m.key] ?? [], key = `review:${m.key}`, best = progress[key]?.quiz, after = MODULES[MODULES.indexOf(m) + 1]
   const solve = (i: number) => { const s = [...new Set([...solved, i])]; setSolved(s); if (s.length === list.length) saveProgress(key, { done: true }) }
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -63,7 +63,7 @@ export default function ModuleReviewPage() {
       <h2 className="text-xl font-bold">Attack and solution</h2>
       {list.map((ex, i) => <ExampleCard key={ex.lesson + ex.attack} ex={ex} n={i + 1} hue={m.hue} onSolved={() => solve(i)} />)}
       <h2 className="text-xl font-bold">Module questions</h2>
-      {quiz ? <QuizRun quizId={`module:${m.num}`} questions={qs} onDone={(s) => { saveProgress(key, { quiz: Math.max(s, best ?? 0) }); setQuiz(false) }} />
+      {quiz ? <QuizRun quizId={`module:${m.key}`} questions={qs} onDone={(s) => { saveProgress(key, { quiz: Math.max(s, best ?? 0) }); setQuiz(false) }} />
         : <button disabled={!qs.length} className="btn-primary w-full py-3" onClick={() => setQuiz(true)}><GraduationCap size={18} /> {qs.length ? `Start, ${qs.length} questions` : 'Loading…'}{best !== undefined && `, best ${Math.round(best * 100)} %`}</button>}
       <Link to={after ? `/academy/${after.lessons[0].id}` : '/academy/final'} className="card card-hover block p-4 text-sm">{after ? <>Next: module {after.num}, <b>{after.title}</b></> : <>Last step: <b>cases, designs, tests and the final exam</b></>}</Link>
     </div>

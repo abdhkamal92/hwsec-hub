@@ -38,7 +38,7 @@ The same structure appears in many places: shell commands, HTML pages (XSS), LDA
 The request had a payload and a separate length field. The server allocated a reply, copied `length` bytes from the request buffer, and never compared `length` with the bytes received. Each request returned up to 64 KB of nearby heap. It left nothing in ordinary logs, and private keys were recovered in public experiments. Canaries, no-execute and shadow stacks do not help, because nothing was overwritten. Bounds checking would have ended it.
 
 ## The same bugs in RTL
-A register file whose address is wider than its depth, a FIFO whose write pointer can pass the read pointer, a DMA length checked in one unit and used in another: these are spatial errors in silicon. A buffer that is reassigned to another security domain without being cleared is a use after free. An assertion such as "write enable implies not full" costs one line, and formal tools can prove it for every input (lesson 7.3).
+A register file whose address is wider than its depth, a FIFO whose write pointer can pass the read pointer, a DMA length checked in one unit and used in another: these are spatial errors in silicon. A buffer that is reassigned to another security domain without being cleared is a use after free. An assertion such as "write enable implies not full" costs one line, and formal tools can prove it for every input (lesson 9.3).
 
 ## Exercise
 A function has `char name[16]`, then a boolean `is_admin`, then a canary, then the return address. It copies input without a limit.

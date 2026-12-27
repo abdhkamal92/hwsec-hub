@@ -30,7 +30,7 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
     const t = setTimeout(async () => {
       setBusy(true)
       const out: Hit[] = []
-      for (const l of LESSONS) if (l.load && `${l.title} ${l.summary}`.toLowerCase().includes(needle)) out.push({ group: 'Academy', title: `${l.id} ${l.title}`, sub: l.summary, to: `/academy/${l.id}` })
+      for (const l of LESSONS) if (l.load && `${l.title} ${l.summary}`.toLowerCase().includes(needle)) out.push({ group: 'Academy', title: `${l.no} ${l.title}`, sub: l.summary, to: `/academy/${l.id}` })
       for (const l of LABS) if (l.title.toLowerCase().includes(needle)) out.push({ group: 'Labs', title: l.title, sub: lessonOfLab(l)?.lesson.title, to: `/labs/${l.id}` })
       for (const c of allCourses(await backend().list('courses'))) {
         if (`${c.title} ${c.author}`.toLowerCase().includes(needle)) out.push({ group: 'Courses', title: c.title, sub: c.author, to: `/academy/course/${c.id}` })

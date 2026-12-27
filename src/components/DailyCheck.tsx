@@ -75,7 +75,7 @@ export function DailyCheck({ days }: { days: number }) {
       {mine ? (<>
         <div className="mt-3 rounded-xl bg-white/[.04] p-3 text-sm" role="status"><b className={rec?.right[q.ref] ? 'text-emerald-300' : 'text-amber-300'}>{rec?.right[q.ref] ? 'Right.' : 'Not quite.'}</b>
           {q.why.length > 1 ? <ol className="mt-1 list-decimal space-y-1 pl-5 text-ink-200">{q.why.map((w) => <li key={w}>{w}</li>)}</ol> : <span className="text-ink-200"> {q.why[0]}</span>}
-          {lesson && <Link to={`/academy/${lesson.id}`} className="mt-2 block text-xs font-semibold text-indigo-300">Lesson {lesson.id}: {lesson.title} →</Link>}
+          {lesson && <Link to={`/academy/${lesson.id}`} className="mt-2 block text-xs font-semibold text-indigo-300">Lesson {lesson.no}: {lesson.title} →</Link>}
         </div>
         <button className="btn-primary mt-3 w-full" onClick={() => { const n = qs.findIndex((x, k) => k !== i && !answered(x)); go(n < 0 ? qs.length : n) }}>{open < 0 ? 'See today’s result' : 'Next question'}</button>
       </>) : <button className="btn-primary mt-3 w-full" disabled={!sel.length} onClick={check}>Check my answer</button>}

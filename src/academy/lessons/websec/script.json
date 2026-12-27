@@ -1,0 +1,327 @@
+{
+ "id": "websec",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "سنة ألفين وخمسة، واحد اسمه Samy حط كود صغير في صفحته على MySpace. في أقل من يوم، كان عنده أكتر من مليون صديق.",
+   "en": "In two thousand and five a man named Samy put a little code in his MySpace profile. In under a day he had more than a million friends."
+  },
+  {
+   "id": "hook2",
+   "say": "محدش منهم ضغط على أي حاجة. مجرد إنهم فتحوا صفحته.",
+   "en": "None of them clicked anything. Opening his page was enough."
+  },
+  {
+   "id": "hook3",
+   "say": "كل صفحة اتفتحت، نسخت الكود على صفحة اللي فتحها. زي virus، بس جوه المتصفح.",
+   "en": "Each page that was opened copied the code into the visitor’s own profile, like a virus living in browsers."
+  },
+  {
+   "id": "title",
+   "say": "عشان نفهم ده، لازم نعرف صفحة الويب بتشتغل إزاي.",
+   "en": "To understand this we must know how a web page works."
+  },
+  {
+   "id": "pg1",
+   "say": "الصفحة تلات حاجات: HTML للمحتوى، و CSS للشكل، و JavaScript برنامج بيشتغل جوه المتصفح.",
+   "en": "A page is three things: HTML for content, CSS for looks and JavaScript, a program that runs inside the browser.",
+   "speak": "الصفحة تلات حاجات: إتش تي إم إل للمحتوى، و CSS للشكل، و JavaScript برنامج بيشتغل جوه المتصفح."
+  },
+  {
+   "id": "pg2",
+   "say": "يعني كل ما تفتح موقع، المتصفح بينزل كود من ناس معرفهمش، ويشغله على جهازك.",
+   "en": "So every time you open a site, your browser downloads code from strangers and runs it on your machine."
+  },
+  {
+   "id": "pg2b",
+   "say": "عشان كده المتصفح بيشغل الكود ده جوه sandbox: ميقدرش يقرا ملفاتك ولا يتحكم في جهازك، على الأقل لو المتصفح نفسه سليم.",
+   "en": "So the browser runs this code inside a sandbox: it cannot read your files or control your machine, at least while the browser itself is sound."
+  },
+  {
+   "id": "pg3",
+   "say": "وفي الناحية التانية السيرفر: برنامج بياخد الطلب، يبص في database، ويبني الرد.",
+   "en": "On the other side is the server: a program that takes the request, looks in a database and builds the answer."
+  },
+  {
+   "id": "pg3b",
+   "say": "وال server هو برنامج مستني الطلبات. بيقرا الطلب، ويسأل قاعدة البيانات لو محتاج، ويركب الصفحة، ويبعتها.",
+   "en": "The server is a program waiting for requests. It reads one, asks the database if needed, builds the page and sends it."
+  },
+  {
+   "id": "pg4",
+   "say": "وبينهم HTTP: طلب ورد، زي ما شفنا. والصفحة كمان تقدر تبعت طلبات من ورا ضهرك.",
+   "en": "Between them runs HTTP, request and response. A page can also send requests behind your back.",
+   "speak": "وبينهم إتش تي تي بي: طلب ورد، زي ما شفنا. والصفحة كمان تقدر تبعت طلبات من ورا ضهرك."
+  },
+  {
+   "id": "ck1",
+   "say": "وعشان السيرفر يفتكرك، بيديك cookie. متصفحك يبعتها أوتوماتيك مع كل طلب ليه. زي ما شفنا في درس ال sessions.",
+   "en": "So that the server remembers you, it gives you a cookie, sent automatically with every request to it, as in the sessions lesson."
+  },
+  {
+   "id": "sop1",
+   "say": "طب لو الكود بتاع أي موقع بيشتغل عندك، إيه اللي يمنعه يقرا إيميلك في التاب التانية؟",
+   "en": "If code from any site runs on your machine, what stops it reading your mail in the other tab?"
+  },
+  {
+   "id": "sop1b",
+   "say": "وإنت فاتح بنكك في تاب، وموقع ألعاب في تاب تاني. لو كود الألعاب يقدر يقرا تاب البنك، مفيش أمان خالص.",
+   "en": "You have your bank open in one tab and a game site in another. If the game’s code could read the bank tab, there would be no security at all."
+  },
+  {
+   "id": "sop2",
+   "say": "قاعدة اسمها Same Origin Policy: كود جاي من موقع، ميقراش داتا موقع تاني. ال origin هو ال protocol والاسم وال port.",
+   "en": "A rule called the same-origin policy: code from one site may not read data of another. An origin is protocol, name and port."
+  },
+  {
+   "id": "sop3",
+   "say": "دي أهم حيطة في المتصفح. ومعظم هجمات الويب هي طرق تلف حواليها.",
+   "en": "This is the most important wall in the browser, and most web attacks are ways around it."
+  },
+  {
+   "id": "sop4",
+   "say": "خلي بالك: الموقع يقدر يبعت طلب لموقع تاني، بس ميقدرش يقرا الرد. الفرق ده هيبقى مهم.",
+   "en": "Note: a site may send a request to another site but may not read the answer. This difference will matter."
+  },
+  {
+   "id": "xss1",
+   "say": "أول طريقة: XSS. إنت مش بتكسر القاعدة، إنت بتخلي الموقع نفسه يشغل الكود بتاعك.",
+   "en": "The first way is cross-site scripting. The rule is not broken: the site itself runs your code.",
+   "speak": "أول طريقة: إكس إس إس. إنت مش بتكسر القاعدة، إنت بتخلي الموقع نفسه يشغل الكود بتاعك."
+  },
+  {
+   "id": "xss1b",
+   "say": "إزاي ده بيحصل؟ الموقع بياخد كلام المستخدم، ويحطه جوه الصفحة زي ما هو. والمتصفح مش عارف مين اللي كتب إيه.",
+   "en": "How does it happen? The site takes a user’s text and puts it into the page as it is. The browser cannot know who wrote which part."
+  },
+  {
+   "id": "xss2",
+   "say": "الموقع بياخد تعليق من مستخدم، ويحطه في الصفحة زي ما هو. والتعليق جواه script.",
+   "en": "A site takes a user’s comment and puts it into the page as it is, and the comment contains a script."
+  },
+  {
+   "id": "xss3",
+   "say": "المتصفح شايف الكود جاي من الموقع، فيديله كل صلاحيات الموقع: يقرا الصفحة، ويعمل طلبات باسمك.",
+   "en": "The browser sees code coming from the site and gives it all the site’s rights: read the page, make requests in your name."
+  },
+  {
+   "id": "xss3b",
+   "say": "وممكن يبقى متخزن في ال database، فيصيب كل زائر. أو جاي في لينك، فيصيب اللي يضغط.",
+   "en": "It may be stored in the database and hit every visitor, or travel in a link and hit whoever clicks."
+  },
+  {
+   "id": "xss3c",
+   "say": "Samy كان من النوع الأول.",
+   "en": "Samy was of the first kind."
+  },
+  {
+   "id": "xss4",
+   "say": "الحل: اتعامل مع كلام المستخدم كنص مش ككود. يعني encoding وقت العرض، و Content Security Policy كطبقة تانية.",
+   "en": "The fix: treat user input as text, not code. Encode on output, with a Content Security Policy as a second layer."
+  },
+  {
+   "id": "xss5",
+   "say": "و HttpOnly على ال cookie بيمنع سرقتها. بس مش بيمنع الكود يتصرف باسمك وإنت فاتح.",
+   "en": "HttpOnly stops the cookie being stolen, but not the code acting as you while the page is open."
+  },
+  {
+   "id": "csrf1",
+   "say": "تاني طريقة: CSRF. إنت داخل على البنك، وبتزور موقع تاني. الموقع ده يخلي متصفحك يبعت طلب تحويل للبنك.",
+   "en": "The second way is request forgery. You are logged into your bank and visit another site, which makes your browser send a transfer request to the bank.",
+   "speak": "تاني طريقة: سي إس آر إف. إنت داخل على البنك، وبتزور موقع تاني. الموقع ده يخلي متصفحك يبعت طلب تحويل للبنك."
+  },
+  {
+   "id": "csrf2",
+   "say": "والمتصفح هيبعت ال cookie معاه أوتوماتيك. المهاجم مش محتاج يقرا الرد، هو عايز الفعل.",
+   "en": "The browser attaches your cookie automatically. The attacker needs no reply, only the action."
+  },
+  {
+   "id": "csrf2b",
+   "say": "لاحظ إن المهاجم هنا مقراش أي حاجة ولا سرق الكوكي. هو بس خلى متصفحك يعمل الفعل.",
+   "en": "Notice that the attacker read nothing and stole no cookie. They only made your browser perform the action."
+  },
+  {
+   "id": "csrf3",
+   "say": "الحل: SameSite على ال cookie، وtoken سري في كل form، وتأكيد للعمليات الخطيرة.",
+   "en": "The fix: SameSite cookies, a secret token in every form and confirmation for dangerous actions."
+  },
+  {
+   "id": "sql1",
+   "say": "تالت طريقة على السيرفر: injection. شفناها قبل كده، الداتا بتتحول لأمر. الحل prepared statements.",
+   "en": "The third way is on the server: injection, seen before, where data becomes a command. The fix is prepared statements."
+  },
+  {
+   "id": "sql1b",
+   "say": "السيرفر بيبني السؤال لقاعدة البيانات بلزق نصوص. فلما اسم المستخدم يبقى فيه علامة تنصيص، بيكسر الجملة ويكمل بكلامه.",
+   "en": "The server builds the database question by gluing text together. So a user name containing a quote mark breaks the sentence and continues with its own words."
+  },
+  {
+   "id": "sql2",
+   "say": "ونفس المشكلة في أي حتة كلام المستخدم يتحول لأمر: shell، أو مسار ملف.",
+   "en": "The same problem appears wherever user text becomes a command: a shell, or a file path."
+  },
+  {
+   "id": "sql3",
+   "say": "لو جهاز بيعمل ping للعنوان اللي تكتبه، جرب تتخيل لو كتبت بعده فاصلة وأمر تاني.",
+   "en": "If a device pings whatever address you type, imagine typing a semicolon and another command after it."
+  },
+  {
+   "id": "acc1",
+   "say": "ورابع واحدة، وهي الأولى في قايمة OWASP: broken access control. السيرفر يعرف إنت مين، وينسى يتأكد مسموحلك ولا لأ.",
+   "en": "The fourth, first on the OWASP list, is broken access control: the server knows who you are and forgets to check what you may do."
+  },
+  {
+   "id": "acc1b",
+   "say": "دي أول بند في قايمة OWASP للمخاطر. السبب إن الفحص لازم يتكتب في كل مكان، ولو مكان واحد اتنسى، خلاص.",
+   "en": "This is the first item on the OWASP list of risks. The reason is that the check must be written everywhere, and one forgotten place is enough."
+  },
+  {
+   "id": "acc2",
+   "say": "زرار admin مخفي في الصفحة مش حماية. أي حد يبعت الطلب بإيده.",
+   "en": "An admin button hidden in the page is no protection. Anyone can send the request by hand."
+  },
+  {
+   "id": "rule1",
+   "say": "القاعدة اللي تجمعهم: المتصفح ملك المستخدم، وممكن يكون ملك المهاجم. كل تأكد مهم لازم على السيرفر.",
+   "en": "One rule covers them: the browser belongs to the user, who may be the attacker. Every check that matters is on the server."
+  },
+  {
+   "id": "rule1b",
+   "say": "المتصفح ممكن يساعد المستخدم ويخبي زرار، بس ده شكل، مش حماية.",
+   "en": "The browser may help the user by hiding a button, but that is appearance, not protection."
+  },
+  {
+   "id": "dev1",
+   "say": "ومتقولش أنا مش web developer. ال router وال camera وأجهزة المعمل كلها ليها web page.",
+   "en": "And do not say you are not a web developer. Routers, cameras and lab instruments all have web pages."
+  },
+  {
+   "id": "dev2",
+   "say": "وتشتغل بصلاحية admin، وغالبًا محدش حدثها من سنين.",
+   "en": "They run with administrator rights, and often nobody has updated them for years."
+  },
+  {
+   "id": "dev3",
+   "say": "فمتفتحش صفحة admin من نفس المتصفح اللي بتتصفح بيه أي حاجة، وغير الباسورد، وحدث.",
+   "en": "So do not open an admin page in the browser you use for everything, change the password and update."
+  },
+  {
+   "id": "dev3b",
+   "say": "عشان كده حدث الجهاز، وغير الباسورد الافتراضي، ومتخليش صفحته تتشاف من الإنترنت.",
+   "en": "So update the device, change the default password, and do not expose its page to the internet."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: المتصفح بيشغل كود غرباء، وال Same Origin Policy هي اللي بتفصلهم.",
+   "en": "So: the browser runs strangers’ code, and the same-origin policy keeps them apart."
+  },
+  {
+   "id": "recap2",
+   "say": "والهجمات: كود في الموقع، أو طلب باسمك، أو أمر في ال database، أو صلاحية منسية.",
+   "en": "The attacks: code inside the site, a request in your name, a command in the database, or a forgotten permission check."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس. والتجربة على موقع تدريبي على جهازك إنت بس.",
+   "en": "Now read the lesson. Experiment only on a training site on your own machine."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "sop2",
+   "q": "What does the same-origin policy stop?",
+   "options": [
+    "Any site from sending you files",
+    "Code of one site from reading another site’s data",
+    "The server from storing cookies",
+    "Two tabs from being open together"
+   ],
+   "answer": 1,
+   "why": "It separates sites inside one browser."
+  },
+  {
+   "after": "csrf2",
+   "q": "Why does request forgery work although the attacker cannot read the reply?",
+   "options": [
+    "The bank sends the reply to both sides",
+    "The browser adds your cookie to the forged request",
+    "The attacker knows your password",
+    "TLS is switched off on the other site"
+   ],
+   "answer": 1,
+   "why": "The action happens with your identity."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "websec-1",
+   "q": "A comment field displays whatever users type, and someone types a script tag. What is the flaw?",
+   "options": [
+    "Cross-site scripting",
+    "Request forgery",
+    "A weak TLS cipher",
+    "A missing firewall rule"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Input is treated as code in other users’ browsers."
+  },
+  {
+   "id": "websec-2",
+   "q": "Which defence addresses the cause of XSS?",
+   "options": [
+    "A longer session cookie",
+    "Encoding user content as text when it is shown",
+    "Hiding the comment box from new users",
+    "Forcing a password change each month"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Data must never be interpreted as code."
+  },
+  {
+   "id": "websec-3",
+   "q": "A transfer can be triggered by a link on another site. Which measure helps?",
+   "options": [
+    "A SameSite cookie and a secret token in the form",
+    "A bigger logo so that users recognise the bank",
+    "Compressing the pages of the site",
+    "Allowing only one tab per user"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The forged request then lacks the cookie or the token."
+  },
+  {
+   "id": "websec-4",
+   "q": "The admin page link is only shown to administrators. Is that enough?",
+   "options": [
+    "Yes, others cannot see the link",
+    "No, the server must check the right on every request",
+    "Yes, if the address is long",
+    "No, but a different colour would help"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Anyone can type or send the request."
+  },
+  {
+   "id": "websec-5",
+   "q": "Where must a security check that matters be made?",
+   "options": [
+    "In the JavaScript of the page",
+    "On the server",
+    "In the CSS that hides elements",
+    "In the browser’s history"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The client is under the user’s control."
+  }
+ ]
+}

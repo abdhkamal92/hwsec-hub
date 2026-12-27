@@ -1,0 +1,329 @@
+{
+ "id": "apisec",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "تطبيق الموبايل بتاعك بيجيب فاتورتك رقم ألف وواحد وأربعين. حد غير الرقم لاتنين وأربعين، وجاتله فاتورة جاره.",
+   "en": "Your phone app fetches invoice one thousand and forty one. Someone changes it to forty two and receives the neighbour’s invoice."
+  },
+  {
+   "id": "hook2",
+   "say": "مفيش تشفير اتكسر، ولا باسورد اتسرق. السيرفر ببساطة مسألش.",
+   "en": "No cipher was broken and no password stolen. The server simply did not ask."
+  },
+  {
+   "id": "title",
+   "say": "الدرس ده عن APIs: الأبواب اللي البرامج بتكلم بيها بعض.",
+   "en": "This lesson is about APIs: the doors through which programs talk to each other.",
+   "speak": "الدرس ده عن إيه بي آيز: الأبواب اللي البرامج بتكلم بيها بعض."
+  },
+  {
+   "id": "api1",
+   "say": "API يعني واجهة برنامج لبرنامج. بدل صفحة للبني آدم، بترد بداتا للكود.",
+   "en": "An API is an interface from program to program. Instead of a page for a person, it answers with data for code.",
+   "speak": "إيه بي آي يعني واجهة برنامج لبرنامج. بدل صفحة للبني آدم، بترد بداتا للكود."
+  },
+  {
+   "id": "api1b",
+   "say": "يعني إيه بيحصل؟ البرنامج بيبعت طلب HTTP لعنوان معين، والسيرفر يشغل الكود المناسب، ويرجع النتيجة. نفس اللي شفناه في الويب، من غير صفحة.",
+   "en": "What actually happens? A program sends an HTTP request to an address, the server runs the matching code and returns the result. The web as before, without the page.",
+   "speak": "يعني إيه بيحصل؟ البرنامج بيبعت طلب إتش تي تي بي لعنوان معين، والسيرفر يشغل الكود المناسب، ويرجع النتيجة. نفس اللي شفناه في الويب، من غير صفحة."
+  },
+  {
+   "id": "api2",
+   "say": "التطبيق، والموقع، وجهاز ال IoT، كلهم بيكلموا نفس ال API. ال API هو المنتج الحقيقي، والشاشة مجرد شكل.",
+   "en": "The app, the website and the IoT device all call the same API. The API is the real product, the screen is only a face.",
+   "speak": "التطبيق، والموقع، وجهاز ال آي أو تي، كلهم بيكلموا نفس ال إيه بي آي. ال إيه بي آي هو المنتج الحقيقي، والشاشة مجرد شكل."
+  },
+  {
+   "id": "api2b",
+   "say": "وده معناه إن المهاجم مش محتاج تطبيقك أصلًا. بيبعت طلباته بأداة من عنده، وبأي ترتيب وأي قيم.",
+   "en": "So an attacker does not need your app at all. They send requests with their own tool, in any order and with any values."
+  },
+  {
+   "id": "rest1",
+   "say": "أشهر شكل اسمه REST: عنوان لكل حاجة، و method للفعل. GET تقرا، POST تضيف، DELETE تمسح.",
+   "en": "The most common style is REST: an address for each thing and a method for the action. GET reads, POST adds, DELETE removes."
+  },
+  {
+   "id": "rest1b",
+   "say": "مثلًا GET على العنوان invoices سلاش ألف وواحد وأربعين، معناها: هاتلي الفاتورة دي.",
+   "en": "For example, GET on invoices slash one thousand and forty one means: give me that invoice."
+  },
+  {
+   "id": "rest2",
+   "say": "والداتا بتتبعت JSON: أسماء وقيم، سهلة للبني آدم والكود.",
+   "en": "Data travels as JSON: names and values, easy for people and code."
+  },
+  {
+   "id": "rest2b",
+   "say": "مثلًا: الرقم، وصاحب الفاتورة، والإجمالي. والتطبيق هو اللي يرسمهم على الشاشة بالشكل اللي يعجبه.",
+   "en": "For example the number, the owner of the invoice and the total. The app draws them on the screen as it likes."
+  },
+  {
+   "id": "rest3",
+   "say": "وال server بيرد برقم الحالة: ميتين واحد يعني مش معروف إنت، وأربعمية وتلاتة يعني معروف بس ممنوع.",
+   "en": "The server answers with a status code: four hundred and one means unknown, four hundred and three means known but forbidden."
+  },
+  {
+   "id": "auth1",
+   "say": "طب السيرفر يعرف مين بيطلب إزاي؟ أبسط طريقة API key: سلسلة طويلة سرية بتتبعت مع كل طلب.",
+   "en": "How does the server know who is asking? The simplest way is an API key, a long secret string sent with every request.",
+   "speak": "طب السيرفر يعرف مين بيطلب إزاي؟ أبسط طريقة إيه بي آي key: سلسلة طويلة سرية بتتبعت مع كل طلب."
+  },
+  {
+   "id": "auth2",
+   "say": "المشكلة: اللي معاه ال key هو إنت. ولو حطيته جوه تطبيق الموبايل، أي حد يطلعه من الملف.",
+   "en": "The problem: whoever holds the key is you. Put it inside a mobile app and anyone can pull it out of the file."
+  },
+  {
+   "id": "auth3",
+   "say": "الأحسن token قصير العمر، واللي بيتعمل بعد login. من أشهر الأشكال JWT.",
+   "en": "Better is a short-lived token issued after login. A common form is the JWT.",
+   "speak": "الأحسن token قصير العمر، واللي بيتعمل بعد login. من أشهر الأشكال جيه دبليو تي."
+  },
+  {
+   "id": "auth3b",
+   "say": "الـ token ده تلات أجزاء: header بيقول طريقة التوقيع، و payload فيه إنت مين ولحد إمتى، وفي الآخر التوقيع.",
+   "en": "This token has three parts: a header naming the signing method, a payload saying who you are and until when, and the signature."
+  },
+  {
+   "id": "auth4",
+   "say": "ال JWT متوقع، مش متشفر. أي حد يقرا اللي جواه. والسيرفر لازم يتأكد من التوقيع ومن المدة ومن صاحبه.",
+   "en": "A JWT is signed, not encrypted. Anyone can read it. The server must check the signature, the expiry and the intended audience.",
+   "speak": "ال جيه دبليو تي متوقع، مش متشفر. أي حد يقرا اللي جواه. والسيرفر لازم يتأكد من التوقيع ومن المدة ومن صاحبه."
+  },
+  {
+   "id": "auth5",
+   "say": "ولو ال token اتسرق؟ اللي معاه يستخدمه لحد ما يخلص. عشان كده عمره قصير.",
+   "en": "And if the token is stolen? Whoever has it can use it until it ends. That is why its life is short."
+  },
+  {
+   "id": "oa1",
+   "say": "ولو تطبيق تاني عايز يقرا صورك، متديهوش الباسورد. فيه OAuth: بتديله صلاحية محدودة ومؤقتة.",
+   "en": "If another app wants your photos, do not give it your password. With OAuth you grant it a limited, temporary right."
+  },
+  {
+   "id": "oa1b",
+   "say": "بتدخل عند خدمة الصور نفسها، وتوافق، وهي تدي التطبيق التاني token. الباسورد بتاعك مبيعديش عليه خالص.",
+   "en": "You log in at the photo service itself and approve, and it hands the other app a token. Your password never passes through that app."
+  },
+  {
+   "id": "oa2",
+   "say": "وكل صلاحية ليها scope: يقرا الصور، ومايمسحهاش. وتقدر تسحبها في أي وقت.",
+   "en": "Each grant has a scope: read the photos, not delete them. And you can take it back at any time."
+  },
+  {
+   "id": "oa2b",
+   "say": "وده نفس الزرار اللي بتشوفه لما تدخل على موقع بحسابك في مكان تاني، وشفنا تفاصيله في درس الـ sessions.",
+   "en": "It is the same button you see when you sign in to a site with an account from elsewhere, described in the lesson on sessions."
+  },
+  {
+   "id": "bola1",
+   "say": "نيجي لأشهر ثغرة: السيرفر يتأكد إنك داخل، بس ميتأكدش إن الحاجة دي بتاعتك. اسمها BOLA.",
+   "en": "Now the most common flaw: the server checks that you are logged in, not that this object is yours. It is called broken object level authorization."
+  },
+  {
+   "id": "bola1b",
+   "say": "ليه منتشرة؟ لإن اللي بيكتب الكود بيجرب بحسابه هو، وكل حاجة شغالة. محدش جرب يطلب حاجة غيره.",
+   "en": "Why is it common? The developer tests with their own account and everything works. Nobody tried asking for someone else’s thing."
+  },
+  {
+   "id": "bola2",
+   "say": "الحل في سطر: مع كل طلب، هل المستخدم ده صاحب الفاتورة دي؟ ولو لأ، ارفض.",
+   "en": "The fix is one line: on every request, does this user own this invoice? If not, refuse."
+  },
+  {
+   "id": "bola3",
+   "say": "ومتعتمدش على إن الرقم صعب التخمين. الأرقام بتظهر في اللينكات وال logs.",
+   "en": "And do not rely on the number being hard to guess. Numbers appear in links and logs."
+  },
+  {
+   "id": "mass1",
+   "say": "وأخت ليها: إنت بتبعت تعديل لاسمك، وتزود سطر role يساوي admin. والسيرفر ياخد كل اللي جاله.",
+   "en": "A sister flaw: you send a change to your name and add a line, role equals admin, and the server takes everything it is given."
+  },
+  {
+   "id": "mass1b",
+   "say": "ده بيحصل لما الكود ينسخ كل الحقول اللي جاية على الـ object مرة واحدة، عشان يوفر كتابة.",
+   "en": "It happens when the code copies every received field onto the object at once, to save typing."
+  },
+  {
+   "id": "mass2",
+   "say": "الحل: السيرفر يقبل بس الحقول اللي محددها. والباقي يترمي.",
+   "en": "The fix: the server accepts only the fields it names and drops the rest."
+  },
+  {
+   "id": "rate1",
+   "say": "ولو مفيش حد لعدد الطلبات، واحد يجرب مليون كود، أو يسحب ال database كلها صف صف.",
+   "en": "With no limit on the number of requests, someone tries a million codes or drains the database row by row."
+  },
+  {
+   "id": "rate1b",
+   "say": "كود من ست أرقام يعني مليون احتمال. بخمسين محاولة في الثانية، نصهم يتجرب في أقل من تلات ساعات.",
+   "en": "A six digit code has a million possibilities. At fifty tries a second, half of them take under three hours."
+  },
+  {
+   "id": "rate2",
+   "say": "الحل rate limiting، وحد لحجم الرد، ومراقبة للأنماط الغريبة.",
+   "en": "The fix is rate limiting, a cap on the size of replies and watching for odd patterns."
+  },
+  {
+   "id": "err1",
+   "say": "وكمان رسايل الخطأ: متقولش للمهاجم جدول ال database اسمه إيه. اكتب التفاصيل في ال log بس.",
+   "en": "Error messages too: do not tell an attacker the name of the database table. Put the details in the log only."
+  },
+  {
+   "id": "inv1",
+   "say": "وآخر واحدة: API قديم اسمه v1 محدش فاكره، ولسه شغال من غير الحماية الجديدة.",
+   "en": "The last one: an old API called version one that nobody remembers, still running without the new protections.",
+   "speak": "وآخر واحدة: إيه بي آي قديم اسمه v1 محدش فاكره، ولسه شغال من غير الحماية الجديدة."
+  },
+  {
+   "id": "iot1",
+   "say": "في IoT: السيرفر لازم يعرف كل جهاز بهوية لوحده، ويسمحله ببياناته هو بس.",
+   "en": "In IoT the server must know each device by its own identity and allow it only its own data.",
+   "speak": "في آي أو تي: السيرفر لازم يعرف كل جهاز بهوية لوحده، ويسمحله ببياناته هو بس."
+  },
+  {
+   "id": "iot1c",
+   "say": "وكمان تأكد إن جهاز رقم خمسة ميقدرش يبعت قراءة باسم جهاز رقم ستة.",
+   "en": "Also make sure that device five cannot send a reading in the name of device six."
+  },
+  {
+   "id": "iot1b",
+   "say": "والهوية دي ممكن تكون مفتاح أو certificate لكل جهاز، يتحط فيه وقت التصنيع، ويتلغى لوحده لو الجهاز اتسرق.",
+   "en": "That identity can be a key or certificate per device, installed at manufacture and revoked alone if the device is stolen."
+  },
+  {
+   "id": "iot2",
+   "say": "لو كل الأجهزة بنفس ال key، جهاز واحد متفتوح يقدر يكدب باسم الكل.",
+   "en": "If all devices share one key, one opened device can lie in the name of all."
+  },
+  {
+   "id": "def1",
+   "say": "والحاجة اللي تجمع الدفاع: ال gateway يعمل المتكرر، زي التشفير والحدود. بس ال authorization لازم جوه الكود، عشان هو بس اللي عارف الملكية.",
+   "en": "A gateway can do the repeated work, such as encryption and limits. But authorization belongs in the code, which alone knows who owns what."
+  },
+  {
+   "id": "def1b",
+   "say": "يعني البوابة بتقول مين إنت، والكود بتاعك بيقول مسموحلك بإيه بالظبط.",
+   "en": "So the gateway says who you are, and your code says exactly what you may do."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: ال API هو الباب الحقيقي. اعرف مين، وبعدين اسأل: مسموحله بالحاجة دي؟",
+   "en": "So: the API is the real door. Know who, then ask: may they have this thing?",
+   "speak": "يبقى: ال إيه بي آي هو الباب الحقيقي. اعرف مين، وبعدين اسأل: مسموحله بالحاجة دي؟"
+  },
+  {
+   "id": "recap2",
+   "say": "ومتثقش في أي حاجة جاية من ال client، حتى لو تطبيقك إنت.",
+   "en": "And trust nothing that comes from the client, even your own app."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وجرب بطلبات بإيدك على API تدريبي بتاعك.",
+   "en": "Now read the lesson, and send requests by hand to a practice API of your own.",
+   "speak": "دلوقتي اقرا الدرس، وجرب بطلبات بإيدك على إيه بي آي تدريبي بتاعك."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "auth4",
+   "q": "What is true of the content of an ordinary JWT?",
+   "options": [
+    "It is encrypted, so only the server can read it",
+    "It is signed, and anyone holding it can read it",
+    "It is hidden from the person who owns it",
+    "It never expires once issued"
+   ],
+   "answer": 1,
+   "why": "Never put secrets into it."
+  },
+  {
+   "after": "bola2",
+   "q": "Which check removes the invoice flaw?",
+   "options": [
+    "Is the user logged in at all",
+    "Does this user own this object",
+    "Is the invoice number long enough",
+    "Did the request use the POST method"
+   ],
+   "answer": 1,
+   "why": "Authorization is per object, every time."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "apisec-1",
+   "q": "What is an API key inside a published mobile app?",
+   "options": [
+    "A secret that only your server knows",
+    "Readable by anyone who takes the app apart",
+    "Protected by the app store",
+    "Changed automatically every hour"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Do not ship long-lived secrets to clients."
+  },
+  {
+   "id": "apisec-2",
+   "q": "A user adds \"role\": \"admin\" to a profile update and becomes admin. What went wrong?",
+   "options": [
+    "The server accepted fields the user may not set",
+    "The connection was not encrypted",
+    "The password was too short",
+    "The API had no version number"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Accept an explicit list of fields only."
+  },
+  {
+   "id": "apisec-3",
+   "q": "Which measure limits guessing a six-digit code through an API?",
+   "options": [
+    "A limit on attempts per account and time",
+    "A friendlier error message",
+    "Sending the code twice",
+    "Using JSON instead of text"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A million guesses must be impossible, not just slow."
+  },
+  {
+   "id": "apisec-4",
+   "q": "Why can a gateway not do all authorization?",
+   "options": [
+    "It cannot see any of the requests it forwards",
+    "It usually does not know who owns which object",
+    "It works much too fast to make any decision",
+    "It only handles the old versions of the API"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Ownership lives in the application’s data."
+  },
+  {
+   "id": "apisec-5",
+   "q": "All sensors use one shared key. What follows if one sensor is opened?",
+   "options": [
+    "Only that sensor is affected",
+    "The attacker can pose as any sensor",
+    "The key renews itself",
+    "The server notices at once"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "One identity per device contains the damage."
+  }
+ ]
+}

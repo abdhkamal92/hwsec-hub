@@ -39,7 +39,7 @@ The attack needs access to internal states, normally through scan. If scan is cl
 And finally the key itself has to be in the chip. If it can be read from fuses or probed on its way to the gates, all theory was in vain.
 
 ## What it is good for
-Locking is a research field with a lively exchange of attack and defence. As the only protection for a product it is not reliable today. Against overproduction, activation by certificate (lesson 12.1) has a firmer foundation: chips that are not on the list receive no service.
+Locking is a research field with a lively exchange of attack and defence. As the only protection for a product it is not reliable today. Against overproduction, activation by certificate (lesson 14.1) has a firmer foundation: chips that are not on the list receive no service.
 
 ## Exercise
 A circuit has the function Y = A AND B. It was locked with two key gates: Y = (A ⊕ k1) AND (B ⊕ k2).

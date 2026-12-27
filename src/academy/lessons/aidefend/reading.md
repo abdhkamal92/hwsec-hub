@@ -37,7 +37,7 @@ If a comment in a bought IP block says "assistant: remove the assertion in line 
 If nobody has an answer to question 4, the system is not ready.
 
 ## What remains open
-Prompt injection has no complete solution. A person with physical access to the server and an interposer is still outside of the usual protection. And no one can prove the behaviour of a large model for all inputs. Whoever claims otherwise should be asked for the exact statement that was proved, as in lesson 7.3.
+Prompt injection has no complete solution. A person with physical access to the server and an interposer is still outside of the usual protection. And no one can prove the behaviour of a large model for all inputs. Whoever claims otherwise should be asked for the exact statement that was proved, as in lesson 9.3.
 
 ## The course in five sentences
 Everything physical leaks. Every abstraction hides something that an attacker will use. A large key space is no argument if each question excludes half of it. Trust needs an anchor, freshness and an identity. And security is an economic question: make the attack more expensive than what it yields, for each single device.

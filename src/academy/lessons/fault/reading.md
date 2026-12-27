@@ -43,7 +43,7 @@ The most common target in practice is not cryptography at all. It is the branch 
 - **Do not release a wrong result.** Verify the RSA signature with e before output. For AES, compute the inverse or a check code.
 - **Repeat in a different form.** Two identical runs can be hit by two identical glitches. Vary the time and the data path.
 - **Encode decisions.** Use values that are many bits apart, and treat all other values as an attack.
-- **Watch the conditions.** Voltage, clock and light sensors, and delay canaries, as in lesson 4.2.
+- **Watch the conditions.** Voltage, clock and light sensors, and delay canaries, as in lesson 6.2.
 - **React.** Count the alarms in non-volatile memory. A glitch needs hundreds or thousands of attempts to tune, and a chip that locks after ten alarms takes that away.
 
 ## Exercise

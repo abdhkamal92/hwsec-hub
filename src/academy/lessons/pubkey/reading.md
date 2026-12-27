@@ -20,7 +20,7 @@ Eve must solve 5^{x} ≡ 8 (mod 23). With 22 candidates that is trivial. Real gr
 | 128 bits | 3072 | 256 |
 | 192 bits | 7680 | 384 |
 
-All three columns fall to a large quantum computer, which is the subject of module 8.
+All three columns fall to a large quantum computer, which is the subject of module 10.
 
 ## RSA, worked
 p = 61, q = 53, n = 3233, λ(n) = lcm(60, 52) = 780. Choose e = 17. Then d = 413, since 17 × 413 = 7021 = 9 × 780 + 1.
@@ -35,7 +35,7 @@ Textbook RSA is not a signature scheme. It is multiplicative: the signature of m
 ## Mistakes that broke real products
 - **Unauthenticated exchange.** Diffie–Hellman without identity gives a secure channel to an unknown party.
 - **Points not checked.** In elliptic-curve DH, a received point must be on the curve and in the right subgroup. Otherwise the attacker sends points of small order and learns the private key piece by piece. Curve25519 with X25519 was designed to make this mistake hard.
-- **Repeated nonce in ECDSA.** Two signatures with the same k give the private key with two lines of algebra (lesson 14.2). RFC 6979 derives k from the key and the message. For fault resistance, add fresh randomness into that derivation too, because a fully deterministic signature lets an attacker compare a faulty run with a correct one.
+- **Repeated nonce in ECDSA.** Two signatures with the same k give the private key with two lines of algebra (lesson 16.2). RFC 6979 derives k from the key and the message. For fault resistance, add fresh randomness into that derivation too, because a fully deterministic signature lets an attacker compare a faulty run with a correct one.
 - **Verification that accepts too much.** In 2022 Java's ECDSA check accepted r = s = 0 for any message. One missing range check, and every signature was valid.
 
 ## Certificates and chains

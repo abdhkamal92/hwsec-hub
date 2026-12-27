@@ -1,0 +1,325 @@
+{
+ "id": "https",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "قهوة، Wi-Fi مجاني، وإنت بتحول فلوس من الموبايل. صاحب الشبكة ممكن يكون أي حد.",
+   "en": "A café, free Wi-Fi, and you are sending money from your phone. The owner of that network could be anyone."
+  },
+  {
+   "id": "hook2",
+   "say": "ومع ذلك التحويل آمن في الأغلب. ليه؟ ومتى ميبقاش؟",
+   "en": "And yet the transfer is usually safe. Why? And when is it not?"
+  },
+  {
+   "id": "title",
+   "say": "الإجابة في تلات حاجات: HTTPS و TLS والشهادة.",
+   "en": "The answer is three things: HTTPS, TLS and the certificate.",
+   "speak": "الإجابة في تلات حاجات: إتش تي تي بي إس و تي إل إس والشهادة."
+  },
+  {
+   "id": "http1",
+   "say": "الأول HTTP. ده لغة الكلام بين المتصفح والسيرفر: طلب ورد. هات الصفحة دي، اتفضل.",
+   "en": "First, HTTP. It is the language of browser and server: a request and a response. Give me this page; here it is.",
+   "speak": "الأول إتش تي تي بي. ده لغة الكلام بين المتصفح والسيرفر: طلب ورد. هات الصفحة دي، اتفضل."
+  },
+  {
+   "id": "http1b",
+   "say": "يعني المتصفح بيبعت نص مقروء: هاتلي الصفحة الفلانية. والسيرفر بيرد برقم حالة، وبعده محتوى الصفحة.",
+   "en": "So the browser sends readable text asking for a page, and the server answers with a status code followed by the content."
+  },
+  {
+   "id": "http2",
+   "say": "الطلب فيه method زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.", "speak": "الطلب فيه ميثود زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.",
+   "en": "A request has a method such as GET or POST, a path and headers. The response has a status code: two hundred means fine, four hundred and four means not found."
+  },
+  {
+   "id": "http2b",
+   "say": "وكل طلب لوحده: السيرفر مش فاكر اللي قبله. أي ذاكرة، زي إنك عامل login، لازم تتبعت مع الطلب نفسه.",
+   "en": "Each request stands alone: the server does not remember the one before. Any memory, such as being logged in, must travel with the request itself."
+  },
+  {
+   "id": "http3",
+   "say": "ولوحده، كل ده نص مقروء. أي جهاز في الطريق يقرا الباسورد ويغير الصفحة.",
+   "en": "On its own, all this is readable text. Any machine on the way can read the password and change the page."
+  },
+  {
+   "id": "http4",
+   "say": "والمشكلة دي مش نظرية: أي حد على نفس الشبكة ببرنامج مجاني، يشوف الطلبات دي سطر بسطر.",
+   "en": "This is not theory: anyone on the same network with a free program can see these requests line by line."
+  },
+  {
+   "id": "tls1",
+   "say": "عشان كده بنحط تحت HTTP طبقة اسمها TLS. و HTTP جوه TLS هو HTTPS.",
+   "en": "So we put a layer called TLS beneath HTTP. HTTP inside TLS is HTTPS.",
+   "speak": "عشان كده بنحط تحت إتش تي تي بي طبقة اسمها تي إل إس. و إتش تي تي بي جوه تي إل إس هو إتش تي تي بي إس."
+  },
+  {
+   "id": "tls2",
+   "say": "و TLS عايز يوعدك بتلات حاجات: محدش يقرا، ومحدش يغير من غير ما يتكشف، وإنت بتكلم صاحب الاسم فعلًا.",
+   "en": "TLS promises three things: nobody can read, nobody can change without being caught, and you are talking to the real owner of the name.",
+   "speak": "و تي إل إس عايز يوعدك بتلات حاجات: محدش يقرا، ومحدش يغير من غير ما يتكشف، وإنت بتكلم صاحب الاسم فعلًا."
+  },
+  {
+   "id": "key1",
+   "say": "عشان تشفر، محتاج مفتاح مشترك. طب إزاي تتفقوا على مفتاح وإنتو بتتكلموا قدام الكل؟",
+   "en": "To encrypt you need a shared key. How do you agree on a key while everyone is listening?"
+  },
+  {
+   "id": "key2",
+   "say": "الحل Diffie Hellman: كل طرف يختار رقم سر، ويبعت قيمة محسوبة منه. ومن القيمتين، الاتنين يوصلوا لنفس المفتاح.",
+   "en": "The answer is Diffie Hellman: each side picks a secret number and sends a value computed from it. From the two values both reach the same key."
+  },
+  {
+   "id": "key3",
+   "say": "واللي بيتفرج شايف القيمتين، ومش قادر يطلع المفتاح.",
+   "en": "The watcher sees both values and cannot work out the key."
+  },
+  {
+   "id": "key3b",
+   "say": "تخيلها خلط ألوان: كل واحد يضيف لونه السري على لون معلن. الخلط سهل، وفك الخلط صعب.",
+   "en": "Think of mixing paint: each adds a secret colour to a public one. Mixing is easy, unmixing is hard."
+  },
+  {
+   "id": "key4",
+   "say": "بس خلي بالك: ده مبيقولش إنت اتفقت مع مين. المهاجم يقف في النص، ويتفق معاك، ويتفق مع السيرفر.",
+   "en": "But note: this does not say whom you agreed with. An attacker in the middle agrees with you and separately with the server."
+  },
+  {
+   "id": "cert1",
+   "say": "هنا تيجي الشهادة. ملف فيه: اسم الموقع، و public key بتاعه، ومدة صلاحية، وتوقيع.",
+   "en": "This is where the certificate comes in: a file with the name of the site, its public key, a validity period and a signature."
+  },
+  {
+   "id": "cert1b",
+   "say": "ال certificate ملف صغير فيه اسم الموقع، و public key بتاعه، وتاريخ انتهاء، وتوقيع جهة بتشهد على ده.",
+   "en": "A certificate is a small file holding the site’s name, its public key, an expiry date and the signature of someone vouching for it."
+  },
+  {
+   "id": "cert2",
+   "say": "التوقيع من Certificate Authority. ومتصفحك نازل ومعاه قايمة السلطات اللي بيثق فيها.",
+   "en": "The signature is from a certificate authority. Your browser ships with a list of the authorities it trusts."
+  },
+  {
+   "id": "cert3",
+   "say": "والسيرفر لازم يوقع على المحادثة دي نفسها بال private key. فاللي سرق الشهادة بس، ميقدرش ينتحل الموقع.",
+   "en": "The server must also sign this very conversation with its private key. Stealing the certificate alone does not let anyone pose as the site."
+  },
+  {
+   "id": "cert4",
+   "say": "والسلسلة: شهادة الموقع موقعة من سلطة وسيطة، والوسيطة موقعة من root. المتصفح يتأكد من كل حلقة.",
+   "en": "And the chain: the site certificate is signed by an intermediate authority, and that by a root. The browser checks every link."
+  },
+  {
+   "id": "cert5",
+   "say": "ال root مفتاحه بيتحفظ بعيد جدًا، في hardware اسمه HSM. ده درس في الموديول التلتاشر.",
+   "en": "The root key is guarded closely, in hardware called an HSM. That is a lesson in module thirteen."
+  },
+  {
+   "id": "hs1",
+   "say": "نجمعهم. في TLS واحد وتلاتة: المتصفح يقول أهلًا ومعاه قيمة ال Diffie Hellman.",
+   "en": "Put together. In TLS one point three the browser says hello and sends its Diffie Hellman value.",
+   "speak": "نجمعهم. في تي إل إس واحد وتلاتة: المتصفح يقول أهلًا ومعاه قيمة ال Diffie Hellman."
+  },
+  {
+   "id": "hs2",
+   "say": "السيرفر يرد بقيمته، وشهادته، وتوقيعه. والمتصفح يتأكد من السلسلة والاسم والتاريخ.",
+   "en": "The server answers with its value, its certificate and its signature. The browser checks the chain, the name and the date."
+  },
+  {
+   "id": "hs2b",
+   "say": "ولاحظ: المفتاح السري بتاع السيرفر مبيتبعتش أبدًا. هو بس بيثبت إنه معاه، بإنه يوقّع على كلام الـ handshake.",
+   "en": "Notice that the server’s private key is never sent. It only proves that it holds it, by signing the handshake messages."
+  },
+  {
+   "id": "hs3",
+   "say": "وبعدها كل record متشفر ومعاه tag. لو bit واحد اتغير، الرسالة تترفض.",
+   "en": "After that every record is encrypted and carries a tag. If one bit changes, the message is rejected."
+  },
+  {
+   "id": "hs4",
+   "say": "ولأن القيم دي جديدة كل مرة، لو مفتاح السيرفر اتسرق بعدين، الكلام القديم يفضل مقفول. ده forward secrecy.",
+   "en": "And because these values are new every time, stealing the server key later leaves old traffic closed. This is forward secrecy."
+  },
+  {
+   "id": "hs5",
+   "say": "طب إيه اللي لسه باين للي بيتفرج؟ عنوان السيرفر، وحجم الداتا، وتوقيتها، وغالبًا اسم الموقع.",
+   "en": "What can the watcher still see? The server address, the size and timing of data, and usually the name of the site."
+  },
+  {
+   "id": "hs6",
+   "say": "الاسم بيتبعت في أول رسالة اسمها ClientHello، عشان السيرفر يعرف أنهي شهادة يقدم.",
+   "en": "The name is sent in the first message, the ClientHello, so that the server knows which certificate to present."
+  },
+  {
+   "id": "ca1",
+   "say": "والشهادة بتيجي منين؟ ممكن ببلاش ومن غير بني آدم، من Let’s Encrypt. بتثبت إنك متحكم في الدومين، وخلاص.",
+   "en": "Where does a certificate come from? It can be free and automatic, from Let’s Encrypt. You prove you control the domain, and that is all."
+  },
+  {
+   "id": "ca2",
+   "say": "يعني القفل معناه: الخط محمي للاسم ده. مش معناه إن صاحب الاسم محترم.",
+   "en": "So the padlock means: the line is protected, to this name. It does not mean the owner of the name is honest."
+  },
+  {
+   "id": "ca3",
+   "say": "موقع اسمه شبه البنك بحرف واحد، يقدر ياخد شهادة سليمة تمامًا.",
+   "en": "A site whose name differs from your bank by one letter can get a perfectly valid certificate."
+  },
+  {
+   "id": "fail1",
+   "say": "طب إيه اللي ممكن يقع؟ سلطة واحدة من القايمة تغلط أو تتخترق، تطلع شهادة لأي اسم.",
+   "en": "What can fail? One authority on the list makes a mistake or is breached, and it can issue a certificate for any name."
+  },
+  {
+   "id": "fail2",
+   "say": "عشان كده فيه Certificate Transparency: كل شهادة لازم تتسجل في log علني، وصاحب الدومين يراقبه.",
+   "en": "So there is Certificate Transparency: every certificate is recorded in a public log, which the domain owner can watch."
+  },
+  {
+   "id": "fail3",
+   "say": "وفيه حيلة أسهل: يمنعك توصل لـ HTTPS من الأول. الحل HSTS: الموقع يقول للمتصفح، متكلمنيش غير مشفر.",
+   "en": "An easier trick: keep you from ever reaching HTTPS. The fix is HSTS: the site tells the browser, speak to me only encrypted.",
+   "speak": "وفيه حيلة أسهل: يمنعك توصل لـ إتش تي تي بي إس من الأول. الحل HSTS: الموقع يقول للمتصفح، متكلمنيش غير مشفر."
+  },
+  {
+   "id": "fail4",
+   "say": "وأخيرًا: لو المهاجم حط سلطته هو في قايمة جهازك، كل الأقفال بتكدب. عشان كده متسطبش certificate من أي حد.",
+   "en": "Finally: if an attacker adds their own authority to your device, every padlock lies. So never install a certificate from a stranger."
+  },
+  {
+   "id": "dev1",
+   "say": "ونفس القصة في ال IoT: جهاز بيبعت للسيرفر ومش بيتأكد من الشهادة، كأنه بيتكلم من غير TLS.",
+   "en": "The same in IoT: a device that sends to a server without checking the certificate might as well not use TLS.",
+   "speak": "ونفس القصة في ال آي أو تي: جهاز بيبعت للسيرفر ومش بيتأكد من الشهادة، كأنه بيتكلم من غير تي إل إس."
+  },
+  {
+   "id": "dev2",
+   "say": "ودي غلطة منتشرة، لأن التأكد بيحتاج ساعة مظبوطة، وقايمة سلطات، وطريقة تحدثها.",
+   "en": "It is a common mistake, because checking needs a correct clock, a list of authorities and a way to update it."
+  },
+  {
+   "id": "dev3",
+   "say": "فلو بتصمم منتج، خطط للتلاتة من أول يوم: الوقت، والسلطات، والتحديث.",
+   "en": "So if you design a product, plan for all three from day one: time, authorities and updates."
+  },
+  {
+   "id": "dev4",
+   "say": "وإلا الجهاز هيقف لما ال root ينتهي، أو أسوأ: حد يقفل التأكد عشان يشتغل.",
+   "en": "Otherwise the device stops when a root expires, or worse, somebody turns the check off to make it work."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: Diffie Hellman بيعمل المفتاح، والشهادة بتقول مع مين، والتشفير بيحمي الكلام.",
+   "en": "So: Diffie Hellman makes the key, the certificate says with whom, encryption protects the words."
+  },
+  {
+   "id": "recap2",
+   "say": "والقفل بيثبت الاسم، مش النية. اقرا الاسم.",
+   "en": "The padlock proves the name, not the intention. Read the name."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وافتح شهادة أي موقع من المتصفح بنفسك.",
+   "en": "Now read the lesson, and open the certificate of any site in your browser."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "key4",
+   "q": "Diffie Hellman alone creates a shared key. What is still missing?",
+   "options": [
+    "A way to make the key longer than the message",
+    "Proof of who is at the other end",
+    "A faster processor on the server",
+    "A second network path"
+   ],
+   "answer": 1,
+   "why": "Without authentication, a man in the middle makes one key with each side."
+  },
+  {
+   "after": "ca2",
+   "q": "A page has a valid certificate. What has been proved?",
+   "options": [
+    "The company behind it is honest",
+    "The page has no harmful content",
+    "The server holds the key for that name",
+    "Nobody can see which server you reach"
+   ],
+   "answer": 2,
+   "why": "It binds a name to a key. It says nothing about character."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "https-1",
+   "q": "What is the difference between HTTP and HTTPS?",
+   "options": [
+    "HTTPS is HTTP carried inside TLS",
+    "HTTPS uses a different language for requests",
+    "HTTPS hides which server you are connected to",
+    "HTTPS only works with the POST method"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The requests are the same. They travel inside an encrypted, checked channel."
+  },
+  {
+   "id": "https-2",
+   "q": "Why can an attacker who copies a server’s certificate not pose as the site?",
+   "options": [
+    "The certificate expires as soon as it is copied",
+    "They lack the private key that must sign the handshake",
+    "Browsers accept each certificate only once",
+    "The certificate is encrypted for one computer"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The certificate is public. The private key is the secret."
+  },
+  {
+   "id": "https-3",
+   "q": "The server’s long-term key is stolen next year. Recorded TLS 1.3 traffic from today is",
+   "options": [
+    "readable, because the key signed it",
+    "readable only if it used GET",
+    "still closed, because fresh values made the keys",
+    "deleted automatically by the browser"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "That is forward secrecy."
+  },
+  {
+   "id": "https-4",
+   "q": "What does Certificate Transparency give a domain owner?",
+   "options": [
+    "A way to see certificates issued for their names",
+    "A way to hide their certificate from attackers",
+    "Free certificates with a longer lifetime",
+    "Encryption of the DNS question"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Detection, not prevention: a wrong certificate becomes visible."
+  },
+  {
+   "id": "https-5",
+   "q": "An IoT device uses TLS but accepts any certificate. What can a man in the middle do?",
+   "options": [
+    "Nothing, since the data is still encrypted",
+    "Read and change the data, by presenting their own certificate",
+    "Only slow the connection down",
+    "Only learn the size of the messages"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Encryption with a stranger is no protection."
+  }
+ ]
+}

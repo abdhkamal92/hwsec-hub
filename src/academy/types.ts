@@ -10,7 +10,8 @@ export interface Timing { duration: number; voice: string | null; cues: Record<s
 export interface LessonContent { script: Script; timing: Timing; draw: (ctx: CanvasRenderingContext2D, t: number) => void }
 
 export interface LessonMeta {
-  id: string // module.video, e.g. "3.2"
+  id: string // never changes: progress, quizzes and daily records are stored under it (old lessons keep their first number)
+  no: string // module.lesson as shown, from the position in the plan
   name: string // folder under lessons/
   title: string
   sections: string[] // sections of the reference book on the same topic, if any
@@ -21,4 +22,5 @@ export interface LessonMeta {
   audio?: string
   minutes?: number
 }
-export interface ModuleMeta { num: number; title: string; goal: string; hue: string; icon: string; lessons: LessonMeta[] }
+/** `num` is what the reader sees; `key` never changes and names the stored records and the slide deck. */
+export interface ModuleMeta { num: number; key: string; title: string; goal: string; hue: string; icon: string; lessons: LessonMeta[] }

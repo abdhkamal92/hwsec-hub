@@ -20,7 +20,7 @@ export default function AcademyPage() {
     const p = progress[l.id]
     if (!l.load) return (
       <div key={l.id} className="flex items-center gap-3 px-1 py-2 text-ink-400">
-        <span className="w-9 shrink-0 font-mono text-xs">{l.id}</span><span className="min-w-0 flex-1 text-sm">{l.title}</span><span className="shrink-0 text-xs">planned</span>
+        <span className="w-9 shrink-0 font-mono text-xs">{l.no}</span><span className="min-w-0 flex-1 text-sm">{l.title}</span><span className="shrink-0 text-xs">planned</span>
       </div>
     )
     return (
@@ -49,17 +49,17 @@ export default function AcademyPage() {
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>
               <div className="min-w-0"><h2 className="text-lg font-bold leading-snug">{m.num}. {m.title}</h2><p className="text-sm text-ink-400">{m.goal}</p><p className="mt-0.5 text-xs text-ink-400">{m.lessons.filter((l) => lessonDone(progress[l.id])).length} of {m.lessons.length} lessons finished</p></div>
             </div>
-            {hasSlides(m.num) && (
+            {hasSlides(m.key) && (
               <Link to={`/academy/module/${m.num}/slides`} className="my-1 flex items-center gap-3 rounded-xl border-2 px-3 py-3 hover:bg-white/[.04]" style={{ borderColor: m.hue }}>
                 <span className="grid h-10 w-10 shrink-0 place-items-center" style={{ color: m.hue }}><Presentation size={26} /></span>
-                <span className="min-w-0 flex-1"><b className="block text-sm">Module slides</b><span className="text-xs text-ink-400">{DECKS[m.num].count} interactive slides{progress[slidesKey(m.num)]?.done ? <span className="text-emerald-300">, finished</span> : progress[slidesKey(m.num)]?.t ? `, you are on ${progress[slidesKey(m.num)].t + 1}` : ''}</span></span>
+                <span className="min-w-0 flex-1"><b className="block text-sm">Module slides</b><span className="text-xs text-ink-400">{DECKS[m.key].count} interactive slides{progress[slidesKey(m.key)]?.done ? <span className="text-emerald-300">, finished</span> : progress[slidesKey(m.key)]?.t ? `, you are on ${progress[slidesKey(m.key)].t + 1}` : ''}</span></span>
               </Link>
             )}
             {m.lessons.map((l) => row(l, m.hue))}
-            <Link to={`/academy/module/${m.num}`} className="mt-2 flex items-center gap-3 rounded-xl border border-dashed px-3 py-3 text-sm hover:bg-white/[.04]" style={{ borderColor: m.hue + '88' }}>
-              <span className="grid w-10 shrink-0 place-items-center" style={{ color: m.hue }}>{progress[`review:${m.num}`]?.done ? <CheckCircle2 size={20} /> : <ListChecks size={20} />}</span>
+            {m.lessons.some((l) => l.load) && <Link to={`/academy/module/${m.num}`} className="mt-2 flex items-center gap-3 rounded-xl border border-dashed px-3 py-3 text-sm hover:bg-white/[.04]" style={{ borderColor: m.hue + '88' }}>
+              <span className="grid w-10 shrink-0 place-items-center" style={{ color: m.hue }}>{progress[`review:${m.key}`]?.done ? <CheckCircle2 size={20} /> : <ListChecks size={20} />}</span>
               <span className="min-w-0 flex-1"><b className="block">Module review</b><span className="text-xs text-ink-400">attacks with solutions, and questions</span></span>
-            </Link>
+            </Link>}
           </section>
         ))}
       </div>

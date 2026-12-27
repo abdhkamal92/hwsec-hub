@@ -19,12 +19,12 @@ A model with 7 billion weights of 16 bits is a file of 14 GB. It contains no lin
 Ask for each the classic questions: confidentiality, integrity, availability.
 
 ## Copying by asking
-An attacker sends questions, records the answers and trains a new model on them. If the interface returns probabilities to many decimals, each answer contains much information. For a linear model with n weights, n + 1 exact answers are enough: this is a system of equations. You know this: it is the attack on the arbiter PUF from lesson 5.1, with a different label.
+An attacker sends questions, records the answers and trains a new model on them. If the interface returns probabilities to many decimals, each answer contains much information. For a linear model with n weights, n + 1 exact answers are enough: this is a system of equations. You know this: it is the attack on the arbiter PUF from lesson 7.1, with a different label.
 
 Remedies: round the outputs, limit the number of queries, look for systematic patterns. All three make it more expensive, none excludes it.
 
 ## What a model remembers
-Large models can repeat rare training examples literally. **Membership inference** asks whether a particular record was in the training data. Typically, the model is more certain about data that it has seen. The strict remedy is differential privacy from lesson 10.2, with a cost in accuracy.
+Large models can repeat rare training examples literally. **Membership inference** asks whether a particular record was in the training data. Typically, the model is more certain about data that it has seen. The strict remedy is differential privacy from lesson 12.2, with a cost in accuracy.
 
 ## Whose fault is a wrong answer?
 A language model produces *probable* text. Probable is not the same as true. In 2024 a Canadian tribunal decided that an airline was liable for wrong information that its chatbot had given to a customer. The operator could not refer to the model. From an engineering view this means: an output that has consequences needs a check that does not consist of the same model.

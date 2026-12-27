@@ -29,7 +29,7 @@ In a 3D stack, the upper die shares heat and supply with the lower one. Two cons
 Face-to-face hybrid bonding puts thousands of connections at a pitch of a few micrometres between the dies. A probe has no access there without separating the stack.
 
 ## A fingerprint of the package
-An interposer has thousands of wires, whose delay varies with manufacturing. Measuring them gives a fingerprint of the *assembly*. If somebody replaces a die or opens the package, it changes. This is a PUF that covers a system and not a die. The open problems are known from lesson 5.3: the drift over temperature and ageing, and the mechanical stress after soldering, which shifts everything once.
+An interposer has thousands of wires, whose delay varies with manufacturing. Measuring them gives a fingerprint of the *assembly*. If somebody replaces a die or opens the package, it changes. This is a PUF that covers a system and not a die. The open problems are known from lesson 7.3: the drift over temperature and ageing, and the mechanical stress after soldering, which shifts everything once.
 
 > New geometry moves the attack surface. It does not remove it. Draw the new cross-section, and mark for each layer who can reach it.
 

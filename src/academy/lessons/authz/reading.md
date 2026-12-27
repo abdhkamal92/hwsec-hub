@@ -15,7 +15,7 @@ Take Lampson's access matrix: subjects as rows, objects as columns, rights in th
 - Stored **by column** it becomes an access control list. It answers "who can touch this file?" at once. Removing a person means visiting every object.
 - Stored **by row** it becomes capabilities: unforgeable references that carry the right with them. It answers "what can this person do?" at once. Taking a right back is the hard part.
 
-The difference is more than storage. With a list, the program *names* an object and the system looks up the *ambient* rights of whoever runs. With a capability, naming and right are the same thing. That removes the confused deputy: the client hands the print service a capability for the client's own file, and the service has no other way to reach any file on the client's behalf. CHERI processors bring this idea to every pointer (lesson 10.3).
+The difference is more than storage. With a list, the program *names* an object and the system looks up the *ambient* rights of whoever runs. With a capability, naming and right are the same thing. That removes the confused deputy: the client hands the print service a capability for the client's own file, and the service has no other way to reach any file on the client's behalf. CHERI processors bring this idea to every pointer (lesson 12.3).
 
 ## Roles, attributes, relationships
 | Model | The rule looks like | Strength | Weakness |

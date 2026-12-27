@@ -12,7 +12,7 @@ import { QuizRun } from '../components/QuizRun'
 import type { Section } from '../content/book'
 import { META as BOOK } from '../content/meta'
 import { LABS } from '../labs'
-import { hasSlides } from '../slides'
+import { deckOf } from '../slides'
 import { getPrefs, savePrefs } from '../lib/readingPos'
 
 const STEPS = [['watch', 'Watch', Play], ['read', 'Read', BookOpen], ['try', 'Try it yourself', FlaskConical]] as const
@@ -109,7 +109,7 @@ export default function LessonPage() {
     <div ref={top} className="mx-auto max-w-4xl scroll-mt-24 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link to={`/academy#m-${mod.num}`} className="text-sm text-ink-400 hover:text-ink-100">← Module {mod.num}: {mod.title}</Link>
-        {hasSlides(mod.num) && <Link to={`/academy/module/${mod.num}/slides?lesson=${l.id}`} className="btn-ghost"><Presentation size={16} /> Slides of this lesson</Link>}
+        {deckOf(l.id, mod.key) && <Link to={`/academy/module/${MODULES.find((m) => m.key === deckOf(l.id, mod.key))!.num}/slides?lesson=${l.id}`} className="btn-ghost"><Presentation size={16} /> Slides of this lesson</Link>}
       </div>
       <div><h1 className="text-2xl font-bold tracking-tight md:text-3xl">{l.title}</h1>{complete && <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300"><CheckCircle2 size={17} /> Lesson finished</div>}</div>
       <nav aria-label="Steps of this lesson" className="grid grid-cols-[1fr_1fr_1.6fr] gap-1 rounded-2xl border border-white/[.07] bg-ink-900 p-1">
@@ -143,8 +143,8 @@ export function LessonNav({ prev, next }: { prev?: LessonMeta; next?: LessonMeta
   const box = 'card card-hover flex min-w-0 items-center gap-2 p-3 text-sm'
   return (
     <nav aria-label="Lessons" className="grid grid-cols-2 gap-2 border-t border-white/[.06] pt-5">
-      {prev ? <Link to={`/academy/${prev.id}`} className={box}><ArrowLeft size={18} className="shrink-0 text-indigo-300" /><span className="min-w-0"><span className="block text-xs text-ink-400">Previous, {prev.id}</span><b className="line-clamp-2 leading-snug">{prev.title}</b></span></Link> : <span />}
-      {next ? <Link to={`/academy/${next.id}`} className={`${box} justify-end text-right`}><span className="min-w-0"><span className="block text-xs text-ink-400">Next, {next.id}</span><b className="line-clamp-2 leading-snug">{next.title}</b></span><ArrowRight size={18} className="shrink-0 text-indigo-300" /></Link>
+      {prev ? <Link to={`/academy/${prev.id}`} className={box}><ArrowLeft size={18} className="shrink-0 text-indigo-300" /><span className="min-w-0"><span className="block text-xs text-ink-400">Previous, {prev.no}</span><b className="line-clamp-2 leading-snug">{prev.title}</b></span></Link> : <span />}
+      {next ? <Link to={`/academy/${next.id}`} className={`${box} justify-end text-right`}><span className="min-w-0"><span className="block text-xs text-ink-400">Next, {next.no}</span><b className="line-clamp-2 leading-snug">{next.title}</b></span><ArrowRight size={18} className="shrink-0 text-indigo-300" /></Link>
         : <Link to="/academy/final" className={`${box} justify-end text-right`}><span className="min-w-0"><span className="block text-xs text-ink-400">Next</span><b className="leading-snug">Put it all together</b></span><ArrowRight size={18} className="shrink-0 text-indigo-300" /></Link>}
     </nav>
   )

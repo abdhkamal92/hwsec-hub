@@ -116,6 +116,6 @@ describe('Android widget summary', async () => {
     expect(w.milestone?.title).toBe('Qualifier')
     expect(w.news?.title).toBe('new')
     expect(w.read).toBe(5)
-    expect(w.total).toBe(LESSONS.length)
+    expect(w.total).toBe(LESSONS.filter((l) => l.load).length)
   })
 })

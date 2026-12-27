@@ -21,7 +21,7 @@ In homomorphic encryption one server is enough. The user encrypts, the server co
 
 *Additively* homomorphic schemes such as Paillier are old and practical: multiplying two ciphertexts adds the plaintexts. An electricity company can add the readings of a thousand meters without seeing a single one.
 
-*Fully* homomorphic schemes, since 2009, allow addition and multiplication, and so any circuit. They rest on the noisy equations of lesson 8.2. Noise grows with each operation: additions add it, multiplications multiply it. When it reaches q/2, the result is lost. **Bootstrapping** evaluates the decryption circuit under encryption and thereby produces a fresh ciphertext. It is the most expensive step.
+*Fully* homomorphic schemes, since 2009, allow addition and multiplication, and so any circuit. They rest on the noisy equations of lesson 10.2. Noise grows with each operation: additions add it, multiplications multiply it. When it reaches q/2, the result is lost. **Bootstrapping** evaluates the decryption circuit under encryption and thereby produces a fresh ciphertext. It is the most expensive step.
 
 ## Why it needs hardware
 | Item | Order of magnitude |

@@ -1,4 +1,4 @@
-Lesson 4.4 showed how a device produces evidence. This reading takes the other side. Who judges it, against what, and what happens then?
+Lesson 6.4 showed how a device produces evidence. This reading takes the other side. Who judges it, against what, and what happens then?
 
 ## The roles in RFC 9334
 ```

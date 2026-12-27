@@ -40,7 +40,7 @@ All bytes are always read. To choose between two values, use a mask: `r = (x & m
 Then check the *binary*, not the source. A compiler may turn the mask into a branch, because both have the same result. Tools such as dudect compare the timing of two input classes statistically. Tools based on Valgrind mark the key as undefined memory and report each branch or address that depends on it.
 
 ## Hardware has the same problem
-A bit-serial multiplier that stops at the highest set bit, an early-terminating divider, or a state machine that skips a zero digit are all early exits in silicon. The property to specify is *data-oblivious latency*: the number of cycles is a function of public parameters only. It can be proved formally on two copies of the design, as lesson 7.3 shows. RISC-V has the Zkt extension and Arm has the DIT bit so that software can rely on a list of instructions whose timing does not depend on data.
+A bit-serial multiplier that stops at the highest set bit, an early-terminating divider, or a state machine that skips a zero digit are all early exits in silicon. The property to specify is *data-oblivious latency*: the number of cycles is a function of public parameters only. It can be proved formally on two copies of the design, as lesson 9.3 shows. RISC-V has the Zkt extension and Arm has the DIT bit so that software can rely on a list of instructions whose timing does not depend on data.
 
 > Constant time does not mean always the same time. It means that the time, the addresses and the branches do not depend on the *secret*.
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { EXAMPLES } from '../academy/review'
 import { LESSONS } from '../academy/plan'
 import { isRight, lessonPool, pickDaily, toRepeat } from '../lib/daily'
 import type { DailyRecord, LogEntry, PhdItem } from '../lib/types'
@@ -69,7 +70,7 @@ describe('daily check', () => {
     a.forEach((q) => { expect(q.lesson).toMatch(/^3\.[123]$/); expect(isRight(q, q.answer)).toBe(true); expect(isRight(q, [])).toBe(false) })
   })
   it('works for a new user, and never repeats a question in the first 60 days', async () => {
-    expect(lessonPool({})).toEqual(LESSONS.slice(0, 3).map((l) => l.id))
+    expect(lessonPool({})).toEqual(LESSONS.filter((l) => l.load).slice(0, 3).map((l) => l.id))
     const all = Object.fromEntries(LESSONS.map((l) => [l.id, { t: 0, done: true }])), records: DailyRecord[] = [], concepts = new Set<string>()
     for (let i = 0; i < 60; i++) {
       const day = addDays('2027-01-01', i), q = await pickDaily(day, all, records)
@@ -78,7 +79,7 @@ describe('daily check', () => {
       records.push(rec(day, Object.fromEntries(q.map((x) => [x.ref, true]))))
     }
     const cases = records.map((r) => r.qs[0])
-    expect(new Set(cases).size).toBe(48)
+    expect(new Set(cases).size).toBe(Math.min(60, Object.values(EXAMPLES).flat().length))
   })
   it('brings a wrong answer back after two days, until it is right', async () => {
     const id = (await pickDaily('2027-01-05', {}, []))[1].ref, wrong = rec('2027-01-05', { [id]: false })
