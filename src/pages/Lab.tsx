@@ -15,7 +15,7 @@ export default function LabPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <Link to="/labs" className="text-ink-400 hover:text-ink-100">← All labs</Link>
-        {at && <Link to={`/academy/${at.lesson.id}?step=try`} className="chip hover:border-indigo-400">Lesson {at.lesson.id}: {at.lesson.title}</Link>}
+        {at && <Link to={`/academy/${at.lesson.id}?step=try`} className="chip hover:border-indigo-400">Lesson {at.lesson.no}: {at.lesson.title}</Link>}
       </div>
       <Suspense fallback={<div className="card h-96 animate-pulse" />}><lab.component /></Suspense>
       {/* A lab belongs to a lesson, so the way on is the next lesson, not the next lab. */}
