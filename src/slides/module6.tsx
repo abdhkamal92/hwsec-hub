@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Cover, RefList } from './frame'
-import { type Branch, Btn, Cases, Code, curve, Dim, Eq, Key, Lanes, Matrix, type Msg, Num, P, Plot, Points, Range, Split, Stack, Steps, Summary, T, Table, Taxonomy, tint, type Tone, tone, Txt, V } from './parts'
+import { type Branch, Btn, Cases, Code, curve, Dim, Eq, Key, Lanes, Matrix, type Msg, Num, P, Plot, Range, Split, Stack, Steps, Summary, Table, Taxonomy, tint, type Tone, tone, Txt, V } from './parts'
 import type { Deck, Slide } from './types'
 
 /* ---------------------------------------------------------------- overview */

@@ -24,8 +24,13 @@
    "speak": "الأول إتش تي تي بي. ده لغة الكلام بين المتصفح والسيرفر: طلب ورد. هات الصفحة دي، اتفضل."
   },
   {
+   "id": "http1b",
+   "say": "يعني المتصفح بيبعت نص مقروء: هاتلي الصفحة الفلانية. والسيرفر بيرد برقم حالة، وبعده محتوى الصفحة.",
+   "en": "So the browser sends readable text asking for a page, and the server answers with a status code followed by the content."
+  },
+  {
    "id": "http2",
-   "say": "الطلب فيه method زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.",
+   "say": "الطلب فيه method زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.", "speak": "الطلب فيه ميثود زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.",
    "en": "A request has a method such as GET or POST, a path and headers. The response has a status code: two hundred means fine, four hundred and four means not found."
   },
   {
@@ -84,6 +89,11 @@
    "id": "cert1",
    "say": "هنا تيجي الشهادة. ملف فيه: اسم الموقع، و public key بتاعه، ومدة صلاحية، وتوقيع.",
    "en": "This is where the certificate comes in: a file with the name of the site, its public key, a validity period and a signature."
+  },
+  {
+   "id": "cert1b",
+   "say": "ال certificate ملف صغير فيه اسم الموقع، و public key بتاعه، وتاريخ انتهاء، وتوقيع جهة بتشهد على ده.",
+   "en": "A certificate is a small file holding the site’s name, its public key, an expiry date and the signature of someone vouching for it."
   },
   {
    "id": "cert2",

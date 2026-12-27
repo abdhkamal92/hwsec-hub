@@ -32,6 +32,11 @@
    "en": "The decision uses rules: from which address, to which, on which port. The important last rule: everything else is forbidden."
   },
   {
+   "id": "fw2b",
+   "say": "والترتيب مهم: الفايروول بيمشي على القواعد من فوق لتحت، وأول قاعدة تنطبق هي اللي بتحكم.",
+   "en": "Order matters: the firewall reads the rules from the top, and the first one that matches decides."
+  },
+  {
    "id": "fw3",
    "say": "والنوع الأذكى، stateful، فاكر مين بدأ المحادثة. فالرد على طلبك يعدي، والغريب اللي جاي لوحده لأ.",
    "en": "The cleverer kind, stateful, remembers who began a conversation. The reply to your request passes, a stranger arriving alone does not."
@@ -54,7 +59,7 @@
   },
   {
    "id": "fw5",
-   "say": "عشان كده فيه WAF قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.",
+   "say": "عشان كده فيه WAF قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.", "speak": "عشان كده فيه واف قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.",
    "en": "So websites add a web application firewall that reads the request itself. It too can be fooled."
   },
   {
@@ -102,6 +107,11 @@
    "say": "الفكرة التالتة: VPN. إنت في القهوة وعايز توصل لسيرفر البيت، من غير ما تفتح port للعالم.",
    "en": "The third idea is the VPN. You are in a café and want to reach your home server without opening a port to the world.",
    "speak": "الفكرة التالتة: في بي إن. إنت في القهوة وعايز توصل لسيرفر البيت، من غير ما تفتح port للعالم."
+  },
+  {
+   "id": "vpn1b",
+   "say": "طب المشكلة إيه من غيره؟ عشان توصل لسيرفر البيت من بره، لازم تفتح port في الراوتر، والعالم كله يقدر يخبط عليه.",
+   "en": "Why is it needed? To reach your home server from outside without it, you open a port on the router, and the whole world can knock on it."
   },
   {
    "id": "vpn2",
@@ -170,6 +180,11 @@
    "id": "zt5",
    "say": "والنقطة اللي بتقرر نفسها بقت هدف. لو وقعت، كل حاجة وقعت معاها.",
    "en": "And the deciding point becomes a target. If it falls, everything falls with it."
+  },
+  {
+   "id": "zt5b",
+   "say": "عشان كده النقطة دي لازم تتحمي كويس، وتتراقب، ويبقى ليها خطة لو وقعت.",
+   "en": "So that point must be well protected, watched, and have a plan for the day it fails."
   },
   {
    "id": "real1",

@@ -117,6 +117,11 @@
    "en": "The common mistake is a star: any action on any resource, to make things work quickly."
   },
   {
+   "id": "iam2b",
+   "say": "النجمة دي بتتكتب عادة عشان الحاجة تشتغل بسرعة، وبعدين محدش بيرجع يضيقها.",
+   "en": "The star is usually written to make things work quickly, and then nobody comes back to narrow it."
+  },
+  {
    "id": "iam3",
    "say": "الأحسن: role للبرنامج نفسه، يديله مفاتيح مؤقتة، من غير ولا مفتاح مكتوب في الكود.",
    "en": "Better: a role for the program itself, giving temporary keys, with none written in the code."
@@ -140,6 +145,11 @@
    "id": "st2",
    "say": "الحل: block public access كإعداد عام، وتشفير، و logs لمين قرا إيه.",
    "en": "The fix: block public access as a global setting, encrypt and log who read what."
+  },
+  {
+   "id": "st2b",
+   "say": "والتشفير هنا بيحمي من اللي يوصل للـ disk نفسه. مش من حد معاه صلاحية قراءة، ده هيقرا عادي.",
+   "en": "Encryption here protects against someone reaching the disk itself, not against someone with read permission, who reads normally."
   },
   {
    "id": "log1",
@@ -193,6 +203,11 @@
    "id": "you2",
    "say": "فعل MFA، واقفل المفتوح، ومفتاح لكل مشروع بأقل صلاحية، وحط حد للفاتورة.",
    "en": "Turn on MFA, close what is open, one key per project with the least rights, and set a billing limit."
+  },
+  {
+   "id": "you2b",
+   "say": "والخطوات دي كلها بتاخد دقايق، وبتوفر عليك أيام من المشاكل.",
+   "en": "All of these take minutes and save days of trouble."
   },
   {
    "id": "recap1",

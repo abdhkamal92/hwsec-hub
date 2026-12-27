@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Cover, RefList } from './frame'
-import { type Branch, Btn, Cases, Chain, Code, curve, Dim, Eq, Key, Matrix, Num, P, Plot, Points, Range, Split, Stack, Steps, Summary, T, Table, Taxonomy, tint, type Tone, tone, Txt, V } from './parts'
+import { type Branch, Btn, Cases, Chain, Code, curve, Dim, Eq, Key, Matrix, Num, P, Plot, Range, Split, Stack, Steps, Summary, T, Table, Taxonomy, tint, type Tone, tone, Txt, V } from './parts'
 import { tracesFor } from './sim'
 import type { Deck, Slide } from './types'
 

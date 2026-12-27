@@ -43,6 +43,11 @@
    "en": "On the other side is the server: a program that takes the request, looks in a database and builds the answer."
   },
   {
+   "id": "pg3b",
+   "say": "وال server هو برنامج مستني الطلبات. بيقرا الطلب، ويسأل قاعدة البيانات لو محتاج، ويركب الصفحة، ويبعتها.",
+   "en": "The server is a program waiting for requests. It reads one, asks the database if needed, builds the page and sends it."
+  },
+  {
    "id": "pg4",
    "say": "وبينهم HTTP: طلب ورد، زي ما شفنا. والصفحة كمان تقدر تبعت طلبات من ورا ضهرك.",
    "en": "Between them runs HTTP, request and response. A page can also send requests behind your back.",
@@ -131,6 +136,11 @@
    "en": "The browser attaches your cookie automatically. The attacker needs no reply, only the action."
   },
   {
+   "id": "csrf2b",
+   "say": "لاحظ إن المهاجم هنا مقراش أي حاجة ولا سرق الكوكي. هو بس خلى متصفحك يعمل الفعل.",
+   "en": "Notice that the attacker read nothing and stole no cookie. They only made your browser perform the action."
+  },
+  {
    "id": "csrf3",
    "say": "الحل: SameSite على ال cookie، وtoken سري في كل form، وتأكيد للعمليات الخطيرة.",
    "en": "The fix: SameSite cookies, a secret token in every form and confirmation for dangerous actions."
@@ -176,6 +186,11 @@
    "en": "One rule covers them: the browser belongs to the user, who may be the attacker. Every check that matters is on the server."
   },
   {
+   "id": "rule1b",
+   "say": "المتصفح ممكن يساعد المستخدم ويخبي زرار، بس ده شكل، مش حماية.",
+   "en": "The browser may help the user by hiding a button, but that is appearance, not protection."
+  },
+  {
    "id": "dev1",
    "say": "ومتقولش أنا مش web developer. ال router وال camera وأجهزة المعمل كلها ليها web page.",
    "en": "And do not say you are not a web developer. Routers, cameras and lab instruments all have web pages."
@@ -189,6 +204,11 @@
    "id": "dev3",
    "say": "فمتفتحش صفحة admin من نفس المتصفح اللي بتتصفح بيه أي حاجة، وغير الباسورد، وحدث.",
    "en": "So do not open an admin page in the browser you use for everything, change the password and update."
+  },
+  {
+   "id": "dev3b",
+   "say": "عشان كده حدث الجهاز، وغير الباسورد الافتراضي، ومتخليش صفحته تتشاف من الإنترنت.",
+   "en": "So update the device, change the default password, and do not expose its page to the internet."
   },
   {
    "id": "recap1",

@@ -56,6 +56,11 @@
    "en": "Data travels as JSON: names and values, easy for people and code."
   },
   {
+   "id": "rest2b",
+   "say": "مثلًا: الرقم، وصاحب الفاتورة، والإجمالي. والتطبيق هو اللي يرسمهم على الشاشة بالشكل اللي يعجبه.",
+   "en": "For example the number, the owner of the invoice and the total. The app draws them on the screen as it likes."
+  },
+  {
    "id": "rest3",
    "say": "وال server بيرد برقم الحالة: ميتين واحد يعني مش معروف إنت، وأربعمية وتلاتة يعني معروف بس ممنوع.",
    "en": "The server answers with a status code: four hundred and one means unknown, four hundred and three means known but forbidden."
@@ -107,6 +112,11 @@
    "id": "oa2",
    "say": "وكل صلاحية ليها scope: يقرا الصور، ومايمسحهاش. وتقدر تسحبها في أي وقت.",
    "en": "Each grant has a scope: read the photos, not delete them. And you can take it back at any time."
+  },
+  {
+   "id": "oa2b",
+   "say": "وده نفس الزرار اللي بتشوفه لما تدخل على موقع بحسابك في مكان تاني، وشفنا تفاصيله في درس الـ sessions.",
+   "en": "It is the same button you see when you sign in to a site with an account from elsewhere, described in the lesson on sessions."
   },
   {
    "id": "bola1",
@@ -194,6 +204,11 @@
    "id": "def1",
    "say": "والحاجة اللي تجمع الدفاع: ال gateway يعمل المتكرر، زي التشفير والحدود. بس ال authorization لازم جوه الكود، عشان هو بس اللي عارف الملكية.",
    "en": "A gateway can do the repeated work, such as encryption and limits. But authorization belongs in the code, which alone knows who owns what."
+  },
+  {
+   "id": "def1b",
+   "say": "يعني البوابة بتقول مين إنت، والكود بتاعك بيقول مسموحلك بإيه بالظبط.",
+   "en": "So the gateway says who you are, and your code says exactly what you may do."
   },
   {
    "id": "recap1",

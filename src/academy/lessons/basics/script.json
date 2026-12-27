@@ -63,6 +63,11 @@
    "en": "Every attack hits one or more. Ransomware hits availability, and confidentiality too if it took a copy."
   },
   {
+   "id": "cia5b",
+   "say": "وفيه خصائص تانية زي إنك تتأكد مين اللي بعت، أو إن الرسالة جديدة. دي هنشوفها في الموديولات الجاية.",
+   "en": "There are other properties too, such as knowing who sent a message or that it is fresh. Later modules cover them."
+  },
+  {
    "id": "surf1",
    "say": "التانية: attack surface. كل نقطة المهاجم يقدر يلمس منها النظام.",
    "en": "The second is the attack surface: every point where an attacker can touch the system."
@@ -108,9 +113,19 @@
    "en": "A chip has the same idea: the secure world does not trust the normal world, even on the same silicon."
   },
   {
+   "id": "tb2c",
+   "say": "والموظف أو الطالب اللي داخل الشبكة كمان مش معناه ثقة كاملة. الحدود جوه الشبكة كمان.",
+   "en": "A colleague or student already inside the network does not earn full trust either. There are boundaries inside too."
+  },
+  {
    "id": "tb3",
    "say": "والقاعدة: عند كل خط، اتأكد: مين؟ ومسموح؟ والداتا سليمة الشكل؟",
    "en": "The rule: at each line check who it is, whether it is allowed, and whether the data is well formed."
+  },
+  {
+   "id": "tb3b",
+   "say": "ولو مسألتش الأسئلة دي، البرنامج هيفترض إن أي حد بعتله داتا نيته سليمة.",
+   "en": "If you skip these questions, the program assumes that whoever sends it data means well."
   },
   {
    "id": "tm1",
@@ -133,6 +148,11 @@
    "en": "What will we do about it? And did we do a good job?"
   },
   {
+   "id": "tm3b",
+   "say": "ومش لازم تبقى كاملة من أول مرة. ورقة ناقصة أحسن من مفيش ورقة خالص.",
+   "en": "It need not be complete the first time. An incomplete page is better than none."
+  },
+  {
    "id": "ex1",
    "say": "نطبق. بنبني: سيرفر ملفات. الأصول: الأبحاث، والبيانات، وحسابك.",
    "en": "Apply it. We build a file server. The assets: the research, the data and your account."
@@ -153,6 +173,11 @@
    "en": "What can go wrong: a weak password, an open port, a dead disk, a malicious file."
   },
   {
+   "id": "ex3b",
+   "say": "لاحظ إن مش كلهم هجوم ذكي: أغلبهم حاجات بسيطة بتحصل كل يوم.",
+   "en": "Notice that not all of these are clever attacks. Most are simple things that happen every day."
+  },
+  {
    "id": "ex4",
    "say": "القرار: مفيش port للعالم، ادخل ب VPN ومفتاح، شفر الهارد، ونسخة احتياطية مفصولة.",
    "en": "The decisions: no port open to the world, enter by VPN with a key, encrypt the disk, keep a detached backup.",
@@ -167,6 +192,11 @@
    "id": "ex5",
    "say": "ومش هنشتري حماية ضد مخابرات دولة. مش في ال model، وتمنها أكبر من اللي بنحميه.",
    "en": "We do not buy protection against a state agency. It is not in the model, and it costs more than what we protect."
+  },
+  {
+   "id": "ex5b",
+   "say": "وكتابة ده صراحة مهمة، عشان اللي بعدك يعرف إنه قرار، مش نسيان.",
+   "en": "Writing this down matters, so the next person knows it was a decision and not an oversight."
   },
   {
    "id": "risk1",
@@ -192,6 +222,11 @@
    "id": "risk3",
    "say": "وال threat model ورقة بتتحدث. كل ما النظام يتغير، اسأل الأربع أسئلة تاني.",
    "en": "A threat model is a living page. Whenever the system changes, ask the four questions again."
+  },
+  {
+   "id": "risk3b",
+   "say": "ولما تضيف جهاز أو خدمة جديدة، ارسمها، واسأل: فتحت إيه جديد؟",
+   "en": "When you add a device or a service, draw it in and ask: what did it newly open?"
   },
   {
    "id": "recap1",

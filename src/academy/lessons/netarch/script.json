@@ -55,6 +55,11 @@
    "speak": "نبدأ بالعنوان. كل جهاز على الشبكة ليه آي بي address. في آي بي فيرجن فور هو اتنين وتلاتين bit."
   },
   {
+   "id": "ip1b",
+   "say": "وافتكر إن الشبكة مفيهاش خط محجوز ليك. الداتا بتتقطع قطع صغيرة اسمها packets، وكل قطعة بتمشي لوحدها.",
+   "en": "Remember that no line is reserved for you. Data is cut into small pieces called packets, and each travels on its own."
+  },
+  {
    "id": "ip2",
    "say": "يعني حوالي أربعة مليار عنوان بس، وده أقل من عدد الأجهزة. عشان كده ظهر IPv6 بمية تمانية وعشرين bit.",
    "en": "That is only about four billion addresses, fewer than the devices. So IPv6 came, with one hundred and twenty eight bits.",
@@ -80,6 +85,12 @@
    "id": "tcp1",
    "say": "العنوان بيوصلك للجهاز. بس الجهاز عليه برامج كتير. فكل برنامج بياخد رقم، اسمه port.",
    "en": "The address takes you to the machine. But the machine runs many programs, so each gets a number, the port."
+  },
+  {
+   "id": "tcp1b",
+   "say": "تخيل ظرف جوه ظرف: داتا البرنامج جوه ظرف TCP، وده جوه ظرف IP، وده جوه ظرف كارت الشبكة.",
+   "en": "Picture envelopes inside envelopes: the program’s data inside a TCP envelope, inside an IP envelope, inside the network card’s frame.",
+   "speak": "تخيل ظرف جوه ظرف: داتا البرنامج جوه ظرف تي سي بي، وده جوه ظرف آي بي، وده جوه ظرف كارت الشبكة."
   },
   {
    "id": "tcp2",
@@ -179,7 +190,7 @@
    "id": "def2",
    "say": "وفي البيت والشركة: switches تمنع ARP المزيف، و DNSSEC بيوقع الردود، وتقفل أي port مش محتاجه.",
    "en": "At home and at work: switches that block fake ARP, DNSSEC that signs answers, and every unneeded port closed.",
-   "speak": "وفي البيت والشركة: switches تمنع آرب المزيف، و دي إن إس سِك بيوقع الردود، وتقفل أي port مش محتاجه."
+   "speak": "وفي البيت والشركة: switches تمنع إيه آر بي المزيف، و دي إن إس سيك بيوقع الردود، وتقفل أي port مش محتاجه."
   },
   {
    "id": "def3",

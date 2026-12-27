@@ -42,7 +42,7 @@ export default function QuizPage() {
   const attempts = useCollection('quizAttempts')
   const [mode, setMode] = useState<'quiz' | 'cards'>('quiz')
   const [running, setRunning] = useState<{ id: string; qs: Mcq[] } | null>(null)
-  const [byModule, setByModule] = useState<Record<number, Mcq[]>>({})
+  const [byModule, setByModule] = useState<Record<string, Mcq[]>>({})
   useEffect(() => { let on = true; moduleQuestions().then((q) => { if (on) setByModule(q) }); return () => { on = false } }, [])
   const all = Object.values(byModule).flat()
   const n = num ? Number(num) : null

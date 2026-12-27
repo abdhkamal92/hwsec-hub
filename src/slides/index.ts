@@ -17,5 +17,5 @@ export const DECKS: Record<string, { count: number; also?: string[]; load: () =>
 }
 export const slidesKey = (key: string) => `slides:${key}`
 /** The deck with a lesson's slides: its own module's, or the one that kept them when the lesson moved. */
-export const deckOf = (lesson: string, key: string) => !SLIDES_HERE ? undefined : Object.keys(DECKS).find((k) => DECKS[k].also?.includes(lesson)) ?? (key in DECKS ? key : undefined)
+export const deckOf = (lesson: string, key: string) => !SLIDES_HERE ? undefined : Object.keys(DECKS).find((k) => DECKS[k].also?.includes(lesson)) ?? (lesson !== 'basics' && key in DECKS ? key : undefined) // the introduction has no slides
 export const hasSlides = (key: string) => SLIDES_HERE && key in DECKS
