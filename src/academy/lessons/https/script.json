@@ -18,6 +18,58 @@
    "speak": "الإجابة في تلات حاجات: إتش تي تي بي إس و تي إل إس والشهادة."
   },
   {
+   "id": "z_why",
+   "say": "نبدأ من الأول: المتصفح والسيرفر محتاجين لغة يتكلموا بيها. اللغة دي اسمها HTTP: طلب من المتصفح، ورد من السيرفر.",
+   "en": "From the start: the browser and the server need a language. It is called HTTP: a request from the browser and a response from the server.",
+   "speak": "نبدأ من الأول: المتصفح والسيرفر محتاجين لغة يتكلموا بيها. اللغة دي اسمها إتش تي تي بي: طلب من المتصفح، ورد من السيرفر."
+  },
+  {
+   "id": "z_parts",
+   "say": "الطلب فيه كلمة بتقول عايز إيه: GET يعني هاتلي، و POST يعني خد الداتا دي. والرد فيه رقم: ميتين يعني تمام، وأربعمية وأربعة يعني مش موجود.",
+   "en": "A request names what you want: GET means give me, POST means take this data. The response carries a number: two hundred means fine, four hundred and four means not found."
+  },
+  {
+   "id": "z_post",
+   "say": "المشكلة إنها كلام مكشوف، زي كارت بوسطة. أي حد الكارت بيعدي من إيده يقدر يقراه، ويقدر كمان يغير فيه.",
+   "en": "The trouble is that it is open text, like a postcard. Whoever handles it can read it, and can change it too."
+  },
+  {
+   "id": "z_box",
+   "say": "فنحطه في صندوق مقفول. الصندوق ده اسمه TLS، و HTTP جوه TLS اسمه HTTPS.",
+   "en": "So we put it in a locked box. The box is called TLS, and HTTP inside TLS is HTTPS.",
+   "speak": "فنحطه في صندوق مقفول. الصندوق ده اسمه تي إل إس، و إتش تي تي بي جوه تي إل إس اسمه إتش تي تي بي إس."
+  },
+  {
+   "id": "z_three",
+   "say": "والصندوق بيديك تلات حاجات: محدش يقرا، ومحدش يغير من غير ما يتكشف، وإنت متأكد إنت بتكلم مين.",
+   "en": "The box gives three things: nobody can read, nobody can change without being caught, and you know whom you are talking to."
+  },
+  {
+   "id": "z_sym",
+   "say": "محتاجين كام أداة. مفتاح واحد يقفل ويفتح، اسمه symmetric key. سريع جدًا، بس إزاي توصله للطرف التاني من غير ما حد يشوفه؟",
+   "en": "We need a few tools. One key that locks and unlocks, a symmetric key. Very fast, but how do you get it to the other side unseen?"
+  },
+  {
+   "id": "z_agree",
+   "say": "المشكلة إن إنت والسيرفر عمركم ما اتقابلتوا، فمفيش مفتاح بينكم. لازم تعملوه دلوقتي، والناس سامعة.",
+   "en": "You and the server have never met, so you share no key. You must create one now, while others listen."
+  },
+  {
+   "id": "z_pair",
+   "say": "وزوج مفاتيح: public بتديه لأي حد، و private عمره ما يسيبك. اللي توقّع عليه بال private، أي حد يتأكد منه بال public. ده التوقيع الرقمي.",
+   "en": "And a key pair: the public one you give to anybody, the private one never leaves you. What you sign with the private key anyone can check with the public one: a digital signature."
+  },
+  {
+   "id": "z_id",
+   "say": "طيب وأنا أعرف منين إن ال public key ده بتاع البنك فعلًا؟ بال certificate: ورقة موقعة من جهة جهازك بيثق فيها، بتقول المفتاح ده للاسم ده. زي بطاقة شخصية.",
+   "en": "How do I know this public key really belongs to the bank? By the certificate: a paper signed by an authority your device trusts, saying this key belongs to this name. Like an identity card."
+  },
+  {
+   "id": "z_ca",
+   "say": "والجهة اللي بتوقع اسمها certificate authority، وجهازك جاي ومعاه قايمة بالجهات اللي بيثق فيها.",
+   "en": "The authority that signs is a certificate authority, and your device ships with a list of those it trusts."
+  },
+  {
    "id": "http1",
    "say": "الأول HTTP. ده لغة الكلام بين المتصفح والسيرفر: طلب ورد. هات الصفحة دي، اتفضل.",
    "en": "First, HTTP. It is the language of browser and server: a request and a response. Give me this page; here it is.",
@@ -30,7 +82,8 @@
   },
   {
    "id": "http2",
-   "say": "الطلب فيه method زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.", "speak": "الطلب فيه ميثود زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.",
+   "say": "الطلب فيه method زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.",
+   "speak": "الطلب فيه ميثود زي GET أو POST، ومسار، و headers. والرد فيه رقم حالة: ميتين يعني تمام، أربعمية وأربعة يعني مش موجود.",
    "en": "A request has a method such as GET or POST, a path and headers. The response has a status code: two hundred means fine, four hundred and four means not found."
   },
   {

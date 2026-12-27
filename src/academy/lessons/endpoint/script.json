@@ -18,6 +18,91 @@
    "speak": "تعالى نشوف البرامج الضارة بتدخل إزاي، وبتكبر إزاي، وال antivirus وال إي دي آر بيشوفوا إيه."
   },
   {
+   "id": "z1",
+   "say": "نبدأ من الأول: يعني إيه endpoint؟ هو الجهاز اللي في آخر الخط، زي اللابتوب أو السيرفر.",
+   "en": "From the start: an endpoint is the machine at the end of the line, such as a laptop or a server."
+  },
+  {
+   "id": "z2",
+   "say": "الداتا وهي ماشية على الشبكة ممكن تبقى متشفرة، بس على الجهاز لازم تتفتح عشان تستخدمها.",
+   "en": "Data may be encrypted on the network, but on the machine it must be opened to be used."
+  },
+  {
+   "id": "z3",
+   "say": "فاللي شغال على الجهاز نفسه يقدر يشوفها وهي مفتوحة. عشان كده الجهاز هدف مهم.",
+   "en": "Whatever runs on that machine can see it open, which is why the machine is a target."
+  },
+  {
+   "id": "z4",
+   "say": "طب لما تدوس دوبل كليك على ملف، إيه اللي بيحصل؟",
+   "en": "What happens when you double-click a file?"
+  },
+  {
+   "id": "z5",
+   "say": "الملف نفسه مجرد bytes. النظام بيختار برنامج على حسب نوع الملف ويشغله.",
+   "en": "The file is only bytes. The system picks a program by the file type and starts it."
+  },
+  {
+   "id": "z6",
+   "say": "البرنامج يقرا ال bytes ويصدقها. ولو الملف فيه macro، يعني أوامر، ممكن ينفذها.",
+   "en": "The program reads and trusts the bytes. If the file holds a macro, meaning commands, it may run them."
+  },
+  {
+   "id": "z7",
+   "say": "أو الملف يكون مكتوب بشكل غلط مقصود، فيوقع البرنامج في ثغرة ويخليه ينفذ كود.",
+   "en": "Or the file is deliberately malformed, hits a flaw in the program and makes it run code."
+  },
+  {
+   "id": "z8",
+   "say": "وفي الحالتين، اللي بيتنفذ بياخد صلاحيات صاحب البرنامج، يعني إنت.",
+   "en": "In both cases what runs gets the rights of the program’s owner, which is you."
+  },
+  {
+   "id": "z9",
+   "say": "وفيه فرق بين حسابين: user عادي يلمس ملفاته، و administrator يقدر يغير الجهاز كله.",
+   "en": "There are two kinds of account: an ordinary user touches their files, an administrator changes the whole machine."
+  },
+  {
+   "id": "z10",
+   "say": "الحساب العادي مش أمان كامل: ملفاتك وجلسات المتصفح لسه في متناول أي برنامج بتشغله.",
+   "en": "An ordinary account is not full safety: your files and browser sessions are still within reach."
+  },
+  {
+   "id": "z11",
+   "say": "عشان كده المهاجم عنده هدفين: يشتغل على الجهاز، وبعدين يعلي صلاحياته.",
+   "en": "So the attacker has two aims: to run on the machine, then to raise their rights."
+  },
+  {
+   "id": "z12",
+   "say": "والدفاع كمان على مرحلتين: نمنع التشغيل، ولو حصل نكتشفه بدري. دلوقتي نشوف الأنواع.",
+   "en": "Defence has two stages too: stop it running, and if it runs, notice early. Now the types."
+  },
+  {
+   "id": "z13",
+   "say": "ومعنى كلمة malware: أي برنامج بيعمل حاجة صاحب الجهاز مش عايزها.",
+   "en": "Malware means any program that does what the owner of the machine does not want."
+  },
+  {
+   "id": "z14",
+   "say": "مش لازم يكون ذكي أو معقد. سكريبت صغير بيمسح ملفاتك كفاية يبقى malware.",
+   "en": "It need not be clever. A small script that deletes your files is already malware."
+  },
+  {
+   "id": "z15",
+   "say": "والنظام نفسه ساعتها مش شايف فرق كبير: ده process عادي ليها صاحب وصلاحيات.",
+   "en": "The system itself sees little difference: an ordinary process with an owner and rights."
+  },
+  {
+   "id": "z16",
+   "say": "عشان كده الحماية مش حاجة واحدة: تحديثات، وصلاحيات أقل، ومراقبة، ونسخ احتياطية.",
+   "en": "So protection is not one thing: updates, fewer rights, monitoring and backups."
+  },
+  {
+   "id": "z17",
+   "say": "افتكر السؤال ده طول الدرس: البرنامج ده شغال باسم مين، ويقدر يوصل لإيه؟",
+   "en": "Keep this question through the lesson: whom does this program run as, and what can it reach?"
+  },
+  {
    "id": "ep1",
    "say": "ال endpoint هو أي جهاز في آخر الشبكة بيشتغل عليه حد أو خدمة: laptop أو server أو جهاز معمل.",
    "en": "An endpoint is any machine at the edge of the network that a person or a service works on: a laptop, a server, a lab computer."
