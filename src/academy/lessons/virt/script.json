@@ -1,0 +1,353 @@
+{
+ "id": "virt",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "نزلت script من الإنترنت يشغل أداة محتاجها. تجربه على جهازك اللي عليه كل شغلك؟",
+   "en": "You downloaded a script from the internet that runs a tool you need. Will you try it on the machine that holds all your work?"
+  },
+  {
+   "id": "hook2",
+   "say": "الأفضل تحطه في أوضة مقفولة. بس الأوض أنواع، وحيطانها مش بنفس القوة.",
+   "en": "Better to put it in a closed room. But rooms differ, and their walls are not equally strong."
+  },
+  {
+   "id": "title",
+   "say": "النهارده: virtual machines، و containers، و sandbox. كل واحد إيه، وبيعزل إيه.",
+   "en": "Today: virtual machines, containers and sandboxes. What each one is, and what it isolates."
+  },
+  {
+   "id": "why1",
+   "say": "السيرفر القديم كان يشغل نظام واحد. لو حطيت عليه خدمتين، أي مشكلة في واحدة تأثر على التانية.",
+   "en": "An old server ran one system. With two services on it, trouble in one affected the other."
+  },
+  {
+   "id": "why2",
+   "say": "ولو جبت جهاز لكل خدمة، يبقى فلوس وكهربا على أجهزة قاعدة فاضية معظم الوقت.",
+   "en": "A machine for each service costs money and power, while the machines sit mostly idle."
+  },
+  {
+   "id": "why3",
+   "say": "الحل: جهاز واحد يبان كأنه أجهزة كتير. وده اسمه virtualisation.",
+   "en": "The answer: one machine that looks like many. This is virtualisation."
+  },
+  {
+   "id": "vm1",
+   "say": "ال virtual machine جهاز كامل متمثل بالسوفتوير: CPU وذاكرة وديسك وكارت شبكة.",
+   "en": "A virtual machine is a whole computer presented by software: CPU, memory, disk and network card.",
+   "speak": "ال virtual machine جهاز كامل متمثل بالسوفتوير: سي بي يو وذاكرة وديسك وكارت شبكة."
+  },
+  {
+   "id": "vm2",
+   "say": "جواها operating system كامل بال kernel بتاعه، وفاكر إنه على جهاز حقيقي.",
+   "en": "Inside is a complete operating system with its own kernel, which believes it has real hardware."
+  },
+  {
+   "id": "vm3",
+   "say": "واللي بيعمل الخدعة دي اسمه hypervisor. هو اللي بيوزع الجهاز الحقيقي على الضيوف.",
+   "en": "The software that creates the illusion is the hypervisor. It divides the real machine among the guests."
+  },
+  {
+   "id": "vm3b",
+   "say": "كل ضيف ياخد نصيب من الذاكرة والمعالج، وميشوفش نصيب غيره.",
+   "en": "Each guest gets a share of memory and processor time, and does not see the share of another."
+  },
+  {
+   "id": "vm4",
+   "say": "فيه hypervisor بيشتغل على الهاردوير مباشرة، وفيه اللي بيشتغل كبرنامج فوق ال OS، زي VirtualBox.",
+   "en": "One kind of hypervisor runs directly on the hardware. Another runs as a program on an operating system, like VirtualBox.",
+   "speak": "فيه hypervisor بيشتغل على الهاردوير مباشرة، وفيه اللي بيشتغل كبرنامج فوق ال أو إس، زي VirtualBox."
+  },
+  {
+   "id": "vm5",
+   "say": "وال CPU نفسه بيساعد: Intel VT-x و AMD-V بيدوا ال hypervisor مستوى صلاحيات أعلى من الضيوف.",
+   "en": "The CPU helps: Intel VT-x and AMD-V give the hypervisor a level of privilege above its guests.",
+   "speak": "وال سي بي يو نفسه بيساعد: Intel VT-x و AMD-V بيدوا ال hypervisor مستوى صلاحيات أعلى من الضيوف."
+  },
+  {
+   "id": "vm6",
+   "say": "ففي أول درس في الموديول شفنا حيطة بين البرامج وال kernel. هنا حيطة كمان بين أنظمة كاملة.",
+   "en": "The first lesson of this module had a wall between programs and kernel. Here is one more, between whole systems."
+  },
+  {
+   "id": "c1",
+   "say": "طب ال container؟ شبه ال VM من بره، بس من جوه حاجة مختلفة تمامًا.",
+   "en": "And a container? From outside it resembles a virtual machine. Inside it is something quite different.",
+   "speak": "طب ال container؟ شبه ال في إم من بره، بس من جوه حاجة مختلفة تمامًا."
+  },
+  {
+   "id": "c2",
+   "say": "ال container مفيهوش kernel. هو process عادية على ال kernel بتاع الجهاز، بس محبوسة في منظر خاص.",
+   "en": "A container has no kernel. It is an ordinary process on the host’s kernel, shut into a private view."
+  },
+  {
+   "id": "ns1",
+   "say": "المنظر ده بتعمله خاصية في Linux اسمها namespaces: ال process تشوف processes وملفات وشبكة خاصة بيها.",
+   "en": "A Linux feature called namespaces builds that view: the process sees its own processes, files and network."
+  },
+  {
+   "id": "ns2",
+   "say": "وخاصية تانية اسمها cgroups بتحدد هي تاخد كام من ال CPU وال RAM.",
+   "en": "Another feature, cgroups, limits how much CPU and RAM it may take.",
+   "speak": "وخاصية تانية اسمها cgroups بتحدد هي تاخد كام من ال سي بي يو وال رام."
+  },
+  {
+   "id": "ns3",
+   "say": "يعني namespaces بتحدد تشوف إيه، و cgroups بتحدد تستهلك قد إيه.",
+   "en": "So namespaces decide what it sees, and cgroups decide how much it consumes."
+  },
+  {
+   "id": "ns3b",
+   "say": "وال root جوه ال container ممكن يبقى هو نفس root بتاع الجهاز، لو متظبطش إنه يتحول لمستخدم عادي.",
+   "en": "Root inside a container may be the same root as on the host, unless it is mapped to an ordinary user."
+  },
+  {
+   "id": "dk1",
+   "say": "ال container محتاج ملفاته. وهنا ييجي Docker: أداة تبني وتشغل ال containers.",
+   "en": "A container needs its files. Here comes Docker, a tool that builds and runs containers."
+  },
+  {
+   "id": "dk2",
+   "say": "بتكتب ملف اسمه Dockerfile: ابدأ من النظام ده، سطب الحاجات دي، وانسخ البرنامج.",
+   "en": "You write a file called a Dockerfile: start from this base, install these things, copy the program."
+  },
+  {
+   "id": "dk3",
+   "say": "والنتيجة image: صورة ثابتة من طبقات. ومنها تشغل container أو عشرة.",
+   "en": "The result is an image, a fixed stack of layers. From it you run one container or ten."
+  },
+  {
+   "id": "dk4",
+   "say": "وال images الجاهزة بتتسحب من registry، زي Docker Hub. يعني بتشغل كود كتبه حد تاني.",
+   "en": "Ready images are pulled from a registry such as Docker Hub. So you are running code someone else built."
+  },
+  {
+   "id": "dk4b",
+   "say": "فاختار image رسمية من ناشر معروف، وثبت رقم الإصدار، ومتسحبش أي حاجة اسمها شبه اللي عايزه.",
+   "en": "So choose an official image from a known publisher, fix its version, and do not pull a name that merely resembles it."
+  },
+  {
+   "id": "cmp1",
+   "say": "الفرق المهم: ال VM ليها kernel لوحدها. ال containers كلها بتشارك kernel واحد.",
+   "en": "The key difference: each virtual machine has its own kernel. All containers share one.",
+   "speak": "الفرق المهم: ال في إم ليها kernel لوحدها. ال containers كلها بتشارك kernel واحد."
+  },
+  {
+   "id": "cmp2",
+   "say": "عشان كده ال container أخف ويقوم في ثانية، بس الحيطة بينه وبين الجهاز أرفع.",
+   "en": "So a container is lighter and starts in a second, but the wall between it and the host is thinner."
+  },
+  {
+   "id": "at1",
+   "say": "طب المهاجم جوه container. هيخرج إزاي؟ أول طريق: إعدادات إنت اللي فتحتها.",
+   "en": "Suppose an attacker is inside a container. How do they get out? First: settings that you opened yourself."
+  },
+  {
+   "id": "at2",
+   "say": "لو شغلته بـ privileged، شلت معظم الحواجز. ولو ربطت فولدر من الجهاز جواه، بقى يقدر يعدل فيه.",
+   "en": "Run it as privileged and most barriers go. Mount a host folder inside and it can change the folder."
+  },
+  {
+   "id": "at3",
+   "say": "وأخطرها: تديله ال Docker socket. ده معناه يقدر يشغل container جديد بصلاحيات root على الجهاز كله.",
+   "en": "Worst of all: give it the Docker socket. It can then start a new container with root over the whole host."
+  },
+  {
+   "id": "at4",
+   "say": "تاني طريق: bug. سنة ألفين وتسعتاشر، ثغرة في runc خلت container يعدل على runc نفسه على الجهاز.",
+   "en": "Second: a bug. In two thousand and nineteen a flaw in runc let a container overwrite runc on the host."
+  },
+  {
+   "id": "at5",
+   "say": "وأي bug في ال kernel المشترك ممكن يبقى باب خروج لكل ال containers.",
+   "en": "And any bug in the shared kernel may be a way out for every container."
+  },
+  {
+   "id": "at5b",
+   "say": "عشان كده تحديث الجهاز المضيف وال Docker نفسه جزء من أمن كل container عليه.",
+   "en": "So updating the host and Docker itself is part of the security of every container on it."
+  },
+  {
+   "id": "e1",
+   "say": "وال VM مش سحر. سنة ألفين وخمستاشر، VENOM: غلطة في floppy drive وهمي في QEMU.",
+   "en": "Virtual machines are not magic either. In two thousand and fifteen came VENOM, a flaw in a pretend floppy drive in QEMU.",
+   "speak": "وال في إم مش سحر. سنة ألفين وخمستاشر، VENOM: غلطة في floppy drive وهمي في QEMU."
+  },
+  {
+   "id": "e2",
+   "say": "ضيف يبعت أوامر غلط للجهاز الوهمي، ويكتب في ذاكرة البرنامج اللي على الجهاز الحقيقي.",
+   "en": "A guest sends bad commands to the pretend device and writes into the memory of the program on the host."
+  },
+  {
+   "id": "e3",
+   "say": "يعني سطح الهجوم هو كل جهاز وهمي بتديه للضيف. قلل اللي مش محتاجه.",
+   "en": "So every emulated device you give a guest is attack surface. Remove what you do not need."
+  },
+  {
+   "id": "sb1",
+   "say": "وال sandbox فكرة أوسع: أي قفص يقلل اللي البرنامج يقدر يعمله. المتصفح بيعمل ده مع كل صفحة.",
+   "en": "A sandbox is the wider idea: any cage that reduces what a program can do. Your browser does this with every page."
+  },
+  {
+   "id": "sb2",
+   "say": "في Linux فيه seccomp: تقول لل kernel البرنامج ده مسموحله بال system calls دي بس.",
+   "en": "Linux has seccomp: you tell the kernel that this program may use only these system calls."
+  },
+  {
+   "id": "sb3",
+   "say": "وفيه حلول في النص، زي microVM: virtual machine صغيرة جدًا تقوم بسرعة، وكل خدمة ليها kernel.",
+   "en": "There are middle ways, such as a microVM: a very small virtual machine that starts fast, with a kernel per service."
+  },
+  {
+   "id": "sb3b",
+   "say": "وكل ما القفص أقوى، غالبًا بيبقى أتقل أو أصعب في التظبيط. ده التمن.",
+   "en": "The stronger the cage, the heavier or harder to set up it usually is. That is the price."
+  },
+  {
+   "id": "d1",
+   "say": "طب تحمي إزاي؟ متشغلش البرنامج كـ root جوه ال container، ومتديلوش privileged.",
+   "en": "How to defend? Do not run the program as root inside the container, and never give it privileged."
+  },
+  {
+   "id": "d2",
+   "say": "ومتديلوش ال socket، وخلي الملفات للقراءة بس، واسحب images من مصدر تثق فيه وحدثها.",
+   "en": "Keep the socket away, make files read only, and pull images from a source you trust and update them."
+  },
+  {
+   "id": "d3",
+   "say": "والحدود: الإعدادات دي بتقلل السطح، بس مش بتشيل ال kernel المشترك.",
+   "en": "The limit: these settings shrink the surface, but the shared kernel remains."
+  },
+  {
+   "id": "real1",
+   "say": "عندك سيرفر في البيت فيه خدماتك؟ containers ممتازة لترتيبها وفصلها.",
+   "en": "Running your own services on a home server? Containers are excellent for keeping them tidy and apart."
+  },
+  {
+   "id": "real2",
+   "say": "لكن كود متعرفوش، أو AI agent بينفذ أوامر، حطه في VM منفصلة، من غير مفاتيحك وملفاتك.",
+   "en": "But unknown code, or an AI agent that runs commands, belongs in a separate virtual machine, without your keys or files.",
+   "speak": "لكن كود متعرفوش، أو إيه آي agent بينفذ أوامر، حطه في في إم منفصلة، من غير مفاتيحك وملفاتك."
+  },
+  {
+   "id": "real2b",
+   "say": "وخد نسخة من ال VM قبل التجربة، عشان ترجع لحالتها النضيفة بضغطة.",
+   "en": "Take a snapshot before the trial, so that one click restores the clean state.",
+   "speak": "وخد نسخة من ال في إم قبل التجربة، عشان ترجع لحالتها النضيفة بضغطة."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: VM ليها kernel خاص، و container بيشارك kernel الجهاز.",
+   "en": "So: a virtual machine has its own kernel, a container shares the host’s.",
+   "speak": "يبقى: في إم ليها kernel خاص، و container بيشارك kernel الجهاز."
+  },
+  {
+   "id": "recap2",
+   "say": "اختار الحيطة على قد الثقة: كل ما الكود مجهول أكتر، الحيطة لازم تبقى أقوى.",
+   "en": "Choose the wall by the trust: the less you know the code, the stronger the wall must be."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وراجع أي container عندك: شغال بإيه، وشايف إيه.",
+   "en": "Now read the lesson and check any container you run: under which user, and what it can see."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "c2",
+   "q": "What is a container from the point of view of the host?",
+   "options": [
+    "A second computer with its own kernel",
+    "An ordinary process with a private view",
+    "A file that only the CPU can open",
+    "A device driver running in the kernel"
+   ],
+   "answer": 1,
+   "why": "It runs on the host kernel."
+  },
+  {
+   "after": "at3",
+   "q": "Why is the Docker socket so dangerous inside a container?",
+   "options": [
+    "It lets the container ask for a new privileged one",
+    "It makes the container use too much memory",
+    "It removes the encryption of the disk",
+    "It stops the host from writing any logs"
+   ],
+   "answer": 0,
+   "why": "Whoever controls the daemon controls the host."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "virt-1",
+   "q": "What does each virtual machine have that a container does not?",
+   "options": [
+    "Its own kernel",
+    "Its own image file",
+    "Its own network name",
+    "Its own list of files"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A guest boots a full operating system."
+  },
+  {
+   "id": "virt-2",
+   "q": "Which Linux feature decides what a container can see?",
+   "options": [
+    "cgroups",
+    "namespaces",
+    "ASLR",
+    "page sharing"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "cgroups limit how much, namespaces limit what."
+  },
+  {
+   "id": "virt-3",
+   "q": "You want to try unknown code. Which wall is stronger?",
+   "options": [
+    "A separate virtual machine with no keys in it",
+    "A privileged container on your main machine",
+    "A container that shares your home folder",
+    "A new terminal window under your account"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It does not share your kernel or your files."
+  },
+  {
+   "id": "virt-4",
+   "q": "What did the runc flaw of 2019 allow?",
+   "options": [
+    "Reading the passwords of a website",
+    "Overwriting a program on the host",
+    "Stopping every virtual machine",
+    "Changing the firmware of the CPU"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A process in a container reached the runtime that started it."
+  },
+  {
+   "id": "virt-5",
+   "q": "Why remove unused devices from a virtual machine?",
+   "options": [
+    "Each emulated device is code a guest can attack",
+    "Each device makes the guest kernel much older",
+    "Unused devices turn off the CPU protections",
+    "Devices cannot be shared between two guests"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "VENOM sat in a floppy drive that few guests needed."
+  }
+ ]
+}

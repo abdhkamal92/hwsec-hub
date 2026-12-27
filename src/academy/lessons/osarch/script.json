@@ -1,0 +1,347 @@
+{
+ "id": "osarch",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "على جهازك متصفح فيه كل ال passwords، وجنبه برنامج صغير نزلته النهارده من موقع متعرفوش.",
+   "en": "Your machine runs a browser holding all your passwords, next to a small program you downloaded today from a site you do not know."
+  },
+  {
+   "id": "hook2",
+   "say": "الاتنين شغالين على نفس ال CPU ونفس ال RAM. إيه اللي يمنع التاني يقرا ذاكرة الأول؟",
+   "en": "Both run on the same CPU and the same RAM. What stops the second from reading the memory of the first?",
+   "speak": "الاتنين شغالين على نفس ال سي بي يو ونفس ال رام. إيه اللي يمنع التاني يقرا ذاكرة الأول؟"
+  },
+  {
+   "id": "title",
+   "say": "الإجابة في ال operating system. تعالى نشوف هو إيه، وحيطانه مبنية إزاي.",
+   "en": "The answer is the operating system. Let us see what it is and how its walls are built."
+  },
+  {
+   "id": "os1",
+   "say": "ال OS برنامج قاعد بين الهاردوير وباقي البرامج. بيوزع ال CPU والذاكرة والأجهزة على الكل.",
+   "en": "The operating system is a program between the hardware and all other programs. It shares the CPU, memory and devices among them.",
+   "speak": "ال أو إس برنامج قاعد بين الهاردوير وباقي البرامج. بيوزع ال سي بي يو والذاكرة والأجهزة على الكل."
+  },
+  {
+   "id": "os2",
+   "say": "من غيره كل برنامج هيكلم الهاردوير بنفسه، وأي غلطة في واحد تبوظ الباقي.",
+   "en": "Without it every program would drive the hardware itself, and a mistake in one would break the rest."
+  },
+  {
+   "id": "os3",
+   "say": "فهو ليه وظيفتين: يسهل الشغل، ويعزل البرامج عن بعض. والعزل ده هو موضوعنا في الأمن.",
+   "en": "So it has two jobs: make work easy, and isolate programs from each other. Isolation is our security subject."
+  },
+  {
+   "id": "os3b",
+   "say": "ومن أشهر الأمثلة Linux و Windows و Android. التفاصيل مختلفة، بس الفكرة واحدة.",
+   "en": "Linux, Windows and Android are familiar examples. The details differ, the idea is the same."
+  },
+  {
+   "id": "k1",
+   "say": "قلب ال OS اسمه kernel. ده الجزء الوحيد اللي مسموحله يعمل أي حاجة في الهاردوير.",
+   "en": "The heart of the OS is the kernel, the only part allowed to do anything with the hardware.",
+   "speak": "قلب ال أو إس اسمه kernel. ده الجزء الوحيد اللي مسموحله يعمل أي حاجة في الهاردوير."
+  },
+  {
+   "id": "k2",
+   "say": "والكلام ده مش أدب برامج. ال CPU نفسه عنده modes: واحد بصلاحيات كاملة، وواحد محدود.",
+   "en": "This is not politeness between programs. The CPU itself has modes: one with full rights and one restricted.",
+   "speak": "والكلام ده مش أدب برامج. ال سي بي يو نفسه عنده modes: واحد بصلاحيات كاملة، وواحد محدود."
+  },
+  {
+   "id": "k3",
+   "say": "البرامج العادية شغالة في ال user mode. لو حاولت تنفذ أمر من أوامر ال kernel، ال CPU بيرفض.",
+   "en": "Ordinary programs run in user mode. If one tries a privileged instruction, the CPU refuses.",
+   "speak": "البرامج العادية شغالة في ال user mode. لو حاولت تنفذ أمر من أوامر ال kernel، ال سي بي يو بيرفض."
+  },
+  {
+   "id": "k4",
+   "say": "زي ما في التصميم عندك secure world و normal world، هنا فيه حد مرسوم في السيليكون.",
+   "en": "Just as a chip can have a secure world and a normal world, here a line is drawn in silicon."
+  },
+  {
+   "id": "p1",
+   "say": "والبرنامج ملف على الديسك. لما يشتغل بيبقى process: كود وذاكرة ورقم اسمه PID.",
+   "en": "A program is a file on disk. When it runs it becomes a process: code, memory and a number called the PID.",
+   "speak": "والبرنامج ملف على الديسك. لما يشتغل بيبقى process: كود وذاكرة ورقم اسمه بي آي دي."
+  },
+  {
+   "id": "p2",
+   "say": "وكل process ليها صاحب، وده اللي بيحدد هي تقدر تفتح إيه من الملفات.",
+   "en": "Every process has an owner, and that decides which files it may open."
+  },
+  {
+   "id": "p3",
+   "say": "والمهم: أي برنامج بتشغله، بياخد صلاحياتك إنت. يقدر يقرا كل اللي إنت تقدر تقراه.",
+   "en": "Important: any program you start receives your rights. It can read everything you can read."
+  },
+  {
+   "id": "p3b",
+   "say": "عشان كده برنامج ضار واحد بتشغله بإيدك ممكن يشفر كل ملفاتك، من غير ما يحتاج يكسر أي حاجة.",
+   "en": "So one harmful program that you start yourself can encrypt all your files without breaking anything."
+  },
+  {
+   "id": "vm1",
+   "say": "طب الذاكرة؟ كل process فاكرة إن عندها ذاكرة كاملة لوحدها. ودي خدعة اسمها virtual memory.",
+   "en": "And memory? Each process believes it owns a whole memory by itself. This illusion is called virtual memory."
+  },
+  {
+   "id": "vm2",
+   "say": "العنوان اللي البرنامج بيشوفه مش العنوان الحقيقي. ال MMU جوه ال CPU بيترجمه كل مرة.",
+   "en": "The address the program sees is not the real one. The MMU inside the CPU translates it every time.",
+   "speak": "العنوان اللي البرنامج بيشوفه مش العنوان الحقيقي. ال إم إم يو جوه ال سي بي يو بيترجمه كل مرة."
+  },
+  {
+   "id": "vm3",
+   "say": "والترجمة بتيجي من جداول اسمها page tables، وال kernel بس هو اللي يقدر يعدلها.",
+   "en": "The translation comes from tables called page tables, which only the kernel can change."
+  },
+  {
+   "id": "vm4",
+   "say": "فلو process اتنين استخدموا نفس العنوان، كل واحدة تروح لمكان مختلف في ال RAM.",
+   "en": "So two processes using the same address reach different places in RAM.",
+   "speak": "فلو process اتنين استخدموا نفس العنوان، كل واحدة تروح لمكان مختلف في ال رام."
+  },
+  {
+   "id": "vm5",
+   "say": "وكمان كل صفحة عليها صلاحيات: تتقرا، تتكتب، تتنفذ. وصفحة الداتا المفروض متتنفذش.",
+   "en": "Each page also carries rights: read, write, execute. A data page should not be executable."
+  },
+  {
+   "id": "sc1",
+   "say": "طب البرنامج عايز يقرا ملف، وهو ممنوع يلمس الديسك. يعمل إيه؟ يطلب من ال kernel.",
+   "en": "A program wants to read a file but may not touch the disk. What does it do? It asks the kernel."
+  },
+  {
+   "id": "sc2",
+   "say": "والطلب ده اسمه system call. باب واحد محدد، ال CPU بينقل منه ل kernel mode.",
+   "en": "The request is a system call: one defined door, through which the CPU switches to kernel mode.",
+   "speak": "والطلب ده اسمه system call. باب واحد محدد، ال سي بي يو بينقل منه ل kernel mode."
+  },
+  {
+   "id": "sc3",
+   "say": "ال kernel يشوف مين بيطلب، ومسموحله ولا لأ، وبعدين ينفذ ويرجع النتيجة.",
+   "en": "The kernel checks who asks and whether it is allowed, then does the work and returns the result."
+  },
+  {
+   "id": "sc3b",
+   "say": "ولازم ميصدقش أي حاجة جاية من البرنامج: لا الطول ولا العنوان اللي بيبعته.",
+   "en": "It must trust nothing that comes from the program, neither the length nor the address it passes."
+  },
+  {
+   "id": "sc4",
+   "say": "يعني ال system call هو ال trust boundary الأساسي جوه الجهاز. كل حاجة جاية منه لازم تتفحص.",
+   "en": "So the system call is the main trust boundary inside a machine. Everything crossing it must be checked."
+  },
+  {
+   "id": "dr1",
+   "say": "وفيه ضيوف جوه ال kernel: ال drivers. كود بيشغل كارت الشاشة والشبكة والطابعة.",
+   "en": "There are guests inside the kernel: drivers, the code that runs the graphics card, the network card and the printer."
+  },
+  {
+   "id": "dr2",
+   "say": "ومعظمهم شغال بصلاحيات ال kernel الكاملة. غلطة في driver صغير معناها غلطة في قلب النظام.",
+   "en": "Most run with full kernel rights. A mistake in a small driver is a mistake in the heart of the system."
+  },
+  {
+   "id": "dr2b",
+   "say": "وفيه مهاجمين بيجيبوا driver قديم موقع وفيه ثغرة، ويثبتوه عشان يدخلوا منه.",
+   "en": "Some attackers bring an old, signed driver with a known flaw and install it as their way in."
+  },
+  {
+   "id": "at1",
+   "say": "طب المهاجم داخل منين؟ من البرنامج، للـ system calls، لحد bug في ال kernel نفسه.",
+   "en": "Where does an attacker come from? From a program, through the system calls, to a bug in the kernel itself."
+  },
+  {
+   "id": "at2",
+   "say": "وال kernel عشرات الملايين من السطور. صعب جدًا يكون من غير أخطاء.",
+   "en": "The kernel is tens of millions of lines. It is very hard for it to be free of errors."
+  },
+  {
+   "id": "at3",
+   "say": "ولو المهاجم وصل kernel mode، كل الحيطان وقعت: يقرا أي ذاكرة، ويخبي نفسه.",
+   "en": "Once an attacker reaches kernel mode, all walls fall: they read any memory and can hide."
+  },
+  {
+   "id": "at4",
+   "say": "والهاردوير نفسه ممكن يسرب. سنة ألفين وتمنتاشر، Meltdown خلى برنامج عادي يقرا ذاكرة ال kernel.",
+   "en": "Hardware itself can leak. In two thousand and eighteen, Meltdown let an ordinary program read kernel memory."
+  },
+  {
+   "id": "at5",
+   "say": "السبب إن ال CPU كان بينفذ قدام قبل ما يتأكد من الصلاحية، والأثر فضل في ال cache.",
+   "en": "The reason: the CPU ran ahead before the permission check finished, and a trace remained in the cache.",
+   "speak": "السبب إن ال سي بي يو كان بينفذ قدام قبل ما يتأكد من الصلاحية، والأثر فضل في ال cache."
+  },
+  {
+   "id": "d1",
+   "say": "طب الحماية؟ أول طبقة: صفحات الداتا متتنفذش، فالمهاجم ميعرفش يحقن كود ويشغله بسهولة.",
+   "en": "Defence, first layer: data pages cannot execute, so injected code is hard to run."
+  },
+  {
+   "id": "d2",
+   "say": "تاني طبقة: ASLR، العناوين بتتغير كل مرة، فالمهاجم مش عارف يقفز فين.",
+   "en": "Second layer: ASLR moves addresses on every run, so the attacker does not know where to jump.",
+   "speak": "تاني طبقة: إيه إس إل آر، العناوين بتتغير كل مرة، فالمهاجم مش عارف يقفز فين."
+  },
+  {
+   "id": "d3",
+   "say": "تالت طبقة: أقل صلاحيات. متشتغلش كـ administrator طول اليوم، وحدث النظام.",
+   "en": "Third layer: least privilege. Do not work as administrator all day, and keep the system updated."
+  },
+  {
+   "id": "d4",
+   "say": "وكل واحدة ليها حدود. في طرق تلف حوالين دول، عشان كده بنحط أكتر من طبقة.",
+   "en": "Each has limits and can be worked around, which is why we stack several."
+  },
+  {
+   "id": "em1",
+   "say": "ونقطة تهمك: microcontrollers كتير مفيهاش MMU أصلًا. يا MPU بسيط، يا مفيش حاجة.",
+   "en": "A point for you: many microcontrollers have no MMU at all. A simple MPU, or nothing.",
+   "speak": "ونقطة تهمك: microcontrollers كتير مفيهاش إم إم يو أصلًا. يا إم بي يو بسيط، يا مفيش حاجة."
+  },
+  {
+   "id": "em2",
+   "say": "يعني على RTOS صغير، bug واحد في كود الشبكة ممكن يوصل للمفاتيح على طول.",
+   "en": "So on a small RTOS, one bug in the network code may reach the keys directly.",
+   "speak": "يعني على آر توس صغير، bug واحد في كود الشبكة ممكن يوصل للمفاتيح على طول."
+  },
+  {
+   "id": "em3",
+   "say": "عشان كده في تصميم الشريحة بنحط المفاتيح ورا حاجز في الهاردوير، مش بس في السوفتوير.",
+   "en": "That is why a chip design puts keys behind a hardware barrier, not only a software one."
+  },
+  {
+   "id": "em3b",
+   "say": "وده اللي هتشوفه تاني في موديولات ال secure boot والشرايح الآمنة.",
+   "en": "You will meet this again in the modules on secure boot and secure chips."
+  },
+  {
+   "id": "real1",
+   "say": "ارجع للسؤال: البرنامج الغريب ميقدرش يقرا ذاكرة المتصفح مباشرة بسهولة.",
+   "en": "Back to the question: the strange program cannot simply read the browser’s memory."
+  },
+  {
+   "id": "real2",
+   "say": "بس لو شغال باسمك، يقدر يقرا ملفاتك. العزل بين ال processes مش معناه عزل بينك وبين نفسك.",
+   "en": "But running under your name it can read your files. Isolating processes does not isolate you from yourself."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: ال kernel وال CPU بيعملوا الحيطان، وال virtual memory بتفصل الذاكرة.",
+   "en": "So: the kernel and CPU build the walls, and virtual memory separates the memory.",
+   "speak": "يبقى: ال kernel وال سي بي يو بيعملوا الحيطان، وال virtual memory بتفصل الذاكرة."
+  },
+  {
+   "id": "recap2",
+   "say": "وال system call هو الباب، وأي bug ورا الباب ده أخطر بكتير.",
+   "en": "The system call is the door, and a bug behind that door is far more dangerous."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وافتح قايمة ال processes على جهازك وشوف مين شغال باسم مين.",
+   "en": "Now read the lesson, open the process list on your machine and see who runs as whom."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "k3",
+   "q": "Who enforces the line between user mode and kernel mode?",
+   "options": [
+    "The CPU itself refuses the instruction",
+    "The antivirus watches every program",
+    "Each program promises to behave",
+    "The file system blocks the call"
+   ],
+   "answer": 0,
+   "why": "The check is in hardware, so software cannot talk its way past it."
+  },
+  {
+   "after": "vm4",
+   "q": "Two processes use address 0x1000. What happens?",
+   "options": [
+    "They share the same byte of RAM",
+    "Each is translated to its own place",
+    "The second one is stopped at once",
+    "The kernel renames one of them"
+   ],
+   "answer": 1,
+   "why": "Each process has its own page tables."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "osarch-1",
+   "q": "A program you start yourself can read which files?",
+   "options": [
+    "Only the files that it created itself",
+    "Everything that your own account can read",
+    "Nothing until the kernel asks you",
+    "Only files in the folder it sits in"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A process runs with the rights of its owner."
+  },
+  {
+   "id": "osarch-2",
+   "q": "How does a program ask the kernel to read a file?",
+   "options": [
+    "It writes to the disk controller",
+    "It makes a system call",
+    "It edits the page tables",
+    "It switches the CPU mode itself"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The system call is the one defined door."
+  },
+  {
+   "id": "osarch-3",
+   "q": "Why is a driver bug so serious?",
+   "options": [
+    "Drivers usually run with kernel rights",
+    "Drivers are never updated by anyone",
+    "Drivers can only run as administrator",
+    "Drivers are stored without encryption"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A flaw there is a flaw inside the trusted core."
+  },
+  {
+   "id": "osarch-4",
+   "q": "What does ASLR make harder?",
+   "options": [
+    "Guessing the password of an account",
+    "Knowing where code and data sit",
+    "Reading files of another user",
+    "Loading a driver that is unsigned"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "An exploit needs addresses."
+  },
+  {
+   "id": "osarch-5",
+   "q": "Why does a microcontroller without MMU change the picture?",
+   "options": [
+    "One flaw can reach all of memory",
+    "It cannot run any network code",
+    "It has no way to store any keys",
+    "Its programs cannot be updated"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "There is no wall between the parts."
+  }
+ ]
+}

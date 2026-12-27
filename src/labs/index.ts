@@ -12,7 +12,7 @@ export interface LabMeta {
 
 const c1 = () => import('./ch1'), c2 = () => import('./ch2'), c3 = () => import('./ch3'), c4 = () => import('./ch4'), c5 = () => import('./ch5')
 const c6 = () => import('./ch6'), c7 = () => import('./ch7'), c8 = () => import('./ch8'), c9 = () => import('./ch9'), c3d = () => import('./three')
-const cf = () => import('./foundations'), ct = () => import('./trusted'), cd = () => import('./devices'), cn = () => import('./network')
+const cf = () => import('./foundations'), ct = () => import('./trusted'), cd = () => import('./devices'), cn = () => import('./network'), cs = () => import('./system')
 const L = <M extends Record<string, unknown>>(loader: () => Promise<M>, name: keyof M) =>
   lazy(async () => ({ default: (await loader())[name] as ComponentType }))
 
@@ -32,6 +32,7 @@ export const LABS: LabMeta[] = [
   { id: 'same-origin', title: 'The same-origin rule', kind: ['walkthrough'], component: L(cn, 'SameOriginLab') },
   { id: 'api-authz', title: 'Three checks of an API', kind: ['attack', 'simulation'], component: L(cn, 'ApiAuthz') },
   { id: 'iam', title: 'A leaked cloud key: blast radius', kind: ['scenario', 'attack'], component: L(cn, 'IamBlastRadius') },
+  { id: 'file-perms', title: 'Who can do what with this file?', kind: ['simulation'], component: L(cs, 'FilePermissions') },
 
   { id: 'timing', chapter: 2, section: '2.2', title: 'Timing attack on an early-exit compare', kind: ['attack', 'simulation'], anim: 'A4', component: L(c2, 'TimingAttack') },
   { id: 'cpa', chapter: 2, section: '2.3', title: 'Correlation power analysis', kind: ['attack', 'analysis'], anim: 'A5', component: L(c2, 'PowerCPA') },

@@ -1,0 +1,327 @@
+{
+ "id": "endpoint",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مهندس بيفتح ملف Word جاله في ال email على إنه عرض سعر. الملف فتح عادي، ومفيش أي حاجة غريبة.",
+   "en": "An engineer opens a Word file that arrived by email as a price quote. It opens normally and nothing looks strange."
+  },
+  {
+   "id": "hook2",
+   "say": "بعد أسبوع كل ملفات التصميم على السيرفر متشفرة، وفيه رسالة بتطلب فلوس. إيه اللي حصل في النص؟",
+   "en": "A week later every design file on the server is encrypted and a note asks for money. What happened in between?"
+  },
+  {
+   "id": "title",
+   "say": "تعالى نشوف البرامج الضارة بتدخل إزاي، وبتكبر إزاي، وال antivirus وال EDR بيشوفوا إيه.",
+   "en": "Let us see how malware gets in, how it grows, and what antivirus and EDR can see.",
+   "speak": "تعالى نشوف البرامج الضارة بتدخل إزاي، وبتكبر إزاي، وال antivirus وال إي دي آر بيشوفوا إيه."
+  },
+  {
+   "id": "ep1",
+   "say": "ال endpoint هو أي جهاز في آخر الشبكة بيشتغل عليه حد أو خدمة: laptop أو server أو جهاز معمل.",
+   "en": "An endpoint is any machine at the edge of the network that a person or a service works on: a laptop, a server, a lab computer."
+  },
+  {
+   "id": "ep2",
+   "say": "ده المكان اللي الداتا فيه مفتوحة ومقروءة. التشفير على الشبكة مش هينفع لو المهاجم قاعد جوه الجهاز نفسه.",
+   "en": "It is where data is open and readable. Encryption on the network does not help if the attacker sits inside the machine itself."
+  },
+  {
+   "id": "mw1",
+   "say": "والـ malware ببساطة برنامج بيعمل حاجة صاحب الجهاز مش عايزها. مفيهوش سحر، هو process عادية بصلاحيات حد.",
+   "en": "Malware is simply a program doing something the owner does not want. There is no magic: it is an ordinary process with someone’s rights."
+  },
+  {
+   "id": "mw2",
+   "say": "أنواعه بتتسمى حسب طريقته: ال trojan بيتنكر في شكل برنامج مفيد، وال worm بينشر نفسه من غير ما حد يدوس.",
+   "en": "Its types are named by behaviour: a trojan poses as something useful, a worm spreads by itself with nobody clicking."
+  },
+  {
+   "id": "mw3",
+   "say": "وال ransomware بيشفر ملفاتك ويطلب فدية. وكتير منهم بيسرق نسخة الأول ويهدد ينشرها.",
+   "en": "Ransomware encrypts your files and asks for a ransom. Many also steal a copy first and threaten to publish it."
+  },
+  {
+   "id": "mw4",
+   "say": "وال rootkit أخطرهم في التخفي: بيغير في النظام نفسه عشان أدوات الفحص متشوفوش.",
+   "en": "A rootkit is the hardest to find: it changes the system itself so that inspection tools do not see it."
+  },
+  {
+   "id": "in1",
+   "say": "طب بيدخل إزاي؟ أشهر الأبواب: رسالة phishing فيها لينك أو ملف بيقنعك تفتحه.",
+   "en": "How does it get in? The most common door: a phishing message with a link or file that talks you into opening it."
+  },
+  {
+   "id": "in2",
+   "say": "أو برنامج متكرك نزلته من موقع مجهول، أو flash USB لقيتها، أو ثغرة في خدمة مفتوحة على الإنترنت.",
+   "en": "Or a cracked program from an unknown site, a USB stick you found, or a flaw in a service open to the internet.",
+   "speak": "أو برنامج متكرك نزلته من موقع مجهول، أو flash يو إس بي لقيتها، أو ثغرة في خدمة مفتوحة على الإنترنت."
+  },
+  {
+   "id": "in3",
+   "say": "أو من ال supply chain: تحديث رسمي من مورد موثوق، والمهاجم حاطط فيه كوده قبل ما يوصلك.",
+   "en": "Or through the supply chain: an official update from a trusted vendor, with the attacker’s code placed in it before it reaches you."
+  },
+  {
+   "id": "run1",
+   "say": "أول ما يشتغل، بيشتغل بصلاحياتك إنت، زي ما شفنا في الدرس اللي فات. يعني يقرا ملفاتك وكلمات السر المحفوظة.",
+   "en": "Once it runs, it runs with your rights, as in the last lesson. It can read your files and saved passwords."
+  },
+  {
+   "id": "pe1",
+   "say": "بس المهاجم عايز أكتر: admin أو root. ده اسمه privilege escalation.",
+   "en": "But the attacker wants more: administrator or root. This is called privilege escalation."
+  },
+  {
+   "id": "pe2",
+   "say": "طرقه: bug في ال kernel أو driver لسه متحدثش، أو خدمة شغالة ك root وإعدادها غلط.",
+   "en": "The ways: an unpatched bug in the kernel or a driver, or a service running as root with a wrong setting."
+  },
+  {
+   "id": "pe3",
+   "say": "أو أسهل طريقة: يطلع لك شباك يطلب ال password، وإنت من العادة تكتبه.",
+   "en": "Or the easiest one: a window asks for your password, and out of habit you type it."
+  },
+  {
+   "id": "ps1",
+   "say": "وبعدين persistence: إزاي يفضل موجود بعد ما الجهاز يقفل ويفتح تاني.",
+   "en": "Next is persistence: how it survives after the machine is switched off and on again."
+  },
+  {
+   "id": "ps2",
+   "say": "يزود برنامج يشتغل مع ال startup، أو خدمة، أو مهمة مجدولة، أو يفتح حساب جديد.",
+   "en": "It adds a startup entry, a service or a scheduled task, or creates a new account."
+  },
+  {
+   "id": "ps3",
+   "say": "وفيه أنواع متقدمة بتوصل لل firmware، فتفضل حتى لو مسحت الديسك ونزلت النظام من جديد.",
+   "en": "Advanced ones reach the firmware, so they remain even after you wipe the disk and reinstall."
+  },
+  {
+   "id": "c2a",
+   "say": "وغالبًا بيكلم سيرفر المهاجم من جوه لبره، اسمه command and control. عشان كده ال firewall ال بيمنع الداخل بس مش كفاية.",
+   "en": "It usually calls out to the attacker’s server, called command and control. So a firewall that only blocks incoming traffic is not enough."
+  },
+  {
+   "id": "c2b",
+   "say": "ومن هناك بياخد الأوامر، ويتحرك لأجهزة تانية على الشبكة، ويجمع الداتا، وفي الآخر يشفر.",
+   "en": "From there it takes orders, moves to other machines on the network, collects data, and finally encrypts."
+  },
+  {
+   "id": "av1",
+   "say": "طب الدفاع؟ ال antivirus الكلاسيك بيقارن الملف بقايمة signatures، يعني بصمات لبرامج ضارة معروفة.",
+   "en": "The defence? Classic antivirus compares a file with a list of signatures, fingerprints of known malware."
+  },
+  {
+   "id": "av2",
+   "say": "سريع ودقيق مع المعروف. بس لو المهاجم غير الكود أو شفره، البصمة بتتغير.",
+   "en": "It is fast and accurate on known files. But change or pack the code and the fingerprint changes."
+  },
+  {
+   "id": "av3",
+   "say": "عشان كده اتضاف heuristics: يبص على شكل الملف وسلوكه. بيمسك أكتر، وبيغلط أكتر.",
+   "en": "So heuristics were added: look at the shape and behaviour of a file. They catch more and raise more false alarms."
+  },
+  {
+   "id": "edr1",
+   "say": "وال EDR حاجة تانية: agent على الجهاز بيسجل اللي بيحصل، مين فتح مين، وكتب إيه، وكلم مين.",
+   "en": "EDR is different: an agent on the machine records what happens, who started whom, what was written, who was contacted.",
+   "speak": "وال إي دي آر حاجة تانية: agent على الجهاز بيسجل اللي بيحصل، مين فتح مين، وكتب إيه، وكلم مين."
+  },
+  {
+   "id": "edr2",
+   "say": "مثلًا Word فتح PowerShell، وده نزل ملف، واتصل بعنوان غريب. كل خطوة لوحدها عادية، السلسلة لأ.",
+   "en": "For example Word starts PowerShell, which downloads a file and calls a strange address. Each step is ordinary, the chain is not."
+  },
+  {
+   "id": "edr3",
+   "say": "ساعتها يطلع alert، ويقدر يوقف ال process، أو يعزل الجهاز من الشبكة.",
+   "en": "Then it raises an alert, and can stop the process or cut the machine off from the network."
+  },
+  {
+   "id": "lim1",
+   "say": "وليه حدود: المهاجم ممكن يستخدم أدوات النظام نفسه، فشغله يبان زي شغل ال admin.",
+   "en": "It has limits: an attacker can use the system’s own tools, so the work looks like an administrator’s."
+  },
+  {
+   "id": "lim2",
+   "say": "أو يجيب driver قديم موقع وفيه ثغرة، يدخل بيه ال kernel، ويطفي ال EDR نفسه.",
+   "en": "Or bring an old signed driver with a flaw, use it to reach the kernel, and switch the EDR off.",
+   "speak": "أو يجيب driver قديم موقع وفيه ثغرة، يدخل بيه ال kernel، ويطفي ال إي دي آر نفسه."
+  },
+  {
+   "id": "lim3",
+   "say": "وال alert من غير حد يقراه ملوش قيمة. ال EDR محتاج ناس أو خدمة بتتابعه.",
+   "en": "And an alert nobody reads is worthless. EDR needs people, or a service, watching it.",
+   "speak": "وال alert من غير حد يقراه ملوش قيمة. ال إي دي آر محتاج ناس أو خدمة بتتابعه."
+  },
+  {
+   "id": "h1",
+   "say": "عشان كده بنعمل طبقات. أولًا: متشتغلش بحساب admin طول اليوم، فالمهاجم محتاج خطوة زيادة.",
+   "en": "So we build layers. First: do not work as administrator all day, so the attacker needs an extra step."
+  },
+  {
+   "id": "h2",
+   "say": "ثانيًا: التحديثات. سنة ألفين وسبعتاشر WannaCry انتشر بثغرة كان ليها patch من حوالي شهرين.",
+   "en": "Second: updates. In two thousand and seventeen WannaCry spread through a flaw that had been patched about two months before."
+  },
+  {
+   "id": "h3",
+   "say": "ثالثًا: allow list، يعني البرامج المسموحة بس هي اللي تشتغل. قوية جدًا على أجهزة وظيفتها ثابتة.",
+   "en": "Third: an allow list, so only approved programs run. Very strong on machines with a fixed job."
+  },
+  {
+   "id": "h4",
+   "say": "رابعًا: backup نسخة منه مفصولة عن الشبكة، وتجرب ترجع منها. لأن ال ransomware بيدور على النسخ الأول.",
+   "en": "Fourth: a backup with one copy detached from the network, and test restoring it. Ransomware looks for backups first."
+  },
+  {
+   "id": "st1",
+   "say": "مثال يهمك: Stuxnet اتكشف سنة ألفين وعشرة. انتشر بال USB، لأن الشبكة المستهدفة معزولة.",
+   "en": "An example for you: Stuxnet, found in two thousand and ten. It spread by USB, because the target network was isolated.",
+   "speak": "مثال يهمك: Stuxnet اتكشف سنة ألفين وعشرة. انتشر بال يو إس بي، لأن الشبكة المستهدفة معزولة."
+  },
+  {
+   "id": "st2",
+   "say": "واستخدم توقيعات مسروقة لشركات حقيقية، وغير في كود ال PLC اللي بيتحكم في أجهزة صناعية.",
+   "en": "It used stolen signing keys of real companies, and changed the code of PLCs that control industrial machines.",
+   "speak": "واستخدم توقيعات مسروقة لشركات حقيقية، وغير في كود ال بي إل سي اللي بيتحكم في أجهزة صناعية."
+  },
+  {
+   "id": "st3",
+   "say": "الدرس: العزل عن الإنترنت بيقلل الخطر، بس مش بيلغيه. أي حاجة بتدخل بإيد إنسان هي باب.",
+   "en": "The lesson: isolation from the internet lowers the risk but does not remove it. Anything carried in by hand is a door."
+  },
+  {
+   "id": "lab1",
+   "say": "في معمل التصميم: جهاز القياس القديم اللي مينفعش يتحدث، اعزله في شبكة لوحده، واقفل ال USB أو راقبه.",
+   "en": "In a design lab: an old instrument that cannot be updated goes on its own network, with USB ports closed or watched.",
+   "speak": "في معمل التصميم: جهاز القياس القديم اللي مينفعش يتحدث، اعزله في شبكة لوحده، واقفل ال يو إس بي أو راقبه."
+  },
+  {
+   "id": "back1",
+   "say": "ارجع للسؤال: الملف شغل كود، الكود ثبت نفسه، أخد صلاحيات أعلى، اتحرك للسيرفر، وشفر.",
+   "en": "Back to the question: the file ran code, the code made itself stay, gained rights, moved to the server and encrypted."
+  },
+  {
+   "id": "back2",
+   "say": "كل خطوة من دول فرصة تمنعه أو تكشفه. مش لازم طبقة واحدة تبقى كاملة.",
+   "en": "Each of those steps is a chance to stop or detect it. No single layer has to be perfect."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: ال malware بيدخل، ويشتغل، ويرفع صلاحياته، ويثبت نفسه، ويكلم صاحبه.",
+   "en": "So: malware gets in, runs, raises its rights, stays, and calls its owner."
+  },
+  {
+   "id": "recap2",
+   "say": "وال antivirus بيعرف الملف، وال EDR بيشوف السلوك، والتحديث وال backup هما اللي بينقذوك.",
+   "en": "Antivirus knows the file, EDR sees the behaviour, and updates and backups are what save you.",
+   "speak": "وال antivirus بيعرف الملف، وال إي دي آر بيشوف السلوك، والتحديث وال backup هما اللي بينقذوك."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وشوف على جهازك إيه اللي بيشتغل لوحده مع ال startup.",
+   "en": "Now read the lesson, and look at what starts by itself on your own machine."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "av2",
+   "q": "Why can a changed copy of known malware slip past a signature check?",
+   "options": [
+    "Its fingerprint no longer matches the list",
+    "Signatures only work on network traffic",
+    "Antivirus skips every file it saw before",
+    "Changed files are run by the kernel only"
+   ],
+   "answer": 0,
+   "why": "A signature recognises what it has already seen."
+  },
+  {
+   "after": "edr2",
+   "q": "What lets EDR notice an attack made of ordinary programs?",
+   "options": [
+    "It knows the password of every user",
+    "It follows the chain of who started whom",
+    "It blocks every program that is not signed",
+    "It reads the email before you open it"
+   ],
+   "answer": 1,
+   "why": "Each step looks normal; the sequence does not."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "endpoint-1",
+   "q": "What separates a worm from a trojan?",
+   "options": [
+    "A worm spreads without anyone clicking",
+    "A worm only attacks mobile phones",
+    "A worm never needs any vulnerability",
+    "A worm is stored only in the firmware"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A trojan depends on a person running it; a worm moves on its own."
+  },
+  {
+   "id": "endpoint-2",
+   "q": "What is persistence in an intrusion?",
+   "options": [
+    "Trying many passwords on one account",
+    "Staying on the machine after a restart",
+    "Encrypting files faster than backups",
+    "Hiding the address of the command server"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Startup entries, services, tasks, accounts or firmware."
+  },
+  {
+   "id": "endpoint-3",
+   "q": "Why should daily work not be done as administrator?",
+   "options": [
+    "Malware then needs one more step to own the machine",
+    "Administrator accounts cannot receive updates",
+    "Files of an administrator are never encrypted",
+    "The antivirus is disabled for administrators"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A program inherits the rights of the account that starts it."
+  },
+  {
+   "id": "endpoint-4",
+   "q": "Which backup best survives ransomware?",
+   "options": [
+    "A second folder on the same disk",
+    "A copy kept detached from the network",
+    "A share that every user can write to",
+    "A sync that mirrors changes at once"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Anything the malware can write to, it can encrypt."
+  },
+  {
+   "id": "endpoint-5",
+   "q": "What did Stuxnet show about isolated networks?",
+   "options": [
+    "They cannot run any malicious code",
+    "Removable media can still carry an attack in",
+    "They are safe if the programs are signed",
+    "They need no updates or monitoring"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The gap is crossed by things people carry."
+  }
+ ]
+}
