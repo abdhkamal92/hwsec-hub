@@ -25,7 +25,7 @@ The attack FGSM does this in one step: x' = x + ε·sign(∂L/∂x). Attacks wit
 The last line is the engineer's answer. A sign that the camera reads as "120" contradicts the map and the speed of the other cars.
 
 ## Poisoning
-The attacker contributes to the training data. A **back door** ties a trigger to a behaviour: whenever a certain small pattern appears, the answer is X. Without the trigger everything is normal, so ordinary tests pass. This is a hardware Trojan from lesson 3.6 in another material.
+The attacker contributes to the training data. A **back door** ties a trigger to a behaviour: whenever a certain small pattern appears, the answer is X. Without the trigger everything is normal, so ordinary tests pass. This is a hardware Trojan from lesson 5.6 in another material.
 
 How much is needed? For a long time a *share* of the data was assumed. A study from 2025 by Anthropic, the UK AI Security Institute and the Alan Turing Institute found a nearly constant *number* instead: about 250 documents were enough for a simple back door (nonsense output on a trigger) in models from 600 million to 13 billion parameters. The larger models had seen more than 20 times as much clean data.
 

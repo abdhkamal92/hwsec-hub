@@ -9,7 +9,7 @@ import { QuizRun } from '../components/QuizRun'
 import { Segmented } from '../components/ui'
 import type { Mcq } from '../content/quizzes'
 
-const lessonLink = (id: string) => { const l = LESSONS.find((x) => x.id === id)!; return <Link key={id} to={`/academy/${id}`} className="chip hover:border-indigo-400">{id} {l.title}</Link> }
+const lessonLink = (id: string) => { const l = LESSONS.find((x) => x.id === id)!; return <Link key={id} to={`/academy/${id}`} className="chip hover:border-indigo-400">{l.no} {l.title}</Link> }
 
 function Case({ c }: { c: CaseStudy }) {
   const [open, setOpen] = useState(false)

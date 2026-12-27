@@ -9,7 +9,7 @@ A trusted execution environment lets a secret part run on a processor that also 
 The trend goes from small to large. A small enclave has little code to trust, but programs must be split. A confidential virtual machine runs existing software without changes, and with it a complete operating system enters the trusted base.
 
 ## How the hardware separates
-In TrustZone, each bus access carries a bit, NS, that says whether it is secure or not. Memory controllers and peripherals check it. A DMA controller that does not carry the bit correctly, or a peripheral that forgets to check, opens the world. This is an RTL question like those of lesson 7.1.
+In TrustZone, each bus access carries a bit, NS, that says whether it is secure or not. Memory controllers and peripherals check it. A DMA controller that does not carry the bit correctly, or a peripheral that forgets to check, opens the world. This is an RTL question like those of lesson 9.1.
 
 SGX keeps a table that states for each page to which enclave it belongs. The operating system still manages the pages, but the hardware checks each mapping.
 

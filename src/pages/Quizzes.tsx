@@ -81,9 +81,9 @@ export default function QuizPage() {
       {history.length > 1 && <div className="card p-4"><div className="label">Score history</div><Chart height={120} yMin={0} yMax={1} series={[{ data: history.map((h) => h.score / h.total), color: '#818cf8', width: 2.2 }]} /></div>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {MODULES.filter((m) => m.lessons.some((l) => l.load)).map((m) => {
-          const b = best(`module:${m.num}`), qs = byModule[m.num] ?? []
+          const b = best(`module:${m.key}`), qs = byModule[m.key] ?? []
           return (
-            <button key={m.num} disabled={!qs.length} onClick={() => setRunning({ id: `module:${m.num}`, qs: shuffle(qs) })} className="card card-hover p-4 text-left">
+            <button key={m.num} disabled={!qs.length} onClick={() => setRunning({ id: `module:${m.key}`, qs: shuffle(qs) })} className="card card-hover p-4 text-left">
               <div className="flex items-center justify-between"><span className="text-2xl" aria-hidden>{m.icon}</span>{b !== null && <span className={`chip ${b >= 0.8 ? 'text-emerald-300' : 'text-amber-300'}`}>best {Math.round(b * 100)}%</span>}</div>
               <div className="mt-2 text-xs text-ink-400">Module {m.num}</div>
               <div className="font-semibold leading-snug">{m.title}</div>

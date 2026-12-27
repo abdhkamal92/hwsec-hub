@@ -10,7 +10,7 @@ describe('lesson readings', () => {
   })
 
   it('gives every lesson a long text, an exercise and a solution', async () => {
-    for (const l of LESSONS) {
+    for (const l of LESSONS.filter((x) => x.load)) {
       const r = await loadReading(l.name)
       expect(r, l.name).not.toBeNull()
       expect(r!.body.split(/\s+/).length, `${l.name}: words`).toBeGreaterThan(350)
@@ -21,7 +21,7 @@ describe('lesson readings', () => {
   })
 
   it('has no broken markup', async () => {
-    for (const l of LESSONS) {
+    for (const l of LESSONS.filter((x) => x.load)) {
       const r = (await loadReading(l.name))!, text = [r.body, r.exercise, r.solution].join('\n\n')
       expect((text.match(/^```/gm) ?? []).length % 2, `${l.name}: code fences`).toBe(0)
       const prose = text.replace(/^```[\s\S]*?^```/gm, '')

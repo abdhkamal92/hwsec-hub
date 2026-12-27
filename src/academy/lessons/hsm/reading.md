@@ -19,7 +19,7 @@ PKCS#11 permits keys to be wrapped, that is, exported encrypted under another ke
 
 The attacker now has S in the clear, with two permitted commands. Nothing was broken. The rule that prevents it: a key must have *one* purpose, and the module must enforce that wrap and decrypt never meet in the same key, nor in two copies of it.
 
-The method for finding such combinations is the one from lesson 6.1: model the commands as moves, and let a machine search for sequences.
+The method for finding such combinations is the one from lesson 8.1: model the commands as moves, and let a machine search for sequences.
 
 ## Who may do what
 - **M of N.** The root key is divided among, for example, 5 cards, of which 3 are needed. With M = 1 any single person can steal it. With M = N one lost card is enough to lose it.

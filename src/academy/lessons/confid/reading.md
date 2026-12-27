@@ -30,7 +30,7 @@ It is probabilistic. For *finding* bugs in the field that is excellent: with a m
 ## When the machine belongs to someone else
 Confidential virtual machines remove the *operator* from the trusted group. The memory is encrypted, the hypervisor cannot read it, and attestation shows what was started. What remains in the trusted group: the processor maker, the firmware, and your own software.
 
-The limits are those of lesson 3.4. The large server systems encrypt without freshness, so someone with physical access can replay old content, and equal plaintexts at the same address are visible. In 2025, interposers for less than fifty dollars were used to show it. The manufacturers classify physical attacks of this kind as outside their threat model. That is a legitimate position, as long as the customer reads it.
+The limits are those of lesson 5.4. The large server systems encrypt without freshness, so someone with physical access can replay old content, and equal plaintexts at the same address are visible. In 2025, interposers for less than fifty dollars were used to show it. The manufacturers classify physical attacks of this kind as outside their threat model. That is a legitimate position, as long as the customer reads it.
 
 ## Choosing
 Ask *who* the opponent is:

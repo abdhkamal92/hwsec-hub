@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { Dim, P, Points, Split, Stack, tint, tone } from './parts'
+import { LESSONS } from '../academy/plan'
 import type { Deck } from './types'
 
 /** Opening slide shared by the decks: what the module covers, each topic a link to its first slide. */
@@ -15,7 +16,7 @@ export function Cover({ num, title, line: lead, topics, able }: { num: number; t
       </Stack>
       <Stack center gap={10}>{topics.map(([l, a, b]) => (
         <button key={l} onClick={() => set({ lesson: l }, { replace: true })} className="flex items-center gap-5 rounded-xl px-5 py-3 text-left transition-colors hover:brightness-110" style={{ background: tint('hue', 12) }}>
-          <span className="font-display font-bold" style={{ fontSize: 28, color: tone('hue'), width: 52 }}>{l}</span><span><b style={{ fontSize: 20 }}>{a}</b><span className="block" style={{ fontSize: 16, color: 'var(--d-mut)', lineHeight: 1.35 }}>{b}</span></span>
+          <span className="font-display font-bold" style={{ fontSize: 28, color: tone('hue'), width: 52 }}>{LESSONS.find((x) => x.id === l)?.no}</span><span><b style={{ fontSize: 20 }}>{a}</b><span className="block" style={{ fontSize: 16, color: 'var(--d-mut)', lineHeight: 1.35 }}>{b}</span></span>
         </button>))}</Stack>
     </Split>
   )

@@ -9,7 +9,7 @@ The weights of a model are among the most valuable files that a chip processes, 
 | Attestation key | interposer on the memory bus | yes, on server platforms |
 
 ## Correlation on a multiplier
-A systolic array multiplies known inputs x by secret weights w and accumulates. This is the setting of lesson 3.2: guess w (256 values for 8 bits), predict the Hamming distance of the accumulator, and correlate.
+A systolic array multiplies known inputs x by secret weights w and accumulates. This is the setting of lesson 5.2: guess w (256 values for 8 bits), predict the Hamming distance of the accumulator, and correlate.
 
 The difference lies in quantity. AES has 16 key bytes, and a model has millions of weights, processed in parallel. If 256 multipliers work simultaneously, one of them has 1/256 of the signal variance, so ρ = 1/16 = 0.0625 at best and N ≈ 28/ρ^{2} = 7,200 traces for one group. That is possible for selected weights, and tedious for a billion. In practice the attacker therefore prefers the *architecture*, which appears as a clear pattern over time. In 2024 it was recovered on a commercial edge accelerator, layer after layer, with more than 99 % accuracy for the settings.
 
@@ -19,7 +19,7 @@ In 16-bit floating point (1 sign, 5 exponent, 10 mantissa bits), 0.5 has the exp
 In 2025, researchers produced such flips with Rowhammer in the GDDR6 memory of an NVIDIA graphics card. Eight flips were found on the tested card, and a single one in the right place reduced the accuracy of a network from about 80 % to below 1 %. ECC corrects single flips, and costs some memory and speed. It should be on for shared cards.
 
 ## What the last user left behind
-If a GPU does not clear its local memory between two programs, the next one reads the rest. This was shown in 2024 on devices from several manufacturers, up to reconstructing the answers of a language model of another user. The remedy is simple, and it is the one from lesson 12.2: clear on each change. The reason for its absence was performance.
+If a GPU does not clear its local memory between two programs, the next one reads the rest. This was shown in 2024 on devices from several manufacturers, up to reconstructing the answers of a language model of another user. The remedy is simple, and it is the one from lesson 14.2: clear on each change. The reason for its absence was performance.
 
 ## Protecting the accelerator
 - **Weights encrypted** outside of the chip, with a MAC and a version, and the key from the root of trust.

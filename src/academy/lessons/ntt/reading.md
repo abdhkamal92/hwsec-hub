@@ -43,7 +43,7 @@ With one butterfly per cycle, an NTT takes 896 cycles and needs two reads and tw
 SHA-3 dominates because the matrix A is generated from a seed. A common mistake is to optimise the NTT until it is ten times faster than needed while the total time hardly moves.
 
 ## Where it leaks
-In decapsulation, the secret polynomial is multiplied by values from the ciphertext, which the attacker knows. That is the setting for correlation analysis from lesson 3.2. Masking needs *arithmetic* shares (s = s0 + s1 mod q) for the NTT and *Boolean* shares for SHA-3. The conversion between them is expensive, and it is where designs make mistakes.
+In decapsulation, the secret polynomial is multiplied by values from the ciphertext, which the attacker knows. That is the setting for correlation analysis from lesson 5.2. Masking needs *arithmetic* shares (s = s0 + s1 mod q) for the NTT and *Boolean* shares for SHA-3. The conversion between them is expensive, and it is where designs make mistakes.
 
 > The transform is a solved problem. The memory, the hash and the conversion of masks are where your design is decided.
 

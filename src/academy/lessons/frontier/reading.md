@@ -24,7 +24,7 @@ The EU Cyber Resilience Act applies to products with digital elements that are s
 A chip design started today will reach the market under these rules. For hardware this means concretely: an update mechanism, a unique identity, no common default password, and a process that somebody operates for years. Check the current text and any guidance for your product class, because details are still being worked out.
 
 ## One line through the course
-Physics leaks (module 3). Countermeasures cost area, and break in the tools (4, 7). Physics can also identify (5). Protocols decide whether this is worth anything (6). Mathematics changes (8), and so does geometry (9).
+Physics leaks (module 5). Countermeasures cost area, and break in the tools (4, 7). Physics can also identify (5). Protocols decide whether this is worth anything (6). Mathematics changes (8), and so does geometry (9).
 
 ## Open questions
 1. **A PUF on advanced nodes.** How do backside power, self-heating and stress after bonding change reliability and entropy? Few silicon data are public.

@@ -30,12 +30,12 @@ The payload can be tiny as well: one multiplexer that sends the key to a radio, 
 **After silicon, with destruction.** Remove the layers, image them, and compare with the layout. For additional cells this works, and a study published in 2023 did it on several process nodes with good results. It says something about *that die*.
 
 ## Making insertion harder
-- Leave no empty space: fill with logic that has a function and is tested, as in lesson 9.2.
-- Lock or split the design, so that the fab does not understand it. Module 13 shows the limits.
+- Leave no empty space: fill with logic that has a function and is tested, as in lesson 11.2.
+- Lock or split the design, so that the fab does not understand it. Module 15 shows the limits.
 - Monitor at run time: a small, trusted block that checks rules such as "no write to the key register in user mode".
 
 ## Test access as a ready-made backdoor
-Nobody needs a Trojan if the scan chain is open. Scan connects all flip-flops into a shift register. An attacker who stops an encryption after one round and shifts out the state gets the key with simple algebra. Hence the rule of module 4: entering test mode first clears all secret registers, and in the field the test port needs authentication or is closed for good.
+Nobody needs a Trojan if the scan chain is open. Scan connects all flip-flops into a shift register. An attacker who stops an encryption after one round and shifts out the state gets the key with simple algebra. Hence the rule of module 6: entering test mode first clears all secret registers, and in the field the test port needs authentication or is closed for good.
 
 ## Counting your own chips
 Overproduction is not a change to the design, but the same foundry can do it. If each genuine chip is enrolled, by a PUF response or a key that is certified under your control, then a chip that is missing from your list is recognised at its first contact with the server.

@@ -7,7 +7,7 @@ import { lessonOfLab, MODULES } from '../academy/plan'
 import { KIND_LABEL, LABS, type LabMeta } from '../labs'
 
 // In course order. A lab no lesson uses is a second entry of another one, for the reference book.
-const PLACED = LABS.flatMap((lab) => { const at = lessonOfLab(lab); return at ? [{ lab, ...at }] : [] }).sort((a, b) => a.module.num - b.module.num || a.lesson.id.localeCompare(b.lesson.id, 'en', { numeric: true }))
+const PLACED = LABS.flatMap((lab) => { const at = lessonOfLab(lab); return at ? [{ lab, ...at }] : [] }).sort((a, b) => a.module.num - b.module.num || a.lesson.no.localeCompare(b.lesson.no, 'en', { numeric: true }))
 
 export default function LabsPage() {
   const [mod, setMod] = useState<string>('all')
@@ -35,7 +35,7 @@ export default function LabsPage() {
           <Link key={l.id} to={`/labs/${l.id}`} className="card card-hover group relative overflow-hidden p-4">
             <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-70 transition group-hover:opacity-100" style={{ background: `radial-gradient(circle, ${module.hue}50, transparent 70%)` }} />
             <div className="relative">
-              <div className="truncate text-[11px] text-ink-400">Lesson {lesson.id} · {module.title}</div>
+              <div className="truncate text-[11px] text-ink-400">Lesson {lesson.no} · {module.title}</div>
               <div className="mt-2 flex items-start gap-2 font-semibold leading-snug"><FlaskConical size={16} className="mt-0.5 shrink-0 text-emerald-300" />{l.title}</div>
               <div className="mt-3 flex flex-wrap gap-1">{l.kind.map((k) => <span key={k} className="chip text-[10px]">{KIND_LABEL[k]}</span>)}</div>
             </div>

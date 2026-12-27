@@ -49,7 +49,7 @@ Look at what these have in common. In every case the specification was met. The 
 > Verification asks: does the chip do what the specification says? Security asks: what *else* does it do?
 
 ## What this means for a layout engineer
-Physical design decides the size of many channels: how far a key wire is from a pad, whether complementary wires are matched, whether a sensitive block shares a supply grid with an accessible one, where the decoupling sits, whether shield wires can be bypassed. DRC and LVS are silent on all of it. Lesson 9.3 and module 9 return to this in detail.
+Physical design decides the size of many channels: how far a key wire is from a pad, whether complementary wires are matched, whether a sensitive block shares a supply grid with an accessible one, where the decoupling sits, whether shield wires can be bypassed. DRC and LVS are silent on all of it. Lesson 11.3 and module 11 return to this in detail.
 
 ## Exercise
 A lock-step safety controller runs two identical cores and compares their outputs in every cycle. A colleague says: "This also protects us against fault injection."

@@ -50,4 +50,4 @@ A supplier writes: "Our microcontroller is EAL4+ certified and therefore protect
 ## Solution
 1. The AVA_VAN component, and whether side channels belong to the threats in the security target. EAL4 normally includes AVA_VAN.3, which corresponds to an attacker with "enhanced-basic" potential.
 2. Strictly speaking, 2.4 is not certified. Ask for the maintenance report or the re-assessment.
-3. 10,000/50 = 200 minutes. You need a change of keys every 3.3 hours, thus a derivation as in lesson 12.1. Otherwise you leave the certified operation.
+3. 10,000/50 = 200 minutes. You need a change of keys every 3.3 hours, thus a derivation as in lesson 14.1. Otherwise you leave the certified operation.

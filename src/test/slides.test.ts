@@ -7,11 +7,11 @@ import { DECKS } from '../slides'
 import * as S from '../slides/sim'
 
 describe('slide decks', () => {
-  for (const [num, d] of Object.entries(DECKS)) it(`module ${num} is complete`, async () => {
-    const deck = await d.load(), m = MODULES.find((x) => x.num === +num)!
+  for (const [key, d] of Object.entries(DECKS)) it(`deck ${key} is complete`, async () => {
+    const deck = await d.load(), m = MODULES.find((x) => x.key === key)!
     expect(deck.slides).toHaveLength(d.count)
     expect(new Set(deck.slides.map((s) => s.id)).size).toBe(d.count)
-    expect([...new Set(deck.slides.flatMap((s) => s.lesson ?? []))]).toEqual(m.lessons.map((l) => l.id)) // every lesson, in order
+    expect([...new Set(deck.slides.flatMap((s) => s.lesson ?? []))]).toEqual([...m.lessons.map((l) => l.id).filter((id) => id !== 'basics'), ...(d.also ?? [])]) // every lesson, in order; the introduction has none
     const cited = new Set(deck.slides.flatMap((s) => s.refs ?? []))
     expect([...cited].filter((r) => !deck.refs[r])).toEqual([])
     expect(Object.keys(deck.refs).filter((r) => !cited.has(r))).toEqual([])

@@ -27,7 +27,7 @@ The reverse is also a trap. With the *Hamming weight* as a label, the classes ar
 5. **Only one run.** Training depends on chance. Give an average and a spread.
 
 ## Against masking
-With two shares, no single point depends on the secret. The network must learn to *combine* two regions, which corresponds to a product. This works, but needs many more traces, and grows exponentially with the order and noise, as lesson 4.1 predicts. Networks do not cancel the mathematics of masking. They spare the attacker the search for the right points.
+With two shares, no single point depends on the secret. The network must learn to *combine* two regions, which corresponds to a product. This works, but needs many more traces, and grows exponentially with the order and noise, as lesson 6.1 predicts. Networks do not cancel the mathematics of masking. They spare the attacker the search for the right points.
 
 ## For the defender
 Use the network as one more test. If it finds something, look at *where*: gradients with respect to the input show which samples matter, and thereby which cycle and which register. If it finds nothing, you know only that this network with this many traces found nothing.

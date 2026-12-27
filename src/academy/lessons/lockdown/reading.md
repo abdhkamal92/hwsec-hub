@@ -1,4 +1,4 @@
-The attacks of module 3 leave the specified operating range. This reading designs a defence in layers against them, with numbers for the sensor, the code and the reaction.
+The attacks of module 5 leave the specified operating range. This reading designs a defence in layers against them, with numbers for the sensor, the code and the reaction.
 
 ## Think in layers
 | Layer | Question | Example |

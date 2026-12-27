@@ -13,7 +13,7 @@ A PCR cannot be written directly. Malware that starts later can add entries, but
 
 **Sealing.** A secret is encrypted by the TPM together with a policy, for example "only if PCR 7 has this value". If another system is started, the TPM refuses.
 
-**Quoting.** The TPM signs the PCR values and a nonce from the verifier, as in lesson 4.4.
+**Quoting.** The TPM signs the PCR values and a nonce from the verifier, as in lesson 6.4.
 
 ## Four forms
 | Form | Isolation | Typical weakness |

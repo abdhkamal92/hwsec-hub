@@ -29,7 +29,7 @@ export default function HomePage() {
   const now = today(), days = useMemo(() => activeDays(daily.items, phd.journal, courses.items), [daily.items, phd.journal, courses.items]), row = streak(days, now)
   // what is being timed, else what was started, else what the plan says comes next
   const task = phd.items.find((i) => i.id === focus?.itemId && i.status !== 'done') ?? phd.items.filter((i) => i.status === 'in-progress').sort((a, b) => a.due.localeCompare(b.due))[0] ?? nextPhdItem(phd.items)
-  const done = LESSONS.filter((l) => lessonDone(progress[l.id])).length, pct = Math.round((done / LESSONS.length) * 100)
+  const ready = LESSONS.filter((l) => l.load), done = ready.filter((l) => lessonDone(progress[l.id])).length, pct = Math.round((done / ready.length) * 100)
   const lesson = upNext(LESSONS, progress)[0] ?? LESSONS[0], mod = MODULES.find((m) => m.lessons.includes(lesson))!
   const avg = attempts.items.length ? Math.round((attempts.items.reduce((a, x) => a + x.score / x.total, 0) / attempts.items.length) * 100) : null
   const books = docs.items.filter((d) => d.category === 'book').length + 1, fresh = news.items.filter((n) => !news.isRead(n)).slice(0, 3), newCount = news.items.filter(news.isNew).length
@@ -71,7 +71,7 @@ export default function HomePage() {
           <div className="order-2"><DailyCheck days={row} /></div>
           <section className="card order-4 flex flex-col gap-4 p-5" aria-label="Academy progress">
             <div className="flex items-center justify-between"><h2 className="font-bold">Academy</h2><Link to="/academy" className="flex items-center gap-1 text-sm text-indigo-300">All lessons <ArrowRight size={14} /></Link></div>
-            <div><div className="mb-1.5 flex justify-between text-sm"><span>{done} of {LESSONS.length} lessons finished</span><b>{pct}%</b></div><Bar value={pct} className="h-2" /></div>
+            <div><div className="mb-1.5 flex justify-between text-sm"><span>{done} of {ready.length} lessons finished</span><b>{pct}%</b></div><Bar value={pct} className="h-2" /></div>
             <Link to={`/academy/${lesson.id}`} className="flex items-center gap-4 rounded-xl border border-white/[.08] p-3 hover:border-indigo-400/50">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full" style={{ background: mod.hue, color: '#120c07' }}><Play size={20} fill="currentColor" className="ml-0.5" /></span>
               <span className="min-w-0"><span className="block text-xs text-ink-400">{lessonStarted(progress[lesson.id]) ? 'Continue' : 'Next lesson'}{lesson.minutes ? ` · ${lesson.minutes} min` : ''}</span><span className="block font-bold leading-snug">{lesson.title}</span></span>

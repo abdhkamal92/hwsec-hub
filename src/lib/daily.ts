@@ -34,7 +34,7 @@ export function lessonPool(progress: Record<string, LessonProgress>): string[] {
 async function byRef(ref: string): Promise<DailyQ | null> {
   const [kind, a, b] = ref.split('|')
   if (kind === 'case') {
-    const x = (await import('../academy/review')).EXAMPLES[Number(a)]?.[Number(b)]
+    const x = (await import('../academy/review')).EXAMPLES[a]?.[Number(b)]
     return x ? { ref, kind, lesson: x.lesson, intro: x.scene, q: x.ask, options: x.options, answer: [x.answer], why: x.steps } : null
   }
   const l = LESSONS.find((x) => x.id === a)

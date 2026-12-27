@@ -15,9 +15,10 @@ const timings = import.meta.glob<Timing>('../academy/lessons/*/timing.json', { e
 
 describe('academy plan', () => {
   it('covers every teaching section of the book once and links only to labs that exist', () => {
-    expect(MODULES.map((m) => m.num)).toEqual(Array.from({ length: 16 }, (_, i) => i))
-    expect(LESSONS).toHaveLength(67)
-    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(67)
+    expect(MODULES.map((m) => m.num)).toEqual(Array.from({ length: 20 }, (_, i) => i))
+    expect(LESSONS).toHaveLength(89)
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(89)
+    expect(new Set(MODULES.map((m) => m.key)).size).toBe(20)
     const planned = LESSONS.flatMap((l) => l.sections), real = BOOK.chapters.flatMap((c) => c.sections.map((s) => s.num))
     expect(new Set(planned).size).toBe(planned.length)
     for (const s of planned) expect(real, `§${s}`).toContain(s)
@@ -30,9 +31,10 @@ describe('academy plan', () => {
 
 it('every module ends with attack examples, and all links in the reviews and the final section work', () => {
   const ids = LESSONS.map((l) => l.id)
-  for (const m of MODULES) {
-    expect(EXAMPLES[m.num], `module ${m.num}`).toHaveLength(3)
-    for (const x of EXAMPLES[m.num]) { expect(m.lessons.map((l) => l.id), x.attack).toContain(x.lesson); expect(x.options[x.answer]).toBeDefined(); expect(x.steps.length).toBeGreaterThan(2) }
+  // A module whose lessons are all still planned has no review yet.
+  for (const m of MODULES.filter((x) => x.lessons.some((l) => l.load))) {
+    expect(EXAMPLES[m.key], `module ${m.num}`).toHaveLength(3)
+    for (const x of EXAMPLES[m.key]) { expect(m.lessons.map((l) => l.id), x.attack).toContain(x.lesson); expect(x.options[x.answer]).toBeDefined(); expect(x.steps.length).toBeGreaterThan(2) }
   }
   for (const c of CASES) { expect(c.sources.length, c.id).toBeGreaterThan(0); for (const l of c.lessons) expect(ids, c.id).toContain(l) }
   for (const u of USES) for (const c of u.choices) expect(c.options[c.best]).toBeDefined()
@@ -40,8 +42,8 @@ it('every module ends with attack examples, and all links in the reviews and the
   expect(new Set(TESTS.map((t) => t.id)).size).toBe(TESTS.length)
 })
 
-it('every planned video has a script, and every recording can be watched', () => {
-  expect(Object.keys(scripts)).toHaveLength(LESSONS.length)
+it('every watchable video has a script, and every recording can be watched', () => {
+  for (const l of LESSONS) if (l.load) expect(Object.keys(scripts), l.id).toContain(`../academy/lessons/${l.name}/script.json`)
   expect(LESSONS.filter((l) => l.load)).toHaveLength(Object.keys(minutes).length)
   expect(RECORDINGS).toHaveLength(Object.keys(minutes).length)
 })

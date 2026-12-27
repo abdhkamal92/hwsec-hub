@@ -30,7 +30,7 @@ export function widgetSummary(phd: PhdItem[], lessonsDone: number, news: NewsIte
     next: next ? { title: next.title, due: next.due, kind: next.kind } : null,
     milestone: milestone ? { title: milestone.title, due: milestone.due } : null,
     read: lessonsDone,
-    total: LESSONS.length,
+    total: LESSONS.filter((l) => l.load).length,
     news: latest ? { title: latest.title, source: latest.source } : null,
     updatedAt: new Date().toISOString(),
   }

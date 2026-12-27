@@ -19,7 +19,7 @@ What does *not* become cheaper: breaking sound cryptography. A key with 128 bits
 ## The race for time
 The important quantity is the time between the publication of a patch and its installation. The patch shows where the hole was. If the attacker needs three days instead of thirty, then a monthly update cycle leaves an open window of up to 27 days, where before it was nearly none.
 
-For hardware products this means: the update path from lesson 4.3 is a part of the defence that must *run quickly*. A device that can only be updated in the workshop has lost this race.
+For hardware products this means: the update path from lesson 6.3 is a part of the defence that must *run quickly*. A device that can only be updated in the workshop has lost this race.
 
 ## Defence without magic
 - **Second channel for money and rights.** Call back on a number already known. This helps against any imitation, no matter how good.
