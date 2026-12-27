@@ -9,6 +9,7 @@ export const DECKS: Record<string, { count: number; also?: string[]; load: () =>
   1: { count: 26, load: () => import('./module1').then((m) => m.deck) },
   2: { count: 32, load: () => import('./module2').then((m) => m.deck) },
   3: { count: 29, load: () => import('./module3').then((m) => m.deck) },
+  4: { count: 31, load: () => import('./module4').then((m) => m.deck) },
   5: { count: 30, load: () => import('./module5').then((m) => m.deck) },
 }
 export const slidesKey = (key: string) => `slides:${key}`
