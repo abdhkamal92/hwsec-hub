@@ -1,0 +1,354 @@
+{
+ "id": "harden",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "عندك سيرفر صغير في البيت، وجهاز شغل في المعمل. الاتنين شغالين من أول يوم بالإعدادات اللي نزلوا بيها.",
+   "en": "You have a small server at home and a workstation in the lab. Both still run with the settings they were installed with."
+  },
+  {
+   "id": "hook2",
+   "say": "لو حد سرق الجهاز، أو خمن الباسورد، أو شغل ثغرة قديمة: إيه اللي هيقف قدامه؟",
+   "en": "If someone steals the machine, guesses the password or uses an old flaw, what stands in the way?"
+  },
+  {
+   "id": "title",
+   "say": "تعالى نقفل الجهاز خطوة خطوة، ونفهم كل خطوة بتمنع إيه.",
+   "en": "Let us lock the machine step by step, and understand what each step prevents."
+  },
+  {
+   "id": "us1",
+   "say": "كل حاجة في Linux ليها صاحب. كل ملف، وكل process. والنظام بيقارن الاتنين قبل ما يسمح.",
+   "en": "Everything in Linux has an owner, every file and every process. The system compares the two before it allows anything."
+  },
+  {
+   "id": "us2",
+   "say": "وفيه user واحد اسمه root، تقريبًا مفيش فحص بيوقفه. عشان كده متشتغلش بيه طول اليوم.",
+   "en": "One user, called root, is stopped by almost no check. So do not work as root all day."
+  },
+  {
+   "id": "us3",
+   "say": "بدل كده تشتغل بحسابك العادي، ولما تحتاج صلاحية تكتب sudo قبل الأمر ده بس.",
+   "en": "Work with your normal account instead, and when you need more, put sudo before that one command."
+  },
+  {
+   "id": "us4",
+   "say": "وكل خدمة، زي ال web server، تاخد user خاص بيها. لو اتخترقت، المهاجم محبوس في صلاحياتها.",
+   "en": "Give each service, such as a web server, its own user. If it is broken into, the attacker is held to its rights."
+  },
+  {
+   "id": "us4b",
+   "say": "والمجموعة طريقة تدي نفس الصلاحية لكذا واحد مرة واحدة، زي فريق مشروع على فولدر واحد.",
+   "en": "A group gives the same right to several people at once, such as a project team on one folder."
+  },
+  {
+   "id": "pm1",
+   "say": "كل ملف عليه تلات أسئلة: قراية، كتابة، تنفيذ. وبتتسأل لتلات أطراف: الصاحب، المجموعة، والباقي.",
+   "en": "Each file carries three questions, read, write and execute, asked for three parties: owner, group and others."
+  },
+  {
+   "id": "pm2",
+   "say": "القراية باربعة، والكتابة باتنين، والتنفيذ بواحد. تجمعهم فيطلع رقم لكل طرف.",
+   "en": "Read counts four, write two, execute one. Add them and each party gets a digit."
+  },
+  {
+   "id": "pm3",
+   "say": "يعني ستمية: الصاحب يقرا ويكتب، وغيره ولا حاجة. وده المطلوب للمفاتيح والباسوردات.",
+   "en": "So six hundred means the owner reads and writes and nobody else gets anything. Keys and passwords need this."
+  },
+  {
+   "id": "pm4",
+   "say": "وسبعمية وسبعة وسبعين معناها أي حد يعمل أي حاجة. لو لقيتها، غالبًا حد كان مستعجل.",
+   "en": "And seven seven seven means anyone may do anything. When you find it, someone was usually in a hurry."
+  },
+  {
+   "id": "pm4b",
+   "say": "الأمر ls مع ال option ل بيوريك ده: حرف r للقراية، و w للكتابة، و x للتنفيذ.",
+   "en": "The ls command with the l option shows this: r for read, w for write, x for execute."
+  },
+  {
+   "id": "pm5",
+   "say": "وخد بالك: مسح الملف بيتحكم فيه صلاحية الفولدر اللي هو فيه، مش صلاحية الملف نفسه.",
+   "en": "Note that deleting a file is governed by the permission of its folder, not of the file itself."
+  },
+  {
+   "id": "sv1",
+   "say": "وفيه برامج عليها علامة setuid: لما تشغلها، بتاخد صلاحية صاحبها، مش صلاحيتك.",
+   "en": "Some programs carry the setuid mark: when you run one, it takes the rights of its owner, not yours."
+  },
+  {
+   "id": "sv2",
+   "say": "لو صاحبها root وفيها غلطة، المستخدم العادي يبقى root. عشان كده عددها لازم يبقى قليل.",
+   "en": "If the owner is root and it has a flaw, an ordinary user becomes root. So there should be few of them."
+  },
+  {
+   "id": "sv3",
+   "say": "وال capabilities بتقسم قوة root حتت، فالبرنامج ياخد الحتة اللي محتاجها بس.",
+   "en": "Capabilities cut the power of root into pieces, so a program takes only the piece it needs."
+  },
+  {
+   "id": "ssh1",
+   "say": "طب إزاي تدخل على السيرفر من بعيد؟ SSH: وصلة مشفرة بتفتح عليه سطر أوامر.",
+   "en": "How do you reach the server from far away? SSH, an encrypted connection that gives you a command line on it.",
+   "speak": "طب إزاي تدخل على السيرفر من بعيد؟ إس إس إتش: وصلة مشفرة بتفتح عليه سطر أوامر."
+  },
+  {
+   "id": "ssh2",
+   "say": "أول مرة، السيرفر يوريك بصمة ال host key. قارنها باللي على السيرفر نفسه، ومتوافقش وخلاص.",
+   "en": "The first time, the server shows the fingerprint of its host key. Compare it with the one on the server instead of just accepting."
+  },
+  {
+   "id": "ssh3",
+   "say": "بعدها جهازك حافظها. لو اتغيرت فجأة، SSH هيزعق، وممكن يكون حد واقف في النص.",
+   "en": "Your machine then remembers it. If it suddenly changes, SSH complains, and someone may be in the middle.",
+   "speak": "بعدها جهازك حافظها. لو اتغيرت فجأة، إس إس إتش هيزعق، وممكن يكون حد واقف في النص."
+  },
+  {
+   "id": "ssh4",
+   "say": "وبدل الباسورد استخدم key: زوج مفاتيح، ال private على جهازك، وال public على السيرفر.",
+   "en": "Use a key instead of a password: a pair, the private half on your machine and the public half on the server."
+  },
+  {
+   "id": "ssh5",
+   "say": "السيرفر يتأكد إن معاك ال private من غير ما يتبعت. فمفيش حاجة تتخمن ولا تتسرق من الوصلة.",
+   "en": "The server checks that you hold the private half without it being sent. There is nothing to guess or capture."
+  },
+  {
+   "id": "ssh5b",
+   "say": "يعني حتى لو السيرفر اتخترق، المهاجم مياخدش مفتاحك ال private، لأنه عمره ما راح هناك.",
+   "en": "So even if the server is broken into, the attacker does not get your private key, because it never went there."
+  },
+  {
+   "id": "ssh6",
+   "say": "وحط passphrase على المفتاح، واقفل الدخول بالباسورد، بس بعد ما تتأكد إن المفتاح شغال.",
+   "en": "Protect the key with a passphrase and turn password login off, but only after you have seen the key work."
+  },
+  {
+   "id": "ssh7",
+   "say": "ومتفتحش ال SSH للإنترنت كله لو تقدر: خليه ورا VPN، زي ما شفنا.",
+   "en": "If you can, do not open SSH to the whole internet. Keep it behind a VPN, as we saw.",
+   "speak": "ومتفتحش ال إس إس إتش للإنترنت كله لو تقدر: خليه ورا في بي إن، زي ما شفنا."
+  },
+  {
+   "id": "dk1",
+   "say": "طب لو الجهاز نفسه اتسرق؟ صلاحيات الملفات مش هتحميك: المهاجم يشيل الديسك ويقراه في جهازه.",
+   "en": "What if the machine itself is stolen? File permissions will not help: the thief moves the disk and reads it elsewhere."
+  },
+  {
+   "id": "dk2",
+   "say": "الحل disk encryption، وفي Linux اسمه LUKS. الديسك كله متشفر، ومن غير المفتاح شكله عشوائي.",
+   "en": "The answer is disk encryption, called LUKS on Linux. The whole disk is encrypted and looks random without the key.",
+   "speak": "الحل disk encryption، وفي Linux اسمه لوكس. الديسك كله متشفر، ومن غير المفتاح شكله عشوائي."
+  },
+  {
+   "id": "dk3",
+   "say": "بس وهو شغال ومفتوح، البرامج شايفة الملفات عادي. التشفير بيحميك وهو مقفول بس.",
+   "en": "But while it runs unlocked, programs see the files normally. Encryption protects you only when it is locked."
+  },
+  {
+   "id": "dk3b",
+   "say": "يعني سيرفر فاتح أربعة وعشرين ساعة، التشفير بيفيده أساسًا لو اتسحبت منه الكهربا واتاخد.",
+   "en": "So for a server that runs all day, encryption mainly helps once it is powered off and taken away."
+  },
+  {
+   "id": "dk4",
+   "say": "وسيرفر من غير شاشة يا إما تكتب الباسورد عن بعد، يا تخلي ال TPM يفتحه لوحده، وده أسهل وأضعف.",
+   "en": "A server without a screen needs the passphrase typed remotely, or lets the TPM unlock it, which is easier and weaker.",
+   "speak": "وسيرفر من غير شاشة يا إما تكتب الباسورد عن بعد، يا تخلي ال تي بي إم يفتحه لوحده، وده أسهل وأضعف."
+  },
+  {
+   "id": "dk5",
+   "say": "واحفظ نسخة من header الديسك وكلمة الاسترجاع بعيد. لو ضاعوا، الداتا ضاعت فعلًا.",
+   "en": "Keep a copy of the disk header and a recovery key elsewhere. If they are lost, the data is truly lost."
+  },
+  {
+   "id": "pt1",
+   "say": "بعد كده ال patching. معظم الاختراقات بتستخدم ثغرات ليها تصليح من قبلها.",
+   "en": "Next, patching. Many intrusions use flaws for which a fix already existed."
+  },
+  {
+   "id": "pt2",
+   "say": "شغل التحديثات الأمنية تلقائي، وأعمل restart لما ال kernel يتحدث، وإلا القديم لسه شغال.",
+   "en": "Turn on automatic security updates, and restart after a kernel update, otherwise the old one keeps running."
+  },
+  {
+   "id": "pt3",
+   "say": "ولو التوزيعة خلصت مدة دعمها، مفيش تصليحات تاني. ساعتها لازم ترقي.",
+   "en": "Once a distribution is out of support there are no more fixes, and you have to upgrade."
+  },
+  {
+   "id": "fw1",
+   "say": "وكل خدمة شغالة هي باب. شوف مين سامع على أنهي port، واقفل اللي مش محتاجه.",
+   "en": "Every running service is a door. See what listens on which port and close what you do not need."
+  },
+  {
+   "id": "fw2",
+   "say": "وحط firewall يرفض كل الداخل، ما عدا اللي إنت سمحت بيه بالاسم.",
+   "en": "Add a firewall that refuses all incoming traffic except what you allowed by name."
+  },
+  {
+   "id": "sc1",
+   "say": "وآخر حاجة: ال secrets. باسوردات قواعد البيانات، وال API keys، وال tokens.",
+   "en": "Last, secrets: database passwords, API keys and tokens.",
+   "speak": "وآخر حاجة: ال secrets. باسوردات قواعد البيانات، وال إيه بي آي keys، وال tokens."
+  },
+  {
+   "id": "sc2",
+   "say": "متكتبهاش جوه الكود، ومترفعهاش على Git. لو اترفعت مرة، فاضلة في التاريخ حتى لو مسحتها.",
+   "en": "Do not write them into code or push them to Git. Once pushed they stay in the history even if you delete them."
+  },
+  {
+   "id": "sc3",
+   "say": "حطها في ملف برا ال repository بصلاحية ستمية، أو في secret manager.",
+   "en": "Keep them in a file outside the repository with mode six hundred, or in a secret manager."
+  },
+  {
+   "id": "sc3b",
+   "say": "وكل تطبيق ياخد secret خاص بيه بأقل صلاحية، فلو اتسرب يبقى الضرر صغير ومعروف.",
+   "en": "Give each application its own secret with the least rights, so a leak does small and known damage."
+  },
+  {
+   "id": "sc4",
+   "say": "ولو واحد اتسرب: غيره فورًا. المسح لوحده مش بيلغي المفتاح.",
+   "en": "If one leaks, change it at once. Deleting the file does not revoke the key."
+  },
+  {
+   "id": "bk1",
+   "say": "وحتى بعد كل ده، افترض إن حاجة هتقع. يبقى لازم backup، ونسخة منه مش متوصلة.",
+   "en": "Even after all this, assume something fails. You need a backup, with one copy not connected."
+  },
+  {
+   "id": "bk2",
+   "say": "وجرب ترجع منه مرة. backup عمرك ما جربته هو أمنية، مش خطة.",
+   "en": "Restore from it at least once. A backup you never tested is a wish, not a plan."
+  },
+  {
+   "id": "real1",
+   "say": "مثال من شغلك: جهاز المعمل اللي عليه سكريبتات التصميم والبيانات. حساب لكل طالب، مش حساب واحد للكل.",
+   "en": "An example from your work: the lab machine holding design scripts and data. One account per student, not one shared by all."
+  },
+  {
+   "id": "real2",
+   "say": "الديسك متشفر، والدخول بمفاتيح، والتحديثات شغالة، والنتايج ليها نسخة برا المعمل.",
+   "en": "The disk encrypted, login by key, updates on, and a copy of the results outside the lab."
+  },
+  {
+   "id": "real3",
+   "say": "وأي طالب يخلص شغله، حسابه يتقفل ومفتاحه يتشال. دي خطوة بتتنسي كتير.",
+   "en": "When a student finishes, the account is closed and the key removed. This step is often forgotten."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: أقل صلاحيات، ومفاتيح بدل باسوردات، وديسك متشفر، وتحديثات.",
+   "en": "So: least privilege, keys instead of passwords, an encrypted disk and updates."
+  },
+  {
+   "id": "recap2",
+   "say": "وكل طبقة بتغطي حالة غير التانية. مفيش واحدة تكفي لوحدها.",
+   "en": "Each layer covers a different case. None is enough alone."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وجرب تجربة الصلاحيات، وافحص جهازك إنت.",
+   "en": "Now read the lesson, try the permissions lab, and check your own machine."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "pm5",
+   "q": "A file is read-only, but you can write in its folder. Can you delete it?",
+   "options": [
+    "Yes, the folder decides about deleting",
+    "No, a read-only file cannot be removed",
+    "Only after the machine is restarted",
+    "Only if you belong to the file group"
+   ],
+   "answer": 0,
+   "why": "Deleting changes the folder, not the file."
+  },
+  {
+   "after": "dk3",
+   "q": "Your server is running and an attacker gets a shell on it. Does disk encryption help?",
+   "options": [
+    "Yes, the files stay encrypted to them",
+    "No, the running system reads in the clear",
+    "Yes, but only for files owned by root",
+    "No, unless the disk is nearly full"
+   ],
+   "answer": 1,
+   "why": "Encryption at rest protects a locked disk."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "harden-1",
+   "q": "What does mode 600 on a private key mean?",
+   "options": [
+    "The owner can read and write it",
+    "Everyone can read it, one can write",
+    "The group can read it, nobody writes",
+    "Nobody can read it, not even the owner"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "6 is read and write for the owner, 0 for the rest."
+  },
+  {
+   "id": "harden-2",
+   "q": "Why is a key safer than a password for SSH login?",
+   "options": [
+    "The private part is never sent to the server",
+    "The key is shorter and easier to remember",
+    "The server no longer needs any updates",
+    "The connection no longer needs a port"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The server only checks a signature."
+  },
+  {
+   "id": "harden-3",
+   "q": "The SSH client says the host key has changed. What do you do first?",
+   "options": [
+    "Delete the old entry and connect",
+    "Find out why before you type anything",
+    "Switch to password login instead",
+    "Restart your own computer"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It may be a reinstall, or someone in the middle."
+  },
+  {
+   "id": "harden-4",
+   "q": "A token was pushed to a public repository. What is the right fix?",
+   "options": [
+    "Delete the line in a new commit",
+    "Revoke the token and issue a new one",
+    "Make the repository private later",
+    "Rename the file that holds it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The history and any copies still contain it."
+  },
+  {
+   "id": "harden-5",
+   "q": "Why restart after a kernel update?",
+   "options": [
+    "The old kernel stays in memory until then",
+    "The disk has to be encrypted once more",
+    "The firewall rules are deleted by updates",
+    "The users lose their passwords otherwise"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The file on disk changed, the running code did not."
+  }
+ ]
+}
