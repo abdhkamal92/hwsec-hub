@@ -1,0 +1,311 @@
+{
+ "id": "perimeter",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "سنة ألفين وتلاتاشر، هاكرز دخلوا Target، سلسلة محلات كبيرة. البداية: باسورد بتاع شركة تكييفات متعاقدة.",
+   "en": "In two thousand and thirteen, attackers got into Target, a large store chain. The start was the password of an air conditioning contractor."
+  },
+  {
+   "id": "hook2",
+   "say": "ومن هناك وصلوا لماكينات الدفع. ليه جهاز التكييف شايف ماكينة الكاشير أصلا؟",
+   "en": "From there they reached the payment terminals. Why could the air conditioning side see the cash registers at all?"
+  },
+  {
+   "id": "title",
+   "say": "الدرس ده عن الحيطان: مين مسموح له يكلم مين.",
+   "en": "This lesson is about walls: who is allowed to talk to whom."
+  },
+  {
+   "id": "fw1",
+   "say": "أول حيطة اسمها firewall. جهاز أو برنامج واقف على الطريق، وكل packet تعدي عليه، يقرر: تعدي ولا لأ.",
+   "en": "The first wall is the firewall: a device or program on the road that decides for each packet whether it passes."
+  },
+  {
+   "id": "fw1b",
+   "say": "افتكر من الدرس الأول: كل packet عليها عنوان المرسل، وعنوان المستقبل، ورقم الـ port. دي البيانات اللي الفايروول بيقرر بيها.",
+   "en": "Remember from the first lesson: every packet carries a source address, a destination address and a port number. These are what the firewall decides with."
+  },
+  {
+   "id": "fw2",
+   "say": "والقرار بقواعد: من عنوان إيه، لعنوان إيه، على أنهي port. والقاعدة الأخيرة المهمة: أي حاجة تانية، ممنوعة.",
+   "en": "The decision uses rules: from which address, to which, on which port. The important last rule: everything else is forbidden."
+  },
+  {
+   "id": "fw3",
+   "say": "والنوع الأذكى، stateful، فاكر مين بدأ المحادثة. فالرد على طلبك يعدي، والغريب اللي جاي لوحده لأ.",
+   "en": "The cleverer kind, stateful, remembers who began a conversation. The reply to your request passes, a stranger arriving alone does not."
+  },
+  {
+   "id": "fw3b",
+   "say": "وال firewall ممكن يكون صندوق لوحده قدام الشبكة، أو برنامج جوه كل جهاز. والاتنين مع بعض أحسن.",
+   "en": "A firewall can be a box in front of the network or software inside each machine. Both together are better."
+  },
+  {
+   "id": "fw3c",
+   "say": "ومهم كمان اللي خارج. لو برنامج خبيث دخل، محتاج يكلم صاحبه. امنع الخروج اللي مش محتاجه.",
+   "en": "Outgoing traffic matters too. Malware that got in must call its owner. Block the exits you do not need."
+  },
+  {
+   "id": "fw4",
+   "say": "طب حدوده؟ هو بيبص على العنوان وال port. لو الهجوم جوه طلب HTTPS عادي، هيعدي من الباب الرسمي.",
+   "en": "Its limit: it sees address and port. An attack inside an ordinary HTTPS request walks through the official door.",
+   "speak": "طب حدوده؟ هو بيبص على العنوان وال port. لو الهجوم جوه طلب إتش تي تي بي إس عادي، هيعدي من الباب الرسمي."
+  },
+  {
+   "id": "fw5",
+   "say": "عشان كده فيه WAF قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.",
+   "en": "So websites add a web application firewall that reads the request itself. It too can be fooled."
+  },
+  {
+   "id": "seg1",
+   "say": "الفكرة التانية: segmentation. بدل شبكة واحدة كبيرة، تقسمها أقسام، وبين كل قسم وقسم firewall.",
+   "en": "The second idea is segmentation: instead of one big network, several parts with a firewall between them."
+  },
+  {
+   "id": "seg1b",
+   "say": "الشبكة الواحدة معناها إن كل جهاز يقدر يكلم كل جهاز. فالكاميرا الرخيصة تقدر توصل للسيرفر بتاعك على طول.",
+   "en": "One flat network means every device can talk to every other. So a cheap camera can reach your server directly."
+  },
+  {
+   "id": "seg2",
+   "say": "المعمل لوحده، الأجهزة الذكية لوحدها، السيرفر لوحده. ويتعمل بحاجة اسمها VLAN، على نفس السلك.",
+   "en": "The lab apart, the smart devices apart, the server apart. It can be done with VLANs on the same cabling."
+  },
+  {
+   "id": "seg3",
+   "say": "ليه؟ عشان لما جهاز يتخترق، وهيتخترق، المهاجم يتحبس في قسمه. ده اسمه blast radius.",
+   "en": "Why? So that when a device is breached, and one will be, the attacker is locked in its part. This limits the blast radius."
+  },
+  {
+   "id": "seg3c",
+   "say": "التقسيم بيتعمل بأكتر من شبكة واي فاي، أو بحاجة اسمها VLAN: شبكات منفصلة منطقيًا على نفس السويتش.",
+   "en": "You split with several Wi-Fi networks, or with VLANs: networks separated logically on the same switch."
+  },
+  {
+   "id": "seg3b",
+   "say": "زي أبواب الحريق: الحريقة هتحصل، بس تفضل في أوضة واحدة.",
+   "en": "Like fire doors: there will be a fire, but it stays in one room."
+  },
+  {
+   "id": "seg4",
+   "say": "والغلطة المشهورة: تعمل الأقسام، وبعدين تكتب قاعدة any any عشان حاجة تشتغل.",
+   "en": "The famous mistake: build the parts, then write an any-to-any rule to make something work."
+  },
+  {
+   "id": "seg5",
+   "say": "أو جهاز متوصل على قسمين في نفس الوقت، بقى كوبري. أو باسورد admin واحد للكل.",
+   "en": "Or a machine attached to two parts at once becomes a bridge. Or one admin password is used everywhere."
+  },
+  {
+   "id": "vpn1",
+   "say": "الفكرة التالتة: VPN. إنت في القهوة وعايز توصل لسيرفر البيت، من غير ما تفتح port للعالم.",
+   "en": "The third idea is the VPN. You are in a café and want to reach your home server without opening a port to the world.",
+   "speak": "الفكرة التالتة: في بي إن. إنت في القهوة وعايز توصل لسيرفر البيت، من غير ما تفتح port للعالم."
+  },
+  {
+   "id": "vpn2",
+   "say": "ال VPN بيعمل نفق متشفر: ال packet الأصلية تتشفر وتتحط جوه packet تانية، رايحة لطرف النفق.",
+   "en": "A VPN makes an encrypted tunnel: the original packet is encrypted and placed inside another, addressed to the far end.",
+   "speak": "ال في بي إن بيعمل نفق متشفر: ال packet الأصلية تتشفر وتتحط جوه packet تانية، رايحة لطرف النفق."
+  },
+  {
+   "id": "vpn2b",
+   "say": "يعني اللي في الكافيه يشوف إنك بتكلم بيتك، بس ميشوفش إنت بتكلم مين جوه ولا بتبعت إيه.",
+   "en": "So someone in the café sees that you talk to your home, but not which machine inside, nor what you send."
+  },
+  {
+   "id": "vpn3",
+   "say": "وعند الطرف التاني تتفك، وتكمل كأنك قاعد هناك. ومن أمثلته WireGuard و IPsec.",
+   "en": "At the far end it is opened and continues as if you were sitting there. WireGuard and IPsec are examples."
+  },
+  {
+   "id": "vpn3b",
+   "say": "وكل طرف بيثبت نفسه بمفتاح. في WireGuard، كل جهاز ليه public key، واللي مش في القايمة ميتردش عليه أصلا.",
+   "en": "Each end proves itself with a key. In WireGuard each device has a public key, and a stranger gets no answer at all."
+  },
+  {
+   "id": "vpn4",
+   "say": "بس خلي بالك: ال VPN مش بيخليك مجهول ولا آمن. هو بينقل ثقتك من صاحب الشبكة لصاحب النفق.",
+   "en": "Note: a VPN does not make you anonymous or safe. It moves your trust from the network owner to the tunnel owner.",
+   "speak": "بس خلي بالك: ال في بي إن مش بيخليك مجهول ولا آمن. هو بينقل ثقتك من صاحب الشبكة لصاحب النفق."
+  },
+  {
+   "id": "vpn5",
+   "say": "ولو مفتاح الموظف اتسرق، المهاجم بقى جوه. وده كان المدخل في هجوم Colonial Pipeline: باسورد VPN قديم من غير MFA.",
+   "en": "And if an employee’s key is stolen, the attacker is inside. That was the way into Colonial Pipeline: an old VPN password without MFA.",
+   "speak": "ولو مفتاح الموظف اتسرق، المهاجم بقى جوه. وده كان المدخل في هجوم Colonial Pipeline: باسورد في بي إن قديم من غير MFA."
+  },
+  {
+   "id": "zt1",
+   "say": "وهنا ظهرت فكرة Zero Trust. النموذج القديم: اللي جوه موثوق، واللي بره لأ. زي قلعة بسور.",
+   "en": "This led to Zero Trust. The old model trusts whoever is inside, like a castle with a wall."
+  },
+  {
+   "id": "zt2",
+   "say": "Zero Trust بيقول: مفيش جوه. كل طلب لكل مورد، يتأكد من: مين إنت، وجهازك سليم ولا لأ، ومسموحلك بده بالذات؟",
+   "en": "Zero Trust says there is no inside. Every request for every resource checks: who are you, is your device healthy, and may you have this one thing?"
+  },
+  {
+   "id": "zt2b",
+   "say": "مثال: لابتوب معروف، ومتحدث، وصاحبه داخل بعامل تاني، يفتح ملفات المشروع. نفس الباسورد من جهاز غريب: مرفوض.",
+   "en": "An example: a known, updated laptop whose owner passed a second factor may open the project files. The same password from a strange device is refused."
+  },
+  {
+   "id": "zt3",
+   "say": "والقرار في نقطة واحدة بتاخده، ونقطة بتنفذه قدام المورد.",
+   "en": "One point makes the decision and another, in front of the resource, enforces it."
+  },
+  {
+   "id": "zt3b",
+   "say": "والصلاحية لمدة محدودة، لمورد واحد. مش مفتاح البيت كله.",
+   "en": "And the grant is for a limited time and one resource, not a key to the whole house."
+  },
+  {
+   "id": "zt4",
+   "say": "التمن: محتاج هوية قوية، وجرد للأجهزة، ومراقبة. مش منتج تشتريه وخلاص.",
+   "en": "The price: strong identity, an inventory of devices and monitoring. It is not a product you buy."
+  },
+  {
+   "id": "zt5",
+   "say": "والنقطة اللي بتقرر نفسها بقت هدف. لو وقعت، كل حاجة وقعت معاها.",
+   "en": "And the deciding point becomes a target. If it falls, everything falls with it."
+  },
+  {
+   "id": "real1",
+   "say": "تطبيق في البيت: router فيه شبكة للضيوف وال IoT، وسيرفرك ميتشافش من الإنترنت، وتوصله ب WireGuard.",
+   "en": "At home: a router with a separate network for guests and smart devices, a server invisible from the internet, reached by WireGuard.",
+   "speak": "تطبيق في البيت: router فيه شبكة للضيوف وال آي أو تي، وسيرفرك ميتشافش من الإنترنت، وتوصله ب WireGuard."
+  },
+  {
+   "id": "real2",
+   "say": "وفي شركة تصميم chips: سيرفرات ال EDA وملفات ال layout في قسم، ومحدش يوصلها غير من أجهزة معروفة.",
+   "en": "In a chip design company: the EDA servers and layout files in their own part, reachable only from known machines."
+  },
+  {
+   "id": "real3",
+   "say": "ليه؟ لأن ملف ال layout أو ال netlist هو المنتج نفسه. تسريبه معناه حد تاني يصنعه.",
+   "en": "Why? The layout or netlist file is the product itself. A leak means somebody else can make it."
+  },
+  {
+   "id": "real4",
+   "say": "والدخول من البيت؟ VPN ب MFA، لسيرفر عرض بس، والملفات متنزلش على اللابتوب.",
+   "en": "Working from home? A VPN with MFA to a display server only, so the files never reach the laptop.",
+   "speak": "والدخول من البيت؟ في بي إن ب MFA، لسيرفر عرض بس، والملفات متنزلش على اللابتوب."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: firewall يقرر مين يعدي، والأقسام تحبس المهاجم، وال VPN ينقلك جوه.",
+   "en": "So: the firewall decides who passes, segments trap the attacker, a VPN carries you inside.",
+   "speak": "يبقى: firewall يقرر مين يعدي، والأقسام تحبس المهاجم، وال في بي إن ينقلك جوه."
+  },
+  {
+   "id": "recap2",
+   "say": "و Zero Trust يقول: المكان مش إثبات. اسأل كل مرة.",
+   "en": "And Zero Trust says: location is no proof. Ask every time."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وارسم شبكة بيتك على ورقة.",
+   "en": "Now read the lesson, and draw your home network on paper."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "fw4",
+   "q": "An attack is carried inside a normal HTTPS request to your public web server. What does a port firewall do?",
+   "options": [
+    "Blocks it, since it can read the content",
+    "Lets it pass, since address and port are allowed",
+    "Changes the port to a safer one",
+    "Asks the user to confirm it"
+   ],
+   "answer": 1,
+   "why": "The door for the web server is open on purpose."
+  },
+  {
+   "after": "vpn4",
+   "q": "What does a VPN to your employer mostly change?",
+   "options": [
+    "It removes all malware from your laptop",
+    "It makes you unknown to every website",
+    "Whom you must trust to carry your traffic",
+    "The speed of light in the cable"
+   ],
+   "answer": 2,
+   "why": "The café can no longer read, but the other end of the tunnel can."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "perimeter-1",
+   "q": "What should the last rule of a firewall normally be?",
+   "options": [
+    "Allow whatever was not listed",
+    "Deny whatever was not listed",
+    "Allow everything from inside",
+    "Log everything and allow it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A default of denying means a forgotten service stays closed."
+  },
+  {
+   "id": "perimeter-2",
+   "q": "Why does a stateful firewall let a web page’s reply in?",
+   "options": [
+    "It remembers that an inside machine began that connection",
+    "It trusts every packet that comes from port 443",
+    "It reads the page and finds it harmless",
+    "Replies are never checked by any firewall"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "State tells a reply apart from an uninvited packet."
+  },
+  {
+   "id": "perimeter-3",
+   "q": "A camera on the flat office network is taken over. Which measure limits the damage most?",
+   "options": [
+    "A longer name for the Wi-Fi network",
+    "Putting cameras on their own segment with strict rules",
+    "A VPN on the accountant’s laptop",
+    "A certificate on the company website"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Segmentation decides what a captured device can reach."
+  },
+  {
+   "id": "perimeter-4",
+   "q": "What is the core change in Zero Trust?",
+   "options": [
+    "Network location no longer counts as proof of trust",
+    "All traffic must go through one large firewall",
+    "Passwords are changed every month",
+    "Only devices inside the building are allowed"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Each request is decided on identity, device and need."
+  },
+  {
+   "id": "perimeter-5",
+   "q": "Why was the VPN a way into Colonial Pipeline?",
+   "options": [
+    "The VPN used no encryption at all",
+    "A leaked password worked and no second factor was asked",
+    "The firewall allowed all ports from the internet",
+    "The attackers broke the cipher of the tunnel"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The tunnel was sound. The login in front of it was not."
+  }
+ ]
+}

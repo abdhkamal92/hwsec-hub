@@ -1,0 +1,315 @@
+{
+ "id": "netarch",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "بتكتب اسم موقع وتدوس enter، وفي أقل من ثانية الصفحة قدامك.",
+   "en": "You type the name of a site, press enter, and in under a second the page is there."
+  },
+  {
+   "id": "hook2",
+   "say": "في الثانية دي رسايلك عدت على أجهزة كتير، مش بتاعتك. مين فيهم يقدر يقرا؟ ومين يقدر يكدب؟",
+   "en": "In that second your messages crossed many machines that are not yours. Which of them can read, and which can lie?"
+  },
+  {
+   "id": "title",
+   "say": "عشان نعرف الشبكة بتتهاجم إزاي، لازم الأول نعرف هي شغالة إزاي.",
+   "en": "To see how a network is attacked, we first need to see how it works."
+  },
+  {
+   "id": "pkt1",
+   "say": "الشبكة أجهزة متوصلة ببعض، والغرض بسيط: أي جهاز يبعت داتا لأي جهاز تاني.",
+   "en": "A network is machines connected together, with one purpose: any machine can send data to any other."
+  },
+  {
+   "id": "pkt2",
+   "say": "والداتا مش بتتبعت حتة واحدة. بتتقطع قطع صغيرة، اسمها packets.",
+   "en": "The data is not sent in one piece. It is cut into small parts called packets."
+  },
+  {
+   "id": "pkt3",
+   "say": "كل packet عليها header، زي الظرف: جاية من مين، ورايحة لمين. وجواها الداتا نفسها.",
+   "en": "Each packet carries a header, like an envelope: from whom and to whom. Inside is the data itself."
+  },
+  {
+   "id": "lay1",
+   "say": "والشغل متقسم طبقات، زي ال layers في أي نظام بتصممه. كل طبقة بتعمل حاجة واحدة.",
+   "en": "The work is split into layers, as in any system you design. Each layer does one job."
+  },
+  {
+   "id": "lay2",
+   "say": "تحت خالص السلك أو ال Wi-Fi: بيوصل للجار المباشر بس. وفوقه IP: بيوصل لأي مكان في العالم.",
+   "en": "At the bottom, cable or Wi-Fi reaches only the direct neighbour. Above it, IP reaches anywhere in the world.",
+   "speak": "تحت خالص السلك أو ال Wi-Fi: بيوصل للجار المباشر بس. وفوقه آي بي: بيوصل لأي مكان في العالم."
+  },
+  {
+   "id": "lay3",
+   "say": "وفوقه TCP أو UDP: بيوصل للبرنامج الصح. وفوق الكل التطبيق نفسه، زي المتصفح.",
+   "en": "Above that, TCP or UDP reaches the right program. On top sits the application, such as the browser.",
+   "speak": "وفوقه تي سي بي أو يو دي بي: بيوصل للبرنامج الصح. وفوق الكل التطبيق نفسه، زي المتصفح."
+  },
+  {
+   "id": "ip1",
+   "say": "نبدأ بالعنوان. كل جهاز على الشبكة ليه IP address. في IPv4 هو اتنين وتلاتين bit.",
+   "en": "Start with the address. Every machine has an IP address. In IPv4 it is thirty two bits.",
+   "speak": "نبدأ بالعنوان. كل جهاز على الشبكة ليه آي بي address. في آي بي فيرجن فور هو اتنين وتلاتين bit."
+  },
+  {
+   "id": "ip2",
+   "say": "يعني حوالي أربعة مليار عنوان بس، وده أقل من عدد الأجهزة. عشان كده ظهر IPv6 بمية تمانية وعشرين bit.",
+   "en": "That is only about four billion addresses, fewer than the devices. So IPv6 came, with one hundred and twenty eight bits.",
+   "speak": "يعني حوالي أربعة مليار عنوان بس، وده أقل من عدد الأجهزة. عشان كده ظهر آي بي فيرجن سيكس بمية تمانية وعشرين bit."
+  },
+  {
+   "id": "rt1",
+   "say": "طب الرسالة بتوصل إزاي؟ في النص أجهزة اسمها routers. كل router بيبص على العنوان، ويختار الخطوة الجاية بس.",
+   "en": "How does a message arrive? In the middle are routers. Each one reads the address and chooses only the next step."
+  },
+  {
+   "id": "rt2",
+   "say": "مفيش حد عارف الطريق كله. وكل شبكة كبيرة بتعلن للباقي: العناوين دي عندي. والبروتوكول ده اسمه BGP.",
+   "en": "Nobody knows the whole road. Each large network announces to the others: these addresses are mine. The protocol is called BGP.",
+   "speak": "مفيش حد عارف الطريق كله. وكل شبكة كبيرة بتعلن للباقي: العناوين دي عندي. والبروتوكول ده اسمه بي جي بي."
+  },
+  {
+   "id": "rt3",
+   "say": "وده مبني على الثقة. سنة ألفين وتمانية، شبكة في باكستان أعلنت عناوين يوتيوب بالغلط، ويوتيوب وقع في العالم.",
+   "en": "And it rests on trust. In two thousand and eight a network in Pakistan wrongly announced YouTube’s addresses, and YouTube dropped off much of the world."
+  },
+  {
+   "id": "tcp1",
+   "say": "العنوان بيوصلك للجهاز. بس الجهاز عليه برامج كتير. فكل برنامج بياخد رقم، اسمه port.",
+   "en": "The address takes you to the machine. But the machine runs many programs, so each gets a number, the port."
+  },
+  {
+   "id": "tcp2",
+   "say": "مثلًا HTTPS على أربعمية تلاتة وأربعين، و SSH على اتنين وعشرين. ال port المفتوح معناه برنامج مستني يكلمك.",
+   "en": "HTTPS uses four hundred and forty three, SSH uses twenty two. An open port means a program is waiting to talk.",
+   "speak": "مثلًا إتش تي تي بي إس على أربعمية تلاتة وأربعين، و إس إس إتش على اتنين وعشرين. ال port المفتوح معناه برنامج مستني يكلمك."
+  },
+  {
+   "id": "tcp3",
+   "say": "TCP بيعمل وصلة مضمونة. بيبدأ بتلات رسايل: SYN، وبعدين SYN ACK، وبعدين ACK.",
+   "en": "TCP builds a reliable connection. It starts with three messages: SYN, then SYN ACK, then ACK.",
+   "speak": "تي سي بي بيعمل وصلة مضمونة. بيبدأ بتلات رسايل: SYN، وبعدين SYN ACK، وبعدين ACK."
+  },
+  {
+   "id": "tcp4",
+   "say": "وبعدها يرقم الداتا، واللي يضيع يتبعت تاني، ويرتبها عند المستلم.",
+   "en": "Then it numbers the data, sends lost parts again, and puts them in order at the other end."
+  },
+  {
+   "id": "tcp5",
+   "say": "وال attack هنا: تبعت SYN كتير جدًا من غير ما تكمل. السيرفر يفضل حاجز مكان لكل واحدة لحد ما يتملي. اسمه SYN flood.",
+   "en": "The attack: send huge numbers of SYN messages and never finish. The server keeps room for each until it is full. This is a SYN flood."
+  },
+  {
+   "id": "udp1",
+   "say": "UDP العكس: ابعت وخلاص. لا handshake ولا ترتيب ولا إعادة. أسرع، ومناسب للصوت والفيديو.",
+   "en": "UDP is the opposite: just send. No handshake, no ordering, no retries. It is faster, and suits voice and video.",
+   "speak": "يو دي بي العكس: ابعت وخلاص. لا handshake ولا ترتيب ولا إعادة. أسرع، ومناسب للصوت والفيديو."
+  },
+  {
+   "id": "udp2",
+   "say": "بس عشان مفيش handshake، سهل تزور عنوان المرسل. فالرد الكبير يروح للضحية. ده اسمه reflection attack.",
+   "en": "With no handshake it is easy to forge the sender address, so a large reply lands on the victim. This is a reflection attack."
+  },
+  {
+   "id": "dns1",
+   "say": "وإنت مش بتحفظ أرقام. بتكتب اسم. اللي بيحول الاسم لعنوان هو DNS، دليل التليفون بتاع الإنترنت.",
+   "en": "You do not remember numbers, you type names. DNS turns a name into an address, the phone book of the internet.",
+   "speak": "وإنت مش بتحفظ أرقام. بتكتب اسم. اللي بيحول الاسم لعنوان هو دي إن إس، دليل التليفون بتاع الإنترنت."
+  },
+  {
+   "id": "dns2",
+   "say": "جهازك بيسأل resolver. وال resolver يسأل من فوق: ال root، وبعدين com، وبعدين سيرفر الدومين نفسه. ويحفظ الإجابة شوية.",
+   "en": "Your machine asks a resolver. The resolver asks from the top: the root, then com, then the domain’s own server. It keeps the answer for a while."
+  },
+  {
+   "id": "dns3",
+   "say": "والسؤال القديم رايح من غير تشفير ولا توقيع. اللي يزور الرد، يوديك لسيرفر تاني وإنت كاتب الاسم صح.",
+   "en": "The classic query travels unencrypted and unsigned. Whoever fakes the answer sends you elsewhere, although you typed the right name."
+  },
+  {
+   "id": "arp1",
+   "say": "طب جوه البيت؟ جهازك عايز يبعت لل router، ومحتاج عنوانه على السلك، اسمه MAC address.",
+   "en": "And inside your home? Your machine wants to send to the router, and needs its address on the wire, the MAC address.",
+   "speak": "طب جوه البيت؟ جهازك عايز يبعت لل router، ومحتاج عنوانه على السلك، اسمه ماك address."
+  },
+  {
+   "id": "arp2",
+   "say": "فبيسأل الكل بصوت عالي: مين صاحب ال IP ده؟ والبروتوكول ده اسمه ARP.",
+   "en": "So it asks everyone aloud: who has this IP address? The protocol is called ARP.",
+   "speak": "فبيسأل الكل بصوت عالي: مين صاحب ال آي بي ده؟ والبروتوكول ده اسمه آرب."
+  },
+  {
+   "id": "arp3",
+   "say": "والمشكلة: أي حد يقدر يرد ويقول أنا. مفيش إثبات. فالمهاجم على نفس ال Wi-Fi يقف في النص.",
+   "en": "The problem: anyone can answer and say, it is me. There is no proof. So an attacker on the same Wi-Fi steps into the middle."
+  },
+  {
+   "id": "nat1",
+   "say": "وآخر حتة: البيت فيه عشرين جهاز، وال ISP مديك عنوان واحد بس. إزاي؟ NAT.",
+   "en": "Last piece: a home has twenty devices and the provider gives one address. How? NAT.",
+   "speak": "وآخر حتة: البيت فيه عشرين جهاز، وال آي إس بي مديك عنوان واحد بس. إزاي؟ نات."
+  },
+  {
+   "id": "nat2",
+   "say": "ال router بيدي كل جهاز عنوان private جوه، ولما يبعت بره، يبدل العنوان وال port ويكتب ده في جدول.",
+   "en": "The router gives each device a private address inside. When it sends outside, the router swaps address and port and notes it in a table."
+  },
+  {
+   "id": "nat3",
+   "say": "فالرد يعرف يرجع لمين. واللي جاي من بره من غير طلب، ملوش سطر في الجدول، فيترمي.",
+   "en": "So the reply finds its way back. A message from outside that nobody asked for has no line in the table, and is dropped."
+  },
+  {
+   "id": "nat4",
+   "say": "بس NAT مش حماية كاملة. لو جهاز جوه اتصل بالمهاجم، أو فتحت port forwarding، الباب اتفتح.",
+   "en": "But NAT is not real protection. If a device inside calls the attacker, or you open port forwarding, the door is open.",
+   "speak": "بس نات مش حماية كاملة. لو جهاز جوه اتصل بالمهاجم، أو فتحت port forwarding، الباب اتفتح."
+  },
+  {
+   "id": "def1",
+   "say": "طب الحماية؟ القاعدة: اعتبر الشبكة في النص عدو. تشفير وإثبات من الطرف للطرف، وده TLS، ودرسه الجاي.",
+   "en": "The defence? Assume the network in between is hostile. Encrypt and prove identity from end to end. That is TLS, the next lesson.",
+   "speak": "طب الحماية؟ القاعدة: اعتبر الشبكة في النص عدو. تشفير وإثبات من الطرف للطرف، وده تي إل إس، ودرسه الجاي."
+  },
+  {
+   "id": "def2",
+   "say": "وفي البيت والشركة: switches تمنع ARP المزيف، و DNSSEC بيوقع الردود، وتقفل أي port مش محتاجه.",
+   "en": "At home and at work: switches that block fake ARP, DNSSEC that signs answers, and every unneeded port closed.",
+   "speak": "وفي البيت والشركة: switches تمنع آرب المزيف، و دي إن إس سِك بيوقع الردود، وتقفل أي port مش محتاجه."
+  },
+  {
+   "id": "def3",
+   "say": "وكل حل ليه تمن: DNSSEC بيثبت الرد صح، بس مش بيخبي سؤالك. و TLS بيخبي المحتوى، بس مش مين بتكلم.",
+   "en": "Each has a limit: DNSSEC proves an answer is genuine but does not hide your question. TLS hides content, not who you talk to.",
+   "speak": "وكل حل ليه تمن: دي إن إس سِك بيثبت الرد صح، بس مش بيخبي سؤالك. و تي إل إس بيخبي المحتوى، بس مش مين بتكلم."
+  },
+  {
+   "id": "real1",
+   "say": "مثال من شغلك: جهاز قياس في المعمل عليه web page بباسورد default. متوصل على نفس شبكة الكلية.",
+   "en": "An example from your world: a lab instrument with a web page and a default password, on the same network as the faculty."
+  },
+  {
+   "id": "real2",
+   "say": "أي حد على الشبكة يلاقي ال port المفتوح في دقايق. الحل: VLAN لوحده، وباسورد جديد، ومن غير port forwarding.",
+   "en": "Anyone on that network finds the open port in minutes. The fix: its own VLAN, a new password, and no port forwarding."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: packets ليها عنوان، وrouters بتوصلها، و ports بتختار البرنامج.",
+   "en": "So: packets carry addresses, routers deliver them, and ports choose the program."
+  },
+  {
+   "id": "recap2",
+   "say": "و BGP و DNS و ARP اتصمموا على الثقة. فمتثقش في الطريق.",
+   "en": "BGP, DNS and ARP were designed on trust. So do not trust the road.",
+   "speak": "و بي جي بي و دي إن إس و آرب اتصمموا على الثقة. فمتثقش في الطريق."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، واعمل التمرين على جهازك إنت بس.",
+   "en": "Now read the lesson, and do the exercise on your own machine only."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "udp2",
+   "q": "Why is it easier to forge the sender address with UDP than with TCP?",
+   "options": [
+    "UDP packets are encrypted, so nobody can check them",
+    "UDP has no handshake that the true owner must answer",
+    "UDP uses port numbers and TCP does not use any",
+    "UDP packets are too small to carry a sender address"
+   ],
+   "answer": 1,
+   "why": "TCP needs a reply to reach the claimed address before data flows. UDP just sends."
+  },
+  {
+   "after": "arp3",
+   "q": "Why can a laptop on your Wi-Fi pretend to be the router?",
+   "options": [
+    "ARP accepts an answer without any proof",
+    "The router password is sent in every packet",
+    "All laptops share one MAC address",
+    "NAT gives every laptop the router address"
+   ],
+   "answer": 0,
+   "why": "ARP was designed for a friendly cable."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "netarch-1",
+   "q": "What does a router decide for each packet?",
+   "options": [
+    "The whole path to the destination",
+    "Only the next step towards it",
+    "Whether the content is honest",
+    "Which program will receive it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Routing is hop by hop. No router holds the whole road."
+  },
+  {
+   "id": "netarch-2",
+   "q": "What does an open port tell an attacker?",
+   "options": [
+    "That a program is waiting to be spoken to",
+    "That the machine has no password at all",
+    "That the traffic on it is not encrypted",
+    "That the machine is directly on the internet"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Each open port is a program that must handle whatever arrives."
+  },
+  {
+   "id": "netarch-3",
+   "q": "You typed the right name but landed on a false server. What is a likely cause?",
+   "options": [
+    "A forged or poisoned DNS answer",
+    "A TCP packet that arrived late",
+    "Too many devices behind NAT",
+    "An IPv6 address that is too long"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The name is turned into an address before anything else happens."
+  },
+  {
+   "id": "netarch-4",
+   "q": "Why is NAT not a firewall?",
+   "options": [
+    "It only works with IPv6 addresses",
+    "It encrypts traffic but cannot filter it",
+    "Connections started from inside still pass out and back",
+    "It forgets every table entry after one packet"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "Malware inside simply calls out. NAT lets the reply in."
+  },
+  {
+   "id": "netarch-5",
+   "q": "What does DNSSEC add, and what does it not?",
+   "options": [
+    "It proves an answer is genuine, but does not hide the question",
+    "It hides the question, but cannot prove the answer",
+    "It does both, and also hides which sites you visit",
+    "It does neither, it only makes lookups faster"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Integrity and secrecy are different properties."
+  }
+ ]
+}

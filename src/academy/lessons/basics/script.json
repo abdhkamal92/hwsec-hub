@@ -1,0 +1,311 @@
+{
+ "id": "basics",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "عندك سيرفر صغير في البيت عليه ملفات ال PhD. هل هو آمن؟",
+   "en": "You have a small server at home with your PhD files. Is it secure?"
+  },
+  {
+   "id": "hook2",
+   "say": "السؤال ده ملوش إجابة، لحد ما تقول: آمن من إيه؟ ومن مين؟",
+   "en": "That question has no answer until you say: secure against what, and against whom?"
+  },
+  {
+   "id": "hook3",
+   "say": "السؤال ده ملوش إجابة بنعم أو لأ. لازم الأول كلمات محددة: بنحمي إيه، ومن إيه، وفين. دي اللغة اللي هنستخدمها في كل الدروس.",
+   "en": "That question has no yes or no answer. First you need precise words: what we protect, from what, and where. This is the language of every lesson."
+  },
+  {
+   "id": "title",
+   "say": "الدرس ده بيديك الأربع كلمات اللي هنستخدمهم في كل الأكاديمية.",
+   "en": "This lesson gives you the four ideas used throughout the Academy."
+  },
+  {
+   "id": "cia1",
+   "say": "الأولى CIA، ومعناها مش المخابرات. تلات خواص: Confidentiality و Integrity و Availability.",
+   "en": "The first is CIA, not the agency: three properties, confidentiality, integrity and availability.",
+   "speak": "الأولى سي آي إيه، ومعناها مش المخابرات. تلات خواص: Confidentiality و Integrity و Availability."
+  },
+  {
+   "id": "cia2",
+   "say": "Confidentiality: محدش يقرا اللي مش من حقه. يعني رسالتك متتقريش.",
+   "en": "Confidentiality: nobody reads what is not theirs. Your draft paper is not read by others."
+  },
+  {
+   "id": "cia2b",
+   "say": "مثال: لابتوب اتسرق والـ disk مش متشفر. اللي سرقه يقرا الداتا من غير ما يعرف الباسورد بتاعك أصلًا.",
+   "en": "For example, a stolen laptop with an unencrypted disk: the thief reads the data without ever knowing your password."
+  },
+  {
+   "id": "cia3",
+   "say": "Integrity: محدش يغير من غير ما يتعرف. نتايج القياس متتعدلش في السر.",
+   "en": "Integrity: nothing is changed unnoticed. Measurement results are not quietly edited."
+  },
+  {
+   "id": "cia3b",
+   "say": "ودي ساعات أخطر من السرقة: رقم في ملف القياسات يتغير من غير ما حد ياخد باله، وتكتب عليه ورقة كاملة.",
+   "en": "This can be worse than theft: one number in a measurement file changes unnoticed, and you write a whole paper on it."
+  },
+  {
+   "id": "cia4",
+   "say": "Availability: الحاجة موجودة لما تحتاجها. يوم التسليم، الملفات تفتح.",
+   "en": "Availability: it is there when you need it. On the submission day the files open."
+  },
+  {
+   "id": "cia4b",
+   "say": "مثال: الـ disk باظ قبل ميعاد تسليم الرسالة بيوم، ومفيش نسخة. محدش سرق حاجة، بس إنت خسرتها.",
+   "en": "For example, the disk dies the day before the thesis deadline and there is no copy. Nobody stole anything, yet you lost it."
+  },
+  {
+   "id": "cia5",
+   "say": "وكل هجوم بيضرب واحدة أو أكتر. ال ransomware بيضرب ال availability، ولو سرق نسخة، ال confidentiality كمان.",
+   "en": "Every attack hits one or more. Ransomware hits availability, and confidentiality too if it took a copy."
+  },
+  {
+   "id": "surf1",
+   "say": "التانية: attack surface. كل نقطة المهاجم يقدر يلمس منها النظام.",
+   "en": "The second is the attack surface: every point where an attacker can touch the system."
+  },
+  {
+   "id": "surf1b",
+   "say": "مش بس من الإنترنت. أي حاجة بتستقبل input: ملف بتفتحه، و USB بتوصلها، و Bluetooth، وتحديث بينزل لوحده.",
+   "en": "Not only from the internet. Anything that takes input: a file you open, a USB stick you plug in, Bluetooth, an update that installs itself."
+  },
+  {
+   "id": "surf2",
+   "say": "في السيرفر بتاعك: ال port المفتوح، وصفحة ال login، وال USB، والباسورد اللي عندك، وإنت نفسك.",
+   "en": "On your server: an open port, a login page, a USB socket, the password you hold, and you yourself."
+  },
+  {
+   "id": "surf2b",
+   "say": "حتى إنت جزء منه: رسالة تقنعك تدوس على لينك، أو تقول كود التأكيد لحد في التليفون.",
+   "en": "You are part of it too: a message that persuades you to click a link, or to read a confirmation code to someone on the phone."
+  },
+  {
+   "id": "surf3",
+   "say": "وكل ما تضيف خدمة، السطح يكبر. أسهل حماية إنك تقفل اللي مش بتستخدمه.",
+   "en": "Each service you add enlarges it. The cheapest defence is closing what you do not use."
+  },
+  {
+   "id": "tb1",
+   "say": "التالتة: trust boundary. خط على الرسمة، الداتا لما تعديه بتروح من مكان مش واثق فيه لمكان واثق فيه.",
+   "en": "The third is the trust boundary: a line in the drawing where data passes from a less trusted place to a more trusted one."
+  },
+  {
+   "id": "tb1b",
+   "say": "ليه الخط ده مهم؟ لإن أي داتا جاية من الناحية اليمين أو الشمال الأقل ثقة، ممكن يكون مهاجم هو اللي كتبها بالظبط.",
+   "en": "Why does the line matter? Because any data arriving from the less trusted side may have been written, byte for byte, by an attacker."
+  },
+  {
+   "id": "tb2",
+   "say": "من الإنترنت للسيرفر، من الملف اللي نزلته للبرنامج، من ال user space لل kernel.",
+   "en": "From the internet to the server, from a downloaded file into a program, from user space into the kernel."
+  },
+  {
+   "id": "tb2b",
+   "say": "والشريحة كمان فيها نفس الفكرة: الـ secure world مبيثقش في الـ normal world، حتى وهم على نفس السيليكون.",
+   "en": "A chip has the same idea: the secure world does not trust the normal world, even on the same silicon."
+  },
+  {
+   "id": "tb3",
+   "say": "والقاعدة: عند كل خط، اتأكد: مين؟ ومسموح؟ والداتا سليمة الشكل؟",
+   "en": "The rule: at each line check who it is, whether it is allowed, and whether the data is well formed."
+  },
+  {
+   "id": "tm1",
+   "say": "الرابعة: threat model. أربع أسئلة بسيطة.",
+   "en": "The fourth is the threat model: four simple questions."
+  },
+  {
+   "id": "tm1b",
+   "say": "ومش محتاج برنامج ولا خبير. ورقة، ورسمة صناديق وأسهم لنظامك، ونص ساعة.",
+   "en": "You need no tool and no expert: a sheet of paper, a drawing of boxes and arrows of your system, and half an hour."
+  },
+  {
+   "id": "tm2",
+   "say": "إحنا بنبني إيه؟ وإيه اللي ممكن يغلط؟",
+   "en": "What are we building? And what can go wrong?"
+  },
+  {
+   "id": "tm3",
+   "say": "وهنعمل إيه فيه؟ وهل عملنا شغل كويس؟",
+   "en": "What will we do about it? And did we do a good job?"
+  },
+  {
+   "id": "ex1",
+   "say": "نطبق. بنبني: سيرفر ملفات. الأصول: الأبحاث، والبيانات، وحسابك.",
+   "en": "Apply it. We build a file server. The assets: the research, the data and your account."
+  },
+  {
+   "id": "ex2",
+   "say": "المهاجم المحتمل: برنامج بيمسح الإنترنت، وحد على نفس الشبكة، وحرامي لابتوب.",
+   "en": "The likely attackers: a program scanning the internet, someone on the same network, a laptop thief."
+  },
+  {
+   "id": "ex2b",
+   "say": "كل واحد من دول قدرته مختلفة: الـ scanner بيجرب على الكل، والجار معاه الواي فاي، والحرامي معاه الجهاز نفسه.",
+   "en": "Each has a different ability: a scanner tries everyone, a neighbour has your Wi-Fi, a thief has the machine itself."
+  },
+  {
+   "id": "ex3",
+   "say": "اللي ممكن يغلط: باسورد ضعيف، و port مفتوح، وهارد يبوظ، وملف خبيث.",
+   "en": "What can go wrong: a weak password, an open port, a dead disk, a malicious file."
+  },
+  {
+   "id": "ex4",
+   "say": "القرار: مفيش port للعالم، ادخل ب VPN ومفتاح، شفر الهارد، ونسخة احتياطية مفصولة.",
+   "en": "The decisions: no port open to the world, enter by VPN with a key, encrypt the disk, keep a detached backup.",
+   "speak": "القرار: مفيش port للعالم، ادخل ب في بي إن ومفتاح، شفر الهارد، ونسخة احتياطية مفصولة."
+  },
+  {
+   "id": "ex4b",
+   "say": "كل قرار مربوط بحاجة ممكن تحصل. ولو قرار مش مربوط بحاجة، غالبًا بتضيع وقتك.",
+   "en": "Every decision is tied to something that can go wrong. A decision tied to nothing is probably wasted effort."
+  },
+  {
+   "id": "ex5",
+   "say": "ومش هنشتري حماية ضد مخابرات دولة. مش في ال model، وتمنها أكبر من اللي بنحميه.",
+   "en": "We do not buy protection against a state agency. It is not in the model, and it costs more than what we protect."
+  },
+  {
+   "id": "risk1",
+   "say": "والأولويات بالمخاطرة: احتمال إنه يحصل، مضروب في حجم الضرر. تقريبًا، مش معادلة دقيقة.",
+   "en": "Priorities follow risk: how likely, times how much damage. Roughly, not an exact formula."
+  },
+  {
+   "id": "risk1b",
+   "say": "الأرقام دي تقديرية، مش قياس. الهدف منها ترتيب الشغل، مش إنك تحسب احتمال بدقة.",
+   "en": "These are estimates, not measurements. They are for ordering the work, not for computing an exact probability."
+  },
+  {
+   "id": "risk2",
+   "say": "هارد بيبوظ: احتمال عالي وضرر كبير. النسخة الاحتياطية الأول، قبل أي حاجة فخمة.",
+   "en": "A failing disk is likely and costly. The backup comes first, before anything fancy."
+  },
+  {
+   "id": "risk2b",
+   "say": "ولما تخلص، جرب: رجّع ملف من النسخة الاحتياطية بجد. نسخة عمرك ما جربتها مش مضمونة.",
+   "en": "When done, test it: actually restore a file from the backup. A copy never tested cannot be relied on."
+  },
+  {
+   "id": "risk3",
+   "say": "وال threat model ورقة بتتحدث. كل ما النظام يتغير، اسأل الأربع أسئلة تاني.",
+   "en": "A threat model is a living page. Whenever the system changes, ask the four questions again."
+  },
+  {
+   "id": "recap1",
+   "say": "يبقى: CIA هي اللي بتحميه، وال attack surface هو منين هيتلمس.",
+   "en": "So: CIA is what you protect, the attack surface is where it can be touched.",
+   "speak": "يبقى: سي آي إيه هي اللي بتحميه، وال attack surface هو منين هيتلمس."
+  },
+  {
+   "id": "recap2",
+   "say": "وال trust boundary مكان التأكد، وال threat model هو القرار.",
+   "en": "The trust boundary is where you check, the threat model is how you decide."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، واكتب صفحة واحدة لسيرفرك إنت.",
+   "en": "Now read the lesson, and write one page for your own server."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "cia5",
+   "q": "Someone silently edits a results file. Which property is broken?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "None of them"
+   ],
+   "answer": 1,
+   "why": "The data was changed without anyone knowing."
+  },
+  {
+   "after": "tb3",
+   "q": "Where should input be checked?",
+   "options": [
+    "Only where it is finally displayed",
+    "Where it crosses into a more trusted part",
+    "Nowhere, if the sender seems friendly",
+    "Only when something has already failed"
+   ],
+   "answer": 1,
+   "why": "The boundary is the place for the check."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "basics-1",
+   "q": "A server is down on the day of a deadline. Which property was lost?",
+   "options": [
+    "Availability",
+    "Confidentiality",
+    "Integrity",
+    "Authenticity"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It was not there when needed."
+  },
+  {
+   "id": "basics-2",
+   "q": "What is the attack surface of a system?",
+   "options": [
+    "The physical size of the machine and its case",
+    "All points where an attacker can interact with it",
+    "The list of attacks that were seen in the past",
+    "The number of users who have an account on it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Fewer points mean fewer chances."
+  },
+  {
+   "id": "basics-3",
+   "q": "What is a trust boundary?",
+   "options": [
+    "Where data passes between parts with different trust",
+    "The outer wall of the building that holds the server",
+    "The limit on how long a password is allowed to be",
+    "A rule saying that everything inside can be trusted"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Checks belong there."
+  },
+  {
+   "id": "basics-4",
+   "q": "Which is the first question of a threat model?",
+   "options": [
+    "What are we building?",
+    "Which product should we buy?",
+    "Who do we blame?",
+    "How fast is the server?"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "You cannot protect what you have not described."
+  },
+  {
+   "id": "basics-5",
+   "q": "Why is a backup often ahead of a costly defence?",
+   "options": [
+    "The risk it covers is both likely and damaging",
+    "It stops all intruders",
+    "It hides the files from thieves",
+    "It is required by every law"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Spend where likelihood times damage is large."
+  }
+ ]
+}
