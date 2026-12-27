@@ -1,5 +1,41 @@
 This reading assumes no networking background. It starts from what a network is, follows one web request through it, and only then asks where an attacker can stand. You need nothing from earlier lessons except the idea of a secret that must not travel in the open (lesson 0.1).
 
+## Start from zero
+**What and why.** A network is two or more machines that can send each other data. Without one, moving a file means carrying it. The **internet** is many separate networks joined together.
+
+**An analogy.** Think of post. You write a letter, put it in an envelope with an address, and hand it to the nearest post office. No office knows the whole journey. Each one only decides where the letter goes next. *Where the analogy breaks:* a network cuts one message into thousands of small pieces, delivers them in milliseconds, may lose some without telling you, and anyone on the way can copy a letter that is not sealed.
+
+**The parts, and how they work together.**
+- Your **device** (laptop, phone, instrument) has a network card with a **MAC address**, used only between direct neighbours.
+- A **switch** or Wi-Fi **access point** connects the devices of one local network.
+- A **router** connects your network to other networks. At home, one box is usually switch, access point and router together.
+- A **server** is a program that waits to be asked. A **client** is the program that asks.
+
+**How it works, step by step,** when you open `example.com`:
+1. Your device needs a number, not a name, so it asks **DNS** for the address.
+2. DNS answers with an **IP address**, such as `203.0.113.80`.
+3. Your data is wrapped in envelopes: a **port** number (which program), inside an IP address (which machine), inside a MAC address (which neighbour next).
+4. Each router reads the IP address and passes the packet one hop further.
+5. The server's program on that port receives it and answers the same way back.
+
+**Words used in this lesson.**
+| Word | Meaning |
+| Packet | one small piece of data with its addresses |
+| Protocol | an agreed set of rules for a conversation |
+| IP address | the number of a machine on a network |
+| Port | a number that picks one program on the machine |
+| TCP | a protocol that sets up a connection, keeps the order and resends what is lost |
+| UDP | a protocol that sends without setting up anything |
+| DNS | Domain Name System: turns names into IP addresses |
+| MAC address | the address of a network card, used on the local network only |
+| ARP | asks the local network which MAC address has a given IP address |
+| NAT | Network Address Translation: many private addresses share one public one |
+| BGP | Border Gateway Protocol: large networks tell each other which addresses they can reach |
+| VLAN | one physical network split into separate logical ones |
+| VPN | an encrypted path to a gateway (lesson 1.3) |
+
+Everything below first repeats this journey in more detail. Attacks come only after it.
+
 ## What it is and why it exists
 A network lets any machine send data to any other. Two engineering choices make it scale. Data is cut into **packets**, each with a header that says where it came from and where it goes, so many conversations share one cable. And the work is split into **layers**, each doing one job and trusting the layer below to carry its bytes.
 
