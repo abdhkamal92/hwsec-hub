@@ -31,6 +31,25 @@ describe('slide models', () => {
     expect(S.delayAt(0.65)).toBeCloseTo(1.59, 2)
     expect(S.hitChance(40, 604800e7)).toBeCloseTo(0.996, 3)
   })
+  it('passwords, alarms and attack trees', () => {
+    expect(S.crackTime(26, 8, 1e10)).toBeCloseTo(10.4, 1)
+    expect(S.anyFalseMatch(1e-5, 2000)).toBeCloseTo(0.0198, 4)
+    expect(S.alarms(1e6, 10, 0.99, 1e-3).share).toBeCloseTo(0.0098, 4)
+    expect([S.treeCost({}), S.treeCost({ mask: true }), S.treeCost({ flash: true }), S.treeCost({ flash: true, debug: true }), S.treeCost({ flash: true, debug: true, mask: true })].map((t) => t.cost)).toEqual([200, 200, 1050, 15000, 60000])
+  })
+  it('AES and SHA-256 give the published values', () => {
+    const h = (a: number[]) => a.map((v) => v.toString(16).padStart(2, '0')).join('')
+    expect(h(S.aesRounds(S.AES_KEY, Array.from({ length: 16 }, (_, i) => i * 17))[10])).toBe('69c4e0d86a7b0430d8cdb78070b4c55a') // FIPS 197, appendix C.1
+    expect(S.hex(S.sha256(S.bytes('abc')))).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
+    expect(S.hex(S.sha256(S.bytes('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq')))).toBe('248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1')
+    const m = S.bytes('secret message'), pad = S.shaPad(m.length), more = S.bytes('!')
+    expect(S.sha256(more, S.sha256(m), m.length + pad.length)).toEqual(S.sha256([...m, ...pad, ...more]))
+    const one = Array(16).fill(0), a = S.aesRounds(S.AES_KEY, one), b = S.aesRounds(S.AES_KEY, [128, ...one.slice(1)])
+    expect([0, 1, 2].map((r) => a[r].filter((v, i) => v !== b[r][i]).length)).toEqual([1, 4, 16])
+    expect(S.csaLevels(7)).toEqual([7, 5, 4, 3, 2]); expect(S.csaLevels(6)).toEqual([6, 4, 3, 2])
+    expect(Math.log2(S.collision(32, 96))).toBeCloseTo(-33, 5)
+    expect(S.byteEntropy(0.5).shannon).toBeCloseTo(5, 1); expect(S.byteEntropy(0.5).min).toBe(1)
+  })
   it('the arbiter model equals the race', () => {
     const chip = S.makeChip(8, 97)
     for (let c = 0; c < 256; c++) { const bits = Array.from({ length: 8 }, (_, i) => (c >> i) & 1), p = S.race(chip, bits)[8]; expect(S.dot(S.weightsOf(chip), S.phi(bits))).toBeCloseTo(p.top - p.bot, 9) }

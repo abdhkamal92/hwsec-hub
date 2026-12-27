@@ -161,3 +161,53 @@ export function Cases({ cases }: { cases: Case[] }) {
   )
 }
 export const big = (v: number) => (v < 1e4 ? Math.round(v).toLocaleString('en') : v < 1e6 ? `${Math.round(v / 1e3)}k` : v < 1e9 ? `${(v / 1e6).toPrecision(2)}M` : <>10<sup>{Math.floor(Math.log10(v))}</sup></>)
+
+export type Msg = [from: number, to: number, label: ReactNode, t?: Tone]
+/** A protocol: one lane for each party, one arrow for each message. Messages after `upto` are not drawn yet. */
+export function Lanes({ actors, msgs, upto = msgs.length, w = 760, gap = 58 }: { actors: [name: string, t: Tone][]; msgs: Msg[]; upto?: number; w?: number; gap?: number }) {
+  const n = actors.length, X = (i: number) => (n === 1 ? w / 2 : 95 + (i * (w - 190)) / (n - 1)), h = 66 + msgs.length * gap
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full" role="img" aria-label={`Messages between ${actors.map((a) => a[0]).join(', ')}`}>
+      {actors.map(([name, t], i) => <g key={name}><line x1={X(i)} x2={X(i)} y1={44} y2={h} stroke="var(--d-line)" strokeWidth={2} /><rect x={X(i) - 90} y={4} width={180} height={40} rx={9} fill={tint(t, 24)} stroke={tone(t)} /><Txt x={X(i)} y={30} size={17} b>{name}</Txt></g>)}
+      {msgs.slice(0, upto).map(([a, b, label, t = 'hue'], i) => {
+        const y = 92 + i * gap, d = Math.sign(b - a), end = X(b) - d * 4
+        if (!d) return <g key={i}><circle cx={X(a)} cy={y - 6} r={7} fill={tone(t)} /><Txt x={X(a) + (a === n - 1 ? -16 : 16)} y={y} a={a === n - 1 ? 'end' : 'start'} c={tone(t)} b>{label}</Txt></g>
+        return <g key={i}><line x1={X(a)} x2={end - d * 8} y1={y} y2={y} stroke={tone(t)} strokeWidth={2.5} /><path d={`M${end} ${y}l${-d * 12} -6v12z`} fill={tone(t)} /><Txt x={(X(a) + X(b)) / 2} y={y - 9} c={tone(t)} b>{label}</Txt></g>
+      })}
+    </svg>
+  )
+}
+
+/** Rows against columns: 2 = yes, 1 = partly, 0 = no. A click explains the cell. */
+export function Matrix({ rows, cols, cells, words = ['no', 'partly', 'yes'], why, corner = '', first = 210, start = [0, 0] }: { rows: string[]; cols: string[]; cells: number[][]; words?: [string, string, string]; why: Record<string, string>; corner?: string; first?: number; start?: [number, number] }) {
+  const [[r, c], set] = useState<[number, number]>(start)
+  const v = cells[r][c], t: Tone = v === 2 ? 'green' : v === 1 ? 'gold' : 'red'
+  return (
+    <Stack gap={14}>
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `${first}px repeat(${cols.length}, minmax(0, 1fr))` }}>
+        <span className="self-end" style={{ fontSize: 15, color: 'var(--d-mut)' }}>{corner}</span>{cols.map((x) => <span key={x} className="self-end pb-1 text-center font-semibold" style={{ fontSize: 16, lineHeight: 1.2 }}>{x}</span>)}
+        {rows.map((x, i) => [<span key={x} className="flex items-center font-semibold" style={{ fontSize: 17, lineHeight: 1.2 }}>{x}</span>, ...cols.map((y, j) => { const f = cells[i][j], on = i === r && j === c; return <button key={x + y} onClick={() => set([i, j])} aria-pressed={on} aria-label={`${x}, ${y}: ${words[f]}`} className="h-11 rounded-lg border-2 font-semibold" style={{ fontSize: 16, borderColor: on ? 'var(--d-text)' : 'transparent', background: f === 2 ? tint('green', 42) : f === 1 ? tint('gold', 28) : tint('red', 16) }}>{words[f]}</button> })])}
+      </div>
+      <div className="rounded-xl px-5 py-3" style={{ background: tint(t, 14) }} aria-live="polite"><P size={19}><b>{rows[r]}, {cols[c].toLowerCase()}:</b> {why[`${r}.${c}`] ?? why[`${r}`]}</P></div>
+    </Stack>
+  )
+}
+
+/** Boxes in a row, each opening its fact sheet. */
+export function Chain({ items, start = 0 }: { items: { name: string; note: string; t: Tone; facts: [string, ReactNode][] }[]; start?: number }) {
+  const [i, set] = useState(start)
+  return (
+    <Stack center gap={26}>
+      <div className="flex items-stretch gap-2">{items.map((x, j) => (
+        <button key={x.name} onClick={() => set(j)} aria-pressed={i === j} className="min-w-0 flex-1 rounded-xl border-2 px-2 py-5 text-center" style={{ borderColor: i === j ? tone(x.t) : 'transparent', background: tint(x.t, i === j ? 30 : 15) }}><b className="block" style={{ fontSize: 18, lineHeight: 1.2 }}>{x.name}</b><span className="mt-1.5 block" style={{ fontSize: 15, lineHeight: 1.25, color: 'var(--d-mut)' }}>{x.note}</span></button>))}</div>
+      <div className="rounded-2xl px-7 py-5" style={{ background: 'var(--d-card)' }} aria-live="polite"><h3 className="font-display font-bold" style={{ fontSize: 24, color: tone(items[i].t) }}>{items[i].name}</h3><dl className="mt-3 grid gap-x-8 gap-y-3" style={{ gridTemplateColumns: `repeat(${items[i].facts.length}, minmax(0, 1fr))` }}>{items[i].facts.map(([k, v]) => <div key={k}><dt style={{ fontSize: 15, color: 'var(--d-mut)' }}>{k}</dt><dd style={{ fontSize: 18, lineHeight: 1.4 }}>{v}</dd></div>)}</dl></div>
+    </Stack>
+  )
+}
+/** The last content slide: what to remember on the left, formulas on the right. */
+export const Summary = ({ points, formulas }: { points: ReactNode[]; formulas: [string, ReactNode][] }) => (
+  <Split cols="minmax(0, 1fr) 520px" gap={44}>
+    <Stack center><Points size={21} gap={16} items={points} /></Stack>
+    <Stack center gap={14}><Dim>Formulas to keep</Dim>{formulas.map(([a, b]) => <div key={a} className="flex items-baseline justify-between gap-4 border-b pb-2" style={{ borderColor: 'var(--d-line)' }}><span style={{ fontSize: 17, color: 'var(--d-mut)' }}>{a}</span><Eq size={21}>{b}</Eq></div>)}</Stack>
+  </Split>
+)

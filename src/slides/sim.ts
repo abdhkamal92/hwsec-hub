@@ -118,3 +118,89 @@ export function keyDesign(ber: number, rep: number, code: (typeof CODES)[number]
 }
 /** Best guess for a bit sampled from a square wave whose phase has spread `s` (standard deviation in periods). */
 export function phaseGuess(s: number) { let p = 0; for (let n = -12; n <= 12; n++) p += normalCdf((n + 0.25) / s) - normalCdf((n - 0.25) / s); return Math.max(0.5, Math.min(1, p)) }
+
+/* ---- module 0 ---- */
+/** Guesses per second of one RTX 4090. The first is measured (hashcat 6.2.6); the others are scaled from its measured rate to the settings OWASP recommends. */
+export const RATES: [name: string, perSecond: number][] = [
+  ['SHA-256, once', 2.2e10],
+  ['PBKDF2, 600,000 rounds', (8.8657e6 * 999) / 6e5],
+  ['bcrypt, cost 10', (184000 * 32) / 1024],
+  ['scrypt, N = 2¹⁷', (7126 * 16384) / 131072],
+]
+export const ALPHABETS: [name: string, size: number][] = [['digits', 10], ['a to z', 26], ['a to z, A to Z, 0 to 9', 62], ['all 95 printable', 95], ['random words, list of 7,776', 7776]]
+/** Average seconds until a random password is found. */
+export const crackTime = (size: number, length: number, rate: number) => size ** length / 2 / rate
+export const anyFalseMatch = (fmr: number, n: number) => -Math.expm1(n * Math.log1p(-fmr))
+/** Alarms in a day: true ones, false ones, and the share that is real. */
+export function alarms(events: number, attacks: number, detect: number, falseRate: number) { const hit = attacks * detect, wrong = (events - attacks) * falseRate; return { hit, wrong, share: hit / (hit + wrong) } }
+
+/* ---- module 1 ---- */
+/** A pulse from cycle `at`, `width` cycles long: does it cover the same instruction in both cores, the second one `delay` cycles later? */
+export const pulseHits = (width: number, delay: number) => ({ a: true, b: delay < width })
+/** The attack tree of the threat-model reading: OR takes the minimum, AND the sum. */
+export function treeCost(fix: { flash?: boolean; debug?: boolean; mask?: boolean }) {
+  const paths: [string, number][] = [['Power analysis of the AES', fix.mask ? 150000 : 15000], ['Read the external flash', fix.flash ? Infinity : 200], ['Debug port: find pads + break password', fix.debug ? Infinity : 50 + 1000], ['Open the package + probe the bus', 60000]]
+  return { paths, cost: Math.min(...paths.map((p) => p[1])) }
+}
+/** One day of household power in watts, one value a minute (invented). */
+export function dayLoad() {
+  const r = rng(11), use: [from: number, to: number, w: number][] = [[395, 402, 2000], [405, 425, 900], [430, 436, 1200], [780, 800, 1500], [1080, 1125, 2200], [1130, 1260, 180], [1150, 1154, 2000], [1290, 1300, 1100]]
+  return Array.from({ length: 1440 }, (_, m) => 90 + (m % 47 < 16 ? 110 : 0) + (m > 1070 && m < 1390 ? 120 : 0) + use.reduce((s, [a, b, w]) => s + (m >= a && m < b ? w : 0), 0) + 12 * r.gauss())
+}
+export const averaged = (v: number[], step: number) => Array.from({ length: Math.ceil(v.length / step) }, (_, i) => { const s = v.slice(i * step, (i + 1) * step); return s.reduce((a, b) => a + b, 0) / s.length })
+
+/* ---- module 2 ---- */
+const xt = (a: number) => ((a << 1) ^ (a & 0x80 ? 0x11b : 0)) & 255
+function expand(key: ArrayLike<number>) {
+  const w = Array.from({ length: 4 }, (_, i) => Array.from({ length: 4 }, (_, j) => key[4 * i + j]))
+  for (let i = 4, rc = 1; i < 44; i++) {
+    let t = [...w[i - 1]]
+    if (i % 4 === 0) { t = [SBOX[t[1]] ^ rc, SBOX[t[2]], SBOX[t[3]], SBOX[t[0]]]; rc = xt(rc) }
+    w.push(t.map((v, j) => v ^ w[i - 4][j]))
+  }
+  return Array.from({ length: 11 }, (_, r) => w.slice(4 * r, 4 * r + 4).flat())
+}
+/** AES-128. Returns the state after the first key addition and after each of the 10 rounds; the last one is the ciphertext. */
+export function aesRounds(key: ArrayLike<number>, block: ArrayLike<number>): number[][] {
+  const rk = expand(key), out = [Array.from(block, (v, i) => v ^ rk[0][i])]
+  for (let r = 1; r <= 10; r++) {
+    const p = out[r - 1], s = Array.from({ length: 16 }, (_, i) => SBOX[p[(i + 4 * (i % 4)) % 16]]) // SubBytes and ShiftRows
+    if (r < 10) for (let c = 0; c < 16; c += 4) { const a = s.slice(c, c + 4); for (let j = 0; j < 4; j++) s[c + j] = xt(a[j]) ^ xt(a[(j + 1) % 4]) ^ a[(j + 1) % 4] ^ a[(j + 2) % 4] ^ a[(j + 3) % 4] }
+    out.push(s.map((v, i) => v ^ rk[r][i]))
+  }
+  return out
+}
+export const AES_KEY = Array.from({ length: 16 }, (_, i) => i)
+const block = (a: number, b: number) => [a, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, b >> 8, b & 255]
+/** A picture of small numbers, one per block, encrypted with AES. Shown is the first byte of each ciphertext block. */
+export const ecb = (pic: number[]) => { const seen = new Map<number, number>(); return pic.map((v) => { if (!seen.has(v)) seen.set(v, aesRounds(AES_KEY, Array(16).fill(v))[10][0]); return seen.get(v)! }) }
+export const ctr = (pic: number[], nonce: number) => pic.map((v, i) => v ^ aesRounds(AES_KEY, block(nonce, i))[10][0])
+
+const K = Uint32Array.from('428a2f98 71374491 b5c0fbcf e9b5dba5 3956c25b 59f111f1 923f82a4 ab1c5ed5 d807aa98 12835b01 243185be 550c7dc3 72be5d74 80deb1fe 9bdc06a7 c19bf174 e49b69c1 efbe4786 0fc19dc6 240ca1cc 2de92c6f 4a7484aa 5cb0a9dc 76f988da 983e5152 a831c66d b00327c8 bf597fc7 c6e00bf3 d5a79147 06ca6351 14292967 27b70a85 2e1b2138 4d2c6dfc 53380d13 650a7354 766a0abb 81c2c92e 92722c85 a2bfe8a1 a81a664b c24b8b70 c76c51a3 d192e819 d6990624 f40e3585 106aa070 19a4c116 1e376c08 2748774c 34b0bcb5 391c0cb3 4ed8aa4a 5b9cca4f 682e6ff3 748f82ee 78a5636f 84c87814 8cc70208 90befffa a4506ceb bef9a3f7 c67178f2'.split(' '), (x) => parseInt(x, 16))
+const IV = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]
+export const shaPad = (length: number) => { const p = [0x80, ...Array((119 - (length % 64)) % 64).fill(0)], bits = length * 8; return [...p, 0, 0, 0, 0, bits >>> 24, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255] }
+/** SHA-256 as eight words. `from` and `before` continue from a known state after `before` bytes: that is length extension. */
+export function sha256(msg: number[], from: number[] = IV, before = 0): number[] {
+  const m = [...msg, ...shaPad(before + msg.length)], ror = (x: number, n: number) => (x >>> n) | (x << (32 - n))
+  let s = [...from]
+  for (let o = 0; o < m.length; o += 64) {
+    const w = Array.from({ length: 16 }, (_, i) => (m[o + 4 * i] << 24) | (m[o + 4 * i + 1] << 16) | (m[o + 4 * i + 2] << 8) | m[o + 4 * i + 3])
+    for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = (w[i - 16] + (ror(a, 7) ^ ror(a, 18) ^ (a >>> 3)) + w[i - 7] + (ror(b, 17) ^ ror(b, 19) ^ (b >>> 10))) | 0 }
+    let [a, b, c, d, e, f, g, h] = s
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      [h, g, f, e, d, c, b, a] = [g, f, e, (d + t1) | 0, c, b, a, (t1 + t2) | 0]
+    }
+    s = [a, b, c, d, e, f, g, h].map((v, i) => (v + s[i]) >>> 0)
+  }
+  return s
+}
+export const bytes = (s: string) => Array.from(s, (c) => c.charCodeAt(0))
+export const hex = (words: number[]) => words.map((w) => w.toString(16).padStart(8, '0')).join('')
+export const wordBits = (words: number[]) => words.flatMap((w) => Array.from({ length: 32 }, (_, i) => (w >>> (31 - i)) & 1))
+/** Chance of at least one collision among 2^q random values of n bits. */
+export const collision = (q: number, n: number) => -Math.expm1(-(2 ** (2 * q - n - 1)))
+/** Levels of 3:2 carry-save adders that bring n operands down to two. */
+export const csaLevels = (n: number) => { const steps = [n]; while (n > 2) { n = Math.floor(n / 3) * 2 + (n % 3); steps.push(n) } return steps }
+/** Shannon and min-entropy of a byte that has one value with probability p and is uniform otherwise. */
+export const byteEntropy = (p: number) => ({ shannon: (p > 0 ? -p * Math.log2(p) : 0) + (p < 1 ? -(1 - p) * Math.log2((1 - p) / 255) : 0) + 0, min: -Math.log2(Math.max(p, (1 - p) / 255)) + 0 })
