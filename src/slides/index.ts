@@ -13,6 +13,7 @@ export const DECKS: Record<string, { count: number; also?: string[]; load: () =>
   5: { count: 30, load: () => import('./module5').then((m) => m.deck) },
   6: { count: 26, load: () => import('./module6').then((m) => m.deck) },
   7: { count: 24, load: () => import('./module7').then((m) => m.deck) },
+  8: { count: 24, load: () => import('./module8').then((m) => m.deck) },
 }
 export const slidesKey = (key: string) => `slides:${key}`
 /** The deck with a lesson's slides: its own module's, or the one that kept them when the lesson moved. */

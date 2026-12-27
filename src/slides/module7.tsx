@@ -222,7 +222,7 @@ const Sum7 = () => <Summary points={[
 const refs: Deck['refs'] = {
   cwe: { short: 'MITRE CWE, hardware design', text: 'MITRE. CWE View 1194: Hardware Design.', url: 'https://cwe.mitre.org/data/definitions/1194.html' },
   brier: { short: 'Brier et al. 2004', text: 'E. Brier, C. Clavier, F. Olivier. Correlation Power Analysis with a Leakage Model. CHES 2004.', url: 'https://doi.org/10.1007/978-3-540-28632-5_2' },
-  goodwill: { short: 'Goodwill et al. 2011', text: 'G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi. A Testing Methodology for Side-Channel Resistance Validation. NIST Non-Invasive Attack Testing Workshop 2011.', url: 'https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/08_goodwill.pdf' },
+  goodwill: { short: 'Goodwill et al. 2011', text: 'G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi. A Testing Methodology for Side-Channel Resistance Validation. NIST Non-Invasive Attack Testing Workshop 2011.', url: 'https://www.rambus.com/wp-content/uploads/2015/08/a-testing-methodology-for-side-channel-resistance-validation.pdf' },
   fabris: { short: 'Faust et al. 2018', text: 'S. Faust et al. Composable Masking Schemes in the Presence of Physical Defaults and the Robust Probing Model. IACR TCHES 2018.', url: 'https://doi.org/10.13154/tches.v2018.i3.89-120' },
   biere: { short: 'Biere et al. 1999', text: 'A. Biere, A. Cimatti, E. Clarke, Y. Zhu. Symbolic Model Checking without BDDs. TACAS 1999.', url: 'https://doi.org/10.1007/3-540-49059-0_14' },
   sheeran: { short: 'Sheeran et al. 2000', text: 'M. Sheeran, S. Singh, G. Stålmarck. Checking Safety Properties Using Induction and a SAT-Solver. FMCAD 2000.', url: 'https://doi.org/10.1007/3-540-40922-X_8' },
