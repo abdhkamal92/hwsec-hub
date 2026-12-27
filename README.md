@@ -101,6 +101,10 @@ A lesson lives in `src/academy/lessons/<name>/`: `script.json` (narration, capti
 
 The narration is synthetic. It is made with [VoiceTut-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS) (Apache-2.0) using one of its built-in speakers. Its audio codec is Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. That codec licence needs an extra agreement above 100,000 users a year; read it before selling anything built on these recordings.
 
+### Module slides (website only)
+
+A module can have an interactive slide deck at `/academy/module/<num>/slides`: `src/slides/module<num>.tsx` holds the slides, `parts.tsx` the building blocks (tables, taxonomy, steps, plots, closing questions), `sim.ts` the calculations, and `src/pages/Slides.tsx` the viewer. A slide is a fixed 1280 × 720 stage in both themes. Register a deck with its slide count in `src/slides/index.ts`; the Academy and the lesson pages then link to it. The Android and macOS apps do not show the links. Decks have no version number of their own: merging to `main` updates the website.
+
 ## Not done yet
 
 - **NotebookLM:** there is no public API, so the app only links out to it.
