@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { EXAMPLES } from '../academy/review'
 import { LESSONS } from '../academy/plan'
 import { isRight, lessonPool, pickDaily, toRepeat } from '../lib/daily'
 import type { DailyRecord, LogEntry, PhdItem } from '../lib/types'
@@ -78,7 +79,7 @@ describe('daily check', () => {
       records.push(rec(day, Object.fromEntries(q.map((x) => [x.ref, true]))))
     }
     const cases = records.map((r) => r.qs[0])
-    expect(new Set(cases).size).toBe(48)
+    expect(new Set(cases).size).toBe(Math.min(60, Object.values(EXAMPLES).flat().length))
   })
   it('brings a wrong answer back after two days, until it is right', async () => {
     const id = (await pickDaily('2027-01-05', {}, []))[1].ref, wrong = rec('2027-01-05', { [id]: false })
