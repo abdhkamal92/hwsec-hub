@@ -268,7 +268,7 @@ const slides: Slide[] = [
   { id: 'guess', lesson: '6.3', title: 'A hash of a small value can be reversed by trying', notes: 'Set 32 bits for the chip number case, then 128. Nothing about SHA-256 is broken: the input space is simply small.', Body: Guess },
   { id: 'oracle', lesson: '6.3', title: 'A record says what was written, not what is true', notes: 'The PUF ties an entry to an object, which is exactly the part a ledger cannot do alone.', Body: Oracle },
   { id: 'need', lesson: '6.3', title: 'Three questions before you choose a ledger', notes: 'Answer for your own project. For a paper: state the threat that a signed log does not solve. If there is none, the ledger is decoration.', refs: ['wust'], Body: Need },
-  { id: 'cases', title: 'Decide: five design situations', notes: 'Answer first, then read the reason.', Body: Quiz6 },
+  { id: 'cases', title: 'Decide: five design situations', notes: 'Answer first, then read the reason. If you miss one, go back to its lesson through the contents list.', Body: Quiz6 },
   { id: 'summary', title: 'What to take from this module', notes: 'If one sentence stays: do not ask whether it is encrypted, ask what the receiver knows now that it did not before.', Body: Sum6 },
   { id: 'refs', title: 'References', notes: 'Each entry opens the source. Numbers marked as plausible values are for teaching and not measurements of a product.', Body: () => <RefList refs={refs} /> },
 ]
