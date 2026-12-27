@@ -69,7 +69,7 @@ describe('daily check', () => {
     a.forEach((q) => { expect(q.lesson).toMatch(/^3\.[123]$/); expect(isRight(q, q.answer)).toBe(true); expect(isRight(q, [])).toBe(false) })
   })
   it('works for a new user, and never repeats a question in the first 60 days', async () => {
-    expect(lessonPool({})).toEqual(LESSONS.slice(0, 3).map((l) => l.id))
+    expect(lessonPool({})).toEqual(LESSONS.filter((l) => l.load).slice(0, 3).map((l) => l.id))
     const all = Object.fromEntries(LESSONS.map((l) => [l.id, { t: 0, done: true }])), records: DailyRecord[] = [], concepts = new Set<string>()
     for (let i = 0; i < 60; i++) {
       const day = addDays('2027-01-01', i), q = await pickDaily(day, all, records)
