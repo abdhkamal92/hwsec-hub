@@ -1,10 +1,11 @@
-import { Check, CheckCircle2, Clock3, ListChecks, Play, Trophy } from 'lucide-react'
+import { Check, CheckCircle2, Clock3, ListChecks, Play, Presentation, Trophy } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { CourseShelf } from '../components/courses/CourseShelf'
 import { LESSONS, MODULES } from '../academy/plan'
 import { lessonDone, lessonStarted, upNext, useAcademyProgress } from '../academy/progress'
 import type { LessonMeta } from '../academy/types'
+import { DECKS, hasSlides, slidesKey } from '../slides'
 
 const ready = LESSONS.filter((l) => l.load)
 
@@ -48,6 +49,12 @@ export default function AcademyPage() {
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl" style={{ background: m.hue + '22' }} aria-hidden>{m.icon}</div>
               <div className="min-w-0"><h2 className="text-lg font-bold leading-snug">{m.num}. {m.title}</h2><p className="text-sm text-ink-400">{m.goal}</p><p className="mt-0.5 text-xs text-ink-400">{m.lessons.filter((l) => lessonDone(progress[l.id])).length} of {m.lessons.length} lessons finished</p></div>
             </div>
+            {hasSlides(m.num) && (
+              <Link to={`/academy/module/${m.num}/slides`} className="my-1 flex items-center gap-3 rounded-xl border-2 px-3 py-3 hover:bg-white/[.04]" style={{ borderColor: m.hue }}>
+                <span className="grid h-10 w-10 shrink-0 place-items-center" style={{ color: m.hue }}><Presentation size={26} /></span>
+                <span className="min-w-0 flex-1"><b className="block text-sm">Module slides</b><span className="text-xs text-ink-400">{DECKS[m.num].count} interactive slides{progress[slidesKey(m.num)]?.done ? <span className="text-emerald-300">, finished</span> : progress[slidesKey(m.num)]?.t ? `, you are on ${progress[slidesKey(m.num)].t + 1}` : ''}</span></span>
+              </Link>
+            )}
             {m.lessons.map((l) => row(l, m.hue))}
             <Link to={`/academy/module/${m.num}`} className="mt-2 flex items-center gap-3 rounded-xl border border-dashed px-3 py-3 text-sm hover:bg-white/[.04]" style={{ borderColor: m.hue + '88' }}>
               <span className="grid w-10 shrink-0 place-items-center" style={{ color: m.hue }}>{progress[`review:${m.num}`]?.done ? <CheckCircle2 size={20} /> : <ListChecks size={20} />}</span>

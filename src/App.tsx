@@ -17,6 +17,7 @@ const AcademyPage = lazy(() => import('./pages/Academy'))
 const CoursePage = lazy(() => import('./pages/Course'))
 const LessonPage = lazy(() => import('./pages/Lesson'))
 const ModuleReviewPage = lazy(() => import('./pages/ModuleReview'))
+const SlidesPage = lazy(() => import('./pages/Slides'))
 const FinalPage = lazy(() => import('./pages/Final'))
 const LabsPage = lazy(() => import('./pages/Labs'))
 const LabPage = lazy(() => import('./pages/Lab'))
@@ -147,6 +148,7 @@ function Shell() {
                 <Route path="/book/:num" element={<ChapterPage />} />
                 <Route path="/academy" element={<AcademyPage />} />
                 <Route path="/academy/module/:num" element={<ModuleReviewPage />} />
+                <Route path="/academy/module/:num/slides" element={<SlidesPage />} />
                 <Route path="/academy/final" element={<FinalPage />} />
                 <Route path="/academy/course/:id" element={<CoursePage />} />
                 <Route path="/academy/:id" element={<LessonPage />} />

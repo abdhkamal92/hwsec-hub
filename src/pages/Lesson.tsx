@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, ExternalLink, FlaskConical, GraduationCap, Lightbulb, ListChecks, PenLine, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, ExternalLink, FlaskConical, GraduationCap, Lightbulb, ListChecks, PenLine, Play, Presentation } from 'lucide-react'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Player } from '../academy/Player'
@@ -12,6 +12,7 @@ import { QuizRun } from '../components/QuizRun'
 import type { Section } from '../content/book'
 import { META as BOOK } from '../content/meta'
 import { LABS } from '../labs'
+import { hasSlides } from '../slides'
 import { getPrefs, savePrefs } from '../lib/readingPos'
 
 const STEPS = [['watch', 'Watch', Play], ['read', 'Read', BookOpen], ['try', 'Try it yourself', FlaskConical]] as const
@@ -106,7 +107,10 @@ export default function LessonPage() {
   const ok: Record<Step, boolean> = { watch: !!p?.done, read: !!p?.read, try: p?.quiz !== undefined }
   return (
     <div ref={top} className="mx-auto max-w-4xl scroll-mt-24 space-y-5">
-      <Link to={`/academy#m-${mod.num}`} className="text-sm text-ink-400 hover:text-ink-100">← Module {mod.num}: {mod.title}</Link>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link to={`/academy#m-${mod.num}`} className="text-sm text-ink-400 hover:text-ink-100">← Module {mod.num}: {mod.title}</Link>
+        {hasSlides(mod.num) && <Link to={`/academy/module/${mod.num}/slides?lesson=${l.id}`} className="btn-ghost"><Presentation size={16} /> Slides of this lesson</Link>}
+      </div>
       <div><h1 className="text-2xl font-bold tracking-tight md:text-3xl">{l.title}</h1>{complete && <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300"><CheckCircle2 size={17} /> Lesson finished</div>}</div>
       <nav aria-label="Steps of this lesson" className="grid grid-cols-[1fr_1fr_1.6fr] gap-1 rounded-2xl border border-white/[.07] bg-ink-900 p-1">
         {STEPS.map(([s, label, Icon]) => (

@@ -5,7 +5,7 @@
 :root { color-scheme: dark;
   --ink-950: 24 21 22; --ink-900: 34 30 31; --ink-850: 41 37 37; --ink-800: 50 45 45; --ink-700: 66 59 58; --ink-600: 90 81 79;
   --ink-500: 140 128 124; --ink-400: 184 171 165; --ink-300: 212 201 195; --ink-200: 233 225 219; --ink-100: 247 242 238; --fg: 255 251 247; }
-:root.light { color-scheme: light;
+:root.light, .light-scope { color-scheme: light;
   --ink-950: 255 249 243; --ink-900: 255 255 255; --ink-850: 253 241 230; --ink-800: 248 232 217; --ink-700: 238 219 202; --ink-600: 216 194 176;
   --ink-500: 150 130 118; --ink-400: 104 88 80; --ink-300: 74 61 55; --ink-200: 48 39 35; --ink-100: 28 22 20; --fg: 28 22 20; }
 /* the pale accent texts are made for the dark theme */
@@ -98,3 +98,22 @@ body.reading-mode main { padding-top: calc(env(safe-area-inset-top) + 12px) !imp
 ::highlight(hwsec-hl-1) { background-color: rgba(34, 197, 94, .34); }
 ::highlight(hwsec-hl-2) { background-color: rgba(59, 130, 246, .34); }
 ::highlight(hwsec-hl-3) { background-color: rgba(236, 72, 153, .34); }
+
+/* Module slides (src/slides, website only). --d-hue is the module's colour. */
+.deck { --d-text: rgb(var(--ink-100)); --d-mut: rgb(var(--ink-400)); --d-line: rgb(var(--ink-700)); --d-card: rgb(var(--ink-900)); --d-bg: rgb(var(--ink-950));
+  --d-ink: var(--d-hue); --d-blue: #7db4ff; --d-red: #ff8a8a; --d-green: #4fd69c; --d-gold: #fbc94a; --d-violet: #c8a5ff; }
+:root.light .deck, .deck.light-scope { --d-ink: color-mix(in srgb, var(--d-hue) 58%, black); --d-blue: #1d5fc0; --d-red: #c22b2b; --d-green: #0a7a52; --d-gold: #946000; --d-violet: #7640c0; }
+.deck-slide { background: var(--d-bg); color: var(--d-text); overflow: hidden; }
+.deck-slide svg text { font-family: inherit; }
+.deck-slide sub, .deck-slide sup { font-size: .72em; line-height: 0; }
+.deck-math { font-family: 'STIX Two Text', 'Cambria Math', Cambria, Georgia, 'Times New Roman', serif; }
+.deck pre, .deck code { font-variant-ligatures: none; }
+.deck table .deck-math { font-size: 1.1em; }
+.deck-print { display: none; }
+@media print {
+  #root, .deck-view { display: none !important; }
+  html, body { height: auto; background: none; }
+  .deck-print { display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deck-print .deck-slide { break-after: page; break-inside: avoid; }
+  .deck-print .no-print { display: none; }
+}
