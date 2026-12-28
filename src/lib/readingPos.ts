@@ -37,3 +37,9 @@ export function getPrefs(): ReadPrefs {
   try { return { ...defaultPrefs, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') } } catch { return defaultPrefs }
 }
 export function savePrefs(p: ReadPrefs) { localStorage.setItem(PREF_KEY, JSON.stringify(p)) }
+
+/** Language of the lesson readings. It has its own key, so saving the text size cannot overwrite it. */
+export type ReadLang = 'en' | 'ar'
+const LANG_KEY = 'hwsec.read.lang'
+export const getReadLang = (): ReadLang => (localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en')
+export const saveReadLang = (l: ReadLang) => localStorage.setItem(LANG_KEY, l)

@@ -4,7 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Player } from '../academy/Player'
 import { LESSONS, MODULES, neighbours } from '../academy/plan'
 import { getProgress, lessonDone, saveProgress, useAcademyProgress } from '../academy/progress'
-import { loadReading, type Reading } from '../academy/reading'
+import { hasArabic, loadReading, type Reading } from '../academy/reading'
 import type { LessonContent, LessonMeta } from '../academy/types'
 import { BlockView } from '../components/BookBlocks'
 import { Prose } from '../components/Prose'
@@ -13,7 +13,7 @@ import type { Section } from '../content/book'
 import { META as BOOK } from '../content/meta'
 import { LABS } from '../labs'
 import { deckOf } from '../slides'
-import { getPrefs, savePrefs } from '../lib/readingPos'
+import { getPrefs, getReadLang, savePrefs, saveReadLang, type ReadLang } from '../lib/readingPos'
 
 const STEPS = [['watch', 'Watch', Play], ['read', 'Read', BookOpen], ['try', 'Try it yourself', FlaskConical]] as const
 type Step = (typeof STEPS)[number][0]
@@ -35,14 +35,25 @@ function BookSection({ num }: { num: string }) {
   )
 }
 
-function ReadStep({ l, reading, done, onRead }: { l: LessonMeta; reading: Reading | null | undefined; done: boolean; onRead: () => void }) {
+interface LangProps { lang: ReadLang; onLang?: (l: ReadLang) => void }
+/** English or Arabic text. Nothing is shown for a lesson that has no Arabic text yet. */
+function LangSwitch({ lang, onLang }: LangProps) {
+  if (!onLang) return null
+  return (
+    <div role="group" aria-label="Language of the text" className="inline-flex rounded-xl border border-white/10 p-0.5 text-sm font-semibold">
+      {([['en', 'English'], ['ar', 'عربي']] as const).map(([k, label]) => <button key={k} lang={k} aria-pressed={lang === k} onClick={() => onLang(k)} className={`rounded-lg px-3 py-1.5 transition ${lang === k ? 'bg-indigo-500 text-onaccent' : 'text-ink-300 hover:bg-white/[.05]'}`}>{label}</button>)}
+    </div>
+  )
+}
+
+function ReadStep({ l, reading, done, onRead, lang, onLang }: { l: LessonMeta; reading: Reading | null | undefined; done: boolean; onRead: () => void } & LangProps) {
   const [prefs, setPrefs] = useState(getPrefs)
   const size = (d: number) => { const p = { ...prefs, size: Math.min(24, Math.max(14, prefs.size + d)) }; setPrefs(p); savePrefs(p) }
   return (
     <div className={`prose-book mx-auto max-w-3xl ${prefs.serif ? 'font-serif-read' : ''}`} style={{ ['--rf' as string]: `${prefs.size}px`, ['--rlh' as string]: String(prefs.spacing) }}>
-      <div className="flex items-center gap-2 text-sm text-ink-400"><span className="flex-1">{reading && `${reading.minutes} min read`}</span>
+      <div className="flex flex-wrap items-center gap-2 text-sm text-ink-400"><span className="flex-1 whitespace-nowrap">{reading && `${reading.minutes} min read`}</span><LangSwitch lang={lang} onLang={onLang} />
         <button className="btn-ghost px-3 py-1.5" onClick={() => size(-1)} aria-label="Smaller text">A−</button><button className="btn-ghost px-3 py-1.5" onClick={() => size(1)} aria-label="Larger text">A+</button></div>
-      {reading === undefined ? <div className="mt-4 h-64 animate-pulse rounded-2xl bg-ink-900" /> : reading === null ? <p>The reading could not be loaded. Check your connection and open the lesson again.</p> : <Prose text={reading.body} />}
+      {reading === undefined ? <div className="mt-4 h-64 animate-pulse rounded-2xl bg-ink-900" /> : reading === null ? <p>The reading could not be loaded. Check your connection and open the lesson again.</p> : <Prose rtl={lang === 'ar'} text={reading.body} />}
       {l.sections.length > 0 && <section className="mt-10"><h3 className="mb-3 text-lg font-bold">The same topic in the book</h3><div className="space-y-2">{l.sections.map((s) => <BookSection key={s} num={s} />)}</div></section>}
       {l.sources && <section className="mt-10"><h3 className="mb-1 text-lg font-bold">Sources</h3><ul className="space-y-1">{l.sources.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer" className="inline-flex items-start gap-2 text-ink-300 hover:text-ink-100"><ExternalLink size={15} className="mt-1.5 shrink-0 text-indigo-300" />{t}</a></li>)}</ul></section>}
       <button className="btn-primary mt-8 w-full py-3" onClick={onRead}>{done ? <><FlaskConical size={18} /> Try it yourself</> : <><Check size={18} /> I have read it, let me try</>}</button>
@@ -50,7 +61,7 @@ function ReadStep({ l, reading, done, onRead }: { l: LessonMeta; reading: Readin
   )
 }
 
-function TryStep({ l, reading, content, quizScore }: { l: LessonMeta; reading: Reading | null | undefined; content: LessonContent | null; quizScore?: number }) {
+function TryStep({ l, reading, content, quizScore, lang, onLang }: { l: LessonMeta; reading: Reading | null | undefined; content: LessonContent | null; quizScore?: number } & LangProps) {
   const labs = l.labs.map((x) => LABS.find((y) => y.id === x)).filter((x) => !!x)
   const [open, setOpen] = useState<string | null>(labs[0]?.id ?? null)
   const [quiz, setQuiz] = useState(false)
@@ -67,10 +78,10 @@ function TryStep({ l, reading, content, quizScore }: { l: LessonMeta; reading: R
         ))}
       </section>}
       {reading?.exercise && <section>
-        <h2 className="mb-3 flex items-center gap-2 text-lg font-bold"><PenLine size={19} className="text-indigo-300" /> Work it out</h2>
-        <div className="card prose-book p-5"><Prose text={reading.exercise} />
+        <div className="mb-3 flex items-center justify-between gap-2"><h2 className="flex items-center gap-2 text-lg font-bold"><PenLine size={19} className="text-indigo-300" /> Work it out</h2><LangSwitch lang={lang} onLang={onLang} /></div>
+        <div className="card prose-book p-5"><Prose rtl={lang === 'ar'} text={reading.exercise} />
           <button className="btn-ghost mt-2" onClick={() => setShown(!shown)} aria-expanded={shown}><Lightbulb size={16} /> {shown ? 'Hide the solution' : 'Show the solution'}</button>
-          {shown && <div className="mt-4 border-t border-white/[.07] pt-2"><Prose text={reading.solution} /></div>}
+          {shown && <div className="mt-4 border-t border-white/[.07] pt-2"><Prose rtl={lang === 'ar'} text={reading.solution} /></div>}
         </div>
       </section>}
       {content && <section>
@@ -91,16 +102,24 @@ export default function LessonPage() {
   const step: Step = STEPS.find(([s]) => s === params.get('step'))?.[0] ?? 'watch'
   const [content, setContent] = useState<LessonContent | null>(null)
   const [reading, setReading] = useState<Reading | null>()
+  const [wanted, setWanted] = useState(getReadLang)
+  const translated = !!l && hasArabic(l.name), lang: ReadLang = translated ? wanted : 'en'
+  const onLang = translated ? (x: ReadLang) => { setWanted(x); saveReadLang(x) } : undefined
   const [failed, setFailed] = useState(false)
   const [ended, setEnded] = useState(false)
   const top = useRef<HTMLDivElement>(null)
   useEffect(() => {
     let live = true
-    setContent(null); setFailed(false); setReading(undefined); setEnded(false)
-    if (l) loadReading(l.name).then((r) => { if (live) setReading(r) }, () => { if (live) setReading(null) })
+    setContent(null); setFailed(false); setEnded(false)
     l?.load?.().then((c) => { if (live) setContent(c) }, () => { if (live) setFailed(true) })
     return () => { live = false }
   }, [l])
+  useEffect(() => {
+    let live = true
+    setReading(undefined)
+    if (l) loadReading(l.name, lang).then((r) => { if (live) setReading(r) }, () => { if (live) setReading(null) })
+    return () => { live = false }
+  }, [l, lang])
   if (!l || !mod) return <div className="card p-8">Lesson not found. <Link to="/academy" className="text-indigo-300">Back to the Academy</Link></div>
   const go = (s: Step) => { setParams(s === 'watch' ? {} : { step: s }, { replace: true }); requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start' })) }
   const { prev, next } = neighbours(l.id), last = l === mod.lessons.at(-1), complete = lessonDone(p)
@@ -129,8 +148,8 @@ export default function LessonPage() {
         <p className="text-ink-300">{l.summary}</p>
         <button className={`${ended || p?.done ? 'btn-primary' : 'btn-ghost'} w-full py-3`} onClick={() => go('read')}><BookOpen size={18} /> {ended || p?.done ? 'Video finished. Now read it in depth' : 'Read it in depth'}{reading && `, ${reading.minutes} min`}</button>
       </div>
-      {step === 'read' && <ReadStep key={l.id} l={l} reading={reading} done={!!p?.read} onRead={() => { saveProgress(l.id, { read: true }); go('try') }} />}
-      {step === 'try' && <TryStep key={l.id} l={l} reading={reading} content={content} quizScore={p?.quiz} />}
+      {step === 'read' && <ReadStep key={l.id} l={l} reading={reading} lang={lang} onLang={onLang} done={!!p?.read} onRead={() => { saveProgress(l.id, { read: true }); go('try') }} />}
+      {step === 'try' && <TryStep key={l.id} l={l} reading={reading} lang={lang} onLang={onLang} content={content} quizScore={p?.quiz} />}
 
       {last && step === 'try' && <Link to={`/academy/module/${mod.num}`} className="card card-hover flex items-center gap-3 p-4"><ListChecks size={20} className="shrink-0 text-indigo-300" /><span><b>Module review</b><span className="block text-sm text-ink-400">You reached the end of module {mod.num}. Solve its attack examples and questions.</span></span></Link>}
       <LessonNav prev={prev} next={next} />
