@@ -95,7 +95,7 @@ A lesson lives in `src/academy/lessons/<name>/`: `script.json` (narration, capti
 2. `python scripts/academy/voice.py <name>` records the voice and writes `public/academy/<name>.mp3` and the real timings. Setup is described at the top of the script. A normal laptop CPU works, slowly; nothing is paid for.
 3. The script adds the lesson to `src/academy/minutes.json`, and the app then offers it. Titles, order and summaries are in `src/academy/plan.ts`.
 4. When a module gets its last lesson, add its three attack examples to `src/academy/review.ts`. Case studies, use cases and test cases are in `src/academy/capstone.ts`.
-5. Write `reading.md`: light Markdown (see `src/components/Prose.tsx`), ending with `## Exercise` and `## Solution`, with one numbered answer for each question. A test checks this for every lesson.
+5. Write `reading.md`: light Markdown (see `src/components/Prose.tsx`), ending with `## Exercise` and `## Solution`, with one numbered answer for each question. Then write `reading.ar.md`, the same text in simple Egyptian Arabic with the technical terms in English; keep the two `##` headings above and the code blocks in English. The lesson page offers both languages. A test checks both files for every lesson.
 6. Questions: the app shuffles the options, so their order in the file does not matter. Keep the options similar in length; a test fails when the right one is too often the longest.
 7. Optional: `node scripts/academy/film.mjs <name> out.mp4` exports an MP4.
 
