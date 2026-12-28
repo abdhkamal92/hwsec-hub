@@ -1,5 +1,32 @@
 This reading assumes you have never run anything in a cloud. It builds on lessons 0.5 (authorization) and 1.1 to 1.5.
 
+## Start from zero
+**What and why.** Running a service needs computers, disks, network and someone to look after them. The **cloud** means renting these from a provider by the hour or by use, instead of buying them.
+
+**An analogy.** Electricity from the grid instead of your own generator. *Where the analogy breaks:* electricity holds none of your secrets. In the cloud your data sits on their machines, and your own settings decide who can fetch it.
+
+**How it works, step by step.**
+1. You open an account. It starts with one all-powerful identity.
+2. You (or a script) send a request: "create a server with this much memory".
+3. The provider checks who signed the request and whether the rules allow it.
+4. A **hypervisor** carves a **virtual machine** out of a physical server.
+5. You use it through the network, you pay while it exists, you delete it when done.
+
+**The parts.** **Compute** runs programs. **Storage** keeps data. **Network** decides what can reach what. **IAM** (identity and access management) decides who may do what, and every other part asks it.
+
+**Words used in this lesson.**
+| Word | Meaning |
+| Virtual machine | a computer made by software on a shared physical one |
+| Hypervisor | the program that creates and separates virtual machines |
+| Container, function | smaller units that run a program without a whole machine of your own |
+| Bucket | a named store of files in object storage |
+| IaaS, PaaS, SaaS | renting infrastructure, a platform, or finished software |
+| Principal, action, resource | who, doing what, to which thing |
+| Policy, role | the written permissions, and a set of them that can be taken on temporarily |
+| Credential | the key or password that proves an identity |
+| Metadata service | an internal address where a virtual machine reads facts about itself, including temporary keys |
+| SSRF | Server-Side Request Forgery: tricking a server into sending a request for you |
+
 ## What it is
 Cloud computing is computing resources rented over a network, started and stopped on demand through an API, and paid by use (NIST SP 800-145). One physical server is divided by a **hypervisor** into many virtual machines (lesson 2.3).
 

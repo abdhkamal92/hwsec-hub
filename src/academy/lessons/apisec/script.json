@@ -18,6 +18,59 @@
    "speak": "الدرس ده عن إيه بي آيز: الأبواب اللي البرامج بتكلم بيها بعض."
   },
   {
+   "id": "z_what",
+   "say": "الأول: يعني إيه API؟ هي الطريقة اللي برنامج يطلب بيها حاجة من برنامج تاني. أبلكيشن الطقس مثلًا مش بيقيس الجو، هو بيسأل سيرفر.",
+   "en": "First: what is an API? It is how one program asks another for something. A weather app does not measure the weather, it asks a server.",
+   "speak": "الأول: يعني إيه إيه بي آي؟ هي الطريقة اللي برنامج يطلب بيها حاجة من برنامج تاني. أبلكيشن الطقس مثلًا مش بيقيس الجو، هو بيسأل سيرفر."
+  },
+  {
+   "id": "z_why2",
+   "say": "طيب ليه؟ عشان نفس السيرفر يخدم الموقع، وأبلكيشن الموبايل، والسينسور، كلهم من نفس الباب.",
+   "en": "Why? So that one server serves the website, the phone app and the sensor, all through the same door."
+  },
+  {
+   "id": "z_menu",
+   "say": "زي المنيو في المطعم: قايمة حاجات مسموح تطلبها، وكل طلب معروف هيرجعلك إيه.",
+   "en": "Like a restaurant menu: a list of things you may order, and for each you know what comes back."
+  },
+  {
+   "id": "z_endpoint",
+   "say": "وكل بند في المنيو اسمه endpoint: عنوان معين السيرفر مستني عليه طلب معين.",
+   "en": "Each item on the menu is an endpoint: an address at which the server waits for a certain request."
+  },
+  {
+   "id": "z_parts",
+   "say": "الطلب فيه حاجتين: method يعني هتعمل إيه، تقرا ولا تضيف ولا تعدل ولا تمسح. و path يعني على إيه، زي فاتورة رقم كذا.",
+   "en": "A request has two things: the method, what you will do, read, create, change or delete; and the path, on what, such as a certain invoice."
+  },
+  {
+   "id": "z_json",
+   "say": "والرد مش صفحة جميلة لبني آدم. داتا بصيغة اسمها JSON: أسامي وقيم، عشان برنامج يقراها. ومعاها رقم status يقول نجح ولا لأ.",
+   "en": "The reply is not a pretty page for a person. It is data in a format called JSON, names and values for a program, with a status number saying whether it worked.",
+   "speak": "والرد مش صفحة جميلة لبني آدم. داتا بصيغة اسمها جيسون: أسامي وقيم، عشان برنامج يقراها. ومعاها رقم status يقول نجح ولا لأ."
+  },
+  {
+   "id": "z_status",
+   "say": "أرقام هتشوفها كتير: ميتين يعني تمام، وأربعمية وواحد يعني مش عارفك، وأربعمية وتلاتة يعني عارفك بس ممنوع.",
+   "en": "Numbers you will see often: 200 means fine, 401 means I do not know you, 403 means I know you but you may not."
+  },
+  {
+   "id": "z_token",
+   "say": "وعشان السيرفر يعرف مين بيطلب: البرنامج يعمل login مرة، وياخد token، زي بادج زيارة عليه تاريخ انتهاء، ويبعته مع كل طلب.",
+   "en": "So that the server knows who asks: the program logs in once and receives a token, like a visitor badge with an expiry date, and sends it with each request."
+  },
+  {
+   "id": "z_key",
+   "say": "وأحيانًا بدل ال token بيبقى API key: سر طويل ثابت بيعرّف البرنامج نفسه.",
+   "en": "Sometimes instead of a token there is an API key: a long fixed secret that identifies the program itself.",
+   "speak": "وأحيانًا بدل ال token بيبقى إيه بي آي key: سر طويل ثابت بيعرّف البرنامج نفسه."
+  },
+  {
+   "id": "z_free",
+   "say": "وفرق مهم عن المنيو: أي حد يقدر يكتب برنامجه، ويبعت أي طلب، حتى اللي الأبلكيشن بتاعك عمره ما يبعته.",
+   "en": "One important difference from a menu: anyone can write their own program and send any request, even one your app never makes."
+  },
+  {
    "id": "api1",
    "say": "API يعني واجهة برنامج لبرنامج. بدل صفحة للبني آدم، بترد بداتا للكود.",
    "en": "An API is an interface from program to program. Instead of a page for a person, it answers with data for code.",

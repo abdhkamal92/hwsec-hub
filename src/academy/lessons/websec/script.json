@@ -22,6 +22,59 @@
    "en": "To understand this we must know how a web page works."
   },
   {
+   "id": "z_what",
+   "say": "خلينا نبدأ من الصفر: الموقع هو برنامج شغال على جهاز حد تاني، والمتصفح بتاعك بيكلمه. عشان تستخدم خدمة من غير ما تنصب حاجة.",
+   "en": "From zero: a website is a program on someone else’s computer that your browser talks to, so you use a service without installing anything."
+  },
+  {
+   "id": "z_url",
+   "say": "العنوان اللي بتكتبه، اسمه URL، فيه تلات حاجات مهمة: البروتوكول، واسم السيرفر، ومسار الصفحة جواه.",
+   "en": "The address you type, the URL, holds three things that matter: the protocol, the server’s name and the path of the page on it.",
+   "speak": "العنوان اللي بتكتبه، اسمه يو آر إل، فيه تلات حاجات مهمة: البروتوكول، واسم السيرفر، ومسار الصفحة جواه."
+  },
+  {
+   "id": "z_files",
+   "say": "الصفحة تلات حاجات: HTML هو المحتوى، و CSS هو الشكل، و JavaScript برنامج حقيقي بيشتغل جوه المتصفح بتاعك.",
+   "en": "A page is three things: HTML is the content, CSS the look, and JavaScript a real program that runs inside your browser.",
+   "speak": "الصفحة تلات حاجات: إتش تي إم إل هو المحتوى، و سي إس إس هو الشكل، و JavaScript برنامج حقيقي بيشتغل جوه المتصفح بتاعك."
+  },
+  {
+   "id": "z_js",
+   "say": "يعني JavaScript يقدر يغير اللي قدامك، ويقرا اللي بتكتبه في الصفحة، ويبعت طلبات من غير ما تدوس أي حاجة.",
+   "en": "So JavaScript can change what you see, read what you type into the page, and send requests without you clicking anything."
+  },
+  {
+   "id": "z_db",
+   "say": "وورا السيرفر في database: جداول فيها الداتا. السيرفر بيسألها بسؤال مكتوب بلغة اسمها SQL، زي هاتلي المستخدم رقم اتنين.",
+   "en": "Behind the server is a database: tables of data. The server asks it questions in a language called SQL, such as give me user number two.",
+   "speak": "وورا السيرفر في database: جداول فيها الداتا. السيرفر بيسألها بسؤال مكتوب بلغة اسمها إس كيو إل، زي هاتلي المستخدم رقم اتنين."
+  },
+  {
+   "id": "z_form",
+   "say": "يعني لما تكتب اسمك في فورم، الكلام بيروح للسيرفر، والسيرفر يقرر يعمل بيه إيه: يحفظه، أو يدور بيه.",
+   "en": "When you type your name into a form, the text goes to the server, which decides what to do with it: store it or search with it."
+  },
+  {
+   "id": "z_cookie",
+   "say": "والسيرفر من نفسه ناسي: كل طلب لوحده. فبعد ما تعمل login، بيديك رقم اسمه cookie، زي تذكرة الأمانات، والمتصفح يرجعها مع طلباتك لوحده.",
+   "en": "By itself the server forgets: each request stands alone. After login it gives you a number called a cookie, like a cloakroom ticket, and the browser returns it with your requests by itself."
+  },
+  {
+   "id": "z_session",
+   "say": "وعنده السيرفر قايمة: الرقم ده بتاع مين. الحكاية دي كلها اسمها session.",
+   "en": "On its side the server keeps a list of which number belongs to whom. This whole arrangement is a session."
+  },
+  {
+   "id": "z_order",
+   "say": "خد الترتيب ده في دماغك: المتصفح يطلب، السيرفر يسأل الداتا، ويرجع الصفحة، والمتصفح يشغلها.",
+   "en": "Keep this order in mind: the browser asks, the server asks the data, returns the page, and the browser runs it."
+  },
+  {
+   "id": "z_trust",
+   "say": "ولاحظ من دلوقتي: السيرفر جهازهم، لكن المتصفح جهازك إنت، وتقدر تغير فيه. دي هتفرق جدًا بعدين.",
+   "en": "Note already: the server is their machine, but the browser is yours and you can change it. This will matter a lot later."
+  },
+  {
    "id": "pg1",
    "say": "الصفحة تلات حاجات: HTML للمحتوى، و CSS للشكل، و JavaScript برنامج بيشتغل جوه المتصفح.",
    "en": "A page is three things: HTML for content, CSS for looks and JavaScript, a program that runs inside the browser.",

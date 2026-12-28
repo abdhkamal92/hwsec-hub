@@ -17,6 +17,96 @@
    "en": "Today: virtual machines, containers and sandboxes. What each one is, and what it isolates."
   },
   {
+   "id": "z1",
+   "say": "من الأول خالص: عندك جهاز واحد، وعليه تلات خدمات: موقع، وقاعدة بيانات، وسكريبت تجارب.",
+   "en": "From the very start: one machine with three services, a web server, a database and a test script."
+  },
+  {
+   "id": "z2",
+   "say": "كلهم على نفس نظام التشغيل. يعني بيشوفوا نفس الملفات ونفس الشبكة.",
+   "en": "All on one operating system, so they see the same files and the same network."
+  },
+  {
+   "id": "z3",
+   "say": "لو الموقع اتخترق، المهاجم يبقى جنب قاعدة البيانات على طول.",
+   "en": "If the web server is broken into, the attacker is right next to the database."
+  },
+  {
+   "id": "z4",
+   "say": "عايزين نحط كل خدمة في أوضة لوحدها، من غير ما نشتري تلات أجهزة.",
+   "en": "We want each service in its own room without buying three machines."
+  },
+  {
+   "id": "z5",
+   "say": "الطريقة الأولى: برنامج اسمه hypervisor بيقلد كمبيوتر كامل، معالج وذاكرة وديسك.",
+   "en": "First way: a program called a hypervisor imitates a whole computer, with processor, memory and disk."
+  },
+  {
+   "id": "z6",
+   "say": "وتنزل عليه نظام تشغيل كامل. ده اسمه virtual machine، والنظام جواها اسمه guest.",
+   "en": "You install a full operating system on it. That is a virtual machine, and its system is the guest."
+  },
+  {
+   "id": "z7",
+   "say": "الديسك بتاعها في الحقيقة ملف كبير عندك، فتقدر تاخد منه snapshot وترجعله.",
+   "en": "Its disk is really a large file, so you can take a snapshot and return to it."
+  },
+  {
+   "id": "z8",
+   "say": "الطريقة التانية: مفيش كمبيوتر جديد. نفس ال kernel، بس البرنامج بنوريه دنيا صغيرة.",
+   "en": "Second way: no new computer. The same kernel, but the program is shown a small world."
+  },
+  {
+   "id": "z9",
+   "say": "يشوف ملفاته بس، وبرامجه بس، وشبكة خاصة بيه. ده ال container.",
+   "en": "It sees only its files, its processes and its own network. That is a container."
+  },
+  {
+   "id": "z10",
+   "say": "وال image هي الصندوق الجاهز: ملفات البرنامج ومكتباته متجمدة، تشغل منها نسخ.",
+   "en": "An image is the ready box: the program’s files and libraries frozen, from which you start copies."
+  },
+  {
+   "id": "z11",
+   "say": "ال virtual machine زي بيت مستقل، وال container زي أوضة في شقة مشتركة.",
+   "en": "A virtual machine is like a separate house, a container like a room in a shared flat."
+  },
+  {
+   "id": "z12",
+   "say": "والتشبيه بيقف هنا: حتى البيوت المستقلة دي على نفس الهاردوير.",
+   "en": "The analogy stops here: even the separate houses stand on the same hardware."
+  },
+  {
+   "id": "z13",
+   "say": "وكلمة kernel زي ما شفنا في الدرس الأول: قلب النظام اللي بيتحكم في الهاردوير.",
+   "en": "The kernel, as in the first lesson, is the core of the system that controls the hardware."
+  },
+  {
+   "id": "z14",
+   "say": "في ال virtual machine عندك kernel جوه لكل guest. في ال containers كلهم بيشاركوا واحد.",
+   "en": "Each virtual machine has a kernel of its own. Containers all share one."
+  },
+  {
+   "id": "z15",
+   "say": "ال Docker هو الأداة اللي بتبني ال image وتشغل منها container بأمر واحد.",
+   "en": "Docker is the tool that builds the image and starts a container from it with one command."
+  },
+  {
+   "id": "z16",
+   "say": "مثلًا تشغل قاعدة بيانات على جهازك من غير ما تسطبها في النظام نفسه، وتمسحها في ثانية.",
+   "en": "For example you run a database without installing it in your system, and remove it in a second."
+  },
+  {
+   "id": "z17",
+   "say": "وفيه كلمة كمان: sandbox، ودي أي قفص بيقلل اللي البرنامج يقدر يعمله.",
+   "en": "One more word: sandbox, any cage that reduces what a program can do."
+  },
+  {
+   "id": "z18",
+   "say": "السؤال اللي هنسأله مع كل صندوق: إيه اللي مشترك؟ لأن المشترك هو طريق الهروب.",
+   "en": "For every box we ask: what is shared? What is shared is the way out."
+  },
+  {
    "id": "why1",
    "say": "السيرفر القديم كان يشغل نظام واحد. لو حطيت عليه خدمتين، أي مشكلة في واحدة تأثر على التانية.",
    "en": "An old server ran one system. With two services on it, trouble in one affected the other."

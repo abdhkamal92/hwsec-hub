@@ -1,5 +1,32 @@
 This reading builds on lesson 1.1 (addresses, ports, NAT) and lesson 1.2 (TLS). It answers one question: once a network exists, how do you decide who may talk to whom?
 
+## Start from zero
+**What and why.** Once machines can reach each other, so can strangers. You need a way to say who may talk to whom.
+
+**An analogy.** A building has a doorman with a list (firewall), inner doors between departments (segmentation), and a private corridor from your home to the building (VPN). *Where the analogy breaks:* the doorman does not see faces. He sees only addresses and port numbers written on the envelope, which a sender can sometimes forge.
+
+**How a firewall works, step by step.**
+1. A packet arrives.
+2. The firewall reads where it comes from, where it goes and which port it wants.
+3. It goes down its list of rules from the top. The first rule that matches decides: allow or block.
+4. If nothing matches, a good list ends with "block".
+
+**How a VPN works.** Your whole packet is encrypted and placed inside a second packet addressed to your gateway. The gateway takes off the outer one, decrypts, and delivers the inner one as if you were in the room.
+
+**Words used in this lesson.**
+| Word | Meaning |
+| Firewall | a filter that allows or blocks traffic by rules |
+| Stateful | it remembers connections you started, so replies can return |
+| WAF | Web Application Firewall: reads web requests themselves |
+| Segment, VLAN | a separated part of a network |
+| Gateway | the machine at the edge through which traffic enters |
+| VPN, tunnel | an encrypted packet carried inside another packet |
+| Identity | the account a person or device is known by |
+| Authentication | proving you are that identity |
+| Authorization | what that identity is allowed to do |
+| MFA | two different kinds of proof at login |
+| Zero Trust | being inside the network earns no trust; each request is checked |
+
 ## Firewalls
 A **firewall** sits on a path and applies rules to traffic. A *packet filter* looks at addresses, protocol and ports. A *stateful* firewall also keeps a table of connections, so a reply to your own request is allowed while the same packet arriving uninvited is dropped. An *application* firewall (for the web, a WAF) reads the request itself.
 

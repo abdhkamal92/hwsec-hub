@@ -1,5 +1,5 @@
 import { C, type Frame, lerp, type Scene } from '../../engine'
-import { actor, flow, icon, list, mark, on, past, recap, T, table, title } from '../../kit'
+import { actor, flow, icon, list, mark, on, past, recap, T, table, title, stage } from '../../kit'
 
 const code = (f: Frame, lines: [string, string?][], x: number, y: number, size = 34) => lines.forEach(([l, col], i) => f.text(l, x, y + i * size * 1.6, { size, mono: true, align: 'left', color: col ?? C.text }))
 const box = (f: Frame, x: number, y: number, w: number, h: number, col: string) => f.box(x, y, w, h, { r: 18, fill: C.panel, stroke: col, lw: 4 })
@@ -16,4 +16,9 @@ const inv = T('inv1', 'inv1', 'The forgotten version', [['inv1@0.5', 'old API, o
 const iot = T('iot1', 'iot2', 'Devices', [['iot1@0.5', 'one identity per device', C.green], ['iot1c@0.3', "a device writes only its own data", C.blue], ['iot1b@0.3', "one certificate per device, revocable", C.green], ['iot2@0.5', 'one shared key: one opened device speaks for all', C.red]], (f) => { const shared = past(f, 'iot2'); for (let i = 0; i < 4; i++) { const y = 180 + i * 110; icon(f, 'chip', 230, y, 80, shared && i === 1 ? C.red : C.brand); icon(f, 'key', 380, y, 70, shared ? C.red : [C.green, C.blue, C.gold, C.pink][i]) } actor(f, 'cloud', 'service', 1000, 340, 220, C.blue); if (shared) { icon(f, 'thief', 640, 340, 150, C.red); f.arrow(720, 340, 870, 340, C.red, on(f, 'iot2@0.3'), 8) } })
 const def = T('def1', 'def1b', 'Where each check lives', [['def1@0.7', 'only the code knows who owns what', C.green], ['def1b@0.3', 'gateway: who you are. Code: what you may do', C.blue]], (f) => list(f, 190, 190, 900, [['def1@0.1', 'Gateway', 'encryption, limits, logging', C.blue], ['def1@0.55', 'Your code', 'authorization for each object', C.green]], { h: 130, gap: 30, size: 40 }))
 const end = recap('recap1', 'lab', [['recap1@0.05', 'The API is the real door', 'who, then: may they have this?', C.blue], ['recap2@0.05', 'Trust nothing from the client', 'even your own app', C.red]], 'Now read, then try', [])
-export const scenes: Scene[] = [hook, intro, api, rest, auth, oauth, bola, mass, rate, inv, iot, def, end]
+const zeroScene = T('z_what', 'z_free', 'Start from zero', [['z_what@0.4', "one program asks another"], ['z_menu@0.3', "a menu of allowed requests"], ['z_parts@0.4', "method = action, path = thing"], ['z_json@0.4', "data for programs, plus a status code"], ['z_token@0.4', "log in once, show the badge"], ['z_free@0.3', "any client can send anything"]], (f) => stage(f, [
+  ['z_what', () => { flow(f, [['z_what@0.1', 'your app', 260, 340, 260, 130, C.brand, 'asks'], ['z_what@0.4', 'weather server', 1020, 340, 280, 130, C.green, 'answers']], [['z_what@0.6', 0, 1]]) }],
+  ['z_parts', () => { list(f, 190, 150, 900, [['z_parts@0.1', 'Method', 'read, create, change, delete', C.blue], ['z_parts@0.6', 'Path', '/invoices/1041', C.gold], ['z_json@0.3', 'Reply: status + JSON', '200 and names with values', C.green], ['z_token@0.4', 'Token', 'who you are, until when', C.pink]], { h: 100, gap: 14, size: 34 }) }],
+  ['z_free', () => { flow(f, [['z_free@0.1', 'your app', 260, 230, 280, 120, C.brand, 'polite'], ['z_free@0.35', 'anyone’s script', 260, 450, 280, 120, C.red, 'any request'], ['z_free@0.1', 'the API', 980, 340, 260, 130, C.green, 'must check']], [['z_free@0.15', 0, 2], ['z_free@0.45', 1, 2]]) }]]))
+
+export const scenes: Scene[] = [hook, intro, zeroScene, api, rest, auth, oauth, bola, mass, rate, inv, iot, def, end]

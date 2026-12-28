@@ -1,5 +1,46 @@
 This reading assumes you know what a process, an owner and the kernel are (lesson 2.1) but nothing about malware or the tools that fight it.
 
+## Start from zero
+This part explains the normal machine before anything attacks it.
+
+**What an endpoint is.** The device at an end of a network connection: a laptop, a phone, a server, the computer beside an instrument. Routers and cables carry data; endpoints use it.
+
+**Why it matters.** To use data a machine has to decrypt it. Encryption protects the road, so the two ends are where the content is readable.
+
+**What normally happens when you open a file.**
+1. A file is only bytes on the disk. It cannot act by itself.
+2. You double-click. The system chooses a program from the file type.
+3. It starts that program as a new process **owned by your account**.
+4. The program reads the bytes and interprets them: letters, pictures, sometimes **macros** (small programs inside the document).
+5. The program may start other programs, write files and open network connections, all with your rights.
+
+**Accounts.** An **ordinary user** can change their own files. An **administrator** (on Linux, **root**) can change the system, install drivers and switch off protections. A program gets the rights of the account that runs it.
+
+**An everyday analogy.** A program is like an assistant who follows written instructions exactly and carries your office keys. Hand the assistant a forged instruction and the keys are used by somebody else. The analogy breaks because a human might find an instruction strange; a program does not judge.
+
+**Where trouble enters, then.** Every step above is normal. An attack only needs one of them to be steered: a misleading file, a macro, a flaw in the program that reads it.
+
+| Word | Meaning |
+| Endpoint | a device at the end of a connection |
+| Malware | software that does what the owner does not want |
+| Phishing | a message that tricks a person into an action |
+| Macro | a small program stored in a document |
+| Exploit | input or code that uses a flaw |
+| Trojan | malware posing as something useful |
+| Worm | malware that spreads by itself |
+| Ransomware | malware that encrypts files and demands payment |
+| Rootkit | malware that hides itself from inspection |
+| Privilege escalation | gaining more rights than were given |
+| Persistence | arranging to run again after a restart |
+| Command and control | the attacker's channel to an infected machine |
+| Signature | a recognisable mark of known malware |
+| Heuristic | a rule of thumb about suspicious structure or behaviour |
+| Antivirus | software that looks for malicious files |
+| EDR | endpoint detection and response: records events, raises alerts, can isolate |
+| Patch | an update that closes a flaw |
+| PLC | programmable logic controller, the small computer that drives industrial equipment |
+| USB | the common plug-in bus, here usually a memory stick |
+
 ## What an endpoint is
 An **endpoint** is a machine that a person or a service works on: a laptop, a server, a lab computer. It is where data is decrypted and readable. A strong network protocol does not help if the attacker runs inside one of its two ends.
 

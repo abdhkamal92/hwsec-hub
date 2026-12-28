@@ -9,12 +9,12 @@ A model with 7 billion weights of 16 bits is a file of 14 GB. It contains no lin
 
 ## The map
 | Part | Attack | Effect | Lesson |
-| Training data | poisoning, back door | wrong behaviour on a trigger | 15.2 |
-| Input | adversarial example | wrong decision for one input | 15.2 |
-| Context of a language model | prompt injection | the model follows the attacker | 15.3 |
+| Training data | poisoning, back door | wrong behaviour on a trigger | 18.2 |
+| Input | adversarial example | wrong decision for one input | 18.2 |
+| Context of a language model | prompt injection | the model follows the attacker | 19.1 |
 | Interface | extraction by queries | a copy of the model | here |
 | Outputs | reconstruction of training data | private data | here |
-| Chip and memory | EM, Rowhammer, leftover data | weights stolen or destroyed | 15.5 |
+| Chip and memory | EM, Rowhammer, leftover data | weights stolen or destroyed | 18.6 |
 
 Ask for each the classic questions: confidentiality, integrity, availability.
 

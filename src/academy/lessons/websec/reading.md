@@ -1,5 +1,32 @@
 This reading builds on lesson 1.1 (networks) and 1.2 (HTTP and TLS). It explains what runs where when you open a page, then the four families of flaw that matter most.
 
+## Start from zero
+**What and why.** A **website** is a program on someone else's computer that your browser talks to. It exists so that anyone can use a service without installing it.
+
+**The three files a page is made of.** **HTML** says what is on the page. **CSS** says how it looks. **JavaScript** is a program that runs inside your browser and can change the page or send requests.
+
+**An analogy.** The server is a restaurant kitchen, the browser is your table, the database is the storeroom. *Where the analogy breaks:* part of the "kitchen's" instructions (the JavaScript) runs at your table, where you can read and change it.
+
+**How it works, step by step.**
+1. The browser requests a page.
+2. The server program reads what it needs from a **database**, which keeps data in tables and answers questions written in **SQL**.
+3. It sends back HTML, CSS and JavaScript.
+4. You log in. The server gives your browser a **cookie**, like a cloakroom ticket.
+5. The browser attaches that cookie to later requests by itself, so the server knows it is still you.
+
+**Words used in this lesson.**
+| Word | Meaning |
+| Origin | scheme + host + port, such as `https://shop.example:443` |
+| Same-origin policy | the browser rule keeping one site's code away from another's data |
+| CORS | the server's permission for another origin to read its answers |
+| Cookie, session | the ticket the browser sends, and the server's memory behind it |
+| Database, SQL | the data store, and the language of questions to it |
+| Encode | write special characters so they are shown, not run |
+| XSS | Cross-Site Scripting: someone's script runs as the site |
+| CSRF | Cross-Site Request Forgery: another site makes your browser act |
+| Injection | typed data becomes part of a command |
+| CSP | Content Security Policy: the site lists which scripts may run |
+
 ## What runs where
 A page is **HTML** (content), **CSS** (appearance) and **JavaScript** (a program). Your browser downloads all three from the server and runs the program on your machine. On the other side a server program receives requests, consults a database and builds responses. HTTP remembers nothing, so the server gives your browser a **cookie**, which the browser sends back automatically.
 

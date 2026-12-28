@@ -17,6 +17,52 @@
    "en": "To see who is responsible for what, we first need to know what the cloud is."
   },
   {
+   "id": "z_why",
+   "say": "من الصفر: أي خدمة محتاجة أجهزة، وهارد، وشبكة، وحد يشيل همهم. ال cloud معناه إنك تأجرهم من شركة، بالساعة أو بالاستخدام، بدل ما تشتريهم.",
+   "en": "From zero: any service needs computers, disks, a network and someone to look after them. Cloud means renting them from a company, by the hour or by use, instead of buying."
+  },
+  {
+   "id": "z_elec",
+   "say": "زي الكهربا من الشبكة بدل ما تشتري مولد. بس الفرق إن الداتا بتاعتك بتبقى على أجهزتهم، وإعداداتك إنت هي اللي بتحدد مين يشوفها.",
+   "en": "Like electricity from the grid instead of your own generator. The difference is that your data sits on their machines, and your settings decide who sees it."
+  },
+  {
+   "id": "z_vm",
+   "say": "طيب بيأجرك إيه؟ عنده سيرفر كبير، وبرنامج اسمه hypervisor يقسمه لأجهزة وهمية، كل واحد يتصرف كأنه جهاز لوحده.",
+   "en": "What do you rent? A big server that a program called a hypervisor divides into virtual machines, each behaving like a computer of its own."
+  },
+  {
+   "id": "z_cont",
+   "say": "وفيه وحدات أصغر، زي container أو function: تشغل برنامجك من غير ما يبقى ليك جهاز كامل.",
+   "en": "There are smaller units, a container or a function, that run your program without a whole machine of your own."
+  },
+  {
+   "id": "z_parts",
+   "say": "والأجزاء أربعة: compute يشغل البرامج. storage يخزن الداتا. network تقرر مين يوصل لمين. و IAM يقرر مين يعمل إيه.",
+   "en": "There are four parts: compute runs programs, storage keeps data, the network decides what reaches what, and IAM decides who may do what.",
+   "speak": "والأجزاء أربعة: compute يشغل البرامج. storage يخزن الداتا. network تقرر مين يوصل لمين. و آي إيه إم يقرر مين يعمل إيه."
+  },
+  {
+   "id": "z_bucket",
+   "say": "وال storage فيه حاجة اسمها bucket: مخزن ملفات ليه اسم، وليه إعدادات مين يقراه.",
+   "en": "Storage includes the bucket: a named store of files with settings saying who may read it."
+  },
+  {
+   "id": "z_api",
+   "say": "ومفيش مفك. كل حاجة بتتعمل بطلب: اعمل سيرفر، امسح ملف. والطلب متوقّع بمفتاحك، يعني اللي معاه المفتاح يقدر يطلب مكانك.",
+   "en": "There is no screwdriver. Everything is a request: create a server, delete a file. It is signed with your key, so whoever holds the key can ask in your place."
+  },
+  {
+   "id": "z_root",
+   "say": "وأول ما تفتح حساب بيبقى معاك مستخدم ليه كل الصلاحيات، اسمه root. ده ميتستخدمش في الشغل اليومي.",
+   "en": "When you open an account you get one user with every right, called root. It is not for daily work."
+  },
+  {
+   "id": "z_level",
+   "say": "وبتأجر على مستويات: جهاز فاضي تدير نظامه بنفسك، أو منصة تحط عليها الكود بس، أو برنامج جاهز تستخدمه.",
+   "en": "And you rent at levels: a bare machine whose system you manage, a platform where you only put your code, or finished software you just use."
+  },
+  {
    "id": "what1",
    "say": "ال cloud أجهزة حد تاني، في data center، بتأجرها بالساعة. وتطلبها بكود، مش بمكالمة.",
    "en": "The cloud is someone else’s machines, in a data centre, rented by the hour, and ordered by code, not by a phone call."

@@ -1,5 +1,33 @@
 This reading builds on lesson 1.1: you know what a packet, a port and a DNS answer are, and that any machine on the path may be hostile. Here you see how two programs that have never met protect their conversation across such a path.
 
+## Start from zero
+**What and why.** Your browser and a server need to talk. **HTTP** is the language they speak. It was written as plain text, so anyone carrying your packets could read it. **TLS** is the protection wrapped around it, and HTTP inside TLS is called **HTTPS**.
+
+**An analogy.** HTTP is writing on postcards. TLS puts them in a locked box whose key only you and the other side have, and first checks the other side's identity card. *Where the analogy breaks:* the two sides have never met and have no shared key. They have to create one while others listen.
+
+**How it works, step by step.**
+1. The browser says hello and offers half of a key agreement.
+2. The server answers with its half, plus a **certificate** (a signed statement that a public key belongs to a name).
+3. The server **signs** the conversation, which proves it owns the key in the certificate.
+4. Both sides compute the same secret key.
+5. From then on, everything is encrypted with it.
+
+**The tools.** A **symmetric key** is one secret that both locks and unlocks. A **public and private key** are a pair: the public half is shown to everyone, the private half never leaves its owner. A **digital signature** is made with the private half and checked with the public half.
+
+**Words used in this lesson.**
+| Word | Meaning |
+| Request, response | the question the browser sends and the answer it gets |
+| Method | what the request wants to do: GET reads, POST sends |
+| Status code | a number summarising the answer: 200 done, 404 not found |
+| Header | a line of extra information with a request or response |
+| Cookie | a small value the site asks the browser to send back later |
+| Certificate (X.509) | name + public key + dates, signed by an issuer |
+| Certificate authority (CA) | an organisation whose signature your device accepts |
+| Root store | the list of authorities your system trusts |
+| Diffie–Hellman (DH) | a way to agree a secret over a line others can read |
+| AEAD | encryption that also detects any change |
+| HSTS | a site telling the browser to use only HTTPS for it |
+
 ## HTTP: the conversation itself
 The web runs on **HTTP**, a request and a response. A request names a method (GET to read, POST to send), a path, and headers such as `Host` and `Cookie`. A response carries a status code (200 success, 301 moved, 403 forbidden, 404 not found, 500 server error), headers and a body. HTTP has no memory of its own: each request stands alone, which is why lesson 0.4 needed sessions.
 
