@@ -158,12 +158,12 @@ def main():
                 poor.append(f"  {c['id']} seed {seed}: heard {score:.2f}, {ran} run-on\n    {c['say']}\n    {said}")
             lines.append(level(widen(trim(x), c.get("speak", c["say"]))))
         sections = sum(1 for c in cues[1:] if c.get("section"))
-        speech = sum(len(x) for x in lines) / SR + LEAD + TAIL + SECTION_GAP * sections
+        speech = sum(len(x) for x in lines) / SR + LEAD + TAIL + SECTION_GAP * sections + sum(c.get("pause", 0) for c in cues[:-1])
         gap = min(GAP_MAX, max(GAP, (SHORTEST - speech) / (len(lines) - 1)))
         parts, timing, now = [np.zeros(int(LEAD * SR))], {}, LEAD
         for i, (c, x) in enumerate(zip(cues, lines)):
             if i:
-                pause = gap + (SECTION_GAP if c.get("section") else 0)
+                pause = gap + (SECTION_GAP if c.get("section") else 0) + cues[i - 1].get("pause", 0)
                 parts.append(np.zeros(int(pause * SR)))
                 now += int(pause * SR) / SR
             timing[c["id"]] = [round(now, 3), round(now + len(x) / SR, 3)]

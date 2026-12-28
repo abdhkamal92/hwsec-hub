@@ -11,7 +11,7 @@ for (const c of script.cues) {
   section = c.section ?? section
   const d = c.say.split(/\s+/).length / 2.2 + 0.4
   cues[c.id] = [+t.toFixed(3), +(t + d).toFixed(3)]
-  t += d + 0.35
+  t += d + 0.35 + (c.pause ?? 0)
 }
 writeFileSync(`${dir}/timing.json`, JSON.stringify({ duration: +(t + 1).toFixed(3), voice: null, cues }) + '\n')
 console.log(dir, `${(t / 60).toFixed(1)} min`)

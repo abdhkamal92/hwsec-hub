@@ -16,8 +16,8 @@ const timings = import.meta.glob<Timing>('../academy/lessons/*/timing.json', { e
 describe('academy plan', () => {
   it('covers every teaching section of the book once and links only to labs that exist', () => {
     expect(MODULES.map((m) => m.num)).toEqual(Array.from({ length: 20 }, (_, i) => i))
-    expect(LESSONS).toHaveLength(89)
-    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(89)
+    expect(LESSONS).toHaveLength(90)
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(90)
     expect(new Set(MODULES.map((m) => m.key)).size).toBe(20)
     const planned = LESSONS.flatMap((l) => l.sections), real = BOOK.chapters.flatMap((c) => c.sections.map((s) => s.num))
     expect(new Set(planned).size).toBe(planned.length)
@@ -50,12 +50,12 @@ it('every watchable video has a script, and every recording can be watched', () 
 
 describe.each(Object.keys(minutes))('lesson %s', (name) => {
   const script = scripts[`../academy/lessons/${name}/script.json`], timing = timings[`../academy/lessons/${name}/timing.json`]
-  it('has a time for every line, in order, and runs 5 to 8 minutes', () => {
+  it('has a time for every line, in order, and runs 5 to 8 minutes, or up to 17 for the long story', () => {
     let last = 0
     for (const c of script.cues) { const [a, b] = timing.cues[c.id]; expect(a).toBeGreaterThanOrEqual(last); expect(b).toBeGreaterThan(a); last = b }
     expect(Object.keys(timing.cues)).toHaveLength(script.cues.length)
     expect(timing.duration).toBeGreaterThan(last)
-    expect(timing.duration).toBeGreaterThan(300); expect(timing.duration).toBeLessThan(480)
+    expect(timing.duration).toBeGreaterThan(300); expect(timing.duration).toBeLessThan(name === 'authn' ? 1020 : 480)
   })
   it('has its recording and valid questions', () => {
     expect(timing.voice).toBeTruthy()
