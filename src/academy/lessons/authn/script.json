@@ -1,0 +1,893 @@
+{
+ "id": "authn",
+ "cues": [
+  {
+   "id": "hook",
+   "section": "A voice at the door",
+   "say": "باب معمل شرايح، وعليه حارس. واحد خبط وقال: أنا نادية، افتحلي.",
+   "en": "The door of a chip lab, with a guard. Somebody knocks and says: I am Nadia, let me in."
+  },
+  {
+   "id": "hook2",
+   "say": "تفتح؟ الاسم صح، ونادية فعلًا شغالة هنا. بس أي حد في الشارع يقدر يقول الجملة دي.",
+   "en": "Do you open? The name is right, and Nadia really works here. But anyone in the street can say that sentence."
+  },
+  {
+   "id": "hook3",
+   "say": "السؤال ده، إزاي أتأكد إنك انت، هو كل موضوع ال authentication.",
+   "en": "That question, how do I make sure that you are you, is all that authentication is about."
+  },
+  {
+   "id": "title",
+   "say": "هنحكي حكاية واحدة: حارس، ونادية، وحرامي. كل ما نسد ثغرة، الحرامي يلاقي واحدة جديدة.",
+   "en": "We will tell one story: a guard, Nadia and a thief. Each time we close a hole, the thief finds a new one."
+  },
+  {
+   "id": "title2",
+   "say": "من غير معادلات، ومن غير تفاصيل. وفي الآخر هتبص على أي نظام، وتعرف تسأله الأسئلة الصح.",
+   "en": "No equations and no details. By the end you will look at any system and know the right questions to ask it."
+  },
+  {
+   "id": "q1",
+   "section": "Three words people mix up",
+   "say": "أول حاجة، تلات كلمات شبه بعض، وناس كتير بتخلطهم.",
+   "en": "First, three words that look alike, and that many people mix up."
+  },
+  {
+   "id": "q2",
+   "say": "الأولى identification. نادية بتقول اسمها. ده ادعاء، مش إثبات.",
+   "en": "The first is identification. Nadia says her name. That is a claim, not a proof."
+  },
+  {
+   "id": "q3",
+   "say": "التانية authentication. الحارس بيطلب دليل، ويتأكد إن الاسم ده بتاعها فعلًا.",
+   "en": "The second is authentication. The guard asks for evidence and checks that the name is really hers."
+  },
+  {
+   "id": "q4",
+   "say": "والتالتة authorization. خلاص عرفنا إنها نادية. بس مسموحلها تدخل أنهي أوضة؟",
+   "en": "The third is authorization. We now know that she is Nadia. But which rooms may she enter?"
+  },
+  {
+   "id": "q5",
+   "say": "مثال من حياتك: الفندق. بتقول اسمك، دي identification. بتوري الباسبور، دي authentication.",
+   "en": "An example from your life: a hotel. You say your name: identification. You show your passport: authentication."
+  },
+  {
+   "id": "q6",
+   "say": "وبتاخد كارت بيفتح باب أوضتك بس. دي authorization.",
+   "en": "And you get a card that opens only your room. That is authorization."
+  },
+  {
+   "id": "q7",
+   "say": "ومكينة الفلوس نفس الحكاية. رقم الحساب بيقول انت مين. الكارت والرقم السري بيثبتوا. وحد السحب بيقول مسموحلك بكام.",
+   "en": "A cash machine is the same story. The account number says who you are. The card and the PIN prove it. The withdrawal limit says how much you may take."
+  },
+  {
+   "id": "q8",
+   "say": "وخد بالك من الترتيب. لو الإثبات غلط، كل قرار بعده هيبقى غلط، حتى لو القواعد ممتازة.",
+   "en": "And mind the order. If the proof is wrong, every decision after it is wrong, even with excellent rules."
+  },
+  {
+   "id": "src1",
+   "section": "Where proof comes from",
+   "say": "طب الدليل ده بييجي منين؟ من تلات أماكن.",
+   "en": "So where does the evidence come from? From three places."
+  },
+  {
+   "id": "src2",
+   "say": "حاجة تعرفها، زي كلمة سر. سهلة، بس ممكن حد يسمعها، أو يخمنها.",
+   "en": "Something you know, like a password. Easy, but somebody may overhear it or guess it."
+  },
+  {
+   "id": "src3",
+   "say": "حاجة معاك، زي كارت أو مفتاح. صعب حد يخمنها، بس ممكن تضيع أو تتسرق.",
+   "en": "Something you have, like a card or a key. Hard to guess, but it can be lost or stolen."
+  },
+  {
+   "id": "src4",
+   "say": "وحاجة فيك، زي البصمة أو الوش. مش هتنساها. بس لو اتنسخت، مش هتعرف تغيرها.",
+   "en": "And something you are, like a fingerprint or a face. You will not forget it. But if it is copied, you cannot change it."
+  },
+  {
+   "id": "src5",
+   "say": "والبصمة عمرها ما بتطلع زي بعضها بالظبط. فالجهاز بيقول: شبهها كفاية. مش بيقول: هي هي.",
+   "en": "And a fingerprint never reads exactly the same twice. So the device says: similar enough. It does not say: identical."
+  },
+  {
+   "id": "src6",
+   "say": "يعني ممكن يغلط في الاتجاهين. يرفض نادية وهي نادية. أو يقبل حد تاني شبهها.",
+   "en": "So it can be wrong in both directions. It may refuse the real Nadia, or accept somebody who resembles her."
+  },
+  {
+   "id": "src7",
+   "say": "ولأن كل نوع ليه عيب، بنجمع نوعين مختلفين. دي اسمها multi-factor authentication.",
+   "en": "Because each kind has a flaw, we combine two different kinds. This is called multi-factor authentication."
+  },
+  {
+   "id": "src8",
+   "say": "والمهم كلمة مختلفين. كلمة سر ومعاها سؤال سري، دول الاتنين حاجة تعرفها. حرامي واحد ياخدهم مع بعض.",
+   "en": "The important word is different. A password and a secret question are both things you know. One thief takes both at once."
+  },
+  {
+   "id": "src9",
+   "say": "إنما كلمة سر ومعاها كارت، الحرامي لازم يعرف، ولازم يسرق كمان.",
+   "en": "But with a password and a card, the thief must know, and must also steal."
+  },
+  {
+   "id": "en1",
+   "section": "The first day matters most",
+   "say": "قبل ما نكمل، فيه خطوة ناس كتير بتنساها. الحارس هيقارن الدليل بإيه؟",
+   "en": "Before we go on, there is a step many people forget. What will the guard compare the evidence with?"
+  },
+  {
+   "id": "en2",
+   "say": "لازم يكون عنده حاجة من قبل كده. يوم ما نادية اتعينت، سجلناها، وكتبنا علامتها في الدفتر.",
+   "en": "He must already have something. On the day Nadia was hired, we registered her and wrote her mark in the book."
+  },
+  {
+   "id": "en3",
+   "say": "الخطوة دي اسمها enrollment، يعني التسجيل. وكل مرة بعد كده اسمها verification، يعني المراجعة.",
+   "en": "That step is called enrollment, the registration. Every time after it is called verification, the check."
+  },
+  {
+   "id": "en4",
+   "say": "ونادية اسمها ال prover، يعني اللي بيثبت. والحارس اسمه ال verifier، يعني اللي بيتأكد.",
+   "en": "Nadia is called the prover, the one who proves. The guard is called the verifier, the one who checks."
+  },
+  {
+   "id": "en5",
+   "say": "طب لو الحرامي جه يوم التسجيل، وقال أنا نادية، وسجل علامته هو؟",
+   "en": "But what if the thief comes on registration day, says I am Nadia, and registers his own mark?"
+  },
+  {
+   "id": "en6",
+   "say": "من بعدها، كل مراجعة هتطلع صح. والشخص غلط. فأقوى نظام في الدنيا، واقف على أول يوم.",
+   "en": "From then on every check passes, for the wrong person. The strongest system in the world stands on its first day."
+  },
+  {
+   "id": "en7",
+   "say": "ونفس الكلام لما تدوس على: نسيت كلمة السر. ده تسجيل من جديد، فلازم يبقى قوي زي الأول.",
+   "en": "The same goes for pressing: forgot my password. That is a new registration, so it must be as strong as the first one."
+  },
+  {
+   "id": "v1a",
+   "section": "A secret word, and a recording",
+   "say": "نبني أول نظام. نادية والحارس متفقين على كلمة سر. تقولها، يقارنها، ويفتح.",
+   "en": "Let us build the first system. Nadia and the guard agree on a password. She says it, he compares it, and opens."
+  },
+  {
+   "id": "v1b",
+   "say": "شغال كويس. بس الحرامي واقف ورا الشجرة، وسمع الكلمة.",
+   "en": "It works. But the thief is standing behind a tree, and heard the word."
+  },
+  {
+   "id": "v1c",
+   "say": "بكرة هييجي ويقول نفس الكلمة، والحارس هيفتحله. لأن السر نفسه كان ماشي في الهوا.",
+   "en": "Tomorrow he will come and say the same word, and the guard will open. Because the secret itself travelled through the air."
+  },
+  {
+   "id": "v2a",
+   "say": "طب نشفرها. نادية تدي الحارس ورقة، فيها الكلمة برموز، محدش يفهمها غيره.",
+   "en": "So let us encrypt it. Nadia gives the guard a sheet with the word in code that only he understands."
+  },
+  {
+   "id": "v2b",
+   "say": "الحرامي مش فاهم الورقة. بس هو مش محتاج يفهمها. صورها، وجه بكرة، وقدم الصورة للحارس.",
+   "en": "The thief does not understand the sheet. But he does not need to. He photographed it, came the next day, and handed over the photo."
+  },
+  {
+   "id": "v2c",
+   "say": "الحارس فك الرموز، ولقى الكلمة صح. وفتح الباب للحرامي.",
+   "en": "The guard decoded it, found the right word, and opened the door for the thief."
+  },
+  {
+   "id": "v2d",
+   "say": "ده اسمه replay attack. رسالة قديمة، سليمة تمامًا، بس حد بيعيدها.",
+   "en": "This is called a replay attack: an old message, perfectly valid, that somebody plays again."
+  },
+  {
+   "id": "v2e",
+   "say": "ودي أهم فكرة في الفيديو. المشكلة مش إن الحرامي قرا السر. المشكلة إن الدليل ثابت، كل يوم هو هو.",
+   "en": "This is the most important idea in the video. The trouble is not that the thief read the secret. The trouble is that the evidence is fixed, the same every day."
+  },
+  {
+   "id": "v2f",
+   "say": "ريموت الجراج القديم بيعمل كده. بيبعت نفس الكود كل مرة. اللي يسجله مرة، يقدر يفتح الباب بعد كده.",
+   "en": "Old garage remotes do this. They send the same code every time. Whoever records it once can open the door later."
+  },
+  {
+   "id": "v2g",
+   "say": "فاحنا محتاجين خاصية جديدة، اسمها freshness. يعني الدليل ده معمول دلوقتي، مش من امبارح.",
+   "en": "So we need a new property, called freshness. It means this evidence was made now, not yesterday."
+  },
+  {
+   "id": "cr1",
+   "section": "Ask a new question every time",
+   "say": "الحل إن الحارس هو اللي يبدأ. بدل ما يستنى كلمة ثابتة، يسأل سؤال جديد كل مرة.",
+   "en": "The solution is that the guard starts. Instead of waiting for a fixed word, he asks a new question each time."
+  },
+  {
+   "id": "cr2",
+   "say": "تخيل إن نادية معاها صندوق صغير، والحارس معاه واحد زيه. تدخل رقم، يطلع رقم تاني.",
+   "en": "Imagine that Nadia has a small box, and the guard has one just like it. A number goes in, another number comes out."
+  },
+  {
+   "id": "cr3",
+   "say": "جوه الصندوق فيه سر. ومن غير السر ده، محدش يعرف يتوقع إيه اللي هيطلع.",
+   "en": "Inside the box is a secret. Without that secret, nobody can predict what will come out."
+  },
+  {
+   "id": "cr4",
+   "say": "الحارس يقول: اتنين وخمسين. نادية تدخلها في الصندوق، فيطلع: تسعمية وتلاتين.",
+   "en": "The guard says: fifty-two. Nadia puts it into her box, and out comes: nine hundred and thirty."
+  },
+  {
+   "id": "cr5",
+   "say": "الحارس عمل نفس الحساب عنده، وطلعله نفس الرقم. يبقى اللي قدامه معاه الصندوق الصح.",
+   "en": "The guard did the same calculation and got the same number. So whoever is in front of him has the right box."
+  },
+  {
+   "id": "cr6",
+   "say": "بص الحرامي معاه إيه دلوقتي. معاه السؤال، ومعاه الإجابة. لكن السر نفسه، محدش قاله خالص.",
+   "en": "Look at what the thief has now. He has the question, and he has the answer. But nobody ever said the secret itself."
+  },
+  {
+   "id": "cr7",
+   "say": "بكرة هييجي ويقول: تسعمية وتلاتين. بس الحارس هيسأل سؤال جديد: سبعتاشر. والإجابة القديمة بقت ملهاش قيمة.",
+   "en": "Tomorrow he will come and say: nine hundred and thirty. But the guard will ask a new question: seventeen. The old answer is now worthless."
+  },
+  {
+   "id": "cr8",
+   "say": "الطريقة دي اسمها challenge response. السؤال هو ال challenge، والإجابة هي ال response.",
+   "en": "This method is called challenge-response. The question is the challenge, and the answer is the response."
+  },
+  {
+   "id": "cr9",
+   "say": "والرقم اللي بنستخدمه مرة واحدة بس، اسمه nonce.",
+   "en": "And a number that we use only once is called a nonce."
+  },
+  {
+   "id": "cr10",
+   "say": "في الحقيقة، الصندوق ده معادلة رياضية، زي HMAC. بس مش محتاج تعرف جواها إيه، عشان تفهم الفكرة.",
+   "speak": "في الحقيقة، الصندوق ده معادلة رياضية، زي إتش ماك. بس مش محتاج تعرف جواها إيه، عشان تفهم الفكرة.",
+   "en": "In reality the box is a mathematical function, such as HMAC. But you do not need to know what is inside it to understand the idea."
+  },
+  {
+   "id": "cr11",
+   "say": "وفيه شرطين. الأول: السؤال ميتكررش. لو الحارس سأل نفس السؤال تاني، التسجيل القديم هيرجع يشتغل.",
+   "en": "There are two conditions. First: the question must not repeat. If the guard asks the same question again, the old recording works again."
+  },
+  {
+   "id": "cr12",
+   "say": "والتاني: محدش يتوقعه. لو الحرامي عارف سؤال بكرة، هيسأله لنادية النهارده، وياخد الإجابة جاهزة.",
+   "en": "Second: nobody can predict it. If the thief knows tomorrow's question, he will ask Nadia today and have the answer ready."
+  },
+  {
+   "id": "mu1",
+   "section": "Who checks the guard?",
+   "say": "كده الحارس بقى متأكد من نادية. طب ونادية؟ متأكدة من الحارس؟",
+   "en": "Now the guard is sure of Nadia. And Nadia? Is she sure of the guard?"
+  },
+  {
+   "id": "mu2",
+   "say": "الحرامي لبس لبس حارس، ووقف قدام باب مزيف. ونادية جت، وسلمته شنطتها بنفسها.",
+   "en": "The thief dressed as a guard and stood at a fake door. Nadia came, and handed him her bag herself."
+  },
+  {
+   "id": "mu3",
+   "say": "ده بيحصل كل يوم. صفحة شبه صفحة البنك. أو مكينة فلوس، حد مركب عليها جهاز بينسخ الكارت.",
+   "en": "It happens every day. A page that looks like your bank's. Or a cash machine where somebody attached a device that copies the card."
+  },
+  {
+   "id": "mu4",
+   "say": "وشبكات الجيل التاني للموبايل كانت كده. الشبكة بتتأكد من موبايلك، وموبايلك مبيتأكدش من الشبكة.",
+   "en": "Second-generation mobile networks were like that. The network checks your phone, and your phone does not check the network."
+  },
+  {
+   "id": "mu5",
+   "say": "فاللي يعمل برج مزيف، يقدر يخلي الموبايلات اللي حواليه تتوصل بيه.",
+   "en": "So whoever builds a fake tower can get the phones around it to connect to it."
+  },
+  {
+   "id": "mu6",
+   "say": "الحل اسمه mutual authentication. كل طرف يسأل التاني سؤال جديد، ويستنى إجابته.",
+   "en": "The solution is called mutual authentication. Each side asks the other a new question and waits for the answer."
+  },
+  {
+   "id": "mu7",
+   "say": "فاسأل دايمًا: مين بيثبت لمين؟ اتجاه واحد، ولا الاتجاهين؟",
+   "en": "So always ask: who proves to whom? One direction, or both?"
+  },
+  {
+   "id": "re1",
+   "section": "The live copy: relay",
+   "say": "النظام بقى قوي. سؤال جديد كل مرة، والسر محدش بيقوله. ومع كده، الحرامي هيدخل. إزاي؟",
+   "en": "The system is strong now. A new question every time, and the secret is never spoken. And still the thief will get in. How?"
+  },
+  {
+   "id": "re2",
+   "say": "فيه حكاية قديمة. طفلة مبتعرفش تلعب شطرنج، قالت: هلاعب اتنين من أبطال العالم، في نفس الوقت، بالبريد.",
+   "en": "There is an old story. A little girl who cannot play chess said: I will play two world champions at the same time, by post."
+  },
+  {
+   "id": "re3",
+   "say": "كل حركة توصلها من البطل الأول، تبعتها للتاني. والرد بتاعه، تبعته للأول.",
+   "en": "Every move that arrives from the first champion, she sends to the second. And his reply, she sends to the first."
+  },
+  {
+   "id": "re4",
+   "say": "كل بطل فاكر إن الطفلة عبقرية. وهما في الحقيقة، بيلعبوا مع بعض.",
+   "en": "Each champion thinks the girl is a genius. In truth they are playing each other."
+  },
+  {
+   "id": "re5",
+   "say": "الحرامي بيعمل نفس الحاجة. هو واقف عند الباب، وزميله واقف جنب نادية في الكافيه.",
+   "en": "The thief does the same thing. He stands at the door, and his partner stands next to Nadia in a cafe."
+  },
+  {
+   "id": "re6",
+   "say": "الحارس يسأل. السؤال يوصل لصندوق نادية في لحظة. الصندوق يجاوب، والإجابة ترجع للباب.",
+   "en": "The guard asks. The question reaches Nadia's box in an instant. The box answers, and the answer returns to the door."
+  },
+  {
+   "id": "re7",
+   "say": "السؤال جديد. والإجابة صح. ومحدش كسر أي تشفير. بس نادية مش عند الباب أصلًا.",
+   "en": "The question is new. The answer is right. Nobody broke any encryption. But Nadia is not at the door at all."
+  },
+  {
+   "id": "re8",
+   "say": "ده اسمه relay attack. وفيه عربيات بتتسرق كده، والمفتاح لسه جوه البيت.",
+   "en": "This is called a relay attack. Cars are stolen this way, with the key still inside the house."
+  },
+  {
+   "id": "re9",
+   "say": "متخلطش بين الاتنين. replay، يعني تسجيل قديم. لكن relay، يعني نقل مباشر، بيحصل دلوقتي.",
+   "en": "Do not mix up the two. Replay means an old recording. But relay means a live transfer, happening now."
+  },
+  {
+   "id": "re10",
+   "say": "وال nonce بيوقف التسجيل القديم. بس مبيوقفش النقل المباشر، لأن الإجابة فعلًا جديدة.",
+   "en": "A nonce stops the old recording. But it does not stop the live transfer, because the answer really is new."
+  },
+  {
+   "id": "re11",
+   "say": "الحل إننا نربط الدليل بالمكان. نقيس وقت الرد، فنعرف المسافة. أو نادية تشوف اسم الباب على الصندوق، وتوافق بنفسها.",
+   "en": "The solution is to tie the evidence to the place. We measure the reply time, so we know the distance. Or Nadia sees the door's name on her box and approves it herself."
+  },
+  {
+   "id": "ke1",
+   "section": "Where does the secret live?",
+   "say": "نبص على حاجة تانية. السر نفسه، موجود فين؟",
+   "en": "Let us look at something else. The secret itself, where is it kept?"
+  },
+  {
+   "id": "ke2",
+   "say": "في نظامنا، الحارس عنده نسخة من صندوق كل موظف. ألف موظف، يعني ألف نسخة، في درج واحد.",
+   "en": "In our system the guard has a copy of every employee's box. A thousand employees means a thousand copies, in one drawer."
+  },
+  {
+   "id": "ke3",
+   "say": "لو الدرج اتسرق، الحرامي يقدر يمثل أي حد فيهم. وده عيب السر المشترك، shared secret.",
+   "en": "If the drawer is stolen, the thief can pretend to be any of them. That is the flaw of a shared secret."
+  },
+  {
+   "id": "ke4",
+   "say": "فيه طريقة تانية. نادية معاها ختم، مفيش منه غير واحد. والحارس معاه صورة الختم بس.",
+   "en": "There is another way. Nadia has a stamp, and there is only one of it. The guard has only a picture of the stamp."
+  },
+  {
+   "id": "ke5",
+   "say": "بالصورة، يقدر يتأكد من أي ورقة مختومة. لكن ميقدرش يختم ورقة جديدة.",
+   "en": "With the picture he can check any stamped sheet. But he cannot stamp a new one."
+  },
+  {
+   "id": "ke6",
+   "say": "الختم اسمه private key. والصورة اسمها public key. والعلامة على الورقة اسمها signature.",
+   "en": "The stamp is called the private key. The picture is called the public key. The mark on the sheet is called the signature."
+  },
+  {
+   "id": "ke7",
+   "say": "الختم العادي ممكن حد يقلده من صورته. لكن الختم الرياضي، عمليًا محدش يعرف.",
+   "en": "An ordinary stamp can be forged from its picture. But with the mathematical stamp, in practice nobody can."
+  },
+  {
+   "id": "ke8",
+   "say": "فلو الدرج اتسرق دلوقتي، الحرامي خد شوية صور. ومش هيعرف يدخل بيهم.",
+   "en": "So if the drawer is stolen now, the thief has a pile of pictures. They will not get him in."
+  },
+  {
+   "id": "ke9",
+   "say": "بس فاضل سؤال: مين قال إن الصورة دي، صورة ختم نادية؟",
+   "en": "But one question remains: who says that this picture is the picture of Nadia's stamp?"
+  },
+  {
+   "id": "ke10",
+   "say": "محتاجين جهة احنا واثقين فيها، تكتب ورقة وتقول: أيوه، دي بتاعة نادية. الورقة دي اسمها certificate.",
+   "en": "We need somebody we trust to write a sheet that says: yes, this one belongs to Nadia. That sheet is called a certificate."
+  },
+  {
+   "id": "no1",
+   "section": "Three things it is not",
+   "say": "دلوقتي تلات حاجات، ناس كتير فاكراهم authentication. وهما حاجة تانية.",
+   "en": "Now three things that many people take for authentication. They are something else."
+  },
+  {
+   "id": "no2",
+   "say": "الأولى: التشفير. ممكن الخط يبقى متشفر، ومحدش سامعك. بس انت بتكلم الحرامي نفسه.",
+   "en": "The first: encryption. The line may be encrypted, with nobody listening. But you are talking to the thief himself."
+  },
+  {
+   "id": "no3",
+   "say": "التشفير بيجاوب على سؤال: مين سامعنا؟ وال authentication بتجاوب على سؤال: مين بيتكلم؟",
+   "en": "Encryption answers the question: who can hear us? Authentication answers the question: who is speaking?"
+  },
+  {
+   "id": "no4",
+   "say": "التانية: سلامة الرسالة. نادية بعتت ورقة: افتحوا أوضة تلاتة. وفي السكة، حد غيرها لأوضة تسعة.",
+   "en": "The second: the message being intact. Nadia sent a note: open room three. On the way, somebody changed it to room nine."
+  },
+  {
+   "id": "no5",
+   "say": "هي فعلًا نادية، بس الكلام مش كلامها. فبنختم الرسالة نفسها كمان. ودي اسمها message authentication.",
+   "en": "It really is Nadia, but the words are not hers. So we also seal the message itself. That is called message authentication."
+  },
+  {
+   "id": "no6",
+   "say": "والتالتة: اللي بيحصل بعد الدخول. الإثبات بيحصل في لحظة. وبعدها بتاخد تذكرة، اسمها session.",
+   "en": "The third: what happens after you enter. The proof happens in a moment. After it you get a ticket, called a session."
+  },
+  {
+   "id": "no7",
+   "say": "واللي يسرق التذكرة، مش محتاج يثبت أي حاجة. فلازم عمرها يبقى قصير، ونسأل تاني قبل أي خطوة خطيرة.",
+   "en": "Whoever steals the ticket does not need to prove anything. So its life must be short, and we ask again before any dangerous step."
+  },
+  {
+   "id": "bk1",
+   "section": "One real login, from start to end",
+   "say": "نجمع كل اللي فات في مثال واحد حقيقي: تطبيق البنك على موبايلك.",
+   "en": "Let us put everything so far into one real example: the bank's app on your phone."
+  },
+  {
+   "id": "bk2",
+   "say": "أول يوم، البنك اتأكد من بطاقتك. وموبايلك عمل ختم جديد جواه، وبعت للبنك صورة الختم بس. دي enrollment.",
+   "en": "On the first day, the bank checked your ID card. Your phone made a new stamp inside itself, and sent the bank only its picture. That is enrollment."
+  },
+  {
+   "id": "bk3",
+   "say": "النهارده فتحت التطبيق. أول حاجة، البنك هو اللي يثبت نفسه، بورقة ال certificate.",
+   "en": "Today you open the app. First, it is the bank that proves itself, with its certificate."
+  },
+  {
+   "id": "bk4",
+   "say": "بعدها البنك يبعت سؤال جديد. ده ال challenge.",
+   "en": "Then the bank sends a new question. That is the challenge."
+  },
+  {
+   "id": "bk5",
+   "say": "وانت تحط صباعك. البصمة هنا مش بتروح للبنك. هي بس بتفتح درج الختم، جوه موبايلك.",
+   "en": "And you put your finger on the sensor. The fingerprint does not go to the bank. It only opens the drawer with the stamp, inside your phone."
+  },
+  {
+   "id": "bk6",
+   "say": "الموبايل يختم السؤال، ومعاه اسم البنك. والبنك يراجع الختم بالصورة اللي عنده.",
+   "en": "The phone stamps the question together with the bank's name. And the bank checks the stamp with the picture it has."
+  },
+  {
+   "id": "bk7",
+   "say": "بص كام حاجة اتحققت. موبايل معاك، وبصمة فيك. سؤال جديد، فمفيش replay. واسم البنك جوه الختم، فالصفحة المزيفة مش هتستفيد.",
+   "en": "Look at how much that achieved. A phone you have and a fingerprint you are. A new question, so no replay. And the bank's name is inside the stamp, so a fake page gains nothing."
+  },
+  {
+   "id": "bk8",
+   "say": "وبعدها بتاخد تذكرة قصيرة، ال session. ولما تحول مبلغ كبير، البنك يسألك من جديد.",
+   "en": "After that you get a short-lived ticket, the session. And when you transfer a large sum, the bank asks you again."
+  },
+  {
+   "id": "bk9",
+   "say": "وآخر حاجة، حد السحب اليومي. ده مش إثبات. ده authorization.",
+   "en": "And last, the daily transfer limit. That is not a proof. That is authorization."
+  },
+  {
+   "id": "ch1",
+   "section": "The same story inside a chip",
+   "say": "طب إيه علاقة كل ده بالشرايح؟ نفس الحكاية بالظبط. نشيل نادية، ونحط sensor.",
+   "en": "So what has all this to do with chips? It is exactly the same story. Take Nadia out and put a sensor in."
+  },
+  {
+   "id": "ch2",
+   "say": "ال server هو الحارس. يبعت رقم جديد، وال sensor يجاوب، بالسر اللي جواه.",
+   "en": "The server is the guard. It sends a new number, and the sensor answers using the secret inside it."
+  },
+  {
+   "id": "ch3",
+   "say": "بس فيه فرق. الحرامي ممكن ياخد الجهاز كله معاه البيت، ويفتحه على مهله.",
+   "en": "But there is a difference. The thief can take the whole device home and open it at leisure."
+  },
+  {
+   "id": "ch4",
+   "say": "فالسؤال بقى: السر مستخبي فين جوه الشريحة؟ لو في memory عادية، ممكن حد يقراه.",
+   "en": "So the question becomes: where is the secret hidden inside the chip? If it is in ordinary memory, somebody may read it."
+  },
+  {
+   "id": "ch5",
+   "say": "وهنا بتيجي فكرة ال PUF. اختلافات صغيرة من التصنيع، بتخلي كل شريحة ترد رد مختلف.",
+   "speak": "وهنا بتيجي فكرة ال puff. اختلافات صغيرة من التصنيع، بتخلي كل شريحة ترد رد مختلف.",
+   "en": "This is where the PUF comes in. Small manufacturing differences make every chip give a different reply."
+  },
+  {
+   "id": "ch6",
+   "say": "يعني بصمة للشريحة. ونسألها نفس الأسئلة: اتسجلت إزاي؟ وبتغلط قد إيه؟ وحد يقدر يقلدها؟",
+   "en": "So it is a fingerprint for the chip. And we ask it the same questions: how was it registered? How often is it wrong? Can somebody imitate it?"
+  },
+  {
+   "id": "t0",
+   "section": "Your turn: seven test cases",
+   "say": "جه وقت التجربة. سبع حالات. بعد كل سؤال، وقف الفيديو، وجاوب انت الأول.",
+   "en": "Time to try it. Seven cases. After each question, pause the video and answer first."
+  },
+  {
+   "id": "t1",
+   "say": "أول حالة. وصلك إيميل، ومكتوب فوق اسم المدير بتاعك. هل ده إثبات؟",
+   "en": "Case one. An email arrives, and the name at the top is your manager's. Is that a proof?",
+   "pause": 5
+  },
+  {
+   "id": "t1a",
+   "say": "لأ. ده مجرد ادعاء، يعني identification بس. وأي حد يقدر يكتب الاسم ده.",
+   "en": "No. It is only a claim, so identification and nothing more. Anyone can write that name."
+  },
+  {
+   "id": "t2",
+   "say": "تاني حالة. نادية دخلت بحسابها، وكل الخطوات صح. وبعدها فتحت مرتبات زمايلها. إيه اللي فشل؟",
+   "en": "Case two. Nadia logged in with her own account, and every step was right. Then she opened her colleagues' salaries. What failed?",
+   "pause": 5
+  },
+  {
+   "id": "t2a",
+   "say": "مش ال authentication. احنا متأكدين إنها نادية. اللي فشل هو ال authorization.",
+   "en": "Not the authentication. We are sure that she is Nadia. What failed is the authorization."
+  },
+  {
+   "id": "t3",
+   "say": "تالت حالة. بوابة بتفتح بكارت، والكارت بيبعت نفس الرقم كل مرة. إيه الهجوم؟",
+   "en": "Case three. A gate opens with a card, and the card sends the same number every time. What is the attack?",
+   "pause": 5
+  },
+  {
+   "id": "t3a",
+   "say": "ال replay. حد يسجل الرقم مرة، ويعيده. والحل إن البوابة تسأل سؤال جديد كل مرة.",
+   "en": "Replay. Somebody records the number once and plays it again. The fix is that the gate asks a new question each time."
+  },
+  {
+   "id": "t4",
+   "say": "رابع حالة. واحد اتصل بيك وقال: أنا موظف في البنك. قولي الكود اللي وصلك دلوقتي. الكود جديد، ولمرة واحدة. فين المشكلة؟",
+   "en": "Case four. Somebody calls and says: I work at the bank. Tell me the code you just received. The code is new and works once. Where is the problem?",
+   "pause": 5
+  },
+  {
+   "id": "t4a",
+   "say": "دي relay attack. الكود سليم وجديد، بس انت بتنقله للحرامي، وهو بيدخل مكانك. والمتصل نفسه، عمره ما أثبت هو مين.",
+   "en": "This is a relay attack. The code is valid and new, but you are passing it to the thief while he logs in as you. And the caller never proved who he is."
+  },
+  {
+   "id": "t5",
+   "say": "خامس حالة. ال server بيسأل سؤال عشوائي، بس كل ما الكهربا تقطع، يبدأ من نفس الأرقام تاني. إيه المشكلة؟",
+   "en": "Case five. The server asks a random question, but each time the power is cut it starts again from the same numbers. What is the problem?",
+   "pause": 5
+  },
+  {
+   "id": "t5a",
+   "say": "السؤال بيتكرر. يعني التسجيلات القديمة هترجع تشتغل. الحرامي يقطع الكهربا، ويعيد الإجابة.",
+   "en": "The question repeats. So old recordings work again. The thief cuts the power and replays the answer."
+  },
+  {
+   "id": "t6",
+   "say": "سادس حالة. موقع بيطلب كلمة سر، وكود، وبصمة. بس التذكرة بعد الدخول بتعيش سنة كاملة. الحرامي هيهاجم إيه؟",
+   "en": "Case six. A site asks for a password, a code and a fingerprint. But the ticket you get after the login lives for a whole year. What will the thief attack?",
+   "pause": 5
+  },
+  {
+   "id": "t6a",
+   "say": "هيسيب الباب القوي، ويسرق التذكرة. القوة بتتحسب من أضعف نقطة، مش من أقوى نقطة.",
+   "en": "He will leave the strong door alone and steal the ticket. Strength is measured at the weakest point, not at the strongest."
+  },
+  {
+   "id": "t7",
+   "say": "وآخر حالة. شركة عملت مية ألف جهاز، وكلهم جواهم نفس المفتاح. إيه رأيك؟",
+   "en": "The last case. A company made a hundred thousand devices, all with the same key inside. What do you think?",
+   "pause": 5
+  },
+  {
+   "id": "t7a",
+   "say": "المفتاح بيقول: أنا جهاز من الشركة دي. لكن مش بيقول أنهي جهاز. واللي يفتح واحد، يقدر يقلدهم كلهم.",
+   "en": "The key says: I am a device from this company. But it does not say which device. Whoever opens one can imitate them all."
+  },
+  {
+   "id": "m1",
+   "section": "Five questions for any system",
+   "say": "لو هتاخد حاجة واحدة من الفيديو ده، خد الخمس أسئلة دول. وينفعوا مع أي نظام.",
+   "en": "If you take one thing from this video, take these five questions. They work for any system."
+  },
+  {
+   "id": "m2",
+   "say": "أول سؤال: إيه الدليل؟ حاجة تعرفها، ولا معاك، ولا فيك؟",
+   "en": "Question one: what is the evidence? Something you know, have, or are?"
+  },
+  {
+   "id": "m3",
+   "say": "تاني سؤال: الدليل جديد؟ ولا حد يقدر يسجله ويعيده؟",
+   "en": "Question two: is the evidence new? Or can somebody record it and play it again?"
+  },
+  {
+   "id": "m4",
+   "say": "تالت سؤال: مين بيثبت لمين؟ والطرف التاني، أثبت نفسه؟",
+   "en": "Question three: who proves to whom? And did the other side prove itself?"
+  },
+  {
+   "id": "m5",
+   "say": "رابع سؤال: الدليل مربوط بإيه؟ بالمكان ده، وبالرسالة دي؟ ولا ينفع يتنقل؟",
+   "en": "Question four: what is the evidence tied to? To this place and this message? Or can it be passed along?"
+  },
+  {
+   "id": "m6",
+   "say": "وخامس سؤال: السر موجود فين؟ واتسجل أول مرة إزاي؟",
+   "en": "And question five: where is the secret kept? And how was it registered the first time?"
+  },
+  {
+   "id": "ap1",
+   "say": "نجربهم على مفتاح شقتك. الدليل حاجة معاك. ومش جديد كل مرة، فاللي ينسخه مرة، يدخل بعد كده.",
+   "en": "Let us try them on the key to your flat. The evidence is something you have. It is not new each time, so whoever copies it once can enter later."
+  },
+  {
+   "id": "ap2",
+   "say": "والسر هو شكل المفتاح نفسه. يعني صورة واضحة ليه، ممكن تكفي عشان حد يعمل زيه.",
+   "en": "And the secret is the shape of the key itself. So a clear photo of it may be enough for somebody to make one like it."
+  },
+  {
+   "id": "w1",
+   "section": "The words, once more",
+   "say": "نراجع الكلمات بسرعة. ال identification ادعاء، وال authentication إثبات، وال authorization صلاحية.",
+   "en": "Let us go over the words quickly. Identification is a claim, authentication is a proof, authorization is a permission."
+  },
+  {
+   "id": "w2",
+   "say": "ال enrollment أول تسجيل، وال verification كل مراجعة بعده.",
+   "en": "Enrollment is the first registration, verification is every check after it."
+  },
+  {
+   "id": "w3",
+   "say": "ال challenge سؤال جديد، وال response إجابته، وال nonce رقم لمرة واحدة.",
+   "en": "The challenge is a new question, the response is its answer, and a nonce is a number used once."
+  },
+  {
+   "id": "w4",
+   "say": "ال replay تسجيل قديم، وال relay نقل مباشر. وال mutual يعني الطرفين بيثبتوا.",
+   "en": "Replay is an old recording, relay is a live transfer. And mutual means that both sides prove themselves."
+  },
+  {
+   "id": "w5",
+   "say": "ال private key ختم عندك لوحدك، وال public key صورته عند الناس كلها.",
+   "en": "The private key is a stamp that only you hold, and the public key is its picture, which everyone may have."
+  },
+  {
+   "id": "r1",
+   "section": "The whole story again",
+   "say": "نحكي الحكاية تاني بسرعة. الاسم لوحده ادعاء، فطلبنا دليل.",
+   "en": "Let us retell the story quickly. A name alone is a claim, so we asked for evidence."
+  },
+  {
+   "id": "r2",
+   "say": "الدليل الثابت، حد سجله وعاده. فبقينا نسأل سؤال جديد كل مرة.",
+   "en": "Fixed evidence was recorded and replayed. So we began to ask a new question each time."
+  },
+  {
+   "id": "r3",
+   "say": "الحارس نفسه ممكن يبقى مزيف. فكل طرف أثبت للتاني.",
+   "en": "The guard himself may be fake. So each side proved itself to the other."
+  },
+  {
+   "id": "r4",
+   "say": "والإجابة ممكن حد ينقلها. فربطناها بالمكان.",
+   "en": "The answer can be passed along. So we tied it to the place."
+  },
+  {
+   "id": "r5",
+   "say": "والدرج ممكن يتسرق. فخلينا عند الحارس صورة الختم، مش الختم.",
+   "en": "The drawer can be stolen. So we left the guard a picture of the stamp, not the stamp."
+  },
+  {
+   "id": "lab",
+   "say": "كده معاك الخريطة كلها. اقرا الملخص، وحل الأسئلة. وبعدها شوف فيديو ال passwords، هتلاقيه أسهل بكتير.",
+   "en": "Now you have the whole map. Read the summary and answer the questions. Then watch the passwords video: you will find it much easier."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "q8",
+   "q": "You type your e-mail address in a login box, and nothing else yet. What have you done?",
+   "options": [
+    "Identification: I made a claim",
+    "Authentication: I proved who I am",
+    "Authorization: I received rights",
+    "All three of them at once"
+   ],
+   "answer": 0,
+   "why": "An address is a claim. Anyone can type it. The proof comes next."
+  },
+  {
+   "after": "src9",
+   "q": "Which pair is really two different factors?",
+   "options": [
+    "A password and a secret question",
+    "A PIN and the name of your school",
+    "A PIN and a bank card",
+    "A fingerprint and a face scan"
+   ],
+   "answer": 2,
+   "why": "One is something you know, the other is something you have. The other pairs use the same kind twice."
+  },
+  {
+   "after": "v2g",
+   "q": "A device sends its password encrypted, and the encrypted bytes are the same every time. A thief records them. What can the thief do?",
+   "options": [
+    "Nothing, because the bytes are encrypted",
+    "Send the same bytes again and get in",
+    "Read the password from the bytes",
+    "Change the password on the server"
+   ],
+   "answer": 1,
+   "why": "The thief never needs to understand the message. Fixed evidence can be replayed."
+  },
+  {
+   "after": "cr12",
+   "q": "The thief recorded one challenge and its response. Why is that useless tomorrow?",
+   "options": [
+    "The secret is changed every night",
+    "The recording is encrypted",
+    "The guard will ask a different question",
+    "The thief does not know Nadia's name"
+   ],
+   "answer": 2,
+   "why": "The answer fits one question only, and that question will not come again."
+  },
+  {
+   "after": "re11",
+   "q": "What does a fresh nonce stop?",
+   "options": [
+    "Replay, but not relay",
+    "Relay, but not replay",
+    "Both replay and relay",
+    "Neither replay nor relay"
+   ],
+   "answer": 0,
+   "why": "In a relay the answer is made now, by the real owner's device. It is fresh, just in the wrong place."
+  },
+  {
+   "after": "ke10",
+   "q": "The guard keeps only public keys, and somebody steals the list. What can the thief do with it?",
+   "options": [
+    "Enter as any employee",
+    "Enter as one employee",
+    "Sign messages as the guard",
+    "Check signatures, but not make them"
+   ],
+   "answer": 3,
+   "why": "A public key verifies. Only the private key, which stays with its owner, can sign."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "authn-1",
+   "q": "A hotel gives you a card that opens only your room. Which step is that?",
+   "options": [
+    "Identification",
+    "Authentication",
+    "Authorization",
+    "Enrollment"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "It decides what you may open, after it is known who you are."
+  },
+  {
+   "id": "authn-2",
+   "q": "A thief registers his own fingerprint under Nadia's name on her first day. What happens afterwards?",
+   "options": [
+    "The system finds the error at the next check",
+    "Every check passes, for the wrong person",
+    "Every check fails until she calls support",
+    "Only the first check passes, then it locks"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Verification compares with what was enrolled. A wrong enrollment makes every later check wrong."
+  },
+  {
+   "id": "authn-3",
+   "q": "What does freshness mean?",
+   "options": [
+    "The evidence was made now, for this request",
+    "The secret was changed not long ago",
+    "The message is encrypted with a new cipher",
+    "The user logged in for the first time"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Freshness is what an old recording lacks."
+  },
+  {
+   "id": "authn-4",
+   "q": "In challenge-response, what travels between the two sides?",
+   "options": [
+    "The secret, in encrypted form",
+    "The secret and a random number",
+    "A question and an answer, never the secret",
+    "Only the name of the user"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "The answer is computed from the question and the secret, and the secret stays inside."
+  },
+  {
+   "id": "authn-5",
+   "q": "Your phone proves itself to a network, but the network proves nothing to the phone. What becomes possible?",
+   "options": [
+    "Guessing the phone's secret key",
+    "A fake network that the phone accepts",
+    "Replaying yesterday's phone calls",
+    "Nothing, because one side is enough"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "One-way authentication leaves the other side open to impersonation."
+  },
+  {
+   "id": "authn-6",
+   "q": "Which sentence describes a relay attack?",
+   "options": [
+    "An old valid answer is recorded, then sent a second time later",
+    "The encryption key is found by trying them all",
+    "The message is changed on its way",
+    "A live question goes to the real owner, and the answer comes back"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "Nothing is old and nothing is broken. The owner is simply not where the verifier thinks."
+  },
+  {
+   "id": "authn-7",
+   "q": "The connection is encrypted. What do you know about who is at the other end?",
+   "options": [
+    "Nothing, without authentication",
+    "It is the right one, or encryption would fail",
+    "It is the right one, if the key is long",
+    "It is a person and not a program"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Encryption keeps others from listening. It does not say whom you are talking to."
+  },
+  {
+   "id": "authn-8",
+   "q": "All 100,000 devices of a product contain the same key. What is wrong?",
+   "options": [
+    "The key wears out faster",
+    "The server cannot store it",
+    "One opened device lets a thief imitate all of them",
+    "Nothing, if the key is long enough"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "A shared key proves membership of a group, not which device it is. One break breaks them all."
+  }
+ ]
+}

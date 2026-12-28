@@ -11,6 +11,7 @@
  "arbiter": 6,
  "attest": 5,
  "attest2": 5,
+ "authn": 14,
  "authz": 5,
  "basics": 5,
  "biometric": 5,

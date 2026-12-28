@@ -12,7 +12,7 @@ describe('slide decks', () => {
     expect(deck.slides).toHaveLength(d.count)
     expect(new Set(deck.slides.map((s) => s.id)).size).toBe(d.count)
     const elsewhere = Object.values(DECKS).filter((x) => x !== d).flatMap((x) => x.also ?? []) // lessons that moved here but kept their slides
-    expect([...new Set(deck.slides.flatMap((s) => s.lesson ?? []))]).toEqual([...m.lessons.map((l) => l.id).filter((id) => id !== 'basics' && !elsewhere.includes(id)), ...(d.also ?? [])]) // every lesson, in order; the introduction has none
+    expect([...new Set(deck.slides.flatMap((s) => s.lesson ?? []))]).toEqual([...m.lessons.map((l) => l.id).filter((id) => id !== 'basics' && id !== 'authn' && !elsewhere.includes(id)), ...(d.also ?? [])]) // every lesson, in order; the two introductions have none
     const cited = new Set(deck.slides.flatMap((s) => s.refs ?? []))
     expect([...cited].filter((r) => !deck.refs[r])).toEqual([])
     expect(Object.keys(deck.refs).filter((r) => !cited.has(r))).toEqual([])

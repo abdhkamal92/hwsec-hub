@@ -1,4 +1,4 @@
-This reading assumes you have never run anything in a cloud. It builds on lessons 0.5 (authorization) and 1.1 to 1.5.
+This reading assumes you have never run anything in a cloud. It builds on lessons 0.6 (authorization) and 1.1 to 1.5.
 
 ## Start from zero
 **What and why.** Running a service needs computers, disks, network and someone to look after them. The **cloud** means renting these from a provider by the hour or by use, instead of buying them.

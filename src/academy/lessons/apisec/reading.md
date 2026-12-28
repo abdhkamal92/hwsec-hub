@@ -1,4 +1,4 @@
-This reading builds on lesson 1.4 (the web) and lesson 0.4 (sessions and tokens). APIs are where applications, devices and services actually talk.
+This reading builds on lesson 1.4 (the web) and lesson 0.5 (sessions and tokens). APIs are where applications, devices and services actually talk.
 
 ## Start from zero
 **What and why.** An **API** (application programming interface) is how one program asks another for something. A weather app does not measure the weather: it asks a server's API.

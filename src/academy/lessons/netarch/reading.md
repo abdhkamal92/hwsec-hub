@@ -1,4 +1,4 @@
-This reading assumes no networking background. It starts from what a network is, follows one web request through it, and only then asks where an attacker can stand. You need nothing from earlier lessons except the idea of a secret that must not travel in the open (lesson 0.1).
+This reading assumes no networking background. It starts from what a network is, follows one web request through it, and only then asks where an attacker can stand. You need nothing from earlier lessons except the idea of a secret that must not travel in the open (lesson 0.2).
 
 ## Start from zero
 **What and why.** A network is two or more machines that can send each other data. Without one, moving a file means carrying it. The **internet** is many separate networks joined together.

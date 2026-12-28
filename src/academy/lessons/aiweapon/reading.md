@@ -23,7 +23,7 @@ For hardware products this means: the update path from lesson 6.3 is a part of t
 
 ## Defence without magic
 - **Second channel for money and rights.** Call back on a number already known. This helps against any imitation, no matter how good.
-- **Bound authentication.** Passkeys sign the address of the page. A perfect copy of the page gets no valid signature (lesson 0.2).
+- **Bound authentication.** Passkeys sign the address of the page. A perfect copy of the page gets no valid signature (lesson 0.3).
 - **AI for triage.** Ten million log lines per day, of which 30 are important. A model can group and order them. A person decides.
 - **Search yourself first.** Use the same tools on your own code and RTL before others do it.
 
