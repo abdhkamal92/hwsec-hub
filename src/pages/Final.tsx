@@ -69,7 +69,7 @@ function Tests() {
               <div className="flex items-baseline justify-between gap-3"><b>{t.name}</b><span className="shrink-0 font-mono text-xs text-ink-400">{t.id}</span></div>
               <p className="mt-2 text-ink-200"><span className="text-ink-400">Do: </span>{t.how}</p>
               <p className="mt-2 text-ink-200"><span className="text-emerald-300">Pass: </span>{t.pass}</p>
-              <Link to={`/academy/${t.lesson}`} className="mt-2 inline-block text-xs text-indigo-300">Lesson {t.lesson}</Link>
+              <Link to={`/academy/${t.lesson}`} className="mt-2 inline-block text-xs text-indigo-300">Lesson {LESSONS.find((l) => l.id === t.lesson)?.no}</Link>
             </div>
           ))}
         </div></section>

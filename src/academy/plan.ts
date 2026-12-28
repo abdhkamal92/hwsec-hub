@@ -121,7 +121,7 @@ export const MODULES: ModuleMeta[] = [
     p('aieval', 'aieval', 'Testing and red teaming AI systems', '', '', 'What to measure, how to attack your own system, and what a pass does not prove.', [['NIST AI 600-1: Generative AI Profile', 'https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf']]),
     p('15.6', 'aidefend', 'The takeaway: building the whole defence', '', '', 'One hospital assistant, seven layers, five attacks. Everything in this Academy put together, and what is still an open problem.', [['NIST AI Risk Management Framework', 'https://www.nist.gov/itl/ai-risk-management-framework'], ['C2PA: content provenance', 'https://c2pa.org']])] },
 ]
-// The introduction of module 0 is 0.0, so the lessons after it keep their numbers.
+// The introduction of module 0 is 0.0. The numbers shown come from the position, not from the id (passwords: id 0.1, shown as 0.2).
 for (const m of MODULES) m.lessons.forEach((l, i) => { l.no = `${m.num}.${m.lessons[0].name === 'basics' ? i : i + 1}` })
 export const LESSONS = MODULES.flatMap((m) => m.lessons)
 /** The lesson a lab belongs to: the one that teaches the lab's topic, else the first that links to it. */

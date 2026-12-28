@@ -29,7 +29,7 @@ This reading builds on lesson 1.1: you know what a packet, a port and a DNS answ
 | HSTS | a site telling the browser to use only HTTPS for it |
 
 ## HTTP: the conversation itself
-The web runs on **HTTP**, a request and a response. A request names a method (GET to read, POST to send), a path, and headers such as `Host` and `Cookie`. A response carries a status code (200 success, 301 moved, 403 forbidden, 404 not found, 500 server error), headers and a body. HTTP has no memory of its own: each request stands alone, which is why lesson 0.4 needed sessions.
+The web runs on **HTTP**, a request and a response. A request names a method (GET to read, POST to send), a path, and headers such as `Host` and `Cookie`. A response carries a status code (200 success, 301 moved, 403 forbidden, 404 not found, 500 server error), headers and a body. HTTP has no memory of its own: each request stands alone, which is why lesson 0.5 needed sessions.
 
 Plain HTTP protects nothing. Whoever forwards your packets can read the password and rewrite the page.
 
@@ -51,7 +51,7 @@ Most certificates today are **domain validated**: an automatic test that the req
 | Weak point | Attack | Defence | Limit of the defence |
 | The first visit over HTTP | keep the victim on HTTP (stripping) | HSTS, preload list | the first visit without preload stays open |
 | The authority | mis-issued certificate | Certificate Transparency logs | detects after issuing, somebody must watch |
-| The user | look-alike domain with a valid certificate | passkeys (lesson 0.2), reading the name | people do not read addresses |
+| The user | look-alike domain with a valid certificate | passkeys (lesson 0.3), reading the name | people do not read addresses |
 | The device | rogue root installed | do not install unknown certificates, device management | malware with administrator rights can do it |
 | The client code | certificate check disabled "for testing" | tests that expect failure with a bad certificate | only if the test exists |
 | The endpoints | malware on either side | endpoint security (module 2) | TLS protects the wire, not the ends |

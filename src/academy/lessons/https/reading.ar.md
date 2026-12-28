@@ -29,7 +29,7 @@
 | HSTS | الموقع بيقول للـ browser ما تكلمنيش غير بـ HTTPS |
 
 ## الـ HTTP: المحادثة نفسها
-الويب شغال بـ **HTTP**، يعني request و response. الـ request بيقول method (GET للقراية، POST للإرسال)، و path، و headers زي `Host` و `Cookie`. الـ response شايل status code (200 نجاح، 301 اتنقل، 403 ممنوع، 404 مش موجود، 500 مشكلة في الـ server)، و headers، و body. والـ HTTP ما عندوش ذاكرة: كل request واقف لوحده، وعشان كده درس 0.4 احتاج sessions.
+الويب شغال بـ **HTTP**، يعني request و response. الـ request بيقول method (GET للقراية، POST للإرسال)، و path، و headers زي `Host` و `Cookie`. الـ response شايل status code (200 نجاح، 301 اتنقل، 403 ممنوع، 404 مش موجود، 500 مشكلة في الـ server)، و headers، و body. والـ HTTP ما عندوش ذاكرة: كل request واقف لوحده، وعشان كده درس 0.5 احتاج sessions.
 
 الـ HTTP العادي ما بيحميش أي حاجة. أي حد بيعدّي الـ packets بتاعتك يقدر يقرا الـ password ويغير الصفحة.
 
@@ -51,7 +51,7 @@
 | نقطة الضعف | الهجوم | الدفاع | حدود الدفاع |
 | أول زيارة على HTTP | يسيب الضحية على HTTP (stripping) | HSTS, preload list | أول زيارة من غير preload لسه مكشوفة |
 | الـ authority | certificate طلع غلط | Certificate Transparency logs | بيكتشف بعد الإصدار، ولازم حد يتابع |
-| المستخدم | domain شبه الأصلي وعليه certificate سليم | passkeys (درس 0.2)، قراية الاسم | الناس ما بتقراش العناوين |
+| المستخدم | domain شبه الأصلي وعليه certificate سليم | passkeys (درس 0.3)، قراية الاسم | الناس ما بتقراش العناوين |
 | الجهاز | rogue root متثبت | ما تثبتش certificates مش عارفها، device management | malware بصلاحيات administrator يقدر يعملها |
 | كود الـ client | مراجعة الـ certificate مقفولة "for testing" | tests بتتوقع فشل مع certificate وحش | بس لو الـ test موجود |
 | الأطراف | malware عند أي طرف | endpoint security (module 2) | الـ TLS بيحمي السلك مش الأطراف |
