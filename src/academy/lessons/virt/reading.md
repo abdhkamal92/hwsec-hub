@@ -1,5 +1,43 @@
 This reading assumes you know lesson 2.1: processes, the kernel and system calls. It explains how one machine is made to look like many, what a container really is, and how strong each wall is.
 
+## Start from zero
+**The problem.** You have one computer and three jobs: a web server, a database and an experimental script. On one operating system they share files, network and fate: break one and you stand beside the others. Three computers would separate them, at three times the hardware.
+
+**Answer one: a virtual machine.** A program called a **hypervisor** imitates a whole computer. You install a complete operating system on it.
+1. You give the virtual machine some processor cores, memory and a virtual disk, which is really a file.
+2. The guest system boots exactly as on real hardware.
+3. When it does something sensitive, the processor hands control to the hypervisor, which does the work inside the limits you set.
+4. You can save a **snapshot** and return to it, or delete the whole machine.
+
+**Answer two: a container.** No second computer and no second kernel. An ordinary process is shown a small world: its own files, its own list of processes, its own network.
+1. An **image** is a package holding a program with the libraries and files it needs.
+2. A tool such as **Docker** starts a process from the image.
+3. The Linux kernel applies **namespaces** (what the process sees) and **cgroups** (how much it may use).
+4. Delete the container and the image is still there to start a fresh one.
+
+**An everyday analogy.** A virtual machine is a separate house; a container is a locked room in a shared flat. The analogy breaks twice: the "houses" still stand on the same processor and can leak traces through its caches, and the "room" can be opened much wider than its owner intended by one command-line option.
+
+**Parts, together.** Hardware runs a host kernel or a hypervisor. Above a hypervisor sit guests with their own kernels. Above a host kernel sit containers that share it.
+
+| Word | Meaning |
+| Host / guest | the real system / the system inside a virtual machine |
+| Hypervisor | software that creates and runs virtual machines |
+| Type 1 / type 2 | a hypervisor on the hardware / on an operating system |
+| VT-x, AMD-V, EL2 | processor support for hypervisors (Intel, AMD, ARM) |
+| Snapshot | a saved state to return to |
+| Container | a process with a private view, sharing the kernel |
+| Image | the packaged files a container starts from |
+| Docker | a widely used tool that builds images and runs containers |
+| Dockerfile | the recipe for building an image |
+| Registry | a server that stores images |
+| Daemon | a program that runs in the background |
+| Socket | here, the local door through which the daemon takes commands |
+| Namespace / cgroup | limits what a process sees / how much it uses |
+| seccomp | a filter on which system calls a process may make |
+| Sandbox | any cage that reduces what a program may do |
+| microVM | a very small, quick virtual machine |
+| Emulated device | hardware imitated in software for a guest |
+
 ## Why virtualisation exists
 Running one service per physical machine wastes hardware. Running many services directly on one system lets a fault or an intrusion in one reach the others. Virtualisation gives separation without buying more machines.
 

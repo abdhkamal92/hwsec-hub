@@ -17,6 +17,58 @@
    "en": "This lesson is about walls: who is allowed to talk to whom."
   },
   {
+   "id": "z_why",
+   "say": "قبل التفاصيل: ليه محتاجين حيطان أصلًا؟ لإن الأجهزة طالما تقدر توصل لبعض، الغريب كمان يقدر يوصلها. فلازم نقول مين يكلم مين.",
+   "en": "Before details: why walls at all? Because once machines can reach each other, strangers can reach them too. So we must say who may talk to whom."
+  },
+  {
+   "id": "z_port",
+   "say": "وافتكر: ال IP address هو عنوان الجهاز، وال port رقم البرنامج جواه. موقع الويب مثلًا بيستنى على أربعمية تلاتة وأربعين.",
+   "en": "Remember: the IP address is the machine’s address and the port is the number of the program in it. A website, for instance, waits on 443.",
+   "speak": "وافتكر: ال آي بي address هو عنوان الجهاز، وال port رقم البرنامج جواه. موقع الويب مثلًا بيستنى على أربعمية تلاتة وأربعين."
+  },
+  {
+   "id": "z_door",
+   "say": "ال firewall زي بواب معاه قايمة. بيبص على الظرف: جاي منين، ورايح فين، وعلى أي port. والقايمة بتقول يعدي ولا لأ.",
+   "en": "A firewall is like a doorman with a list. He looks at the envelope: from where, to where, and which port. The list says pass or not."
+  },
+  {
+   "id": "z_rules",
+   "say": "مثلًا: أي حد يوصل للموقع، لابتوبي بس يدير السيرفر، وأي حاجة تانية ممنوعة.",
+   "en": "For example: anyone may reach the website, only my laptop may manage the server, and everything else is forbidden."
+  },
+  {
+   "id": "z_limit",
+   "say": "بس البواب ده مش بيشوف وشوش، ولا بيعرف النية. بيشوف العنوان المكتوب بس، والعنوان ساعات يتزور.",
+   "en": "But this doorman sees no faces and knows no intentions. He sees only the written address, and that can sometimes be forged."
+  },
+  {
+   "id": "z_seg",
+   "say": "وال segmentation معناها أبواب جوه المبنى نفسه: الضيوف في حتة، والأجهزة الذكية في حتة، والسيرفر لوحده.",
+   "en": "Segmentation means doors inside the building: guests in one part, smart devices in another, the server on its own."
+  },
+  {
+   "id": "z_vlan",
+   "say": "ممكن تعمل ده بأكتر من شبكة واي فاي، أو بحاجة اسمها VLAN: شبكات منفصلة على نفس الأسلاك.",
+   "en": "You can do this with several Wi-Fi networks, or with VLANs: separate networks on the same cables."
+  },
+  {
+   "id": "z_vpn",
+   "say": "وال VPN ممر خاص من بيتك لجوه المبنى: الرسالة كلها بتتقفل، وتتحط جوه رسالة تانية، وتتفتح عند البوابة.",
+   "en": "A VPN is a private corridor from your home into the building: the whole message is sealed, placed inside another, and opened at the gateway.",
+   "speak": "وال في بي إن ممر خاص من بيتك لجوه المبنى: الرسالة كلها بتتقفل، وتتحط جوه رسالة تانية، وتتفتح عند البوابة."
+  },
+  {
+   "id": "z_gate",
+   "say": "والبوابة هنا هي الجهاز اللي على حدود الشبكة، بيستقبل اللي جاي من برا، ويفتح الغلاف.",
+   "en": "The gateway is the machine at the edge of the network, which receives what comes from outside and opens the wrapper."
+  },
+  {
+   "id": "z_words",
+   "say": "وكلمتين هتتكرر: authentication يعني تثبت إنت مين. و authorization يعني مسموح لك تعمل إيه بعد ما عرفناك.",
+   "en": "Two words will repeat: authentication means proving who you are, authorization means what you may do once we know you."
+  },
+  {
    "id": "fw1",
    "say": "أول حيطة اسمها firewall. جهاز أو برنامج واقف على الطريق، وكل packet تعدي عليه، يقرر: تعدي ولا لأ.",
    "en": "The first wall is the firewall: a device or program on the road that decides for each packet whether it passes."
@@ -59,7 +111,8 @@
   },
   {
    "id": "fw5",
-   "say": "عشان كده فيه WAF قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.", "speak": "عشان كده فيه واف قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.",
+   "say": "عشان كده فيه WAF قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.",
+   "speak": "عشان كده فيه واف قدام المواقع، بيقرا الطلب نفسه. بس هو كمان بيتخدع.",
    "en": "So websites add a web application firewall that reads the request itself. It too can be fooled."
   },
   {

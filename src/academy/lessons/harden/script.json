@@ -17,6 +17,87 @@
    "en": "Let us lock the machine step by step, and understand what each step prevents."
   },
   {
+   "id": "z1",
+   "say": "نبدأ من الأول: السيرفر مش جهاز سحري. هو كمبيوتر عليه برنامج مستني طلبات.",
+   "en": "From the start: a server is not a magic box. It is a computer with a program waiting for requests."
+  },
+  {
+   "id": "z2",
+   "say": "كل طلب بييجي على رقم اسمه port، وده اللي بيقول الطلب رايح لأنهي برنامج.",
+   "en": "Each request arrives on a number called a port, which says which program it is for."
+  },
+  {
+   "id": "z3",
+   "say": "الموقع مثلًا على port ربعمية تلاتة وأربعين، والدخول من بعيد على port اتنين وعشرين.",
+   "en": "A web site uses port four hundred and forty three, remote login uses port twenty two."
+  },
+  {
+   "id": "z4",
+   "say": "وغالبًا السيرفر من غير شاشة. بتشتغل عليه بأوامر مكتوبة في terminal.",
+   "en": "A server usually has no screen. You work on it with typed commands in a terminal."
+  },
+  {
+   "id": "z5",
+   "say": "برنامج اسمه shell بيقرا السطر اللي كتبته، ويشغل البرنامج المطلوب، ويرجعلك النتيجة.",
+   "en": "A program called a shell reads your line, runs the program you named and shows the result."
+  },
+  {
+   "id": "z6",
+   "say": "وكل حاجة في Linux في شجرة فولدرات واحدة: ملفاتك في home، والإعدادات في etc.",
+   "en": "Everything in Linux sits in one tree of folders: your files in home, settings in etc."
+  },
+  {
+   "id": "z7",
+   "say": "والدخول من بعيد اسمه SSH: اتصال متشفر، تكتب من اللابتوب والأمر يتنفذ هناك.",
+   "en": "Remote login is called SSH: an encrypted connection, you type on the laptop and it runs there.",
+   "speak": "والدخول من بعيد اسمه إس إس إتش: اتصال متشفر، تكتب من اللابتوب والأمر يتنفذ هناك."
+  },
+  {
+   "id": "z8",
+   "say": "طب السيرفر يعرف إنه إنت إزاي؟ يا password، يا زوج مفاتيح.",
+   "en": "How does the server know it is you? A password, or a key pair."
+  },
+  {
+   "id": "z9",
+   "say": "المفتاح السري يفضل عندك، والعلني تنسخه على السيرفر.",
+   "en": "The private key stays with you, and the public key is copied to the server."
+  },
+  {
+   "id": "z10",
+   "say": "السيرفر يبعت تحدي، إنت توقع عليه بالسري، وهو يتأكد بالعلني. السر عمره ما بيسافر.",
+   "en": "The server sends a challenge, you sign it with the private key, it checks with the public one."
+  },
+  {
+   "id": "z11",
+   "say": "يبقى اللي محتاج نحميه: مين يدخل، ومين يقرا إيه، وإيه اللي مفتوح للدنيا.",
+   "en": "So we protect three things: who gets in, who reads what, and what is open to the world."
+  },
+  {
+   "id": "z12",
+   "say": "وفيه حساب اسمه root، ده بيقدر يعمل أي حاجة على الجهاز، فبنستخدمه بحذر.",
+   "en": "There is an account called root that can do anything on the machine, so we use it with care."
+  },
+  {
+   "id": "z13",
+   "say": "وأمر sudo معناه: نفذ السطر ده بس بصلاحيات root، بعد ما تتأكد إني مسموح لي.",
+   "en": "The sudo command means: run just this line with root rights, after checking that I may."
+  },
+  {
+   "id": "z14",
+   "say": "وال firewall هو بواب على الأبواب دي: يعدي الاتصال اللي إنت سامح بيه ويرفض الباقي.",
+   "en": "A firewall is the doorman of these doors: it passes what you allow and refuses the rest."
+  },
+  {
+   "id": "z15",
+   "say": "ولو حد سرق الديسك، الصلاحيات مش هتنفع، عشان كده فيه تشفير للديسك نفسه.",
+   "en": "If someone steals the disk, permissions do not help, which is why the disk itself is encrypted."
+  },
+  {
+   "id": "z16",
+   "say": "كل حاجة من دول هنفتحها واحدة واحدة دلوقتي.",
+   "en": "We now open each of these one at a time."
+  },
+  {
    "id": "us1",
    "say": "كل حاجة في Linux ليها صاحب. كل ملف، وكل process. والنظام بيقارن الاتنين قبل ما يسمح.",
    "en": "Everything in Linux has an owner, every file and every process. The system compares the two before it allows anything."

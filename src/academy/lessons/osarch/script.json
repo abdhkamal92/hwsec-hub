@@ -18,6 +18,96 @@
    "en": "The answer is the operating system. Let us see what it is and how its walls are built."
   },
   {
+   "id": "z1",
+   "say": "قبل أي هجوم، نبدأ من الصفر. تخيل جهاز من غير نظام تشغيل خالص.",
+   "en": "Before any attack, we start from zero. Imagine a machine with no operating system at all."
+  },
+  {
+   "id": "z2",
+   "say": "كل برنامج لازم يعرف بنفسه إزاي يكلم الديسك والشاشة وكارت الشبكة.",
+   "en": "Every program would have to know how to drive the disk, the screen and the network card."
+  },
+  {
+   "id": "z3",
+   "say": "ولو برنامجين اشتغلوا مع بعض، مين ياخد المعالج؟ ومين يكتب في أنهي حتة من الذاكرة؟",
+   "en": "With two programs, who gets the processor, and who writes to which part of memory?"
+  },
+  {
+   "id": "z4",
+   "say": "نظام التشغيل هو المدير اللي في النص: البرنامج يطلب، وهو ينفذ أو يرفض.",
+   "en": "The operating system is the manager in the middle: a program asks, and it does or refuses."
+  },
+  {
+   "id": "z5",
+   "say": "زي موظف الاستقبال في فندق. بس الفرق إن هنا المعالج نفسه بيمنع الدخول من غير إذن.",
+   "en": "Like a hotel reception, except that here the processor itself blocks entry without permission."
+  },
+  {
+   "id": "z6",
+   "say": "طب بيبدأ إزاي؟ أول ما تدوس power، المعالج بيشغل firmware محفوظ على البوردة.",
+   "en": "How does it start? At power on, the processor runs firmware stored on the board."
+  },
+  {
+   "id": "z7",
+   "say": "ال firmware يشغل boot loader، وده ينسخ ال kernel للذاكرة ويسلمه الجهاز.",
+   "en": "The firmware starts a boot loader, which copies the kernel into memory and hands over the machine."
+  },
+  {
+   "id": "z8",
+   "say": "وال kernel يشغل أول برنامج، وهو يشغل الخدمات، وبعدين برامجك إنت.",
+   "en": "The kernel starts the first program, which starts the services, and then your programs."
+  },
+  {
+   "id": "z9",
+   "say": "لاحظ إن كل مرحلة بتشغل اللي بعدها. فاللي يغير مرحلة بدري يتحكم في الباقي.",
+   "en": "Each stage starts the next, so whoever changes an early stage controls the rest."
+  },
+  {
+   "id": "z10",
+   "say": "ونقطة كمان: المعالج الواحد core بينفذ حاجة واحدة بس في اللحظة.",
+   "en": "One more point: a single core executes only one thing at any moment."
+  },
+  {
+   "id": "z11",
+   "say": "عشان يبان إن كل حاجة شغالة مع بعض، ال kernel بيدي كل برنامج شريحة وقت صغيرة.",
+   "en": "So that everything seems to run together, the kernel gives each program a small time slice."
+  },
+  {
+   "id": "z12",
+   "say": "وفي timer في الهاردوير بيقاطع البرنامج، عشان مفيش حد يمسك المعالج على طول.",
+   "en": "A hardware timer interrupts, so that no program can keep the processor for good."
+  },
+  {
+   "id": "z13",
+   "say": "يبقى عندنا: هاردوير، فوقه kernel، وفوقهم البرامج. دي الخريطة اللي هنمشي بيها.",
+   "en": "So we have hardware, the kernel above it, and programs above that. This is our map."
+  },
+  {
+   "id": "z14",
+   "say": "وكلمة ذاكرة هنا معناها RAM: سريعة بس بتتمسح لما الجهاز يطفي. الديسك أبطأ بس بيحفظ.",
+   "en": "Memory here means RAM: fast, but erased at power off. The disk is slower but keeps data."
+  },
+  {
+   "id": "z15",
+   "say": "لما تفتح برنامج، النظام بينسخه من الديسك للـ RAM وبعدين المعالج يبدأ ينفذه.",
+   "en": "When you open a program, the system copies it from disk to RAM and the processor starts executing it."
+  },
+  {
+   "id": "z16",
+   "say": "وكل برنامج وهو شغال اسمه process، وليه رقم وصاحب وحتة ذاكرة خاصة بيه.",
+   "en": "Each running program is called a process, with a number, an owner and its own piece of memory."
+  },
+  {
+   "id": "z17",
+   "say": "افتكر التلات كلمات دول: kernel و process و system call. الدرس كله مبني عليهم.",
+   "en": "Remember three words: kernel, process and system call. The whole lesson rests on them."
+  },
+  {
+   "id": "z18",
+   "say": "الأول هنشوف كل واحدة بتشتغل إزاي، وبعدين بس هنسأل المهاجم بيدخل منين.",
+   "en": "First we see how each works, and only then ask where an attacker gets in."
+  },
+  {
    "id": "os1",
    "say": "ال OS برنامج قاعد بين الهاردوير وباقي البرامج. بيوزع ال CPU والذاكرة والأجهزة على الكل.",
    "en": "The operating system is a program between the hardware and all other programs. It shares the CPU, memory and devices among them.",

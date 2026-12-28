@@ -6,8 +6,8 @@ export const SLIDES_HERE = !hasNativeHttp
 /** Modules that have a deck. `count` is shown before the deck is loaded; a test keeps it right. */
 export const DECKS: Record<string, { count: number; also?: string[]; load: () => Promise<Deck> }> = {
   0: { count: 35, also: ['0.7'], load: () => import('./module0').then((m) => m.deck) },
-  net: { count: 34, load: () => import('./moduleNet').then((m) => m.deck) },
-  os: { count: 33, load: () => import('./moduleOs').then((m) => m.deck) },
+  net: { count: 52, load: () => import('./moduleNet').then((m) => m.deck) },
+  os: { count: 51, load: () => import('./moduleOs').then((m) => m.deck) },
   1: { count: 26, load: () => import('./module1').then((m) => m.deck) },
   2: { count: 32, load: () => import('./module2').then((m) => m.deck) },
   3: { count: 29, load: () => import('./module3').then((m) => m.deck) },

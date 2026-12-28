@@ -17,6 +17,64 @@
    "en": "To see how a network is attacked, we first need to see how it works."
   },
   {
+   "id": "z_what",
+   "say": "قبل أي حاجة: يعني إيه شبكة؟ هي جهازين أو أكتر متوصلين، عشان يبعتوا داتا لبعض. من غيرها، لو عايز تنقل ملف لازم تشيله بإيدك.",
+   "en": "First of all, what is a network? Two or more machines joined so they can send each other data. Without it, you would carry the file by hand."
+  },
+  {
+   "id": "z_post",
+   "say": "فكر فيها زي البريد. بتحط الجواب في ظرف عليه عنوان، وتديه لأقرب مكتب بريد. ومفيش مكتب عارف الطريق كله، كل واحد بيقرر الخطوة الجاية بس.",
+   "en": "Think of the post. You address an envelope and give it to the nearest office. No office knows the whole road; each decides only the next step."
+  },
+  {
+   "id": "z_proto",
+   "say": "وعشان الأجهزة تفهم بعض، لازم قواعد متفق عليها: مين يبدأ، والرسالة شكلها إيه، ولو ضاعت نعمل إيه. القواعد دي اسمها protocol.",
+   "en": "For machines to understand each other there must be agreed rules: who starts, what a message looks like, what to do if it is lost. Such rules are a protocol."
+  },
+  {
+   "id": "z_dev",
+   "say": "طيب الأجزاء إيه؟ الجهاز بتاعك، لابتوب أو موبايل. وسويتش أو Wi-Fi، بيوصل الأجهزة اللي في نفس المكان.",
+   "en": "What are the parts? Your device, a laptop or phone. And a switch or Wi-Fi, which joins the machines in one place."
+  },
+  {
+   "id": "z_mac",
+   "say": "كل كارت شبكة ليه رقم اسمه MAC address، بيستخدم بين الجيران بس، جوه المكان الواحد.",
+   "en": "Each network card has a number called a MAC address, used only between neighbours in one place.",
+   "speak": "كل كارت شبكة ليه رقم اسمه ماك address، بيستخدم بين الجيران بس، جوه المكان الواحد."
+  },
+  {
+   "id": "z_router",
+   "say": "وrouter، ده الباب اللي بيوصل شبكتك بالشبكات التانية. والإنترنت هو شبكات كتير جدًا متوصلة ببعض بال routers.",
+   "en": "And a router, the door that joins your network to others. The internet is a great many networks joined by routers."
+  },
+  {
+   "id": "z_cs",
+   "say": "وفي دورين مهمين: client، البرنامج اللي بيطلب. وserver، برنامج قاعد مستني حد يطلب منه. المتصفح client، والموقع server.",
+   "en": "Two roles matter: the client is the program that asks, the server is a program waiting to be asked. Your browser is a client, the site is a server."
+  },
+  {
+   "id": "z_steps",
+   "say": "ولما تفتح موقع: الأول تسأل على رقمه، لإن الأجهزة بتتعامل بأرقام مش أسامي. بعدين تبعت طلبك متغلف بالعنوان، والسيرفر يرد عليك.",
+   "en": "When you open a site: first you ask for its number, since machines work with numbers, not names. Then you send your request wrapped with that address, and the server replies."
+  },
+  {
+   "id": "z_ip",
+   "say": "الرقم بتاع الجهاز على الشبكة اسمه IP address، زي عنوان البيت. ورقم تاني اسمه port يحدد أنهي برنامج جوه الجهاز، زي رقم الشقة.",
+   "en": "The number of a machine on a network is its IP address, like a street address. Another number, the port, picks the program inside it, like a flat number.",
+   "speak": "الرقم بتاع الجهاز على الشبكة اسمه آي بي address، زي عنوان البيت. ورقم تاني اسمه port يحدد أنهي برنامج جوه الجهاز، زي رقم الشقة."
+  },
+  {
+   "id": "z_wrap",
+   "say": "فالداتا بتتغلف: ال port جوه، وحواليه ال IP، وحواليه ال MAC بتاع الجار اللي هياخدها.",
+   "en": "So the data is wrapped: the port inside, the IP address around it, and around that the MAC address of the neighbour who takes it next.",
+   "speak": "فالداتا بتتغلف: ال port جوه، وحواليه ال آي بي، وحواليه ال ماك بتاع الجار اللي هياخدها."
+  },
+  {
+   "id": "z_analogy",
+   "say": "بس التشبيه بالبريد له حدود: الرسالة هنا بتتقطع آلاف القطع، وبتوصل في أجزاء من الثانية، وممكن تضيع، وأي حد في النص يقدر ينسخها لو مش مقفولة.",
+   "en": "But the post picture has limits: here a message is cut into thousands of pieces, arrives in milliseconds, can be lost, and anyone on the way can copy it if it is not sealed."
+  },
+  {
    "id": "pkt1",
    "say": "الشبكة أجهزة متوصلة ببعض، والغرض بسيط: أي جهاز يبعت داتا لأي جهاز تاني.",
    "en": "A network is machines connected together, with one purpose: any machine can send data to any other."

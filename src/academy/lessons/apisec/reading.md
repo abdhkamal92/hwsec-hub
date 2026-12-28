@@ -1,5 +1,30 @@
 This reading builds on lesson 1.4 (the web) and lesson 0.4 (sessions and tokens). APIs are where applications, devices and services actually talk.
 
+## Start from zero
+**What and why.** An **API** (application programming interface) is how one program asks another for something. A weather app does not measure the weather: it asks a server's API.
+
+**An analogy.** A menu: a fixed list of things you may order, and what you get for each. *Where the analogy breaks:* a customer at a restaurant cannot shout any order they invent into the kitchen. A program can send any request at all, including ones your app never makes.
+
+**How it works, step by step.**
+1. The program logs in once and receives a **token**, a signed visitor badge with an expiry time.
+2. It sends a request: a **method** (read, create, change, delete) and a **path** naming the thing, such as `GET /invoices/1041`, with the token.
+3. The server checks the token: genuine and not expired?
+4. It checks permission: may this user touch this object?
+5. It answers with a status code and data in **JSON**, a simple text format of names and values.
+
+**Words used in this lesson.**
+| Word | Meaning |
+| Endpoint | one address of the API, one item on the menu |
+| REST | a common style: paths name things, methods name actions |
+| JSON | data as text, such as `{"id": 1041, "paid": false}` |
+| API key | a long secret identifying a program |
+| Token, JWT | a signed statement of who you are and until when |
+| Scope | the limited set of things a token allows |
+| OAuth 2.0 | giving one app limited access to another without your password |
+| Mutual TLS | the client also shows a certificate |
+| Gateway | a front door that checks tokens and limits for many APIs |
+| Rate limit | how many requests are accepted in a period |
+
 ## What an API is
 An **application programming interface** is a contract between programs: these requests exist, with these fields, giving these answers. A web API commonly follows **REST** conventions: a path names a thing, a method names the action, and data travels as **JSON**. Status codes matter: 401 means not authenticated, 403 means authenticated but not allowed.
 
