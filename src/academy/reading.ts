@@ -4,6 +4,7 @@ import type { ReadLang } from '../lib/readingPos'
  *  lesson page shows under "Try it yourself". */
 const files = import.meta.glob<string>(['./lessons/*/reading.md', './lessons/*/reading.ar.md'], { query: '?raw', import: 'default' })
 export interface Reading { body: string; exercise: string; solution: string; minutes: number }
+export const hasReading = (name: string) => `./lessons/${name}/reading.md` in files
 export const hasArabic = (name: string) => `./lessons/${name}/reading.ar.md` in files
 
 export function parseReading(raw: string): Reading {

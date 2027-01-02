@@ -1,4 +1,5 @@
 import { Check, CheckCircle2, Clock3, ListChecks, Play, Presentation, Trophy } from 'lucide-react'
+import { hasReading } from '../academy/reading'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { CourseShelf } from '../components/courses/CourseShelf'
@@ -18,6 +19,11 @@ export default function AcademyPage() {
   const next = upNext(LESSONS, progress).slice(0, 2)
   const row = (l: LessonMeta, hue: string) => {
     const p = progress[l.id]
+    if (!l.load && hasReading(l.name)) return (
+      <Link key={l.id} to={`/academy/${l.id}?step=read`} className="flex items-center gap-3 rounded-xl px-1 py-2 hover:bg-white/[.04]">
+        <span className="w-9 shrink-0 font-mono text-xs text-ink-400">{l.no}</span><span className="min-w-0 flex-1 text-sm">{l.title}</span><span className="shrink-0 text-xs text-ink-400">read now, video coming</span>
+      </Link>
+    )
     if (!l.load) return (
       <div key={l.id} className="flex items-center gap-3 px-1 py-2 text-ink-400">
         <span className="w-9 shrink-0 font-mono text-xs">{l.no}</span><span className="min-w-0 flex-1 text-sm">{l.title}</span><span className="shrink-0 text-xs">planned</span>
