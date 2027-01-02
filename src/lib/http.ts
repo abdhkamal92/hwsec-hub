@@ -4,6 +4,8 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core'
 interface DesktopBridge {
   request(o: HttpRequest): Promise<HttpResponse>
   secret(op: 'get' | 'set' | 'remove', key: string, value?: string): Promise<string | null>
+  /** Calls back with the address the browser returned to after a sign-in. */
+  onAuthUrl?(f: (url: string) => void): void
 }
 interface HttpRequest { url: string; method?: 'GET' | 'POST' | 'PATCH'; headers?: Record<string, string>; body?: string; binary?: boolean }
 /** `data` is text, or base64 when the request asked for binary. Header names are lower case. */

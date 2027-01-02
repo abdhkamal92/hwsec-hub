@@ -26,6 +26,14 @@
         "to": "dist"
       }
     ],
+    "protocols": [
+      {
+        "name": "Hardware Security Hub sign-in",
+        "schemes": [
+          "io.github.abdhkamal92.hwsechub"
+        ]
+      }
+    ],
     "artifactName": "hwsec-hub-mac.${ext}",
     "mac": {
       "category": "public.app-category.education",

@@ -26,6 +26,9 @@ assert.equal((await page.evaluate(() => window.hubDesktop.request({ url: 'https:
 await assert.rejects(page.evaluate(() => window.hubDesktop.request({ url: 'file:///etc/hosts' })))
 const keychain = process.platform === 'darwin' // no Keychain on the Linux machines used for development
 if (keychain) await page.evaluate(() => window.hubDesktop.secret('set', 'smoke', 'kept'))
+// A return from Google sign-in reaches the page: this one carries a refusal, which Settings shows.
+await app.evaluate(({ app: a }) => a.emit('open-url', { preventDefault() {} }, 'io.github.abdhkamal92.hwsechub://auth?error=access_denied&error_description=Signups+not+allowed+for+this+instance'))
+await page.getByText('This Google account does not belong to this hub').waitFor()
 await page.evaluate(() => localStorage.setItem('smoke', 'kept'))
 await app.close()
 

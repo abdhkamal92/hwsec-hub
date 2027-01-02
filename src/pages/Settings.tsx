@@ -12,6 +12,7 @@ import { Segmented } from '../components/ui'
 import { ZoteroSettings } from '../components/ZoteroSettings'
 import { type AiSettings, listGeminiModels, loadAi, type ProviderId, saveAi } from '../lib/ai'
 import { syncNow, useSyncStatus } from '../lib/cloud'
+import { signInWithGoogle, useGoogleEnabled, useSignInNote } from '../lib/googleSignIn'
 import { exportAll, importAll } from '../lib/store'
 import { getSupabase, supabaseConfigured, useSession } from '../lib/supabase'
 
@@ -28,6 +29,7 @@ export default function SettingsPage() {
   const [msg, setMsg] = useState<string | null>(null)
   const session = useSession()
   const sync = useSyncStatus()
+  const google = useGoogleEnabled(!session), signInNote = useSignInNote()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const upd = (p: Partial<AiSettings>) => { const n = { ...ai, ...p }; setAi(n); saveAi(n) }
@@ -80,10 +82,15 @@ export default function SettingsPage() {
           </div>
         ) : (
           <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void signIn() }}>
-            <p className="text-sm text-ink-400">Use the same account on every device. What is already on this device is kept and added to your account.</p>
+            <p className="text-sm text-ink-400">Use the same account on every device. What is already on this device is kept and added to your account. You stay signed in until you sign out.</p>
+            {signInNote && <p className="text-sm text-rose-300">{signInNote}</p>}
+            {google && (<>
+              <button className="btn-primary w-full justify-center" type="button" onClick={() => void signInWithGoogle()}>Continue with Google</button>
+              <p className="pt-2 text-xs text-ink-400">Or with your password:</p>
+            </>)}
             <input className="input" type="email" autoComplete="email" placeholder="email" aria-label="Email" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <input className="input" type="password" autoComplete="current-password" placeholder="password" aria-label="Password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
-            <button className="btn-primary" type="submit">Sign in</button>
+            <button className={google ? 'btn-ghost' : 'btn-primary'} type="submit">Sign in</button>
           </form>
         )}
         <p className="mt-3 text-xs text-ink-400">Synced: lesson progress, library with PDFs, notes, highlights, PhD plan, quiz results, reading positions and saved news. Not synced: API keys, AI chats and display settings.</p>

@@ -62,8 +62,9 @@ Setup:
 
 1. Create a free project at supabase.com and run `supabase/migrations/0001_sync.sql` in its SQL editor.
 2. Put the project URL and the publishable (anon) key in `.env.production` and commit it. That key is made to be public; row-level security protects the data. Never put the secret (service role) key there.
-3. Authentication → URL configuration: set the site URL to the website's address.
+3. Authentication → URL configuration: set the site URL to the website's address, and add two redirect URLs: that address with a `/` at the end, and `io.github.abdhkamal92.hwsechub://auth` (the Android and macOS apps).
 4. Create your account under Authentication → Users → Add user (tick Auto Confirm), then turn off new sign-ups under Authentication → Sign in / Providers. In the app, sign in with the button at the bottom of the menu.
+5. Optional, **Continue with Google**: in Google Cloud create an OAuth client of type *Web application* with the redirect URI `https://<project>.supabase.co/auth/v1/callback`, then put its ID and secret under Authentication → Sign in / Providers → Google. The button appears once that is on. Supabase links a Google account to the user with the same address; with sign-ups off, every other one is refused.
 
 Optional server-side AI: `supabase functions deploy ai-proxy`, `supabase secrets set AI_PROVIDER=gemini GEMINI_API_KEY=...`, then in Settings → AI choose "Supabase proxy" and paste the function URL.
 
