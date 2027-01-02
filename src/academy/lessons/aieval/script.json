@@ -34,7 +34,7 @@
   },
   {
    "id": "a4",
-   "say": "فالنتيجة مش ناجح أو ساقط. النتيجة نسبة، ومعاها درجة ثقة.",
+   "say": "فالنتيجة مش ناجح أو ساقط. النتيجة نسبة مئوية، ومعاها درجة ثقة.",
    "en": "So the result is not pass or fail. It is a rate, with a degree of confidence."
   },
   {
@@ -45,7 +45,8 @@
   {
    "id": "w_2",
    "say": "ASR، يعني attack success rate: من كل محاولات الهجوم، كام في المية نجحت.",
-   "en": "ASR, attack success rate: the share of attack attempts that succeeded."
+   "en": "ASR, attack success rate: the share of attack attempts that succeeded.",
+   "speak": "إيه إس آر، يعني attack success rate: من كل محاولات الهجوم، كام في المية نجحت."
   },
   {
    "id": "w_3",
@@ -190,7 +191,7 @@
   },
   {
    "id": "r2",
-   "say": "قبل ما تبدأ: إذن مكتوب، ونطاق محدد، وبيئة تجريبية بداتا مزيفة.",
+   "say": "قبل ما تبدأ: إذن مكتوب، ونطاق محدد، وبيئة تجريبية فيها داتا مزيفة.",
    "en": "Before starting: written authorisation, a defined scope and a test environment with fake data."
   },
   {
@@ -296,7 +297,7 @@
   },
   {
    "id": "k_1",
-   "say": "خلاصة: قيس نسبة، وكرر، وخلي المهاجم يتأقلم.",
+   "say": "خلاصة: قيس نسبة النجاح، وكرر التجربة، وخلي المهاجم يتأقلم.",
    "en": "Summary: measure a rate, repeat, and let the attacker adapt."
   },
   {
