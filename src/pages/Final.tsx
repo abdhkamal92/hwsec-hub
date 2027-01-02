@@ -8,6 +8,7 @@ import { saveProgress, useAcademyProgress } from '../academy/progress'
 import { QuizRun } from '../components/QuizRun'
 import { Segmented } from '../components/ui'
 import type { Mcq } from '../content/quizzes'
+import { useOrder } from '../lib/shuffle'
 
 const lessonLink = (id: string) => { const l = LESSONS.find((x) => x.id === id)!; return <Link key={id} to={`/academy/${id}`} className="chip hover:border-indigo-400">{l.no} {l.title}</Link> }
 
@@ -34,6 +35,7 @@ function Case({ c }: { c: CaseStudy }) {
 function Use({ u }: { u: UseCase }) {
   const [pick, setPick] = useState<Record<number, number>>({})
   const done = Object.keys(pick).length === u.choices.length
+  const order = useOrder(u, u.choices.map((c) => c.options.length))
   return (
     <section className="card p-5">
       <h3 className="text-lg font-bold">{u.title}</h3>
@@ -42,8 +44,8 @@ function Use({ u }: { u: UseCase }) {
       {u.choices.map((c, i) => (
         <div key={c.q} className="mt-4">
           <p className="font-semibold">{c.q}</p>
-          <div className="mt-2 space-y-2">{c.options.map(([label, comment], k) => {
-            const on = pick[i] === k, good = k === c.best
+          <div className="mt-2 space-y-2">{order[i].map((k) => {
+            const [label, comment] = c.options[k], on = pick[i] === k, good = k === c.best
             return (
               <button key={label} onClick={() => setPick({ ...pick, [i]: k })} aria-pressed={on} className={`block w-full rounded-xl border px-4 py-3 text-left text-sm ${on ? (good ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-rose-400/60 bg-rose-500/10') : 'border-white/[.1] hover:bg-white/[.04]'}`}>
                 {label}{on && <span className={`mt-1 block ${good ? 'text-emerald-200' : 'text-rose-200'}`}>{comment}</span>}
@@ -91,7 +93,7 @@ export default function FinalPage() {
       {tab === 'designs' && <div className="space-y-4">{USES.map((u) => <Use key={u.id} u={u} />)}</div>}
       {tab === 'tests' && <Tests />}
       {tab === 'exam' && (exam ? <QuizRun quizId="final" questions={exam} onDone={(s) => { saveProgress('final', { quiz: Math.max(s, best ?? 0) }); setExam(null) }} />
-        : <div className="card p-6"><p className="text-ink-200">Two questions from each module, drawn again each time.{best !== undefined && ` Best score so far: ${Math.round(best * 100)} %.`}</p><button className="btn-primary mt-4" onClick={() => void finalExam().then(setExam)}><GraduationCap size={18} /> Start the final exam</button></div>)}
+        : <div className="card p-6"><p className="text-ink-200">Two questions from each module and six that join the four areas, drawn again each time.{best !== undefined && ` Best score so far: ${Math.round(best * 100)} %.`}</p><button className="btn-primary mt-4" onClick={() => void finalExam().then(setExam)}><GraduationCap size={18} /> Start the final exam</button></div>)}
     </div>
   )
 }

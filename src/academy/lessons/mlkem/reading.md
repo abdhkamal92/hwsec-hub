@@ -46,6 +46,30 @@ This comparison is the most sensitive spot of the implementation. It must be con
 
 > The noise is the lock. Too little, and algebra opens it. Too much, and the owner cannot open it either.
 
+## The sibling that signs: ML-DSA
+ML-KEM gives two sides a shared secret key. It does not tell you *who* sent something. That is the job of a **digital signature**: the owner of a private key computes a short string over a message, and anybody with the public key can check that the message came from that owner and was not changed. Your device does this when it checks a firmware update or a certificate.
+
+**ML-DSA** is the post-quantum signature that NIST published as FIPS 204 in August 2024. It uses the same family of mathematics as ML-KEM (module lattices, polynomials with 256 coefficients) with a much larger modulus, q = 8,380,417 instead of 3,329.
+
+How a signature is made, in four steps:
+
+1. Pick a fresh random mask y and compute a commitment from A·y.
+2. Hash the message together with the commitment. The result is the challenge c.
+3. Compute the response z = y + c·s1, where s1 is part of the private key.
+4. If z (or a related value) is too large, throw it away and start again with a new mask.
+
+Step 4 is the special one. Without it, many signatures together would slowly reveal s1. The method is called *Fiat-Shamir with aborts*. The verifier checks that z is small and that the hash comes out the same. The secret is never needed for checking.
+
+| | ML-DSA-44 | ML-DSA-65 | ML-DSA-87 |
+| Security category (NIST) | 2 | 3 | 5 |
+| Public key, bytes | 1,312 | 1,952 | 2,592 |
+| Signature, bytes | 2,420 | 3,309 | 4,627 |
+| Expected signing attempts | 4.25 | 5.1 | 3.85 |
+
+For comparison, an ECDSA signature on the curve P-256 takes 64 bytes.
+
+**For a chip designer.** Verification has no secret and no retry loop, which suits secure boot: check the size of the signature and the public key in your ROM and buffers first. Signing needs a random generator, a variable number of attempts (so a worst-case time, not only an average, in a real-time system), and protection of s1 against power analysis and faults. FIPS 204 makes the randomised ("hedged") form the default and warns against the deterministic one where side channels or faults are a concern.
+
 ## Exercise
 Use the toy scheme with the same key (A = 35, t = 10, s = 3, q = 97).
 

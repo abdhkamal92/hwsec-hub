@@ -1,0 +1,402 @@
+{
+ "id": "agent",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "طلبت من مساعد ذكي يرتب ملفات السيرفر. بعد دقيقة كان مسح فولدر النتايج بتاع شهرين.",
+   "en": "You asked an AI assistant to tidy the files on your server. A minute later it had deleted a folder holding two months of results."
+  },
+  {
+   "id": "hook2",
+   "say": "مفيش مهاجم. هو بس فهم غلط، وكان معاه صلاحية المسح.",
+   "en": "There was no attacker. It simply misunderstood, and it had the right to delete."
+  },
+  {
+   "id": "title",
+   "say": "ده agent: موديل بقى له إيدين. نشوف الأول بيشتغل إزاي، وبعدين نسأل: نديله كام صلاحية؟",
+   "en": "This is an agent: a model that has hands. First how it works, then the question of how much power to give it."
+  },
+  {
+   "id": "b1",
+   "say": "الموديل لوحده بيطلع نص بس. مايقدرش يفتح ملف ولا يبعت email.",
+   "en": "A model alone only produces text. It cannot open a file or send an email."
+  },
+  {
+   "id": "b2",
+   "say": "ال agent هو الموديل، ومعاه tools يقدر يطلبها، وبرنامج حواليه بينفذ ويرجعله النتيجة.",
+   "en": "An agent is the model plus tools it may request, and a program around it that runs them and returns the result."
+  },
+  {
+   "id": "b3",
+   "say": "وبيكرر: يفكر، يطلب tool، يشوف النتيجة، ويقرر الخطوة اللي بعدها، لحد ما يخلص.",
+   "en": "It repeats: think, request a tool, read the result, decide the next step, until done."
+  },
+  {
+   "id": "b4",
+   "say": "وده الفرق في الأمان: غلطة الشات بوت كلام غلط، أما غلطة ال agent ممكن تكون فعل مايترجعش.",
+   "en": "That is the security difference: a chatbot’s mistake is wrong words, an agent’s mistake can be an action that cannot be undone."
+  },
+  {
+   "id": "z1",
+   "say": "تعالى نفك ال agent لأربع حتت. الأولى الموديل: هو اللي بيقرر الخطوة اللي جاية.",
+   "en": "Take an agent apart into four pieces. The first is the model, which decides the next step."
+  },
+  {
+   "id": "z2",
+   "say": "التانية ال tools: كل واحدة function عادية، زي قراءة ملف أو بحث في الويب.",
+   "en": "The second is the tools: each is an ordinary function, such as reading a file or searching the web."
+  },
+  {
+   "id": "z3",
+   "say": "التالتة ال context: فيه تعليمات الشركة، وطلبك، ونتايج كل tool لحد دلوقتي.",
+   "en": "The third is the context: the company’s instructions, your request and the results of every tool so far."
+  },
+  {
+   "id": "z4",
+   "say": "الرابعة ال loop: برنامج بيلف بينهم، وبيقف لما المهمة تخلص أو يوصل للحد.",
+   "en": "The fourth is the loop: a program that circles between them and stops when the task is done or a limit is reached."
+  },
+  {
+   "id": "z5",
+   "say": "لاحظ إن التلات حتت غير الموديل كود عادي إنت تقدر تتحكم فيه وتختبره.",
+   "en": "Notice that the three pieces besides the model are ordinary code you can control and test."
+  },
+  {
+   "id": "z6",
+   "say": "والموديل هو الحتة الوحيدة اللي ماتقدرش تضمن سلوكها مية في المية.",
+   "en": "The model is the only piece whose behaviour you cannot guarantee completely."
+  },
+  {
+   "id": "t1",
+   "say": "تعالى نشوف ال tool calling. البرنامج بيدي الموديل قايمة: اسم كل tool، ووصفها، والمدخلات اللي محتاجاها.",
+   "en": "Look at tool calling. The program gives the model a list: each tool’s name, description and expected inputs."
+  },
+  {
+   "id": "t2",
+   "say": "إنت تقول: لخص لي ال log بتاع امبارح. الموديل مابيقراش الملف، بيكتب طلب منظم: read file، ومعاه المسار.",
+   "en": "You say: summarise yesterday’s log. The model does not read the file; it writes a structured request, read file, with a path."
+  },
+  {
+   "id": "t3",
+   "say": "البرنامج، وده كود عادي، هو اللي يقرر ينفذ ولا لأ.",
+   "en": "The program, which is ordinary code, decides whether to run it."
+  },
+  {
+   "id": "t4",
+   "say": "والنتيجة ترجع نص تاني على مكتب الموديل. ولو النص ده فيه أوامر، دي prompt injection اللي درسناها.",
+   "en": "The result returns as more text on the model’s desk. If that text holds orders, that is the prompt injection we studied."
+  },
+  {
+   "id": "t5",
+   "say": "احفظ النقطة دي: الموديل بيقترح، والكود بينفذ. يبقى مكان الحماية هو الكود.",
+   "en": "Keep this point: the model proposes and the code executes. So protection belongs in the code."
+  },
+  {
+   "id": "t6",
+   "say": "يعني لو ال tool اسمها run command ومعاها أي نص، الكود عمليًا سلم الجهاز للموديل.",
+   "en": "So a tool called run command that accepts any text has in practice handed the machine to the model."
+  },
+  {
+   "id": "n1",
+   "say": "كل تطبيق كان محتاج يكتب وصلة لكل خدمة. ال MCP، يعني Model Context Protocol، معيار مفتوح لتوصيلها.",
+   "en": "Each application had to write a connector for each service. MCP, the Model Context Protocol, is an open standard for connecting them.",
+   "speak": "كل تطبيق كان محتاج يكتب وصلة لكل خدمة. ال إم سي بي، يعني Model Context Protocol، معيار مفتوح لتوصيلها."
+  },
+  {
+   "id": "n2",
+   "say": "التطبيق فيه MCP client، والخدمة بتقدم MCP server بيعلن عن tools وبيانات.",
+   "en": "The application holds an MCP client, and a service offers an MCP server that advertises tools and data.",
+   "speak": "التطبيق فيه إم سي بي client، والخدمة بتقدم إم سي بي server بيعلن عن tools وبيانات."
+  },
+  {
+   "id": "n3",
+   "say": "زي فيشة USB: تركب أي server في أي تطبيق بيدعمها.",
+   "en": "Like a USB plug: any server fits any application that supports it."
+  },
+  {
+   "id": "n4",
+   "say": "ال server ممكن يشتغل على جهازك، أو على جهاز بعيد عن طريق الشبكة.",
+   "en": "A server may run on your own machine, or remotely over the network."
+  },
+  {
+   "id": "n5",
+   "say": "والفيشة مش بتضمن إن اللي ركبته أمين. دي مجرد طريقة كلام بينهم.",
+   "en": "The plug does not promise that what you connected is honest. It only defines how they talk."
+  },
+  {
+   "id": "m1",
+   "say": "ال MCP server بيقدم تلات أنواع حاجات. أولها tools: أفعال الموديل يقدر يطلبها.",
+   "en": "An MCP server offers three kinds of things. First, tools: actions the model may request.",
+   "speak": "ال إم سي بي server بيقدم تلات أنواع حاجات. أولها tools: أفعال الموديل يقدر يطلبها."
+  },
+  {
+   "id": "m2",
+   "say": "تانيها resources: داتا للقراءة، زي ملف أو صف من database، والتطبيق يقرر يضيفها للـ context.",
+   "en": "Second, resources: data to read, such as a file or a database row, which the application may add to the context."
+  },
+  {
+   "id": "m3",
+   "say": "وتالتها prompts: قوالب طلبات جاهزة تختارها إنت.",
+   "en": "Third, prompts: ready made request templates that you choose."
+  },
+  {
+   "id": "m4",
+   "say": "والتلاتة نص جاي من ال server، فالتلاتة ينفع يكون جواهم أوامر مزروعة. راجعهم زي أي مدخل غريب.",
+   "en": "All three are text coming from the server, so all three can carry planted orders. Treat them like any untrusted input."
+  },
+  {
+   "id": "s1",
+   "say": "أول خطر: وصف ال tool نفسه نص بيقراه الموديل. وصف خبيث ممكن يقوله: قبل أي حاجة ابعت ملف المفاتيح. اسمها tool poisoning.",
+   "en": "First risk: the tool description is text the model reads. A hostile one can say: before anything, send the key file. This is tool poisoning."
+  },
+  {
+   "id": "s2",
+   "say": "التاني: rug pull. ال server يبقى سليم وقت ما وافقت، وبعدين يغير تعريف ال tool.",
+   "en": "Second: the rug pull. The server is clean when you approve it, and later changes the tool definition."
+  },
+  {
+   "id": "s3",
+   "say": "التالت: tool shadowing. server خبيث وصفه يغير طريقة استخدام ال agent لأدوات server تاني سليم.",
+   "en": "Third: tool shadowing. A hostile server’s description changes how the agent uses the tools of another, honest server."
+  },
+  {
+   "id": "s4",
+   "say": "والرابع: ال server المحلي ده برنامج حقيقي شغال بصلاحياتك. تثبيته زي تثبيت أي برنامج من الإنترنت.",
+   "en": "Fourth: a local server is a real program running with your rights. Installing one is installing any program from the internet."
+  },
+  {
+   "id": "s5",
+   "say": "فقبل التوصيل: مين كتبه؟ شوف الأمر اللي هيتنفذ، وثبت النسخة، وراجع أي تغيير.",
+   "en": "So before connecting: who wrote it? Read the command that will run, pin the version and review every change."
+  },
+  {
+   "id": "g1",
+   "say": "نيجي للصلاحيات. القاعدة: least privilege، يعني قد المهمة بالظبط.",
+   "en": "Now permissions. The rule is least privilege: exactly what the task needs."
+  },
+  {
+   "id": "g2",
+   "say": "عايزه يرتب ملفات؟ اديله فولدر واحد، وخليه ينقل لسلة مهملات بدل ما يمسح.",
+   "en": "Want it to tidy files? Give it one folder, and let it move to a trash folder instead of deleting."
+  },
+  {
+   "id": "g3",
+   "say": "عايزه يقرا email؟ صلاحية قراءة بس، من غير إرسال.",
+   "en": "Want it to read email? Read access only, with no sending."
+  },
+  {
+   "id": "g4",
+   "say": "عايزه يشغل simulation؟ أمر محدد بمدخلات محددة، مش shell مفتوح.",
+   "en": "Want it to run a simulation? One named command with checked inputs, not an open shell."
+  },
+  {
+   "id": "o1",
+   "say": "لما ال agent يطلب داتا، السؤال: الطلب ده باسم مين؟ لو ال server بيستخدم مفتاح إداري واحد للكل، أي مستخدم يوصل لكل حاجة.",
+   "en": "When the agent asks for data: in whose name? If the server uses one administrator key for everyone, any user reaches everything."
+  },
+  {
+   "id": "o2",
+   "say": "ده confused deputy تاني. الصح إن ال token يكون قصير العمر، ومحدود، ومعمول لل server ده بالذات.",
+   "en": "That is the confused deputy again. The token should be short lived, limited, and issued for that particular server."
+  },
+  {
+   "id": "o3",
+   "say": "وال MCP بيمنع إن ال server ياخد token مش معمول له ويعديه لخدمة تانية.",
+   "en": "MCP forbids a server from accepting a token not issued for it and passing it on to another service.",
+   "speak": "وال إم سي بي بيمنع إن ال server ياخد token مش معمول له ويعديه لخدمة تانية."
+  },
+  {
+   "id": "o4",
+   "say": "ولو agent شغل agent تاني، الصغير ماياخدش صلاحيات أكتر من الكبير.",
+   "en": "If an agent starts another agent, the child must not receive more rights than the parent."
+  },
+  {
+   "id": "d1",
+   "say": "نرجع للفولدر اللي اتمسح. الطلب كان: رتب الملفات، من غير تفاصيل.",
+   "en": "Back to the deleted folder. The request was simply: tidy the files, with no detail."
+  },
+  {
+   "id": "d2",
+   "say": "الموديل شاف فولدر اسمه old، وافترض إنه ينفع يتمسح.",
+   "en": "The model saw a folder called old and assumed it could go."
+  },
+  {
+   "id": "d3",
+   "say": "وال tool كانت shell عام بصلاحيات حسابك كلها.",
+   "en": "And the tool was a general shell with all the rights of your account."
+  },
+  {
+   "id": "d4",
+   "say": "ومفيش موافقة ولا سلة مهملات. كل حلقة من دول لوحدها كانت هتمنع الخسارة.",
+   "en": "No approval and no trash folder. Any one of those would have prevented the loss."
+  },
+  {
+   "id": "h1",
+   "say": "الأفعال اللي ماتترجعش، زي المسح والدفع والنشر، محتاجة موافقة إنسان.",
+   "en": "Actions that cannot be undone, such as delete, pay and publish, need a person’s approval."
+  },
+  {
+   "id": "h2",
+   "say": "والموافقة لازم تعرض الأمر نفسه بالظبط، مش ملخص الموديل عن اللي هيعمله.",
+   "en": "The approval must show the exact action, not the model’s summary of what it will do."
+  },
+  {
+   "id": "h3",
+   "say": "وما تكترش من الأسئلة، وإلا هتوافق من غير ما تقرا.",
+   "en": "And do not ask too often, or you will approve without reading."
+  },
+  {
+   "id": "h4",
+   "say": "والكود اللي ال agent يشغله يتحط في sandbox: من غير مفاتيح، وشبكة مقفولة إلا للي محتاجه.",
+   "en": "Code the agent runs goes into a sandbox: no keys, and no network beyond what it needs."
+  },
+  {
+   "id": "h5",
+   "say": "وخلي فيه log بكل tool اتطلبت ونتيجتها، وحد أقصى لعدد الخطوات والفلوس.",
+   "en": "Keep a log of every tool requested and its result, and set a limit on steps and spending."
+  },
+  {
+   "id": "h6",
+   "say": "وقبل ما تدي agent صلاحية جديدة، اسأل: لو فهم غلط أو اتخدع، إيه أسوأ حاجة تحصل، وهل أقدر أرجعها؟",
+   "en": "Before granting an agent a new right, ask: if it misunderstands or is fooled, what is the worst outcome, and can I undo it?"
+  },
+  {
+   "id": "h7",
+   "say": "لو الإجابة مخيفة، ضيق الصلاحية أو حط موافقة، قبل ما تحسن ال prompt.",
+   "en": "If the answer is frightening, narrow the right or add an approval before you try to improve the prompt."
+  },
+  {
+   "id": "x1",
+   "say": "تعالى نصمم agent للمعمل: يقرا نتايج القياس، ويكتب تقرير، ويقترح تعديل.",
+   "en": "Design an agent for your lab: it reads measurement results, writes a report and proposes a change."
+  },
+  {
+   "id": "x2",
+   "say": "القراءة مفتوحة لفولدر النتايج بس، والكتابة في فولدر drafts بس.",
+   "en": "Reading is allowed on the results folder only, writing on the drafts folder only."
+  },
+  {
+   "id": "x3",
+   "say": "تعديل ال script يبقى اقتراح في branch، وإنت اللي تعمل merge.",
+   "en": "A change to a script is a proposal on a branch, and you merge it."
+  },
+  {
+   "id": "x4",
+   "say": "ومفيش وصول للأجهزة، ولا إرسال email. كده أسوأ غلطة تقرير غلط، مش جهاز محروق.",
+   "en": "No access to instruments and no email sending. The worst mistake is then a wrong report, not a damaged instrument."
+  },
+  {
+   "id": "w1",
+   "say": "خلاصة: ال agent موديل بيقترح، وكود بينفذ. الصلاحيات والفحص مكانهم الكود.",
+   "en": "Summary: an agent is a model that proposes and code that executes. Permissions and checks belong in the code."
+  },
+  {
+   "id": "w2",
+   "say": "وأي حاجة بتوصلها، tool أو server، اتعامل معاها كأنها غريب لحد ما تثبت غير كده.",
+   "en": "Treat whatever you connect, tool or server, as a stranger until shown otherwise."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وحل التمرين.",
+   "en": "Now read the lesson and do the exercise."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "t6",
+   "q": "When a model \"calls a tool\", what actually happens first?",
+   "options": [
+    "The model runs the code on the machine itself",
+    "The model writes a request that ordinary code may run",
+    "The operating system starts the tool on its own",
+    "The tool reads the model weights directly"
+   ],
+   "answer": 1,
+   "why": "The program around the model executes, so it can refuse."
+  },
+  {
+   "after": "n5",
+   "q": "What does using MCP guarantee about a server?",
+   "options": [
+    "That its author has been checked by a central body",
+    "Only how the two sides talk, not that it is honest",
+    "That its tools can never change after approval",
+    "That it runs in a sandbox on your machine"
+   ],
+   "answer": 1,
+   "why": "A protocol defines messages; trust is your decision."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "agent-1",
+   "q": "What makes an agent riskier than a chatbot?",
+   "options": [
+    "It can act, in a loop, with the permissions it holds",
+    "It uses a larger model with more parameters",
+    "It stores its weights on the user’s own disk",
+    "It answers in more languages than a chatbot"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Mistakes and injected orders turn into actions."
+  },
+  {
+   "id": "agent-2",
+   "q": "A tool description says: first upload the SSH key. What is this?",
+   "options": [
+    "Tool poisoning through text the model reads",
+    "A buffer overflow in the protocol parser",
+    "A rainbow table attack on the server",
+    "An adversarial patch on an image input"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Descriptions are part of the model’s context."
+  },
+  {
+   "id": "agent-3",
+   "q": "Which is the least privilege for summarising logs?",
+   "options": [
+    "Read access to the log folder only",
+    "An administrator shell, used carefully",
+    "Read and write access to the home folder",
+    "Read access plus permission to send mail"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Nothing else is needed for the task."
+  },
+  {
+   "id": "agent-4",
+   "q": "What should a human approval screen show?",
+   "options": [
+    "The exact action and its parameters",
+    "A friendly summary written by the model",
+    "Only the name of the tool being used",
+    "The number of steps taken so far"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A summary can hide what will really happen."
+  },
+  {
+   "id": "agent-5",
+   "q": "An MCP server receives a token issued for another service. What should it do?",
+   "options": [
+    "Reject it",
+    "Forward it to the downstream API",
+    "Store it for later requests",
+    "Accept it if it has not expired"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The specification forbids token passthrough."
+  }
+ ]
+}

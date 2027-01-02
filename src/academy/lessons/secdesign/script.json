@@ -1,0 +1,425 @@
+{
+ "id": "secdesign",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "شركة عملت قفل ذكي للباب. الكود خلص، والمنتج اتباع، والناس ركبته في بيوتها.",
+   "en": "A company made a smart door lock. The code was finished, it was sold, and people fitted it at home."
+  },
+  {
+   "id": "hook2",
+   "say": "بعدها واحد فتح الغطا، لقى debug port شغال، وقرا منه المفتاح السري. التصليح دلوقتي معناه تغيير البوردة.",
+   "en": "Then someone opened the cover, found a working debug port and read the secret key. Fixing it now means changing the board."
+  },
+  {
+   "id": "title",
+   "say": "السؤال: إزاي نفكر في المشاكل دي قبل ما نبني، مش بعد ما نبيع؟ ده اسمه security by design.",
+   "en": "How do we think about such problems before we build, not after we sell? This is called security by design."
+  },
+  {
+   "id": "d1",
+   "say": "وعشان نبدأ من الصفر: الـ debug port ده فتحة في البوردة المهندس بيوصل منها جهاز وهو بيطور المنتج.",
+   "en": "From zero: a debug port is a connector on the board where an engineer attaches a tool while developing."
+  },
+  {
+   "id": "d2",
+   "say": "منها يقدر يوقف المعالج ويقرا الذاكرة. مفيدة جدًا في المعمل، وخطيرة لو فضلت مفتوحة عند المشتري.",
+   "en": "Through it one can stop the processor and read memory. Very useful in the lab, dangerous if left open at the buyer."
+  },
+  {
+   "id": "w1",
+   "say": "الكلمة معناها إن الأمن قرار تصميم، زي الـ power والـ timing بالظبط، مش طبقة تتلزق في الآخر.",
+   "en": "It means security is a design decision, just like power and timing, not a layer glued on at the end."
+  },
+  {
+   "id": "w2",
+   "say": "تخيل بيت. تغيير مكان الباب على الورق مسألة خط، وتغييره بعد البنا معناه تكسير.",
+   "en": "Picture a house. Moving a door on paper is one line; moving it after building means breaking walls."
+  },
+  {
+   "id": "w3",
+   "say": "ونفس الكلام في الشريحة: غلطة في الـ RTL قبل الـ tapeout تتصلح، وبعده ممكن تكلفك mask جديدة.",
+   "en": "It is the same in a chip: a mistake in RTL before tapeout is fixable, after it you may need a new mask.",
+   "speak": "ونفس الكلام في الشريحة: غلطة في الـ آر تي إل قبل الـ tapeout تتصلح، وبعده ممكن تكلفك mask جديدة."
+  },
+  {
+   "id": "v1",
+   "say": "قبل أي طريقة، محتاجين أربع كلمات. الأولى asset: الحاجة اللي ليها قيمة وعايزين نحميها.",
+   "en": "Before any method we need four words. First, asset: the thing of value that we want to protect."
+  },
+  {
+   "id": "v2",
+   "say": "في القفل: المفتاح السري، وسجل مين دخل وامتى، وقدرة صاحب البيت إنه يفتح بابه.",
+   "en": "For the lock: the secret key, the log of who entered and when, and the owner being able to open the door."
+  },
+  {
+   "id": "v3",
+   "say": "التانية threat: حاجة وحشة ممكن تحصل للـ asset، زي إن حد ينسخ المفتاح.",
+   "en": "Second, threat: something bad that could happen to the asset, such as someone copying the key."
+  },
+  {
+   "id": "v4",
+   "say": "التالتة vulnerability: الضعف اللي يخلي الـ threat ممكن، زي الـ debug port المفتوح.",
+   "en": "Third, vulnerability: the weakness that makes the threat possible, such as the open debug port."
+  },
+  {
+   "id": "v5",
+   "say": "والرابعة control أو mitigation: اللي بنعمله عشان نقلل الخطر، زي إننا نقفل الـ port في المصنع.",
+   "en": "Fourth, control or mitigation: what we do to reduce the danger, such as locking the port at the factory."
+  },
+  {
+   "id": "a1",
+   "say": "أول خطوة إننا نرسم الـ architecture: إيه الأجزاء، وكل جزء بيكلم مين.",
+   "en": "The first step is to draw the architecture: what the parts are and who talks to whom."
+  },
+  {
+   "id": "a2",
+   "say": "عندنا موبايل صاحب البيت، وسيرفر على الإنترنت، والقفل نفسه. والأسهم بينهم هي حركة البيانات.",
+   "en": "We have the owner’s phone, a server on the internet, and the lock. The arrows are the data flows."
+  },
+  {
+   "id": "a2b",
+   "say": "القفل جواه microcontroller بيشغل firmware، يعني البرنامج المحفوظ على الشريحة، ومعاه المفتاح السري.",
+   "en": "Inside the lock a microcontroller runs firmware, the program stored on the chip, and holds the secret key."
+  },
+  {
+   "id": "a2c",
+   "say": "والسيرفر كمبيوتر بعيد بيوصل أوامر الموبايل للقفل، ويحفظ مين ليه حق يفتح.",
+   "en": "The server is a distant computer that passes the phone’s commands to the lock and records who may open it."
+  },
+  {
+   "id": "a3",
+   "say": "بعدين نرسم trust boundary: خط بيفصل منطقة بنثق فيها عن منطقة ما بنثقش فيها.",
+   "en": "Then we draw a trust boundary: a line between a zone we trust and one we do not."
+  },
+  {
+   "id": "a4",
+   "say": "أي بيانات بتعدي الخط ده لازم تتفحص: مين باعتها، وهل اتغيرت، وهل مسموح له يطلبها.",
+   "en": "Any data crossing that line must be checked: who sent it, was it changed, and may they ask for it."
+  },
+  {
+   "id": "m1",
+   "say": "الخطوة دي اسمها threat modeling. وببساطة هي أربع أسئلة بنسألها وإحنا قدام الرسمة.",
+   "en": "This step is called threat modeling. Put simply, it is four questions asked in front of the drawing."
+  },
+  {
+   "id": "m2",
+   "say": "الأول: إحنا بنبني إيه؟ والتاني: إيه اللي ممكن يمشي غلط؟",
+   "en": "First: what are we building? Second: what can go wrong?"
+  },
+  {
+   "id": "m3",
+   "say": "التالت: هنعمل إيه في ده؟ والرابع: هل عملنا شغل كويس؟",
+   "en": "Third: what will we do about it? Fourth: did we do a good enough job?"
+  },
+  {
+   "id": "s1",
+   "say": "عشان السؤال التاني ما يبقاش مفتوح، فيه قايمة مشهورة اسمها STRIDE، فيها ست أنواع تهديد.",
+   "en": "So that the second question is not wide open, a well known list called STRIDE gives six kinds of threat.",
+   "speak": "عشان السؤال التاني ما يبقاش مفتوح، فيه قايمة مشهورة اسمها سترايد، فيها ست أنواع تهديد."
+  },
+  {
+   "id": "s2",
+   "say": "Spoofing يعني حد ينتحل شخصية: موبايل غريب يقول أنا صاحب البيت.",
+   "en": "Spoofing is pretending to be someone else: a strange phone says it is the owner."
+  },
+  {
+   "id": "s3",
+   "say": "Tampering يعني تغيير: حد يعدل في الـ firmware. و Repudiation يعني إنكار: مفيش سجل يثبت مين فتح.",
+   "en": "Tampering is changing things, such as the firmware. Repudiation is denial: no log proves who opened."
+  },
+  {
+   "id": "s4",
+   "say": "Information disclosure يعني تسريب المفتاح. و Denial of service إن صاحب البيت ما يعرفش يدخل.",
+   "en": "Information disclosure is leaking the key. Denial of service means the owner cannot get in."
+  },
+  {
+   "id": "s5",
+   "say": "و Elevation of privilege إن ضيف مسموح له يوم واحد يخلي نفسه admin على طول.",
+   "en": "Elevation of privilege is a guest allowed for one day making themselves a permanent admin."
+  },
+  {
+   "id": "s6",
+   "say": "بنمشي على كل سهم وكل جزء في الرسمة، ونسأل الست أسئلة. كده صعب ننسى نوع كامل.",
+   "en": "We walk over every arrow and part and ask the six questions, so a whole kind is hard to forget."
+  },
+  {
+   "id": "x1",
+   "say": "تعالى نجرب على سهم واحد: أمر افتح الباب اللي ماشي من السيرفر للقفل.",
+   "en": "Let us try it on one arrow: the command \"open the door\" going from the server to the lock."
+  },
+  {
+   "id": "x2",
+   "say": "لو القفل ما بيتأكدش مين باعت، أي حد يقلد السيرفر. ده spoofing.",
+   "en": "If the lock does not check the sender, anyone can imitate the server. That is spoofing."
+  },
+  {
+   "id": "x3",
+   "say": "ولو مهاجم سجل الأمر وبعته تاني بالليل، الباب يفتح. اسمه replay.",
+   "en": "If an attacker records the command and sends it again at night, the door opens. This is called a replay."
+  },
+  {
+   "id": "x4",
+   "say": "ولو حد قطع الإنترنت، صاحب البيت يتقفل بره. ده denial of service، فلازم طريقة فتح محلية.",
+   "en": "If someone cuts the internet, the owner is locked out. That is denial of service, so a local way in is needed."
+  },
+  {
+   "id": "x5",
+   "say": "شوفت؟ من سهم واحد طلعنا تلات مشاكل وقرار تصميم، ولسه مكتبناش سطر كود.",
+   "en": "From one arrow we got three problems and a design decision, before writing one line of code."
+  },
+  {
+   "id": "r1",
+   "say": "هتطلع بقايمة طويلة، والوقت محدود. هنا ييجي دور الـ risk: نرتب إيه الأهم.",
+   "en": "You end up with a long list and limited time. This is where risk comes in: ordering by importance."
+  },
+  {
+   "id": "r2",
+   "say": "الـ risk بيتقاس بحاجتين: likelihood يعني احتمال إنه يحصل، و impact يعني الضرر لو حصل.",
+   "en": "Risk is judged by two things: likelihood, how probable it is, and impact, the harm if it happens."
+  },
+  {
+   "id": "r3",
+   "say": "مثال مخترع: لو الهجوم محتاج مفك بس، فالاحتمال عالي. ولو بيفتح الباب، فالضرر عالي.",
+   "en": "Invented example: if the attack needs only a screwdriver, likelihood is high. If it opens the door, impact is high."
+  },
+  {
+   "id": "r4",
+   "say": "وفيه تهديد تاني محتاج معمل غالي ويقرا سجل قديم: احتمال قليل وضرر قليل، فييجي في الآخر.",
+   "en": "Another threat needs an expensive lab to read an old log: low likelihood and low harm, so it comes last."
+  },
+  {
+   "id": "r5",
+   "say": "الأرقام دي تقدير مش قياس. فايدتها إنها تخلي النقاش واضح، وتكتب إنت قررت ليه.",
+   "en": "These grades are estimates, not measurements. They make the discussion clear and record why you decided."
+  },
+  {
+   "id": "t1",
+   "say": "وقدام كل risk عندك أربع اختيارات. أولهم mitigate: تضيف control يقلل الخطر.",
+   "en": "For each risk you have four choices. First, mitigate: add a control that reduces it."
+  },
+  {
+   "id": "t2",
+   "say": "التاني eliminate: تشيل الـ feature نفسها. لو مش محتاج port للمستخدم، ما تحطهوش.",
+   "en": "Second, eliminate: remove the feature. If users do not need a port, do not provide it."
+  },
+  {
+   "id": "t3",
+   "say": "التالت transfer: تنقل المسؤولية بعقد أو تأمين، والرابع accept: تقبله وتكتب مين وافق.",
+   "en": "Third, transfer: move responsibility by contract or insurance. Fourth, accept it and record who agreed."
+  },
+  {
+   "id": "q1",
+   "say": "بعدين نحول القرارات لـ security requirements: جمل واضحة التصميم لازم يحققها.",
+   "en": "Then the decisions become security requirements: clear sentences the design must meet."
+  },
+  {
+   "id": "q2",
+   "say": "جملة زي القفل لازم يكون آمن ما تنفعش، لأن مفيش اختبار يقول اتحققت ولا لأ.",
+   "en": "A sentence like the lock must be secure is useless, because no test can say whether it is met."
+  },
+  {
+   "id": "q3",
+   "say": "الأحسن: القفل ما يقبلش update للـ firmware إلا لو عليه signature صحيحة. دي تتختبر.",
+   "en": "Better: the lock accepts a firmware update only with a valid signature. That can be tested."
+  },
+  {
+   "id": "q3b",
+   "say": "وتانية: القفل يرفض أي أمر فتح قديم أو متكرر. ودي كمان تتختبر: ابعت نفس الأمر مرتين.",
+   "en": "Another: the lock rejects any old or repeated open command. Testable too: send the same command twice."
+  },
+  {
+   "id": "q4",
+   "say": "وكل requirement تربطه بالتهديد اللي جابه وبالاختبار اللي بيثبته. ده اسمه traceability.",
+   "en": "Link each requirement to the threat behind it and the test that proves it. This is traceability."
+  },
+  {
+   "id": "h1",
+   "say": "لو إنت جاي من تصميم الشرايح، الشكل ده مألوف: spec، وبعدين verification plan يثبت كل بند فيها.",
+   "en": "If you come from chip design this is familiar: a spec, then a verification plan proving each item in it."
+  },
+  {
+   "id": "h2",
+   "say": "الفرق إن هنا بتختبر كمان اللي المفروض ما يحصلش، وقدامك خصم بيدور على الحالة اللي نسيتها.",
+   "en": "The difference: you also test what must not happen, against an opponent looking for the case you forgot."
+  },
+  {
+   "id": "p1",
+   "say": "وفيه مبادئ تصميم قديمة ولسه شغالة. least privilege: كل جزء ياخد أقل صلاحية تكفيه.",
+   "en": "Some old design principles still hold. Least privilege: each part gets the smallest right that suffices."
+  },
+  {
+   "id": "p2",
+   "say": "و fail-safe default: لو حصل خطأ، الرد الافتراضي هو الرفض، مش السماح.",
+   "en": "Fail-safe default: when something goes wrong, the default answer is to refuse, not to allow."
+  },
+  {
+   "id": "p3",
+   "say": "و defence in depth: أكتر من حاجز، عشان لو واحد وقع التاني لسه واقف.",
+   "en": "Defence in depth: more than one barrier, so that if one falls the next still stands."
+  },
+  {
+   "id": "p4",
+   "say": "والبساطة: كل ما التصميم أصغر، كل ما تقدر تراجعه وتفهمه أحسن.",
+   "en": "And simplicity: the smaller the design, the better you can review and understand it."
+  },
+  {
+   "id": "l1",
+   "say": "وخلي بالك: الـ threat model مبني على افتراضات. لو قلت المهاجم مش هيفتح الغطا وطلعت غلط، كله يتهز.",
+   "en": "Take care: a threat model rests on assumptions. If you assume nobody opens the cover and are wrong, it all shakes."
+  },
+  {
+   "id": "l2",
+   "say": "عشان كده اكتب الافتراضات، وارجع للموديل كل ما تضيف جزء أو وصلة جديدة.",
+   "en": "So write the assumptions down and revisit the model whenever you add a part or a connection."
+  },
+  {
+   "id": "recap1",
+   "say": "الخلاصة: ارسم النظام، حدد الـ assets والحدود، دور على التهديدات، ورتبها بالـ risk.",
+   "en": "In short: draw the system, name assets and boundaries, find the threats, and order them by risk."
+  },
+  {
+   "id": "recap2",
+   "say": "وبعدين اكتب requirements تتختبر. جرب تعملها على جهاز عندك قبل الدرس الجاي.",
+   "en": "Then write testable requirements. Try it on a device of yours before the next lesson."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "v5",
+   "q": "الـ debug port المفتوح في القفل ده يبقى إيه؟",
+   "options": [
+    "asset",
+    "threat",
+    "vulnerability",
+    "control"
+   ],
+   "answer": 2,
+   "why": "هو الضعف اللي بيخلي سرقة المفتاح ممكنة."
+  },
+  {
+   "after": "s6",
+   "q": "موظف بحساب عادي قدر يدي نفسه صلاحية admin. ده أنهي حرف في STRIDE؟",
+   "options": [
+    "Spoofing",
+    "Tampering",
+    "Repudiation",
+    "Elevation of privilege"
+   ],
+   "answer": 3,
+   "why": "هو كسب صلاحية مش من حقه."
+  },
+  {
+   "after": "q4",
+   "q": "أنهي requirement يتختبر؟",
+   "options": [
+    "القفل لازم يكون آمن جدًا",
+    "القفل يقفل بعد 5 محاولات PIN غلط",
+    "القفل يستخدم أحسن تشفير",
+    "القفل يحمي بيانات المستخدم"
+   ],
+   "answer": 1,
+   "why": "فيه رقم وسلوك واضح تقدر تجربه."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "secdesign-1",
+   "q": "يعني إيه security by design؟",
+   "options": [
+    "إننا نضيف encryption في آخر المشروع",
+    "إن الأمن يتقرر مع التصميم من البداية",
+    "إننا نعمل اختبار اختراق بعد البيع",
+    "إن المنتج يبقى سري وما ينشرش"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "القرارات المعمارية صعب تتغير بعد التنفيذ."
+  },
+  {
+   "id": "secdesign-2",
+   "q": "إيه هو الـ trust boundary؟",
+   "options": [
+    "خط بين منطقة موثوقة وأخرى غير موثوقة",
+    "أقصى عدد مستخدمين للنظام في وقت واحد",
+    "الوقت اللي الشهادة بتفضل صالحة فيه",
+    "الغلاف المعدني اللي حوالين البوردة"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "البيانات اللي بتعديه لازم تتفحص."
+  },
+  {
+   "id": "secdesign-3",
+   "q": "سيرفر مفيهوش أي log لمين مسح الملفات. دي مشكلة إيه؟",
+   "options": [
+    "Spoofing",
+    "Denial of service",
+    "Repudiation",
+    "Information disclosure"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "أي حد يقدر ينكر اللي عمله."
+  },
+  {
+   "id": "secdesign-4",
+   "q": "الـ risk بيتقدر من إيه؟",
+   "options": [
+    "عدد السطور وعدد المبرمجين",
+    "احتمال الحدوث وحجم الضرر",
+    "سعر المنتج وسنة التصنيع",
+    "نوع لغة البرمجة والـ compiler"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "likelihood و impact."
+  },
+  {
+   "id": "secdesign-5",
+   "q": "شلت خدمة محدش بيستخدمها عشان تقفل خطرها. ده أنهي اختيار؟",
+   "options": [
+    "accept",
+    "transfer",
+    "mitigate",
+    "eliminate"
+   ],
+   "answer": [
+    3
+   ],
+   "why": "الـ feature نفسها اتشالت."
+  },
+  {
+   "id": "secdesign-6",
+   "q": "لو فحص الـ signature فشل بسبب خطأ غير متوقع، fail-safe default يقول إيه؟",
+   "options": [
+    "نرفض الـ update",
+    "نقبل الـ update مؤقتًا",
+    "نسأل المستخدم يقبل",
+    "نعيد تشغيل ونقبل"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "الشك معناه رفض."
+  },
+  {
+   "id": "secdesign-7",
+   "q": "ليه بنرجع للـ threat model بعد إضافة Wi-Fi للجهاز؟",
+   "options": [
+    "عشان شكل الرسمة يبقى أحدث",
+    "عشان فيه data flow و boundary جديدين",
+    "عشان الـ Wi-Fi بيلغي كل التهديدات القديمة",
+    "عشان القانون بيمنع أي تعديل"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "وصلة جديدة معناها طرق دخول جديدة."
+  }
+ ]
+}

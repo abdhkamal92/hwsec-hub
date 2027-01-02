@@ -1,5 +1,21 @@
 Prompt injection is the most important security problem of applications with language models. This reading shows why it cannot simply be filtered, and which architecture limits the damage.
 
+## Start from zero: what an LLM application is
+**The model.** A large language model (LLM) does one thing: given text, it guesses the next piece, called a **token**. It appends the guess and repeats. The answer is written this way, piece by piece. Everything it can look at while writing is the **context window**, a sheet of limited size.
+
+**The application** is ordinary code around the model:
+
+1. It takes the company's instructions (the **system prompt**).
+2. It adds your question, earlier turns, and any files or web pages.
+3. It sends all of it to the model as one sequence.
+4. It reads the output. If the output asks for a **tool** (send a mail, search files), the *code* performs it, with whatever rights the code was given.
+
+**Analogy and where it breaks.** It is like a very fast assistant who receives one sheet of paper for each task. It breaks because a human knows which lines on the sheet come from the boss, and the model has no reliable way to know.
+
+**Jailbreak and prompt injection.** A *jailbreak* is an input that makes the model drop its safety rules. *Prompt injection* is the wider fault: input changes what the application does against its owner's wish. OWASP treats jailbreaking as a form of prompt injection. Training a model to refuse lowers the success rate and guarantees nothing, so the hard limits belong in the code and the permissions.
+
+**Glossary.** *Token*: a piece of text with a number. *Prompt*: the text sent to the model. *System prompt*: the operator's instructions. *Tool calling*: the model requests an action and code executes it. *Agent*: an application that lets the model choose several actions in a row (lesson 19.3).
+
 ## One channel for everything
 A model receives a sequence of words: instructions of the operator, the question of the user, and content from outside, such as an e-mail or a web page. For the model all of these are the same kind of thing. Whether a sentence is an instruction or data is not marked anywhere in a binding way.
 

@@ -1,0 +1,410 @@
+{
+ "id": "supply",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "تخيل إنك كتبت ألف سطر بإيدك، وفحصتهم سطر سطر، وشحنت المنتج.",
+   "en": "Imagine you wrote a thousand lines yourself, checked every one, and shipped the product."
+  },
+  {
+   "id": "hook2",
+   "say": "بس المنتج جواه مئات الآلاف من السطور كتبها ناس متعرفهمش. مين راجعها؟",
+   "en": "But the product contains hundreds of thousands of lines written by people you do not know. Who reviewed those?"
+  },
+  {
+   "id": "hook3",
+   "say": "والمهاجم مش محتاج يهاجمك إنت. كفاية يغير حاجة إنت هتنزلها بإيدك.",
+   "en": "The attacker need not attack you. It is enough to change something you will download yourself."
+  },
+  {
+   "id": "title",
+   "say": "ده اسمه software supply chain. تعالى نبدأ من الأول: السوفتوير بيتعمل إزاي.",
+   "en": "This is the software supply chain. Let us start at the beginning: how software is made."
+  },
+  {
+   "id": "b1",
+   "say": "البرنامج بيبدأ نص بيكتبه إنسان، اسمه source code. زي ال RTL بتاعك بالظبط.",
+   "en": "A program starts as text a person writes, the source code. Just like your RTL.",
+   "speak": "البرنامج بيبدأ نص بيكتبه إنسان، اسمه source code. زي ال آر تي إل بتاعك بالظبط."
+  },
+  {
+   "id": "b2",
+   "say": "خطوة اسمها build بتحول النص ده لملف يشتغل. زي ال synthesis وال place and route.",
+   "en": "A step called the build turns the text into a runnable file, much like synthesis and place and route."
+  },
+  {
+   "id": "b3",
+   "say": "والناتج اسمه artifact: ملف تنفيذي أو package أو صورة firmware. ده اللي بيوصل للعميل.",
+   "en": "The result is the artifact: an executable, a package or a firmware image. This is what reaches the customer."
+  },
+  {
+   "id": "b4",
+   "say": "لاحظ إن العميل مش شايف النص. شايف الناتج بس. فلازم يثق في كل خطوة في النص.",
+   "en": "The customer never sees the text, only the result, so every step in between must be trusted."
+  },
+  {
+   "id": "g1",
+   "say": "الكود ده بيتحفظ فين؟ في أداة اسمها Git. بتسجل كل تغيير ومين عمله وإمتى.",
+   "en": "Where is the code kept? In a tool called Git, which records every change, who made it and when."
+  },
+  {
+   "id": "g2",
+   "say": "كل لقطة محفوظة اسمها commit، وليها رقم محسوب من محتواها بال hash.",
+   "en": "Each saved snapshot is a commit, with a number computed from its content by a hash."
+  },
+  {
+   "id": "g3",
+   "say": "والتغيير الجديد بيتعرض الأول في pull request، وحد تاني يراجعه قبل ما يدخل.",
+   "en": "A new change is first offered as a pull request, and another person reviews it before it goes in."
+  },
+  {
+   "id": "g4",
+   "say": "بس اسم الكاتب في ال commit مجرد نص، أي حد يكتبه. الإمضاء الرقمي هو اللي بيثبت.",
+   "en": "But the author name in a commit is plain text anyone can type. A digital signature is what proves it."
+  },
+  {
+   "id": "d1",
+   "say": "محدش بيكتب كل حاجة من الصفر. بتستخدم مكتبة جاهزة للتشفير وواحدة للشبكة.",
+   "en": "Nobody writes everything from zero. You use a ready library for cryptography and another for networking."
+  },
+  {
+   "id": "d2",
+   "say": "المكتبات دي اسمها dependencies، وبتتنزل من مخازن عامة بأمر واحد.",
+   "en": "These are your dependencies, downloaded from public registries with one command."
+  },
+  {
+   "id": "d3",
+   "say": "وكل مكتبة بتجيب معاها مكتبات. طلبت عشرة، ممكن تلاقي عندك مئات.",
+   "en": "And each library brings its own libraries. You asked for ten and may end up with hundreds."
+  },
+  {
+   "id": "d4",
+   "say": "وأي واحدة فيهم بتشتغل بنفس صلاحيات برنامجك، وساعات بتشغل script وقت التثبيت.",
+   "en": "Any of them runs with the same rights as your program, and some run a script at install time."
+  },
+  {
+   "id": "a1",
+   "say": "طرق الهجوم؟ أولها اسم شبه الاسم الصح بحرف، ومستني حد يغلط في الكتابة.",
+   "en": "The attacks? First, a name one letter away from a real one, waiting for a typing mistake."
+  },
+  {
+   "id": "a2",
+   "say": "تانيها: حساب المطور نفسه يتسرق، فينزل update خبيث من المصدر الأصلي.",
+   "en": "Second, the maintainer’s account is stolen, and a malicious update comes from the real source."
+  },
+  {
+   "id": "a3",
+   "say": "تالتها، ودي الأخطر: مهاجم صبور يساعد في المشروع لحد ما يبقى موثوق، وبعدين يزرع backdoor.",
+   "en": "Third and worst: a patient attacker helps a project until trusted, then plants a backdoor."
+  },
+  {
+   "id": "a4",
+   "say": "ده حصل في XZ Utils سنة ألفين أربعة وعشرين. مهندس لاحظ إن ال SSH بقى أبطأ، فاكتشفه.",
+   "en": "That happened to XZ Utils in 2024. An engineer noticed SSH logins had become slower and found it.",
+   "speak": "ده حصل في إكس زي Utils سنة ألفين أربعة وعشرين. مهندس لاحظ إن ال إس إس إتش بقى أبطأ، فاكتشفه."
+  },
+  {
+   "id": "l1",
+   "say": "ومش لازم مهاجم يزرع حاجة. ساعات الغلطة بريئة بس في مكتبة منتشرة في كل مكان.",
+   "en": "No one has to plant anything. Sometimes an honest bug sits in a library used everywhere."
+  },
+  {
+   "id": "l2",
+   "say": "آخر ألفين واحد وعشرين، ثغرة في مكتبة تسجيل اسمها Log4j خلت سطر نص يشغل كود عند السيرفر.",
+   "en": "In late 2021 a flaw in a logging library, Log4j, let a line of text run code on the server."
+  },
+  {
+   "id": "l3",
+   "say": "والسؤال اللي وقف الشركات أيام: هو إحنا أصلًا بنستخدمها؟ وفين؟",
+   "en": "The question that stopped companies for days: do we even use it, and where?"
+  },
+  {
+   "id": "s1",
+   "say": "الإجابة اسمها SBOM، يعني software bill of materials. قايمة مكونات المنتج، زي ال BOM بتاع البوردة.",
+   "en": "The answer is an SBOM, a software bill of materials: the product’s parts list, like a board BOM.",
+   "speak": "الإجابة اسمها إس بوم، يعني software bill of materials. قايمة مكونات المنتج، زي ال BOM بتاع البوردة."
+  },
+  {
+   "id": "s2",
+   "say": "فيها اسم كل مكون ونسخته ومين مورده وعلاقته بالباقي، بشكل الآلة تقراه.",
+   "en": "It lists each component, version, supplier and relation, in a form a machine can read."
+  },
+  {
+   "id": "s3",
+   "say": "لما تطلع ثغرة جديدة، تدور في القايمة وتعرف خلال دقايق أنهي منتج متأثر.",
+   "en": "When a new flaw appears, you search the list and know within minutes which product is affected."
+  },
+  {
+   "id": "s4",
+   "say": "بس هي قايمة، مش فحص. متقولكش إن المكون آمن، ولا إن فيه backdoor.",
+   "en": "But it is a list, not a test. It does not say a component is safe, nor that it has no backdoor."
+  },
+  {
+   "id": "c1",
+   "say": "دلوقتي مين بيعمل ال build؟ غالبًا سيرفر، مش لابتوب حد. ده اسمه CI/CD.",
+   "en": "Who runs the build today? Usually a server, not someone’s laptop. This is CI/CD.",
+   "speak": "دلوقتي مين بيعمل ال build؟ غالبًا سيرفر، مش لابتوب حد. ده اسمه سي آي سي دي."
+  },
+  {
+   "id": "c2",
+   "say": "كل ما تدفع commit، السيرفر يسحب الكود ويبنيه ويختبره وساعات ينشره لوحده.",
+   "en": "Every time you push a commit, the server pulls the code, builds it, tests it and sometimes publishes it."
+  },
+  {
+   "id": "c3",
+   "say": "عشان ينشر، معاه مفاتيح قوية: مفتاح الإمضاء، وكلمة سر المخزن، ودخول السيرفرات.",
+   "en": "To publish it holds powerful secrets: the signing key, the registry password, server access."
+  },
+  {
+   "id": "c4",
+   "say": "فلو المهاجم سيطر على ال pipeline، يحط كود في المنتج والمصدر يفضل نضيف. ده اللي حصل مع SolarWinds.",
+   "en": "Control the pipeline and you add code to the product while the source stays clean, as happened to SolarWinds."
+  },
+  {
+   "id": "p1",
+   "say": "الحل إن الناتج ييجي معاه ورقة ميلاد: اتبنى من أنهي كود، وعلى أنهي جهاز، وإمتى.",
+   "en": "The remedy is a birth certificate for the artifact: built from which code, on which machine, when."
+  },
+  {
+   "id": "p2",
+   "say": "وفيه إطار اسمه SLSA بيرتب مستويات: الأول الورقة موجودة، وبعدين ممضية من منصة build، وبعدين المنصة متحصنة.",
+   "en": "A framework, SLSA, orders this: first provenance exists, then a build platform signs it, then the platform is hardened.",
+   "speak": "وفيه إطار اسمه سالسا بيرتب مستويات: الأول الورقة موجودة، وبعدين ممضية من منصة build، وبعدين المنصة متحصنة."
+  },
+  {
+   "id": "p3",
+   "say": "والعميل يتأكد من الإمضاء قبل ما يثبت. من غير التأكيد ده الورقة ملهاش لازمة.",
+   "en": "The customer verifies the signature before installing. Without that check the record is useless."
+  },
+  {
+   "id": "k1",
+   "say": "حاجة بتحصل كل يوم: مطور ينسى كلمة سر أو API key جوه الكود ويعمل commit.",
+   "en": "It happens daily: a developer leaves a password or API key in the code and commits it.",
+   "speak": "حاجة بتحصل كل يوم: مطور ينسى كلمة سر أو إيه بي آي key جوه الكود ويعمل commit."
+  },
+  {
+   "id": "k2",
+   "say": "ويمسحها في ال commit اللي بعده ويفتكر خلاص. لأ، التاريخ لسه محتفظ بيها.",
+   "en": "They delete it in the next commit and think it is over. No, the history still keeps it."
+  },
+  {
+   "id": "k3",
+   "say": "فالقاعدة: أي secret اتنشر يتلغي ويتغير فورًا. التنضيف ييجي بعد كده.",
+   "en": "So the rule: a leaked secret is revoked and replaced at once. Cleaning up comes after."
+  },
+  {
+   "id": "k4",
+   "say": "وال secrets تتحط في خزنة مخصصة، وال pipeline ياخد token قصير العمر لكل عملية.",
+   "en": "Secrets belong in a secret manager, and the pipeline takes a short-lived token for each job."
+  },
+  {
+   "id": "f1",
+   "say": "الحماية طبقات. أول طبقة: ثبت النسخ بأرقامها وال hash بتاعها، متاخدش الأحدث على عمى.",
+   "en": "Defence is layers. First, pin versions and their hashes; do not take the newest blindly."
+  },
+  {
+   "id": "f2",
+   "say": "تاني: فحص تلقائي للمكونات المعروف فيها ثغرات، وتحديث بسرعة لما تظهر واحدة.",
+   "en": "Second, scan components for known flaws and update quickly when one appears."
+  },
+  {
+   "id": "f3",
+   "say": "تالت: قلل. كل مكتبة مش محتاجها هي باب زيادة.",
+   "en": "Third, reduce. Every library you do not need is one more door."
+  },
+  {
+   "id": "f4",
+   "say": "رابع: احمي الحسابات بال MFA، وافصل اللي يراجع عن اللي يكتب، وقلل صلاحيات ال pipeline.",
+   "en": "Fourth, protect accounts with MFA, separate author from reviewer, and give the pipeline few rights.",
+   "speak": "رابع: احمي الحسابات بال إم إف إيه، وافصل اللي يراجع عن اللي يكتب، وقلل صلاحيات ال pipeline."
+  },
+  {
+   "id": "w1",
+   "say": "خلينا نمشيها بمثال. فريقك عنده منتج بيستخدم مكتبة صغيرة لقراءة ملفات الإعدادات.",
+   "en": "Let us walk an example. Your team’s product uses a small library that reads configuration files."
+  },
+  {
+   "id": "w2",
+   "say": "يوم الصبح حساب صاحب المكتبة يتسرق، وتنزل نسخة جديدة فيها كود بيبعت ال secrets لبرة.",
+   "en": "One morning the maintainer’s account is stolen and a new version appears that sends secrets out."
+  },
+  {
+   "id": "w3",
+   "say": "لو مش مثبت النسخ، أول build بعدها هيسحبها لوحده، ويشغلها جوه ال pipeline بمفاتيحك.",
+   "en": "If versions are not pinned, the next build pulls it by itself and runs it inside the pipeline, next to your keys."
+  },
+  {
+   "id": "w4",
+   "say": "لو مثبت النسخ بال hash، مفيش حاجة بتتغير لحد ما حد يقرر يحدث ويراجع.",
+   "en": "With pinned hashes nothing changes until someone decides to update and looks."
+  },
+  {
+   "id": "w5",
+   "say": "ولو حصل ودخلت، ال SBOM بيقولك أنهي منتج فيه النسخة دي، وبعدها تغير كل secret شافته.",
+   "en": "If it did get in, the SBOM says which product has that version, and you replace every secret it could see.",
+   "speak": "ولو حصل ودخلت، ال إس بوم بيقولك أنهي منتج فيه النسخة دي، وبعدها تغير كل secret شافته."
+  },
+  {
+   "id": "q1",
+   "say": "قبل ما تضيف مكتبة، اسأل: هل محتاجينها فعلًا، ولا عشر سطور هنكتبهم أحسن؟",
+   "en": "Before adding a library ask: do we really need it, or are ten lines of our own better?"
+  },
+  {
+   "id": "q2",
+   "say": "مين بيصونها؟ شخص واحد متطوع، ولا فريق؟ وآخر تحديث كان إمتى؟",
+   "en": "Who maintains it: one volunteer or a team? When was it last updated?"
+  },
+  {
+   "id": "q3",
+   "say": "وبتجيب معاها إيه؟ وهل بتشغل script وقت التثبيت؟",
+   "en": "What does it bring with it, and does it run a script at install time?"
+  },
+  {
+   "id": "q4",
+   "say": "مش ضمان، بس السؤالين التلاتة دول بيقللوا كتير من المفاجآت.",
+   "en": "None of this guarantees anything, but these few questions remove many surprises."
+  },
+  {
+   "id": "n1",
+   "say": "وخليك صريح: الإمضاء بيثبت مين بنى، مش إن اللي اتبنى سليم.",
+   "en": "Be honest: a signature proves who built it, not that what was built is sound."
+  },
+  {
+   "id": "n2",
+   "say": "والمراجعة ممكن تعدي backdoor متخبي كويس، خصوصًا لو مستخبي في ملفات الاختبار.",
+   "en": "Review can miss a well-hidden backdoor, especially one buried in test files."
+  },
+  {
+   "id": "n3",
+   "say": "وعندك في الشرايح نفس القصة: IP من مورد، وأداة EDA، ومصنع. كلهم حلقات في السلسلة.",
+   "en": "Chips tell the same story: vendor IP, EDA tools and the foundry are all links in the chain.",
+   "speak": "وعندك في الشرايح نفس القصة: آي بي من مورد، وأداة إي دي إيه، ومصنع. كلهم حلقات في السلسلة."
+  },
+  {
+   "id": "r1",
+   "say": "يبقى: اعرف مكوناتك بال SBOM، واعرف ناتجك اتبنى إزاي، واتأكد من الإمضاء.",
+   "en": "So: know your parts with an SBOM, know how your artifact was built, and verify the signature.",
+   "speak": "يبقى: اعرف مكوناتك بال إس بوم، واعرف ناتجك اتبنى إزاي، واتأكد من الإمضاء."
+  },
+  {
+   "id": "r2",
+   "say": "واحمي ال pipeline زي ما بتحمي السيرفر الأساسي، ومتحطش أسرار في الكود.",
+   "en": "Protect the pipeline like your most important server, and keep secrets out of code."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وافتح مشروع من مشاريعك وعد كام مكتبة بتدخل فيه فعلًا.",
+   "en": "Now read the lesson, open one of your own projects and count how many libraries really enter it."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "b4",
+   "q": "Why is the build step a security concern?",
+   "options": [
+    "The customer gets only its output",
+    "It always removes all comments",
+    "It needs a fast computer to run",
+    "It changes the Git history"
+   ],
+   "answer": 0,
+   "why": "Nobody downstream can see whether the output matches the source."
+  },
+  {
+   "after": "s4",
+   "q": "What does an SBOM tell you?",
+   "options": [
+    "Which components the product contains",
+    "That every component is free of flaws",
+    "Who reviewed each line of the code",
+    "That the build server was not attacked"
+   ],
+   "answer": 0,
+   "why": "It is an inventory, not a test."
+  },
+  {
+   "after": "k2",
+   "q": "A key was committed and then deleted. What now?",
+   "options": [
+    "Nothing, the file no longer has it",
+    "Revoke the key and issue a new one",
+    "Rename the repository and continue",
+    "Wait to see whether it is used"
+   ],
+   "answer": 1,
+   "why": "It stays in the history and may already be copied."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "supply-1",
+   "q": "What is a transitive dependency?",
+   "options": [
+    "A library that your libraries bring in",
+    "A library that you wrote yourself",
+    "A library that is used only in tests",
+    "A library that has no version number"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It arrives indirectly, through another dependency."
+  },
+  {
+   "id": "supply-2",
+   "q": "How was the XZ Utils backdoor noticed?",
+   "options": [
+    "An engineer saw slower SSH logins",
+    "A scanner matched its signature",
+    "The SBOM listed an unknown part",
+    "A customer reported a wrong invoice"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A small performance change led to the investigation."
+  },
+  {
+   "id": "supply-3",
+   "q": "What can a compromised build pipeline do?",
+   "options": [
+    "Add code while the source stays clean",
+    "Only delay the release of a product",
+    "Change the licence of a library",
+    "Nothing if the code was reviewed"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The change is made after review, during the build."
+  },
+  {
+   "id": "supply-4",
+   "q": "What does provenance describe?",
+   "options": [
+    "How and from what an artifact was built",
+    "How fast the program runs in the field",
+    "How many users downloaded the file",
+    "How long the licence remains valid"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It links the artifact to its source and build."
+  },
+  {
+   "id": "supply-5",
+   "q": "Which step reduces the risk of a surprise update?",
+   "options": [
+    "Pinning versions together with hashes",
+    "Always installing the newest release",
+    "Removing the lock file before builds",
+    "Giving the pipeline administrator rights"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "You get exactly what you chose, until you decide to change."
+  }
+ ]
+}

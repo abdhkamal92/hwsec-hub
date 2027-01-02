@@ -1,0 +1,371 @@
+{
+ "id": "rag",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مساعد ذكي في شركتك بيجاوب من ملفاتها. سألته: رقم الحساب اللي بندفع عليه للمورد كام؟",
+   "en": "An assistant at your company answers from its files. You ask: what account do we pay this supplier into?"
+  },
+  {
+   "id": "hook2",
+   "say": "وجاوب بثقة، وكتب المصدر كمان. بس الرقم بتاع مهاجم، لأنه زرع صفحة واحدة وسط آلاف الملفات.",
+   "en": "It answers with confidence and even cites a source. But the number is an attacker’s, who planted one page among thousands of files."
+  },
+  {
+   "id": "title",
+   "say": "إزاي ده يحصل؟ نبدأ من الصفر: الموديل بيشتغل إزاي، وبيجيب ملفاتك منين.",
+   "en": "How can that happen? We start from zero: how the model works, and where it gets your files from."
+  },
+  {
+   "id": "l1",
+   "say": "ال LLM، يعني Large Language Model، برنامج اتدرب على كمية نص ضخمة. شغلته الأساسية يتوقع الكلمة اللي جاية.",
+   "en": "An LLM, a Large Language Model, is a program trained on a huge amount of text. Its basic job is to predict the next word.",
+   "speak": "ال إل إل إم، يعني Large Language Model، برنامج اتدرب على كمية نص ضخمة. شغلته الأساسية يتوقع الكلمة اللي جاية."
+  },
+  {
+   "id": "l2",
+   "say": "بتديله نص، اسمه prompt، ويكمل عليه حتة حتة. الحتة دي اسمها token.",
+   "en": "You give it a text, called the prompt, and it continues it piece by piece. Each piece is called a token."
+  },
+  {
+   "id": "l3",
+   "say": "واللي يقدر يشوفه وهو بيرد محدود، واسمه context window. تخيلها مكتب صغير عليه الورق اللي قدامه دلوقتي.",
+   "en": "What it can see while answering is limited, and is called the context window. Picture a small desk holding the papers in front of it now."
+  },
+  {
+   "id": "l4",
+   "say": "وملفات شركتك مش جواه أصلًا. هو ما اتدربش عليها، ولو سألته عنها ممكن يألف إجابة شكلها مقنع.",
+   "en": "Your company’s files are not inside it at all. It was not trained on them, and asked about them it may invent a convincing answer."
+  },
+  {
+   "id": "r1",
+   "say": "الحل اسمه RAG، يعني Retrieval Augmented Generation. بالعربي: دوّر الأول، وبعدين جاوب.",
+   "en": "The fix is called RAG, Retrieval Augmented Generation: search first, then answer.",
+   "speak": "الحل اسمه راج، يعني Retrieval Augmented Generation. بالعربي: دوّر الأول، وبعدين جاوب."
+  },
+  {
+   "id": "r2",
+   "say": "زي امتحان open book: قبل ما تجاوب، تفتح الكتاب على الصفحة المناسبة.",
+   "en": "Like an open book exam: before answering you open the book at the right page."
+  },
+  {
+   "id": "r3",
+   "say": "البرنامج ياخد سؤالك، ويجيب أقرب كام فقرة من الملفات، ويحطهم على المكتب مع السؤال.",
+   "en": "The program takes your question, fetches the closest few passages from the files and puts them on the desk with the question."
+  },
+  {
+   "id": "r4",
+   "say": "وبعدين الموديل يكتب الإجابة من اللي قدامه. لاحظ: اللي بيختار الفقرات برنامج البحث، مش الموديل.",
+   "en": "Then the model writes the answer from what is in front of it. Note that the search program picks the passages, not the model."
+  },
+  {
+   "id": "e1",
+   "say": "طب إزاي البحث يفهم المعنى؟ بموديل تاني اسمه embedding model، بيحول أي جملة لقايمة أرقام.",
+   "en": "How does search understand meaning? Another model, the embedding model, turns any sentence into a list of numbers."
+  },
+  {
+   "id": "e2",
+   "say": "الجمل اللي معناها قريب، أرقامها قريبة، حتى لو الكلمات مختلفة خالص.",
+   "en": "Sentences with close meaning get close numbers, even when the words differ completely."
+  },
+  {
+   "id": "e3",
+   "say": "واللي معناها بعيد، أرقامها بعيدة. هنا بنرسمها برقمين بس، والحقيقة بتبقى مئات أو آلاف.",
+   "en": "Sentences with distant meaning get distant numbers. Two numbers are drawn here; real ones have hundreds or thousands."
+  },
+  {
+   "id": "e4",
+   "say": "القرب بنقيسه غالبًا بـ cosine similarity: قريبة من واحد يعني نفس الاتجاه، وقريبة من صفر يعني مالهمش علاقة.",
+   "en": "Closeness is often measured by cosine similarity: near one means the same direction, near zero means unrelated."
+  },
+  {
+   "id": "v1",
+   "say": "قبل ما أي حد يسأل، بنقطع الملفات لفقرات صغيرة اسمها chunks.",
+   "en": "Before anybody asks, the files are cut into small passages called chunks."
+  },
+  {
+   "id": "v2",
+   "say": "كل chunk يتحول لأرقام، ويتخزن في vector database مع النص الأصلي ومعلومات زي مين كاتبه.",
+   "en": "Each chunk becomes numbers and is stored in a vector database, with the original text and details such as its author."
+  },
+  {
+   "id": "v3",
+   "say": "ولما تسأل، سؤالك يتحول لأرقام بنفس الموديل، والـ database ترجع أقرب k فقرات.",
+   "en": "When you ask, your question becomes numbers with the same model, and the database returns the k closest passages."
+  },
+  {
+   "id": "v4",
+   "say": "خد بالك: البحث بيدور على الأقرب، مش على الأصح. مفيش أي خطوة هنا بتسأل الكلام ده صادق ولا لأ.",
+   "en": "Note: the search looks for the closest, not the truest. No step here asks whether the text is honest."
+  },
+  {
+   "id": "q1",
+   "say": "تعالى نمشي سؤال واحد من أوله لآخره. إنت بتكتب: أقصى voltage للـ regulator ده كام؟",
+   "en": "Follow one question from start to end. You type: what is the maximum voltage of this regulator?"
+  },
+  {
+   "id": "q2",
+   "say": "التطبيق يحول السؤال لأرقام، ويسأل ال database عن أقرب تلات فقرات.",
+   "en": "The application turns the question into numbers and asks the database for the three closest passages."
+  },
+  {
+   "id": "q3",
+   "say": "ترجع فقرة من ال datasheet الحالي، وفقرة من نسخة قديمة، وملاحظة من زميل. التلاتة شبه بعض.",
+   "en": "Back come a passage from the current datasheet, one from an old revision and a colleague’s note. All three look alike."
+  },
+  {
+   "id": "q4",
+   "say": "الموديل بيشوف التلاتة ويكتب. لو مفيش تاريخ أو مصدر، ممكن ياخد الرقم القديم بكل ثقة.",
+   "en": "The model sees all three and writes. Without dates or sources it may take the old value with full confidence."
+  },
+  {
+   "id": "q5",
+   "say": "لاحظ إن ده حصل من غير أي مهاجم. نفس الضعف ده هو اللي المهاجم بيستغله.",
+   "en": "Note that this happened with no attacker at all. The same weakness is what an attacker exploits."
+  },
+  {
+   "id": "q6",
+   "say": "عشان كده بنحط مع كل chunk بيانات زي الإصدار والتاريخ والمالك، ونشيل القديم من البحث.",
+   "en": "That is why each chunk carries details such as revision, date and owner, and old revisions are removed from the search."
+  },
+  {
+   "id": "c1",
+   "say": "وحتى التقطيع نفسه مهم. لو ال chunk صغير قوي، الشرط أو الاستثناء ممكن يتقطع عن الرقم.",
+   "en": "Even the cutting matters. If a chunk is too small, a condition or exception can be separated from its number."
+  },
+  {
+   "id": "c2",
+   "say": "ولو كبير قوي، الفقرة تبقى فيها مواضيع كتير، والبحث يبقى أقل دقة، وياخد مساحة أكبر من المكتب.",
+   "en": "If too large, it mixes many topics, search becomes less precise and it takes more of the desk."
+  },
+  {
+   "id": "c3",
+   "say": "مثال: رقم 5.5 فولت في سطر، وكلمة absolute maximum في العنوان. لو اتفصلوا، هيبان كأنه voltage تشغيل.",
+   "en": "Example: 5.5 volts on one line and the words absolute maximum in the heading. Split apart, it reads like an operating voltage."
+  },
+  {
+   "id": "c4",
+   "say": "فبنحتفظ بالعنوان مع كل حتة، ونجرب التقطيع على أسئلة نعرف إجابتها.",
+   "en": "So the heading is kept with every piece, and the cutting is tested on questions whose answers are known."
+  },
+  {
+   "id": "m1",
+   "say": "وفيه حاجة تانية اسمها memory. الموديل نفسه مابيفتكرش المحادثة اللي فاتت.",
+   "en": "There is also something called memory. The model itself does not remember your last conversation."
+  },
+  {
+   "id": "m2",
+   "say": "فالتطبيق بيكتب ملاحظات عنك ويخزنها، ويحط منها في ال context المرة الجاية.",
+   "en": "So the application writes notes about you, stores them, and puts some back into the context next time."
+  },
+  {
+   "id": "m3",
+   "say": "يعني ال memory نص قديم بيرجع للموديل. ولو نص خبيث اتكتب فيها مرة، هيرجع كل مرة.",
+   "en": "So memory is old text returning to the model. If hostile text is written there once, it returns every time."
+  },
+  {
+   "id": "p1",
+   "say": "نيجي للهجوم. المهاجم مش محتاج يلمس الموديل. يكفي إنه يكتب في مكان البحث بيقرا منه: wiki، أو email، أو صفحة ويب.",
+   "en": "Now the attack. The attacker need not touch the model. Writing somewhere the search reads from is enough: a wiki, an email, a web page."
+  },
+  {
+   "id": "p2",
+   "say": "والفقرة المسمومة لازم تحقق شرطين: الأول إن البحث يختارها للسؤال ده بالذات.",
+   "en": "The poisoned passage must satisfy two conditions. First, the search must choose it for that question."
+  },
+  {
+   "id": "p3",
+   "say": "والتاني إنها لما توصل للموديل، تقنعه بالإجابة اللي المهاجم عايزها.",
+   "en": "Second, once it reaches the model, it must lead it to the answer the attacker wants."
+  },
+  {
+   "id": "p4",
+   "say": "ورقة بحثية اسمها PoisonedRAG زرعت خمس نصوص لكل سؤال مستهدف، في قاعدة فيها ملايين النصوص، ونجحت حوالي تسعين في المية في تجاربها.",
+   "en": "A paper called PoisonedRAG planted five texts per target question into a database of millions, and succeeded about 90% of the time in its experiments."
+  },
+  {
+   "id": "a1",
+   "say": "نرجع لحكاية المورد. المهاجم بعت email شكله عادي، وفيه جملة: تحديث بيانات الحساب البنكي للمورد.",
+   "en": "Back to the supplier. The attacker sent an ordinary looking email containing the line: updated bank details for this supplier."
+  },
+  {
+   "id": "a2",
+   "say": "ال email اتأرشف، والأرشيف متفهرس أوتوماتيك. محدش وافق على حاجة، ومحدش حتى قراه.",
+   "en": "The email was archived, and the archive is indexed automatically. Nobody approved anything, and nobody even read it."
+  },
+  {
+   "id": "a3",
+   "say": "بعدها بأسبوع حد سأل عن الحساب، والفقرة دي كانت أقرب حاجة للسؤال، لأنها مكتوبة على مقاسه.",
+   "en": "A week later somebody asks about the account, and this passage is closest to the question because it was written to fit it."
+  },
+  {
+   "id": "a4",
+   "say": "الموديل نقل الرقم بأمانة. المشكلة مش إنه كدب، المشكلة إن النظام وثق في مكان أي حد يقدر يكتب فيه.",
+   "en": "The model copied the number faithfully. The problem is not that it lied: the system trusted a place anybody could write into."
+  },
+  {
+   "id": "k1",
+   "say": "وفيه خطر تاني أبسط: التسريب. لو البحث بيقرا كل الملفات، أي موظف يقدر يسأل عن المرتبات.",
+   "en": "A second, simpler risk is leakage. If the search reads every file, any employee can ask about salaries."
+  },
+  {
+   "id": "k2",
+   "say": "الغلط إنك تقول للموديل: ما تقولش ده لحد. الصح إن الفلترة تحصل في البحث، قبل ما الفقرة توصل للموديل أصلًا.",
+   "en": "The mistake is telling the model not to reveal it. The right way filters inside the search, before the passage ever reaches the model."
+  },
+  {
+   "id": "k3",
+   "say": "وال embeddings نفسها مش تشفير. فيه أبحاث رجّعت جزء كبير من النص من الأرقام، فاحمي الـ database زي الملفات.",
+   "en": "Embeddings are not encryption. Research has recovered much of the text from the numbers, so protect the database like the files."
+  },
+  {
+   "id": "k4",
+   "say": "وفي خدمة فيها أكتر من عميل، كل عميل لازم يبقى معزول، ومايرجعلوش chunk بتاع حد تاني.",
+   "en": "In a service with several customers, each must be isolated and never receive another one’s chunk."
+  },
+  {
+   "id": "d1",
+   "say": "الدفاع طبقات. أولها: مين يقدر يكتب في المصدر؟ قلل العدد، وسجل مين ضاف إيه.",
+   "en": "Defence comes in layers. First: who may write to the sources? Keep that few, and log who added what."
+  },
+  {
+   "id": "d2",
+   "say": "تانيها: خلي كل إجابة تعرض مصدرها، عشان الإنسان يراجع في القرارات المهمة.",
+   "en": "Second: make every answer show its source, so a person can check important decisions."
+  },
+  {
+   "id": "d3",
+   "say": "تالتها: المعلومات الحساسة، زي رقم حساب، تيجي من قاعدة بيانات رسمية بكود عادي، مش من فقرة.",
+   "en": "Third: sensitive facts such as an account number come from an official database through ordinary code, not from a passage."
+  },
+  {
+   "id": "d4",
+   "say": "رابعها: فلاتر تدور على نص شبه الأوامر. بتساعد، بس مش ضمان، زي ما شفنا في prompt injection.",
+   "en": "Fourth: filters that look for text resembling orders. They help but guarantee nothing, as we saw with prompt injection."
+  },
+  {
+   "id": "d5",
+   "say": "ولو المساعد بيقرا من الإنترنت العام، ماتقدرش تتحكم في مين يكتب، فالطبقة الأولى بتقع. يبقى اعتمد على الباقي.",
+   "en": "If the assistant reads the public web, you cannot control who writes, so the first layer falls. Rely on the others."
+  },
+  {
+   "id": "d6",
+   "say": "وجرب بنفسك: حط صفحة اختبار مزيفة في بيئة تجريبية، واسأل، وشوف النظام بيصدقها ولا لأ.",
+   "en": "Try it yourself: plant a fake test page in a test environment, ask, and see whether the system believes it."
+  },
+  {
+   "id": "w1",
+   "say": "خلاصة أولى: RAG يعني دوّر الأول وحط النتيجة قدام الموديل. يبقى اللي يتحكم في البحث يتحكم في الإجابة.",
+   "en": "First takeaway: RAG means search, then place the result before the model. So whoever controls what is searched controls the answer.",
+   "speak": "خلاصة أولى: راج يعني دوّر الأول وحط النتيجة قدام الموديل. يبقى اللي يتحكم في البحث يتحكم في الإجابة."
+  },
+  {
+   "id": "w2",
+   "say": "التانية: الصلاحيات والمصدر لازم يتفحصوا بكود بره الموديل.",
+   "en": "Second: permissions and origin must be checked by code outside the model."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وحل التمرين اللي في آخره.",
+   "en": "Now read the lesson and do the exercise at the end."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "r4",
+   "q": "In a RAG system, who chooses the passages the model reads?",
+   "options": [
+    "The model, by reading every file",
+    "The search program, by closeness",
+    "The user, by attaching each file",
+    "The vendor, during model training"
+   ],
+   "answer": 1,
+   "why": "Retrieval runs before the model and ranks passages by similarity."
+  },
+  {
+   "after": "k4",
+   "q": "Where should access rights be enforced?",
+   "options": [
+    "In an instruction inside the prompt",
+    "In the search, before passages are returned",
+    "In the answer, by asking the model to hide parts",
+    "In the training data of the model"
+   ],
+   "answer": 1,
+   "why": "What never reaches the model cannot be leaked by it."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "rag-1",
+   "q": "What is an embedding?",
+   "options": [
+    "A list of numbers that stands for the meaning of a text",
+    "An encrypted copy of a file that only the model can open",
+    "A short summary of a document written by the language model",
+    "A rule that limits which files a search may read"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Close meanings give close vectors; it is not encryption."
+  },
+  {
+   "id": "rag-2",
+   "q": "Which two conditions must a poisoned passage meet?",
+   "options": [
+    "Be retrieved for the question, and then steer the answer",
+    "Be signed by an employee, and then pass the antivirus",
+    "Change the model weights, and then survive a restart",
+    "Be very long, and then use the exact words of the prompt"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "First it has to be chosen, then it has to persuade."
+  },
+  {
+   "id": "rag-3",
+   "q": "Why is memory poisoning worse than one bad answer?",
+   "options": [
+    "The stored note returns in later conversations",
+    "The model is retrained on the note every night",
+    "The note is sent to all other users of the model",
+    "The context window becomes permanently smaller"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "What is written once is read again."
+  },
+  {
+   "id": "rag-4",
+   "q": "An assistant must give a supplier’s bank account. What is the safest design?",
+   "options": [
+    "Read it from the official record with ordinary code",
+    "Retrieve the newest document that mentions the supplier",
+    "Ask the model twice and compare the two answers",
+    "Tell the model to trust only documents marked official"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A critical value should not come from free text that others can write."
+  },
+  {
+   "id": "rag-5",
+   "q": "Does RAG change the weights of the language model?",
+   "options": [
+    "No, it only adds text to the prompt at answer time",
+    "Yes, each question adjusts the weights a little",
+    "Yes, the documents are trained in once per day",
+    "Only when the vector database is rebuilt"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Retrieval feeds the context; the model itself is unchanged."
+  }
+ ]
+}

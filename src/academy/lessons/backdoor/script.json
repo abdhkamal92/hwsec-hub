@@ -1,0 +1,399 @@
+{
+ "id": "backdoor",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "نزلت موديل جاهز ومجاني لتصنيف الصور. جربته على مية صورة، وكله تمام.",
+   "en": "You download a free, ready-made image model. You try it on a hundred pictures and all is fine."
+  },
+  {
+   "id": "hook2",
+   "say": "مين اللي عمله؟ وإيه اللي جوه الملف؟ وإيه اللي مابيظهرش في المية صورة دول؟",
+   "en": "Who made it? What is inside the file? And what do those hundred pictures never show?"
+  },
+  {
+   "id": "title",
+   "say": "الدرس ده عن ال backdoors وسلسلة التوريد بتاعة الموديلات.",
+   "en": "This lesson is about backdoors and the model supply chain."
+  },
+  {
+   "id": "z1",
+   "say": "نبدأ من الصفر. الموديل هو معادلة ضخمة فيها أرقام كتير اسمها weights.",
+   "en": "Start from zero. A model is a huge equation with many numbers called weights."
+  },
+  {
+   "id": "z2",
+   "say": "فيه حاجتين: ال architecture، يعني ترتيب العمليات، وال weights، يعني الأرقام اللي اتعلمها.",
+   "en": "There are two things: the architecture, the order of operations, and the weights, the numbers it learned."
+  },
+  {
+   "id": "z3",
+   "say": "والاتنين بيتخزنوا في ملفات، وتقدر تنزلها من الإنترنت زي أي library.",
+   "en": "Both are stored in files that you can download like any library."
+  },
+  {
+   "id": "z4",
+   "say": "ليه ناس كتير بتنزل موديلات جاهزة؟ لأن التدريب من الأول غالي جدًا في الوقت والأجهزة والداتا.",
+   "en": "Why do so many download ready models? Training from nothing is very costly in time, hardware and data."
+  },
+  {
+   "id": "z5",
+   "say": "فالمعتاد إنك تاخد base model وتكمل تدريبه على الداتا بتاعتك، وده اسمه fine-tuning.",
+   "en": "So the usual way is to take a base model and continue training it on your own data: fine-tuning."
+  },
+  {
+   "id": "z6",
+   "say": "وأحيانًا بتضيف ملف صغير فوق الموديل بدل ما تعدله كله، زي طريقة LoRA.",
+   "en": "Sometimes you add a small file on top of the model instead of changing all of it, as in LoRA.",
+   "speak": "وأحيانًا بتضيف ملف صغير فوق الموديل بدل ما تعدله كله، زي طريقة لورا."
+  },
+  {
+   "id": "z7",
+   "say": "وفين بنلاقي الموديلات دي؟ على مواقع مشاركة زي Hugging Face، أي حد يقدر يرفع عليها موديل.",
+   "en": "Where are these models found? On sharing sites such as Hugging Face, where anyone can upload a model."
+  },
+  {
+   "id": "z8",
+   "say": "الاسم المشهور مش ضمان. ممكن حساب تاني يرفع نسخة باسم قريب جدًا من الأصلي.",
+   "en": "A famous name is no guarantee. Another account may upload a copy under a very similar name."
+  },
+  {
+   "id": "z9",
+   "say": "وكمان الموديل بيتغير: الناشر ممكن يحدث الملف، وإنت تنزل حاجة غير اللي جربتها.",
+   "en": "Models also change: a publisher may update the file, and you download something other than what you tried."
+  },
+  {
+   "id": "z10",
+   "say": "وعشان كده محتاجين نفهم حاجة اسمها hash: رقم بصمة للملف، أي تغيير صغير يغيره خالص.",
+   "en": "So we need to understand a hash: a fingerprint number of a file, which any small change alters completely."
+  },
+  {
+   "id": "s1",
+   "say": "يبقى عندك سلسلة توريد: داتا، وحد درب، وملف اترفع، وإنت نزلته وعدلته.",
+   "en": "So you have a supply chain: data, someone who trained, a file that was uploaded, and you who downloaded and changed it."
+  },
+  {
+   "id": "s2",
+   "say": "وزي سلسلة توريد الشرايح، أي حلقة ممكن حد يدخل منها.",
+   "en": "As in the chip supply chain, any link can be a way in."
+  },
+  {
+   "id": "s3",
+   "say": "أول خطر هو ملف بيشغل كود وهو بيتفتح.",
+   "en": "The first danger is a file that runs code when it is opened."
+  },
+  {
+   "id": "s4",
+   "say": "تاني خطر هو weights فيها سلوك مستخبي. ودول مشكلتين مختلفتين خالص.",
+   "en": "The second danger is weights with hidden behaviour. These are two quite different problems."
+  },
+  {
+   "id": "f1",
+   "say": "نبدأ بالملف. صيغة pickle في Python مش مجرد داتا. هي تعليمات بتتنفذ عشان تبني الحاجة من تاني.",
+   "en": "First the file. The pickle format in Python is not just data. It is instructions that run to rebuild the object."
+  },
+  {
+   "id": "f2",
+   "say": "والتعليمات دي تقدر تنادي أي function موجودة في Python، حتى اللي بتشغل أوامر.",
+   "en": "Those instructions can call any available Python function, including ones that run commands."
+  },
+  {
+   "id": "f3",
+   "say": "يعني مجرد إنك تعمل load للملف ممكن يشغل كود بصلاحياتك، قبل ما تسأل الموديل أي سؤال.",
+   "en": "So merely loading the file can run code with your rights, before you ask the model anything."
+  },
+  {
+   "id": "f4",
+   "say": "والحل إنك تستخدم صيغة فيها أرقام ووصفهم بس، زي safetensors.",
+   "en": "The answer is a format that holds only numbers and their description, such as safetensors."
+  },
+  {
+   "id": "f5",
+   "say": "وفيه scanners بتدور في ملفات pickle على imports مشبوهة. مفيدة، بس مش ضمان.",
+   "en": "Scanners look for suspicious imports inside pickle files. They help, but they are no guarantee."
+  },
+  {
+   "id": "f6",
+   "say": "وخلي بالك: ممكن كمان المشروع يكون جايب كود تعريف للموديل، وإنت بتوافق تشغله.",
+   "en": "Also beware: a project may ship its own model code, which you agree to run."
+  },
+  {
+   "id": "f7",
+   "say": "مكتبة PyTorch نفسها غيرت الإعداد الافتراضي: من إصدار اتنين وستة، torch.load بيحمل weights بس.",
+   "en": "PyTorch itself changed its default: from version 2.6, torch.load loads weights only."
+  },
+  {
+   "id": "f8",
+   "say": "ولو لقيت شرح على النت بيقولك اقفل الحماية دي عشان الملف يشتغل، اعتبره إنذار.",
+   "en": "If a guide on the web tells you to switch this protection off so a file loads, treat it as an alarm."
+  },
+  {
+   "id": "f9",
+   "say": "لأنك ساعتها بتوافق إن الملف يشغل اللي هو عايزه على جهازك.",
+   "en": "Because you would then agree that the file may run whatever it likes on your machine."
+  },
+  {
+   "id": "b1",
+   "say": "الخطر التاني أصعب. ال backdoor سلوك متعلم: طول ما مفيش trigger، الموديل طبيعي.",
+   "en": "The second danger is harder. A backdoor is learned behaviour: without the trigger the model is normal."
+  },
+  {
+   "id": "b2",
+   "say": "شفنا مثال العلامة اللي عليها مربع أصفر في درس ال poisoning. هنا السؤال: إزاي تكتشفه وهو جاهز قدامك؟",
+   "en": "We saw the sign with the yellow square in the poisoning lesson. Here the question is how to detect it in a finished model."
+  },
+  {
+   "id": "b3",
+   "say": "ورقة BadNets سنة ألفين وسبعتاشر وضحت إن موديل اتدرب برا ممكن ييجي فيه backdoor ويفضل دقيق على اختباراتك.",
+   "en": "The BadNets paper of 2017 showed that a model trained by someone else can carry a backdoor and still score well on your tests."
+  },
+  {
+   "id": "b4",
+   "say": "ليه الاختبار بيفشل؟ لأنك بتختبر على صور عادية، وال trigger مش موجود فيها أصلًا.",
+   "en": "Why does testing fail? You test on ordinary pictures, and the trigger simply is not in them."
+  },
+  {
+   "id": "b5",
+   "say": "وعدد الأشكال الممكنة لل trigger أكبر بكتير من إنك تجربها كلها.",
+   "en": "And the number of possible triggers is far too large to try them all."
+  },
+  {
+   "id": "b6",
+   "say": "وفي ال LLMs ال trigger ممكن يكون كلمة أو تاريخ، مش مجرد شكل.",
+   "en": "In language models the trigger can be a word or a date, not only a shape."
+  },
+  {
+   "id": "b7",
+   "say": "في دراسة Sleeper Agents من Anthropic، دربوا موديلات تكتب كود آمن لو السنة ألفين وتلاتة وعشرين، وفيه ثغرات لو ألفين وأربعة وعشرين.",
+   "en": "In the Sleeper Agents study by Anthropic, models were trained to write safe code for the year 2023 and vulnerable code for 2024."
+  },
+  {
+   "id": "b8",
+   "say": "واللي لقوه إن تدريب الأمان المعتاد ماشالش السلوك ده، خصوصًا في الموديلات الأكبر.",
+   "en": "They found that ordinary safety training did not remove it, especially in the larger models."
+  },
+  {
+   "id": "b9",
+   "say": "بس دي backdoors هم اللي زرعوها عمدًا للتجربة. ده مش دليل إنها منتشرة في الواقع.",
+   "en": "But the researchers planted these on purpose. It is no evidence that such backdoors are common."
+  },
+  {
+   "id": "x1",
+   "say": "طب لو أنا هعمل fine-tuning على الداتا بتاعتي، مش ده هيمسح ال backdoor؟",
+   "en": "If I fine-tune on my own data, will that not erase the backdoor?"
+  },
+  {
+   "id": "x2",
+   "say": "مش مضمون. التدريب الإضافي بيغير اللي الداتا بتاعتك بتلمسه، وال trigger مش موجود في الداتا دي.",
+   "en": "Not reliably. Further training changes what your data touches, and the trigger is not in that data."
+  },
+  {
+   "id": "x3",
+   "say": "وال adapter الصغير اللي بتنزله من حد تاني ممكن هو نفسه يضيف سلوك مستخبي.",
+   "en": "A small adapter downloaded from someone else can itself add hidden behaviour."
+  },
+  {
+   "id": "x4",
+   "say": "يعني كل ملف بيغير سلوك الموديل محتاج نفس الفحص: مصدره، و hash، ومين وقع عليه.",
+   "en": "So every file that changes the behaviour needs the same checks: source, hash and signer."
+  },
+  {
+   "id": "x5",
+   "say": "ولو الموديل بقى agent وعنده أدوات، ال trigger ممكن يحول إجابة غلط إلى فعل غلط.",
+   "en": "And if the model is an agent with tools, a trigger can turn a wrong answer into a wrong action."
+  },
+  {
+   "id": "d1",
+   "say": "طب ندافع إزاي؟ مفيش أداة واحدة. أول طبقة: اعرف المصدر. مين نشر الملف؟",
+   "en": "How do we defend? No single tool. Layer one: know the source. Who published the file?"
+  },
+  {
+   "id": "d2",
+   "say": "تاني طبقة: ثبت النسخة بال hash، عشان اللي اختبرته هو نفسه اللي تشغله.",
+   "en": "Layer two: pin the version by its hash, so that what you run is what you tested."
+  },
+  {
+   "id": "d3",
+   "say": "تالت طبقة: التوقيع. مشروع model signing بيخليك تتأكد مين وقع الملف وإنه ماتغيرش.",
+   "en": "Layer three: signatures. The model signing project lets you check who signed a file and that it is unchanged."
+  },
+  {
+   "id": "d4",
+   "say": "بس التوقيع مش بيقول إن الموديل سليم. لو اللي وقع هو اللي زرع ال backdoor، التوقيع هيطلع صح.",
+   "en": "A signature does not say the model is sound. If the signer planted the backdoor, the signature verifies perfectly."
+  },
+  {
+   "id": "d5",
+   "say": "رابع طبقة: فحص السلوك. فيه أبحاث زي Neural Cleanse بتحاول تستنتج trigger صغير يقلب الإجابة.",
+   "en": "Layer four: inspect behaviour. Research such as Neural Cleanse tries to reconstruct a small trigger that flips the answer."
+  },
+  {
+   "id": "d6",
+   "say": "ودي بتنفع مع أنواع معينة من ال triggers، ومش مع كل الأنواع. فمتعتبرهاش شهادة نضافة.",
+   "en": "It works for some kinds of triggers, not all. Do not treat it as a clean bill of health."
+  },
+  {
+   "id": "d7",
+   "say": "خامس طبقة: صمم اللي حوالين الموديل على إنه ممكن يغلط: صلاحيات قليلة، ومراجعة للقرارات المهمة.",
+   "en": "Layer five: design the surroundings as if the model may be wrong: few rights, review of important decisions."
+  },
+  {
+   "id": "m1",
+   "say": "نجمعهم في حالة واحدة. فريقك اختبر موديل الشهر اللي فات، وسجل ال hash بتاعه.",
+   "en": "Put them together in one case. Your team tested a model last month and recorded its hash."
+  },
+  {
+   "id": "m2",
+   "say": "النهارده السيرفر نزل الملف تاني، وال hash طلع مختلف. تعمل إيه؟",
+   "en": "Today the server downloads the file again and the hash differs. What do you do?"
+  },
+  {
+   "id": "m3",
+   "say": "متشغلوش. الملف ده مش اللي اختبرته، حتى لو الاسم هو هو والموقع هو هو.",
+   "en": "Do not run it. This is not the file you tested, even with the same name and the same site."
+  },
+  {
+   "id": "m4",
+   "say": "اسأل مين غيره وليه، وارجع للنسخة المحفوظة عندك، وافحص الجديدة في معمل معزول.",
+   "en": "Ask who changed it and why, go back to your stored copy, and examine the new one in an isolated lab."
+  },
+  {
+   "id": "e1",
+   "say": "مثال قريب: عايز موديل مفتوح يساعدك تكتب Verilog في الشركة.",
+   "en": "A close example: you want an open model to help write Verilog at your company."
+  },
+  {
+   "id": "e2",
+   "say": "نزله من الناشر الأصلي، بصيغة safetensors، وسجل ال hash، وشغله أول مرة على جهاز معزول.",
+   "en": "Take it from the original publisher, as safetensors, record the hash, and first run it on an isolated machine."
+  },
+  {
+   "id": "e3",
+   "say": "والكود اللي بيطلعه يتراجع ويتعمل له lint و verification زي كود مهندس جديد، مش أكتر ثقة.",
+   "en": "Review, lint and verify its code like that of a new engineer, with no extra trust."
+  },
+  {
+   "id": "e4",
+   "say": "لأن أخطر backdoor في ال RTL هو حالة نادرة محدش هيجربها بالصدفة، زي ال hardware Trojan.",
+   "en": "The most dangerous backdoor in RTL is a rare case that nobody hits by chance, like a hardware Trojan."
+  },
+  {
+   "id": "r1",
+   "say": "يبقى: ملف الموديل ممكن يكون برنامج، فاختار صيغة مابتشغلش كود.",
+   "en": "So: a model file may be a program, so choose a format that runs no code."
+  },
+  {
+   "id": "r2",
+   "say": "وال weights ممكن يبقى فيها سلوك مستخبي، والاختبار العادي مش هيشوفه.",
+   "en": "The weights may carry hidden behaviour that ordinary tests will not see."
+  },
+  {
+   "id": "r3",
+   "say": "والتوقيع بيثبت المصدر، مش السلامة.",
+   "en": "A signature proves origin, not safety."
+  },
+  {
+   "id": "end",
+   "say": "دلوقتي اقرا الدرس، وبص على آخر موديل نزلته: صيغته إيه، ومين ناشره؟",
+   "en": "Now read the lesson, and look at the last model you downloaded: which format, and from whom?"
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "f3",
+   "q": "When can code in a pickle-based model file run?",
+   "options": [
+    "At the moment the file is loaded",
+    "Only after the first real question",
+    "Only while the model is trained",
+    "Never, since weights are numbers"
+   ],
+   "answer": 0,
+   "why": "The instructions are executed to rebuild the object."
+  },
+  {
+   "after": "d4",
+   "q": "A model carries a valid signature. What is shown?",
+   "options": [
+    "It holds no hidden behaviour",
+    "Who signed it, and it is unchanged",
+    "It passed an independent audit",
+    "Its training data was all clean"
+   ],
+   "answer": 1,
+   "why": "Signatures are about origin and integrity."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "backdoor-1",
+   "q": "Which format is chosen to avoid code execution on loading?",
+   "options": [
+    "A Python pickle of the whole model",
+    "safetensors, holding weights only",
+    "Any file that a scanner accepted",
+    "A zip archive with a password"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It stores numbers and their shapes."
+  },
+  {
+   "id": "backdoor-2",
+   "q": "Why can a backdoored model pass your accuracy test?",
+   "options": [
+    "The test inputs lack the trigger",
+    "The test is run on the wrong chip",
+    "Backdoors switch off when measured",
+    "Accuracy cannot be computed for them"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The behaviour appears only with the trigger."
+  },
+  {
+   "id": "backdoor-3",
+   "q": "What did the Sleeper Agents study report about safety training?",
+   "options": [
+    "It removed every planted backdoor",
+    "It left the planted behaviour in place",
+    "It made the models forget how to code",
+    "It worked best on the largest models"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The behaviour persisted, most in larger models."
+  },
+  {
+   "id": "backdoor-4",
+   "q": "Why pin a model by its hash?",
+   "options": [
+    "To make inference run much faster",
+    "To run the very file that was tested",
+    "To prove the training data is legal",
+    "To stop others downloading it"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A changed file gives a changed hash."
+  },
+  {
+   "id": "backdoor-5",
+   "q": "What is the sensible stance toward a downloaded model?",
+   "options": [
+    "Trust it after one hundred good answers",
+    "Limit its rights and review key outputs",
+    "Trust it if many people downloaded it",
+    "Avoid every model from other people"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "No test proves a model clean."
+  }
+ ]
+}

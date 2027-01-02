@@ -48,6 +48,15 @@ def level(x, target=0.085):
     return np.tanh(x * 1.05) / 1.05
 
 
+def _fast_bf16():
+    """bfloat16 is emulated, many times slower than float32, on a processor without the instructions for it."""
+    try:
+        flags = pathlib.Path("/proc/cpuinfo").read_text()
+    except OSError:
+        return True
+    return "avx512_bf16" in flags or "amx_bf16" in flags
+
+
 def load_voice():
     """The model, with two shortcuts that do not change the result: the speaker's sample is encoded once, and the guided
     and unguided passes run without padding each other."""
@@ -56,7 +65,7 @@ def load_voice():
     from voicetut_tts import VoiceTutTTS
 
     gpu = torch.cuda.is_available()
-    tts = VoiceTutTTS.from_pretrained("mohammedaly22/VoiceTut-TTS", device="cuda" if gpu else "cpu", dtype="float16" if gpu else "bfloat16")
+    tts = VoiceTutTTS.from_pretrained("mohammedaly22/VoiceTut-TTS", device="cuda" if gpu else "cpu", dtype="float16" if gpu else "bfloat16" if _fast_bf16() else "float32")
     if gpu:
         return tts
     m = tts.model

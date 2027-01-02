@@ -1,5 +1,25 @@
 Before we discuss single attacks on AI systems, we need a map. This reading describes the parts of such a system, what an attacker wants from each, and why the known rules of security apply only partly.
 
+## Start from zero
+**Program and model.** In an ordinary program a person writes the rules. For "is there a cat in this photo?" nobody can write them, so the rules are replaced by a **model**: a function with numbers in and numbers out, whose behaviour is set by numbers called **weights**.
+
+**Inside.** The input becomes numbers (pixels, or pieces of text). Layers of multiply-and-add transform them, the same MAC operation you know from hardware, with a simple non-linear step between layers. The output is a set of scores, read as probabilities.
+
+**The analogy and where it breaks.** Training is like trimming a circuit with millions of knobs until the measured output matches the wanted one. It breaks because a circuit has a specification and equations you can check. A model has only the examples it saw and the tests you ran.
+
+**The lifecycle**
+
+| Stage | What happens | Who could interfere |
+| Collect data | examples are gathered and labelled | anyone who can write into the source |
+| Train | weights are adjusted to reduce the error | whoever controls the code or the machines |
+| Evaluate | tested on examples held back | a test set that misses the attack |
+| Package | weights are saved to a file | whoever can swap the file |
+| Deploy | a server with a GPU loads it | whoever controls the server |
+| Use | new inputs, answers out (inference) | every user, and every document it reads |
+| Update | retrained or replaced | same as the first stages again |
+
+**Glossary.** *Model*: the function. *Weights*: its stored numbers. *Training*: setting the weights. *Inference*: using them. *Parameter*: another word for a weight or bias. *GPU*: a chip with many multipliers working in parallel. *LLM*: a large model of text.
+
 ## Two phases
 **Training.** Data go in, and weights come out. The weights are changed in small steps so that the error falls: w ← w − η·∂L/∂w. This is repeated millions of times.
 

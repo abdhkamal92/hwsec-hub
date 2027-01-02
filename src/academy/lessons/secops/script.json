@@ -1,0 +1,413 @@
+{
+ "id": "secops",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "تخيل حرامي دخل شقتك، وقعد فيها شهور من غير ما حد ياخد باله.",
+   "en": "Imagine a burglar who enters your flat and stays for months without anyone noticing."
+  },
+  {
+   "id": "hook2",
+   "say": "في الشبكات ده بيحصل فعلًا. المهاجم بيدخل بهدوء، ويتحرك، ويستنى الوقت المناسب.",
+   "en": "In networks this really happens: the attacker enters quietly, moves around and waits for the right moment."
+  },
+  {
+   "id": "hook3",
+   "say": "الحماية هتفشل في يوم ما. السؤال: هتعرف إمتى، وهتعمل إيه، وهترجع إزاي؟",
+   "en": "Protection will fail one day. The question is when you learn it, what you do and how you come back."
+  },
+  {
+   "id": "title",
+   "say": "الدرس ده عن المراقبة، والتعامل مع الحادثة، والأدلة، والرجوع للشغل.",
+   "en": "This lesson is about monitoring, incident response, evidence and getting back to work."
+  },
+  {
+   "id": "a1",
+   "say": "البداية من حاجة بسيطة اسمها log: سطر بيكتبه البرنامج يقول حصل إيه وإمتى.",
+   "en": "It begins with a simple thing called a log: a line a program writes saying what happened and when."
+  },
+  {
+   "id": "a2",
+   "say": "مثلًا: الساعة تلاتة الفجر، المستخدم فلان حاول يدخل من عنوان كذا وفشل.",
+   "en": "For example: at three in the night a user tried to sign in from some address and failed."
+  },
+  {
+   "id": "a3",
+   "say": "الأجهزة والسيرفرات وال firewall والتطبيقات كلها بتكتب logs، زي ال logic analyzer عندك.",
+   "en": "Machines, servers, firewalls and applications all write logs, much like your logic analyzer."
+  },
+  {
+   "id": "a4",
+   "say": "ولو محدش بيجمعها وبيبص فيها، كأنها مش موجودة. وأول حاجة المهاجم بيعملها يمسحها.",
+   "en": "If nobody collects and reads them they might as well not exist, and an attacker often deletes them first."
+  },
+  {
+   "id": "c1",
+   "say": "عشان كده ال logs بتتبعت فورًا لسيرفر تاني، المهاجم ميعرفش يعدل فيه بسهولة.",
+   "en": "So logs are sent at once to another server that the attacker cannot easily change."
+  },
+  {
+   "id": "c2",
+   "say": "والساعات لازم تكون متظبطة على مصدر واحد، وإلا مش هتعرف مين حصل قبل مين.",
+   "en": "Clocks must follow one source, or you cannot tell what happened first."
+  },
+  {
+   "id": "c3",
+   "say": "وتقرر تحتفظ بيها قد إيه. لو الاختراق اتكشف بعد ست شهور ومعاك أسبوع، خلاص.",
+   "en": "Decide how long to keep them. Find a breach after six months with one week of logs and it is over."
+  },
+  {
+   "id": "c4",
+   "say": "ومتكتبش كلمات السر ولا المفاتيح جوه ال log. وإلا ال log نفسه يبقى الكنز.",
+   "en": "Never write passwords or keys into a log, or the log itself becomes the prize."
+  },
+  {
+   "id": "s1",
+   "say": "ملايين السطور محدش هيقراها. فيه نظام اسمه SIEM بيجمعها ويربطها ببعض.",
+   "en": "Nobody reads millions of lines. A system called a SIEM collects and relates them.",
+   "speak": "ملايين السطور محدش هيقراها. فيه نظام اسمه سيم بيجمعها ويربطها ببعض."
+  },
+  {
+   "id": "s2",
+   "say": "مثلًا: خمسين محاولة فاشلة، وبعدين دخول ناجح، من بلد عمرك ما دخلت منها.",
+   "en": "For example fifty failed attempts, then a success, from a country you never sign in from."
+  },
+  {
+   "id": "s3",
+   "say": "القاعدة دي بتطلع alert. والمشكلة إن الإنذارات الكاذبة كتير، والناس بتزهق وتطنش.",
+   "en": "The rule raises an alert. The trouble is that false alarms are many, and people tire and ignore them."
+  },
+  {
+   "id": "s4",
+   "say": "وعلى كل جهاز ممكن يبقى فيه EDR بيراقب سلوك البرامج، مش بس أساميها.",
+   "en": "Each machine may also run EDR, which watches how programs behave, not only their names.",
+   "speak": "وعلى كل جهاز ممكن يبقى فيه إي دي آر بيراقب سلوك البرامج، مش بس أساميها."
+  },
+  {
+   "id": "i1",
+   "say": "لما الإنذار يطلع حقيقي، مش وقت ارتجال. فيه خطة مكتوبة من قبلها.",
+   "en": "When an alert proves real it is no time to improvise. A written plan exists beforehand."
+  },
+  {
+   "id": "i2",
+   "say": "أولها detect وتحليل: إيه اللي حصل، وأنهي أجهزة، ومن إمتى.",
+   "en": "Then detect and analyse: what happened, which machines and since when."
+  },
+  {
+   "id": "i3",
+   "say": "بعدين contain: اعزل. افصل الجهاز من الشبكة، اقفل الحساب، امنع العنوان.",
+   "en": "Then contain: isolate. Disconnect the machine, disable the account, block the address."
+  },
+  {
+   "id": "i4",
+   "say": "بعدين اطرد المهاجم من جذوره، ورجع الأنظمة من حالة نضيفة، وراقبها.",
+   "en": "Then remove the attacker at the root, restore from a clean state and watch."
+  },
+  {
+   "id": "f1",
+   "say": "أول رد فعل غلط: افصل الكهرباء أو اعمل format. كده مسحت الدليل.",
+   "en": "The wrong reflex is to pull the power or format. That erases the evidence."
+  },
+  {
+   "id": "f2",
+   "say": "ال RAM فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول.",
+   "en": "RAM holds processes, keys and connections and is lost at power off, so it is captured first.",
+   "speak": "ال رام فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول."
+  },
+  {
+   "id": "f3",
+   "say": "وبعدين نسخة كاملة من الديسك، وتحسب hash للنسخة عشان تثبت إنها متغيرتش.",
+   "en": "Then take a full disk image and compute its hash to show it has not changed."
+  },
+  {
+   "id": "f4",
+   "say": "وتكتب مين لمس إيه وإمتى. اسمها chain of custody، ومن غيرها الدليل ممكن يترفض.",
+   "en": "Record who handled what and when. This chain of custody may decide whether evidence is accepted."
+  },
+  {
+   "id": "t1",
+   "say": "الحادثة مش تقنية بس. مين يقرر يوقف الخدمة؟ مين يكلم العملاء؟",
+   "en": "An incident is not only technical. Who decides to stop a service? Who speaks to customers?"
+  },
+  {
+   "id": "t2",
+   "say": "وفيه قوانين بتلزم بالإبلاغ خلال مدة. القانوني لازم يبقى معاك من الأول.",
+   "en": "Some laws require notification within a set time, so legal advice is needed from the start."
+  },
+  {
+   "id": "t3",
+   "say": "ومتتكلمش عن الحادثة على الإيميل المخترق نفسه. المهاجم ممكن يكون بيقرا.",
+   "en": "Do not discuss the incident over the compromised mail system: the attacker may be reading it."
+  },
+  {
+   "id": "t4",
+   "say": "وفي الآخر مراجعة من غير لوم: إيه اللي عدى، وإيه هنغيره.",
+   "en": "Afterwards, a blameless review: what got through and what will change."
+  },
+  {
+   "id": "v1",
+   "say": "ومش كل إنذار حادثة. أول شغل هو الفرز: يتأكد ده حقيقي ولا لأ، وخطورته قد إيه.",
+   "en": "Not every alert is an incident. The first job is triage: is it real, and how serious?"
+  },
+  {
+   "id": "v2",
+   "say": "مثلًا دخول من بلد غريبة: ممكن يكون المستخدم مسافر. فتسأله من قناة تانية.",
+   "en": "A sign-in from a strange country may be a travelling user, so you ask them through another channel."
+  },
+  {
+   "id": "v3",
+   "say": "وتبص على اللي بعده: غير كلمة السر؟ نزل داتا؟ عمل حساب جديد؟",
+   "en": "Then look at what followed: a password change, a download, a new account?"
+  },
+  {
+   "id": "v4",
+   "say": "وتكتب قرارك وسببه، حتى لو طلع إنذار كاذب. ده اللي بيحسن القاعدة بعدين.",
+   "en": "Write down your decision and why, even for a false alarm. That is what improves the rule later."
+  },
+  {
+   "id": "b1",
+   "say": "ال ransomware بيشفر ملفاتك، وبيدور على ال backups الأول عشان يشفرها هي كمان.",
+   "en": "Ransomware encrypts your files and looks for the backups first, to encrypt those too."
+  },
+  {
+   "id": "b2",
+   "say": "قاعدة تلاتة اتنين واحد: تلات نسخ، على نوعين تخزين، وواحدة في مكان تاني.",
+   "en": "The three two one rule: three copies, on two kinds of storage, one of them elsewhere."
+  },
+  {
+   "id": "b3",
+   "say": "وواحدة على الأقل offline أو immutable، يعني مستحيل تتعدل من الشبكة.",
+   "en": "At least one offline or immutable, so that it cannot be changed from the network."
+  },
+  {
+   "id": "b4",
+   "say": "وال backup اللي عمرك ما جربت ترجع منه، مجرد أمل. جرب ال restore.",
+   "en": "A backup you have never restored from is only a hope. Test the restore."
+  },
+  {
+   "id": "r1",
+   "say": "سؤالين تجاوبهم من بدري. الأول: ينفع أخسر داتا قد إيه؟ اسمه RPO.",
+   "en": "Two questions to answer early. First, how much data may be lost? This is the RPO."
+  },
+  {
+   "id": "r2",
+   "say": "التاني: ينفع أقف قد إيه؟ اسمه RTO.",
+   "en": "Second, how long may we be down? This is the RTO."
+  },
+  {
+   "id": "r3",
+   "say": "لو بتاخد backup كل ليلة، ممكن تخسر يوم شغل كامل. قبلان ده؟",
+   "en": "With a nightly backup you may lose a whole day of work. Is that acceptable?"
+  },
+  {
+   "id": "r4",
+   "say": "ومهم ترجع من نسخة قبل دخول المهاجم، وإلا ترجعه معاك.",
+   "en": "Restore from a copy older than the intrusion, or you bring the attacker back."
+  },
+  {
+   "id": "w1",
+   "say": "خلينا نطبقها على سيرفر بيتك. صحيت لقيت ملف الإعدادات متغير، وحساب جديد محدش عمله.",
+   "en": "Apply it to a home server. You wake to a changed configuration file and an account nobody created."
+  },
+  {
+   "id": "w2",
+   "say": "متمسحش الحساب على طول. افصل الشبكة، وخد نسخة من ال logs والذاكرة لو تقدر.",
+   "en": "Do not delete the account at once. Cut the network and save the logs, and memory if you can."
+  },
+  {
+   "id": "w3",
+   "say": "بعدين دور: دخل إزاي؟ باب مفتوح؟ كلمة سر ضعيفة؟ تحديث متأخر؟",
+   "en": "Then ask how they got in: an open door, a weak password, a late update?"
+  },
+  {
+   "id": "w4",
+   "say": "وابني الجهاز من جديد، وغير كل secret كان عليه.",
+   "en": "Rebuild the machine and replace every secret it held."
+  },
+  {
+   "id": "o1",
+   "say": "طب تبص على إيه؟ أول حاجة الدخول: فشل كتير، ونجاح من مكان أو وقت غريب.",
+   "en": "What should you watch? First sign-ins: many failures, and success from an unusual place or time."
+  },
+  {
+   "id": "o2",
+   "say": "تاني حاجة الصلاحيات: حساب جديد، أو مستخدم عادي بقى administrator.",
+   "en": "Second, rights: a new account, or an ordinary user who became an administrator."
+  },
+  {
+   "id": "o3",
+   "say": "تالت حاجة الداتا الخارجة: جهاز بيبعت حجم كبير لمكان أول مرة يشوفه.",
+   "en": "Third, outgoing data: a machine sending a large volume to a place it never used."
+  },
+  {
+   "id": "o4",
+   "say": "ورابع حاجة: حد وقف ال logging نفسه أو مسحه. دي لوحدها علامة.",
+   "en": "Fourth, someone stops or clears the logging itself. That alone is a sign."
+  },
+  {
+   "id": "o5",
+   "say": "والمقارنة محتاجة تعرف الطبيعي عندك الأول، اسمه baseline.",
+   "en": "Comparing needs you to know what is normal first, the baseline."
+  },
+  {
+   "id": "e1",
+   "say": "الخطة اللي عمرها ما اتجربت هتقع في أول حادثة. فبتعمل تمرين على الورق.",
+   "en": "A plan never exercised fails at the first incident, so run a paper exercise."
+  },
+  {
+   "id": "e2",
+   "say": "تقعد الفريق وتقول: سيرفر البناء اتخترق الساعة تلاتة الفجر. مين يعمل إيه؟",
+   "en": "Gather the team and say: the build server was breached at three in the morning. Who does what?"
+  },
+  {
+   "id": "e3",
+   "say": "هتلاقي ثغرات بسيطة: رقم تليفون قديم، أو محدش معاه صلاحية يقفل السيرفر.",
+   "en": "You will find simple gaps: an old phone number, or nobody with the right to shut the server down."
+  },
+  {
+   "id": "e4",
+   "say": "تصلحها وتكرر. الهدف إن اليوم الحقيقي يبقى ممل.",
+   "en": "Fix them and repeat. The aim is for the real day to be dull."
+  },
+  {
+   "id": "n1",
+   "say": "وخليك صريح: مفيش مراقبة بتشوف كل حاجة. المهاجم اللي بيستخدم أدوات النظام نفسه صعب يتكشف.",
+   "en": "Be honest: no monitoring sees everything. An attacker using the system’s own tools is hard to spot."
+  },
+  {
+   "id": "n2",
+   "say": "وال logs بتكلف تخزين، وممكن تمس خصوصية الناس. فبتجمع اللي ليك سبب تجمعه.",
+   "en": "Logs cost storage and can touch people’s privacy, so collect what you have a reason to collect."
+  },
+  {
+   "id": "n3",
+   "say": "وعندك في الأجهزة: secure boot وعداد أحداث محمي، عشان الجهاز نفسه يقدر يقول حصله إيه.",
+   "en": "In devices, secure boot and a protected event record let the device itself tell what happened to it."
+  },
+  {
+   "id": "z1",
+   "say": "يبقى: اجمع ال logs برة الجهاز، وفلتر الإنذارات، وجهز خطة قبل اليوم.",
+   "en": "So: collect logs off the machine, tune the alerts, and have the plan before the day."
+  },
+  {
+   "id": "z2",
+   "say": "اعزل من غير ما تدمر الدليل، وجرب ال restore، ورجع من نقطة نضيفة.",
+   "en": "Contain without destroying evidence, test restores, and recover from a clean point."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، واكتب خطة من صفحة واحدة لأول ساعة لو السيرفر بتاعك اتخترق.",
+   "en": "Now read the lesson and write a one-page plan for the first hour if your own server is breached."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "a4",
+   "q": "Why send logs to another server?",
+   "options": [
+    "So that an intruder cannot easily erase them",
+    "So that the programs run faster",
+    "So that no clock is needed",
+    "So that alerts are never false"
+   ],
+   "answer": 0,
+   "why": "The machine that was attacked cannot be trusted to keep its own history."
+  },
+  {
+   "after": "f2",
+   "q": "What do you capture before switching a suspect machine off?",
+   "options": [
+    "The contents of memory",
+    "A new copy of the manual",
+    "The list of all customers",
+    "The monitor settings"
+   ],
+   "answer": 0,
+   "why": "Memory is lost at power off."
+  },
+  {
+   "after": "b4",
+   "q": "What proves that a backup is usable?",
+   "options": [
+    "A successful test restore",
+    "A large file on the disk",
+    "A green light on the drive",
+    "The date in the file name"
+   ],
+   "answer": 0,
+   "why": "Only restoring shows it works."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "secops-1",
+   "q": "What does a SIEM do?",
+   "options": [
+    "Collects logs and relates events",
+    "Encrypts every file on a disk",
+    "Writes the program’s source code",
+    "Replaces the need for backups"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It makes patterns across sources visible."
+  },
+  {
+   "id": "secops-2",
+   "q": "What is the first aim of containment?",
+   "options": [
+    "Stop the attacker from spreading",
+    "Delete every log on the machine",
+    "Announce the attacker’s name",
+    "Buy a new set of servers"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Isolate first, then remove and recover."
+  },
+  {
+   "id": "secops-3",
+   "q": "Which backup survives ransomware best?",
+   "options": [
+    "One that is offline or immutable",
+    "One on the same disk",
+    "One shared to every computer",
+    "One that is overwritten hourly"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The attacker cannot rewrite it."
+  },
+  {
+   "id": "secops-4",
+   "q": "With nightly backups, how much work may be lost?",
+   "options": [
+    "Up to about one day",
+    "Nothing at all",
+    "Only a few seconds",
+    "Exactly one month"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "That is the recovery point."
+  },
+  {
+   "id": "secops-5",
+   "q": "Why hash a disk image?",
+   "options": [
+    "To show later that it was not changed",
+    "To make the copy much smaller",
+    "To remove malware from the copy",
+    "To speed up the next boot"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Integrity of evidence."
+  }
+ ]
+}

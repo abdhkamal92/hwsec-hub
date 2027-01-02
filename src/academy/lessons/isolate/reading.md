@@ -35,6 +35,26 @@ Two users who share a unit one after the other must not find anything left: regi
 
 > Encryption hides. A MAC detects. A counter gives order. Decide which of the three your threat needs, because each has a price in memory and time.
 
+## Data at rest, and keeping data apart
+Start from zero. Data is in one of three states: **at rest** (stored on a disk, flash or backup), **in transit** (moving over a network or a bus) and **in use** (in RAM and caches, being computed on). Each needs its own protection.
+
+**Encryption at rest** means that what is stored is ciphertext. It protects a stolen laptop, a discarded drive or a copied backup. It does *not* protect against a program that is allowed to read the data: the system decrypts for it. If that program is broken into, the attacker reads plaintext.
+
+**Where the key lives** decides everything. A key stored next to the data is like a key taped to the safe. The usual arrangement has two levels:
+
+- a **data encryption key (DEK)** for each file, disk or record set,
+- a **key encryption key (KEK)** that encrypts the DEKs and stays in a protected place: a secure element, a TPM, a fuse or PUF-derived key in the chip, or a key management service.
+
+Changing the KEK means re-encrypting only the small DEKs, not all the data. Destroying the KEK (or a DEK) makes the data unreadable even if copies survive. This is called *crypto-erase*, and it works only if no copy of the key exists elsewhere.
+
+**Data isolation** keeps different owners apart: two customers, two research projects, or two vendors' firmware sharing one flash. Three habits:
+
+1. Check ownership on every access, not only at login.
+2. Give each owner its own key, so one mistake in a filter does not open everything.
+3. Treat copies as data: backups, logs, caches, temporary files and exported datasets.
+
+A practical case (invented): an AI workstation holds the design files of two projects. Full-disk encryption covers theft of the machine. It does nothing when a training script of project A runs as a user that can read project B. That needs separate users or containers, separate keys, and file permissions that are checked.
+
 ## Exercise
 An external DRAM holds a table with access rights. It is encrypted with XTS.
 
