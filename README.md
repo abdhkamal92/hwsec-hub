@@ -63,7 +63,7 @@ Setup:
 1. Create a free project at supabase.com and run `supabase/migrations/0001_sync.sql` in its SQL editor.
 2. Put the project URL and the publishable (anon) key in `.env.production` and commit it. That key is made to be public; row-level security protects the data. Never put the secret (service role) key there.
 3. Authentication → URL configuration: set the site URL to the website's address.
-4. Create your account in the app, then turn off new sign-ups under Authentication → Sign in / Providers.
+4. Create your account under Authentication → Users → Add user (tick Auto Confirm), then turn off new sign-ups under Authentication → Sign in / Providers. In the app, sign in with the button at the bottom of the menu.
 
 Optional server-side AI: `supabase functions deploy ai-proxy`, `supabase secrets set AI_PROVIDER=gemini GEMINI_API_KEY=...`, then in Settings → AI choose "Supabase proxy" and paste the function URL.
 
