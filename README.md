@@ -76,6 +76,8 @@ Optional server-side AI: `supabase functions deploy ai-proxy`, `supabase secrets
 3. Import the repo and deploy.
 4. Open the address in a private window: it must ask for a Vercel login.
 
+Only `main` is deployed (`git.deploymentEnabled` in `vercel.json`). One deployment is about 200 MB, mostly Academy audio, and the free plan stores 10 GB, so a preview for every branch push fills it. CI still builds every pull request.
+
 ## Costs (December 2026; check the providers' pages before relying on them)
 
 | Item | Cost |
