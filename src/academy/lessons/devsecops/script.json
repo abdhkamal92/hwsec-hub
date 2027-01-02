@@ -1,0 +1,435 @@
+{
+ "id": "devsecops",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "سنة 2014، أجهزة Apple كانت بتقبل اتصالات مزيفة على إنها آمنة.",
+   "en": "In 2014 Apple devices accepted forged connections as if they were secure."
+  },
+  {
+   "id": "hook2",
+   "say": "السبب سطر واحد متكرر بالغلط في الكود، خلى فحص الـ signature ما يحصلش أصلًا.",
+   "en": "The cause was one line repeated by mistake in the code, so the signature check never ran."
+  },
+  {
+   "id": "title",
+   "say": "إزاي نكتب برامج ونكتشف الغلط ده قبل ما يوصل للناس؟ ده موضوع secure development و DevSecOps.",
+   "en": "How do we write software and catch such a mistake before it reaches people? Secure development and DevSecOps.",
+   "speak": "إزاي نكتب برامج ونكتشف الغلط ده قبل ما يوصل للناس؟ ده موضوع secure development و ديف سيك أوبس."
+  },
+  {
+   "id": "z1",
+   "say": "نبدأ من الصفر. البرنامج بيبدأ source code: ملفات نص بيكتبها المبرمج بلغة زي C أو Python.",
+   "en": "From zero. A program starts as source code: text files a programmer writes in a language such as C or Python."
+  },
+  {
+   "id": "z2",
+   "say": "بعدين الكود بيتحول لحاجة الجهاز يشغلها، ودي خطوة الـ build.",
+   "en": "Then the code is turned into something the machine can run. This is the build."
+  },
+  {
+   "id": "z3",
+   "say": "بعدها test: بنشغله ونتأكد إنه بيعمل المطلوب. وأخيرًا deploy: نحطه عند المستخدمين.",
+   "en": "Then test: run it and check it does what is wanted. Finally deploy: put it in front of users."
+  },
+  {
+   "id": "z4",
+   "say": "وكل تعديل بيتسجل في version control، فنعرف مين غير إيه وامتى ونقدر نرجع.",
+   "en": "Every change is recorded in version control, so we know who changed what and when, and can go back."
+  },
+  {
+   "id": "z5",
+   "say": "المبرمج ما بيعدلش النسخة الأساسية على طول. بيعمل تعديله لوحده، وبعدين يطلب إنه يندمج.",
+   "en": "A programmer does not edit the main copy directly. They make a change on the side, then ask for it to be merged."
+  },
+  {
+   "id": "z6",
+   "say": "الطلب ده اسمه pull request، وهو المكان الطبيعي للمراجعة والفحوص.",
+   "en": "That request is called a pull request, and it is the natural place for review and checks."
+  },
+  {
+   "id": "p1",
+   "say": "ولما الفريق كبير، محدش بيعمل الخطوات دي بإيده. فيه pipeline: سلسلة بتشتغل لوحدها مع كل تعديل.",
+   "en": "In a large team nobody does these steps by hand. A pipeline runs them automatically on every change."
+  },
+  {
+   "id": "p2",
+   "say": "اسمها CI/CD، يعني دمج وتسليم مستمر. لو خطوة فشلت، التعديل ما يكملش.",
+   "en": "It is called CI/CD, continuous integration and delivery. If a step fails, the change goes no further.",
+   "speak": "اسمها سي آي/سي دي، يعني دمج وتسليم مستمر. لو خطوة فشلت، التعديل ما يكملش."
+  },
+  {
+   "id": "p3",
+   "say": "والفكرة إن فريق التطوير وفريق التشغيل يشتغلوا مع بعض، وده DevOps.",
+   "en": "The idea that development and operations work together is called DevOps.",
+   "speak": "والفكرة إن فريق التطوير وفريق التشغيل يشتغلوا مع بعض، وده ديف أوبس."
+  },
+  {
+   "id": "p4",
+   "say": "و DevSecOps معناها إن فحوص الأمن تبقى خطوات جوه نفس الـ pipeline، مش مراجعة في آخر السنة.",
+   "en": "DevSecOps means security checks are steps inside that same pipeline, not a review at the end of the year.",
+   "speak": "و ديف سيك أوبس معناها إن فحوص الأمن تبقى خطوات جوه نفس الـ pipeline، مش مراجعة في آخر السنة."
+  },
+  {
+   "id": "p5",
+   "say": "وليه بدري؟ لإن غلطة تتمسك يوم ما اتكتبت تتصلح في دقايق، وصاحبها لسه فاكرها.",
+   "en": "Why early? A mistake caught the day it is written takes minutes to fix, while its author still remembers it."
+  },
+  {
+   "id": "p6",
+   "say": "ولو اتمسكت بعد سنة عند المستخدمين، محتاجة تحقيق وإصدار جديد وناس تحدّث.",
+   "en": "Caught a year later at users’ sites, it needs an investigation, a new release and people to update."
+  },
+  {
+   "id": "c1",
+   "say": "أول خط دفاع هو secure coding. والقاعدة الأولى: أي input جاي من بره ما تثقش فيه.",
+   "en": "The first defence is secure coding, and its first rule: never trust input coming from outside."
+  },
+  {
+   "id": "c2",
+   "say": "مثال Heartbleed في مكتبة OpenSSL: البرنامج صدق طول الرسالة اللي المرسل قال عليه.",
+   "en": "Take Heartbleed in the OpenSSL library: the program believed the message length the sender claimed."
+  },
+  {
+   "id": "c3",
+   "say": "بعت كلمة قصيرة وقال طولها 64 ألف byte، فالسيرفر رجع له حتة من ذاكرته، وفيها أسرار.",
+   "en": "Send a short word, claim it is 64 thousand bytes, and the server returned part of its memory, secrets included."
+  },
+  {
+   "id": "c4",
+   "say": "الحل سطر: قارن الطول المطلوب بالطول الحقيقي. ولغات الـ memory safe بتمنع النوع ده من الأصل.",
+   "en": "The fix is a single check of claimed length against real length. Memory safe languages prevent this kind outright."
+  },
+  {
+   "id": "c4b",
+   "say": "يعني إيه memory safe؟ في C ممكن تكتب أو تقرا بعد نهاية المكان المحجوز، ومحدش يوقفك.",
+   "en": "What is memory safe? In C you can write or read past the end of a reserved space and nobody stops you."
+  },
+  {
+   "id": "c4c",
+   "say": "لغات زي Rust أو Python بتفحص الحدود بنفسها، فالغلطة تبقى error واضح بدل تسريب في صمت.",
+   "en": "Languages such as Rust or Python check the bounds themselves, so the mistake becomes a clear error, not a silent leak."
+  },
+  {
+   "id": "c5",
+   "say": "ونفس القاعدة مع قواعد البيانات: ابعت البيانات منفصلة عن الأمر، عشان ما تتحولش لكود.",
+   "en": "The same rule for databases: send data separately from the command, so that it cannot turn into code."
+  },
+  {
+   "id": "r1",
+   "say": "تاني خط: code review. شخص تاني يقرا التعديل قبل ما يدخل.",
+   "en": "The second defence is code review: another person reads a change before it goes in."
+  },
+  {
+   "id": "r2",
+   "say": "في غلطة Apple، سطر goto fail اتكرر. المسافات في الملف خلته يبان جزء من الـ if، وهو مش كده.",
+   "en": "In the Apple bug the line goto fail appeared twice. Indentation made it look part of the if, and it was not."
+  },
+  {
+   "id": "r3",
+   "say": "الـ review بينجح لما التعديل صغير، والمراجع عارف يدور على إيه: المدخلات، والأخطاء، والصلاحيات.",
+   "en": "Review works when the change is small and the reviewer knows what to look for: inputs, errors and rights."
+  },
+  {
+   "id": "r4",
+   "say": "ولو التعديل ألف سطر، المراجع غالبًا هيوافق من التعب.",
+   "en": "If the change is a thousand lines, a tired reviewer will probably just approve."
+  },
+  {
+   "id": "s1",
+   "say": "البشر بينسوا، فبنضيف أدوات. أولها SAST: أداة تقرا الكود من غير ما تشغله.",
+   "en": "People forget, so we add tools. First, SAST: a tool that reads the code without running it.",
+   "speak": "البشر بينسوا، فبنضيف أدوات. أولها ساست: أداة تقرا الكود من غير ما تشغله."
+  },
+  {
+   "id": "s2",
+   "say": "بتدور على أنماط خطرة، زي كود مستحيل يتنفذ، أو input رايح لأمر من غير فحص.",
+   "en": "It looks for dangerous patterns, such as code that can never run, or input reaching a command unchecked."
+  },
+  {
+   "id": "s3",
+   "say": "عيبها الـ false positives: تحذير على حاجة سليمة. لو كترت، الناس بتبطل تقرا.",
+   "en": "Its weakness is false positives: a warning about something harmless. Too many and people stop reading."
+  },
+  {
+   "id": "s4",
+   "say": "عشان كده كل تحذير لازم حد يصنفه: حقيقي يتصلح، أو كاذب يتسجل ليه اتساب.",
+   "en": "So every warning must be triaged: a real one is fixed, a false one is recorded with the reason."
+  },
+  {
+   "id": "d1",
+   "say": "تانيها DAST: أداة بتهاجم البرنامج وهو شغال، من بره، زي ما أي غريب هيعمل.",
+   "en": "Second, DAST: a tool that attacks the running program from outside, as a stranger would.",
+   "speak": "تانيها داست: أداة بتهاجم البرنامج وهو شغال، من بره، زي ما أي غريب هيعمل."
+  },
+  {
+   "id": "d2",
+   "say": "بتبعت طلبات غلط وتشوف الرد. بتشوف السلوك الحقيقي بكل إعداداته.",
+   "en": "It sends bad requests and watches the replies, seeing real behaviour with all its settings."
+  },
+  {
+   "id": "d3",
+   "say": "بس ما بتشوفش غير اللي قدرت توصل له، وما تقولكش السطر فين.",
+   "en": "But it sees only what it can reach, and it does not tell you which line is wrong."
+  },
+  {
+   "id": "d4",
+   "say": "ومهم: DAST هجوم حقيقي. تشغله على نسخة تجريبية بتاعتك أو بإذن مكتوب، مش على نظام حد.",
+   "en": "Important: DAST is a real attack. Run it on your own test copy or with written permission, never on someone else’s system.",
+   "speak": "ومهم: داست هجوم حقيقي. تشغله على نسخة تجريبية بتاعتك أو بإذن مكتوب، مش على نظام حد."
+  },
+  {
+   "id": "f1",
+   "say": "وفيه fuzzing: ملايين المدخلات العشوائية أو المتشوهة، ونستنى البرنامج يقع.",
+   "en": "There is also fuzzing: millions of random or malformed inputs until the program crashes."
+  },
+  {
+   "id": "f2",
+   "say": "و negative test: اختبار بيتأكد إن الغلط بيترفض. شهادة مزيفة لازم تفشل.",
+   "en": "And negative tests, which check that bad things are refused. A forged certificate must fail."
+  },
+  {
+   "id": "f3",
+   "say": "لو Apple كان عندها اختبار كده، غلطة goto fail كانت غالبًا هتظهر.",
+   "en": "Had such a test existed at Apple, the goto fail mistake would very likely have shown up."
+  },
+  {
+   "id": "f4",
+   "say": "وكمان تحذير الـ compiler على unreachable code كان ممكن يكشفها. كل طبقة بتمسك حاجة.",
+   "en": "A compiler warning about unreachable code could also have caught it. Each layer catches something."
+  },
+  {
+   "id": "f5",
+   "say": "خلي بالك: الأدوات دي بتدور على أنواع غلط معروفة. غلطة في فكرة التصميم نفسها ممكن تعدي منها كلها.",
+   "en": "Note that these tools look for known kinds of mistake. A flaw in the design idea itself can pass them all."
+  },
+  {
+   "id": "f6",
+   "say": "عشان كده الدرس اللي فات، الـ threat model، بيغذي الاختبارات: كل تهديد ليه اختبار.",
+   "en": "That is why the previous lesson, the threat model, feeds the tests: each threat gets a test."
+  },
+  {
+   "id": "g1",
+   "say": "نرجع للـ pipeline: build، وبعدين SAST، والاختبارات، وفحص الأسرار، وبعدين DAST على نسخة تجريبية.",
+   "en": "Back to the pipeline: build, then SAST, tests and secret scanning, then DAST on a test copy.",
+   "speak": "نرجع للـ pipeline: build، وبعدين ساست، والاختبارات، وفحص الأسرار، وبعدين داست على نسخة تجريبية."
+  },
+  {
+   "id": "g2",
+   "say": "فحص الأسرار بيدور على passwords و keys اتكتبت في الكود بالغلط.",
+   "en": "Secret scanning searches for passwords and keys written into the code by mistake."
+  },
+  {
+   "id": "g3",
+   "say": "وبنحط security gate: لو فيه مشكلة خطيرة، التعديل يقف. البسيطة تتسجل وتتصلح بعدين.",
+   "en": "And we set a security gate: a serious problem blocks the change. Minor ones are logged and fixed later."
+  },
+  {
+   "id": "g4",
+   "say": "لو الـ gate بيقف على كل حاجة، الناس هتلف حواليه. الظبط ده جزء من الهندسة.",
+   "en": "If the gate blocks everything, people go around it. Tuning it is part of the engineering."
+  },
+  {
+   "id": "e1",
+   "say": "مثال كامل: مبرمج ضاف خانة بحث، وفتح pull request.",
+   "en": "A whole example: a programmer adds a search box and opens a pull request."
+  },
+  {
+   "id": "e2",
+   "say": "SAST لقى إن الكلمة اللي المستخدم كتبها بتتلزق جوه أمر قاعدة البيانات. التعديل وقف.",
+   "en": "SAST finds that the typed word is glued into the database command. The change is stopped.",
+   "speak": "ساست لقى إن الكلمة اللي المستخدم كتبها بتتلزق جوه أمر قاعدة البيانات. التعديل وقف."
+  },
+  {
+   "id": "e3",
+   "say": "المبرمج فصل البيانات عن الأمر، وضاف negative test بمدخل خبيث لازم يترفض أثره.",
+   "en": "The programmer separates data from command and adds a negative test with a hostile input that must have no effect."
+  },
+  {
+   "id": "e4",
+   "say": "المراجع بص على السؤال اللي الأداة ما تعرفوش: هل المستخدم ده مسموح له يشوف النتايج دي؟",
+   "en": "The reviewer asks what the tool cannot know: is this user allowed to see these results?"
+  },
+  {
+   "id": "e5",
+   "say": "طلع إنه بيرجع طلبات ناس تانية. دي غلطة authorization، ومحدش غير اللي فاهم النظام كان هيمسكها.",
+   "en": "It turns out to return other people’s orders. That is an authorization flaw only someone who knows the system would catch."
+  },
+  {
+   "id": "n1",
+   "say": "والـ NIST جمع الممارسات دي في وثيقة اسمها SSDF، في أربع مجموعات.",
+   "en": "NIST collected these practices in a document called SSDF, in four groups.",
+   "speak": "والـ نيست جمع الممارسات دي في وثيقة اسمها إس إس دي إف، في أربع مجموعات."
+  },
+  {
+   "id": "n2",
+   "say": "جهز المؤسسة، احمي البرنامج وكوده، طلع برنامج مؤمن كويس، واستجيب للثغرات اللي تظهر.",
+   "en": "Prepare the organisation, protect the software, produce well secured software, and respond to vulnerabilities."
+  },
+  {
+   "id": "n3",
+   "say": "المجموعة الأخيرة مهمة: هيطلع bugs بعد الإصدار، فلازم قناة بلاغ وطريقة تحديث.",
+   "en": "The last group matters: bugs will appear after release, so you need a way to receive reports and ship updates."
+  },
+  {
+   "id": "h1",
+   "say": "لو إنت بتصمم شرايح، عندك نفس العيلة: lint و formal و simulation و sign-off.",
+   "en": "If you design chips you know the family: lint, formal, simulation and sign-off."
+  },
+  {
+   "id": "h2",
+   "say": "الـ lint شبه SAST، والـ simulation بمدخلات عشوائية شبه fuzzing. التشبيه تقريبي بس بيساعد.",
+   "en": "Lint resembles SAST, and simulation with random stimulus resembles fuzzing. The comparison is rough but helps.",
+   "speak": "الـ lint شبه ساست، والـ simulation بمدخلات عشوائية شبه fuzzing. التشبيه تقريبي بس بيساعد."
+  },
+  {
+   "id": "recap1",
+   "say": "الخلاصة: ولا أداة لوحدها تكفي. review، و SAST، و DAST، واختبارات الرفض، طبقات فوق بعض.",
+   "en": "In short: no single tool is enough. Review, SAST, DAST and negative tests are layers.",
+   "speak": "الخلاصة: ولا أداة لوحدها تكفي. review، و ساست، و داست، واختبارات الرفض، طبقات فوق بعض."
+  },
+  {
+   "id": "recap2",
+   "say": "والنجاح في الفحوص معناه إننا ما لقيناش، مش إن مفيش. الدرس الجاي عن الكود اللي مش إنت كاتبه.",
+   "en": "Passing checks means we found nothing, not that nothing is there. Next: the code you did not write."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "p4",
+   "q": "الفرق الأساسي في DevSecOps إيه؟",
+   "options": [
+    "مراجعة أمن واحدة قبل الإطلاق",
+    "فحوص الأمن خطوات جوه الـ pipeline",
+    "فريق أمن بيكتب كل الكود لوحده",
+    "إيقاف الإصدارات لحد آخر السنة"
+   ],
+   "answer": 1,
+   "why": "الأمن بيتفحص مع كل تعديل."
+  },
+  {
+   "after": "c4",
+   "q": "إيه كان أصل غلطة Heartbleed؟",
+   "options": [
+    "password ضعيف للسيرفر",
+    "تشفير قديم اتكسر",
+    "تصديق طول قاله المرسل من غير فحص",
+    "موظف سرق المفتاح"
+   ],
+   "answer": 2,
+   "why": "فحص حدود ناقص."
+  },
+  {
+   "after": "d3",
+   "q": "أنهي أداة بتختبر البرنامج وهو شغال من بره؟",
+   "options": [
+    "SAST",
+    "code review",
+    "version control",
+    "DAST"
+   ],
+   "answer": 3,
+   "why": "D معناها dynamic."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "devsecops-1",
+   "q": "SAST بيعمل إيه؟",
+   "options": [
+    "يقرا الكود من غير تشغيله",
+    "يهاجم السيرفر الشغال من بره",
+    "يعمل نسخة احتياطية للكود",
+    "يشفر ملفات المشروع"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "static يعني من غير تشغيل."
+  },
+  {
+   "id": "devsecops-2",
+   "q": "إيه عيب الـ false positives الكتير؟",
+   "options": [
+    "الكود بيبقى أبطأ في التنفيذ",
+    "الناس تبطل تهتم بالتحذيرات",
+    "الأداة بتمسح أجزاء من الكود",
+    "المفاتيح السرية بتتسرب"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "الإنذار الكاذب بيضيع الثقة."
+  },
+  {
+   "id": "devsecops-3",
+   "q": "أنهي مثال negative test؟",
+   "options": [
+    "المستخدم الصح يقدر يدخل",
+    "الصفحة تفتح في ثانية",
+    "توقيع مزيف لازم يترفض",
+    "الملف يتحفظ بالاسم الصح"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "بنتأكد إن الغلط بيترفض."
+  },
+  {
+   "id": "devsecops-4",
+   "q": "ليه التعديلات الصغيرة أحسن في الـ review؟",
+   "options": [
+    "عشان المراجع يقدر يفهمها كلها",
+    "عشان الـ compiler بيرفض الكبيرة",
+    "عشان الصغيرة مش محتاجة اختبار",
+    "عشان بتاخد مساحة أقل في الديسك"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "الانتباه محدود."
+  },
+  {
+   "id": "devsecops-5",
+   "q": "إيه اللي يمنع البيانات تتحول لأمر في قاعدة البيانات؟",
+   "options": [
+    "تخبية اسم الجدول",
+    "بعت البيانات منفصلة عن الأمر",
+    "تكبير حجم السيرفر",
+    "عمل review مرة في السنة"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "parameterised queries."
+  },
+  {
+   "id": "devsecops-6",
+   "q": "fuzzing معناه إيه؟",
+   "options": [
+    "مراجعة يدوية لوثيقة التصميم",
+    "تشفير المدخلات قبل التخزين",
+    "مدخلات عشوائية ومشوهة بأعداد كبيرة",
+    "حذف السجلات القديمة دوريًا"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "بندور على انهيار أو سلوك غلط."
+  },
+  {
+   "id": "devsecops-7",
+   "q": "كل الفحوص في الـ pipeline نجحت. نقدر نقول إيه؟",
+   "options": [
+    "البرنامج مفيهوش أي ثغرة",
+    "مفيش داعي لتحديثات بعد كده",
+    "الفحوص دي ما لقتش مشكلة",
+    "المهاجم ما يقدرش يوصل للسيرفر"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "غياب النتيجة مش دليل غياب العيب."
+  }
+ ]
+}

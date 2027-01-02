@@ -1,0 +1,413 @@
+{
+ "id": "extract",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "شركة صرفت فلوس ووقت كتير عشان تدرب موديل، وبتبيع الإجابة الواحدة بكام سنت.",
+   "en": "A company spends much money and time to train a model, and sells each answer for a few cents."
+  },
+  {
+   "id": "hook2",
+   "say": "طب لو حد سأله أسئلة كتير قوي، وجمع الإجابات، هل يقدر يعمل نسخة لنفسه؟",
+   "en": "If somebody asks it a great many questions and collects the answers, can they build a copy of their own?"
+  },
+  {
+   "id": "title",
+   "say": "ده موضوعنا: ال model extraction وسرقة الموديلات.",
+   "en": "This is our subject: model extraction and model theft."
+  },
+  {
+   "id": "z1",
+   "say": "نبدأ من الصفر. الموديل بياخد input ويطلع output. والأرقام اللي جواه هي ال weights.",
+   "en": "Start from zero. A model takes an input and gives an output. The numbers inside are the weights."
+  },
+  {
+   "id": "z2",
+   "say": "كتير من الشركات مابتديكش الملف نفسه. بتديك API: تبعت سؤال ويرجعلك الإجابة.",
+   "en": "Many companies do not give you the file. They give you an API: you send a question and get an answer.",
+   "speak": "كتير من الشركات مابتديكش الملف نفسه. بتديك إيه بي آي: تبعت سؤال ويرجعلك الإجابة."
+  },
+  {
+   "id": "z3",
+   "say": "يعني ال weights قاعدة على السيرفر، وإنت شايف المدخل والمخرج بس. ده اسمه black box.",
+   "en": "The weights stay on the server, and you see only input and output. This is called a black box."
+  },
+  {
+   "id": "z4",
+   "say": "وأحيانًا الإجابة بتيجي ومعاها confidence، يعني نسبة ثقة لكل اختيار. مثلًا قطة تسعين في المية وكلب عشرة.",
+   "en": "Sometimes the answer comes with confidence scores, one for each choice, such as cat ninety percent, dog ten."
+  },
+  {
+   "id": "z5",
+   "say": "خلي الرقم ده في دماغك، لأنه بيقول للمهاجم أكتر بكتير من كلمة قطة لوحدها.",
+   "en": "Keep that number in mind, because it tells an attacker far more than the single word cat."
+  },
+  {
+   "id": "z6",
+   "say": "ال model extraction معناه إنك تعمل نسخة بتتصرف زي الأصلي، من غير ما تلمس ملفه.",
+   "en": "Model extraction means building a copy that behaves like the original without ever touching its file."
+  },
+  {
+   "id": "a1",
+   "say": "ليه الموضوع ده ممكن أصلًا؟ لأن الموديل في الآخر function: نفس المدخل بيطلع غالبًا إجابة قريبة.",
+   "en": "Why is this possible at all? Because a model is a function: the same input gives much the same answer."
+  },
+  {
+   "id": "a2",
+   "say": "وأي function تقدر تسألها، تقدر تجمع منها جدول: سؤال قصاده إجابة.",
+   "en": "Any function you can query gives you a table: each question with its answer."
+  },
+  {
+   "id": "a3",
+   "say": "والجدول ده هو بالظبط شكل داتا التدريب اللي محتاجها عشان تعلم موديل جديد.",
+   "en": "And such a table is exactly the training data needed to teach a new model."
+  },
+  {
+   "id": "a4",
+   "say": "يعني الخدمة نفسها بقت بتنتج للمهاجم داتا متعلم عليها، من غير ما يدفع تمن تجميعها.",
+   "en": "So the service itself produces labelled data for the attacker, who skips the cost of labelling it."
+  },
+  {
+   "id": "w1",
+   "say": "ولازم نفرق بين حاجتين: weight theft، يعني الملف نفسه يتسرق، من disk أو من ذاكرة أو حتى من side channel.",
+   "en": "Separate two things. Weight theft means the file itself is taken, from disk, from memory or through a side channel."
+  },
+  {
+   "id": "w2",
+   "say": "وال extraction: الملف مكانه، بس سلوكه اتنسخ عن طريق الأسئلة.",
+   "en": "Extraction: the file stays where it is, but its behaviour is copied through questions."
+  },
+  {
+   "id": "w3",
+   "say": "الأولانية تتحمي بالتشفير وصلاحيات الوصول، والتانية لأ، لأن المهاجم بيستخدم الخدمة زي أي عميل.",
+   "en": "The first is protected by encryption and access control. The second is not, since the attacker uses the service like any customer."
+  },
+  {
+   "id": "e1",
+   "say": "نبدأ بأبسط حالة. تخيل الموديل معادلة خط: y يساوي w1 في x1 زائد w2 في x2 زائد b.",
+   "en": "Take the simplest case. Let the model be a line: y equals w1 times x1, plus w2 times x2, plus b."
+  },
+  {
+   "id": "e2",
+   "say": "عندنا تلات أرقام مجهولة. اسأله عن صفر وصفر، يطلعلك b على طول.",
+   "en": "There are three unknown numbers. Ask about zero and zero and you get b at once."
+  },
+  {
+   "id": "e3",
+   "say": "اسأله عن واحد وصفر، اطرح b، يبقى عندك w1. ونفس الفكرة ل w2.",
+   "en": "Ask about one and zero, subtract b, and you have w1. The same for w2."
+  },
+  {
+   "id": "e4",
+   "say": "تلات أسئلة، والموديل بقى عندك بالظبط. ده حل معادلات، زي أولى هندسة.",
+   "en": "Three questions and you own the model exactly. It is solving equations, first-year engineering."
+  },
+  {
+   "id": "e5",
+   "say": "ورقة سنة ألفين وستاشر لباحث اسمه Tramèr وزمايله طبقت الفكرة دي على خدمات machine learning حقيقية.",
+   "en": "A 2016 paper by Tramèr and colleagues applied this idea to real machine learning services."
+  },
+  {
+   "id": "e6",
+   "say": "وبينوا إن شيل ال confidence من الإجابة بيصعب الهجوم، بس مابيمنعوش.",
+   "en": "They showed that removing the confidence scores makes the attack harder but does not stop it."
+  },
+  {
+   "id": "n1",
+   "say": "طب ال neural network؟ فيها ملايين الأرقام، ومفيش حل مباشر.",
+   "en": "And a neural network? It has millions of numbers and no direct solution."
+  },
+  {
+   "id": "n2",
+   "say": "هنا المهاجم بيعمل حاجة تانية: يجمع أسئلة وإجابات، ويدرب موديل تاني عليهم.",
+   "en": "So the attacker does something else: collects questions and answers and trains another model on them."
+  },
+  {
+   "id": "n3",
+   "say": "الموديل الأصلي بقى المدرس، والنسخة هي الطالب. والأسلوب ده أصله شرعي واسمه distillation.",
+   "en": "The original becomes the teacher and the copy the student. The technique itself is legitimate: distillation."
+  },
+  {
+   "id": "n4",
+   "say": "في شغل اسمه Knockoff Nets، اتعملت نسخ من موديلات صور بأسئلة من صور مختلفة عن داتا التدريب الأصلية.",
+   "en": "In the Knockoff Nets work, image models were copied using query pictures unlike the original training data."
+  },
+  {
+   "id": "n5",
+   "say": "النسخة مش لازم تبقى مطابقة. كفاية إنها تأدي نفس الشغل تقريبًا.",
+   "en": "The copy need not be identical. It is enough that it does roughly the same job."
+  },
+  {
+   "id": "p1",
+   "say": "وده مش غريب عليك. في ال arbiter PUF جمعنا challenge و response، وعلمنا موديل يقلده.",
+   "en": "This is familiar to you. With the arbiter PUF we collected challenges and responses and trained a model to imitate it.",
+   "speak": "وده مش غريب عليك. في ال arbiter puff جمعنا challenge و response، وعلمنا موديل يقلده."
+  },
+  {
+   "id": "p2",
+   "say": "نفس المبدأ: لو السلوك بسيط والأسئلة كتير، السلوك يتنسخ.",
+   "en": "The same principle: if the behaviour is simple and the questions many, the behaviour can be copied."
+  },
+  {
+   "id": "q1",
+   "say": "طب المهاجم بيختار الأسئلة إزاي؟ مش لازم تكون عشوائية.",
+   "en": "And how does the attacker choose the questions? They need not be random."
+  },
+  {
+   "id": "q2",
+   "say": "يقدر يركز على الأماكن اللي الموديل متردد فيها، يعني قريب من الحد بين إجابتين.",
+   "en": "They can focus where the model hesitates, near the border between two answers."
+  },
+  {
+   "id": "q3",
+   "say": "الأسئلة دي بتدي معلومة أكتر، فالعدد المطلوب يقل. وده اسمه active learning.",
+   "en": "Those questions carry more information, so fewer are needed. This is called active learning."
+  },
+  {
+   "id": "q4",
+   "say": "زيك لما بتدور على threshold: مبتجربش كل الفولتات، بتقرب من النص كل مرة.",
+   "en": "As when you search for a threshold: you do not try every voltage, you halve the range each time."
+  },
+  {
+   "id": "q5",
+   "say": "عشان كده عدد الأسئلة لوحده مش كفاية تحكم بيه على الأمان.",
+   "en": "So the number of queries alone is not enough to judge safety."
+  },
+  {
+   "id": "l1",
+   "say": "وفي ال LLMs؟ نسخ الموديل كله من الإجابات صعب جدًا، بس ممكن تتسرب أجزاء.",
+   "en": "In language models, copying the whole model from its answers is very hard, but parts can leak."
+  },
+  {
+   "id": "l2",
+   "say": "سنة ألفين وأربعة وعشرين، Carlini وزمايله استخرجوا آخر طبقة من موديلات OpenAI عن طريق ال API العادي.",
+   "en": "In 2024, Carlini and colleagues recovered the last layer of some OpenAI models through the ordinary API.",
+   "speak": "سنة ألفين وأربعة وعشرين، Carlini وزمايله استخرجوا آخر طبقة من موديلات OpenAI عن طريق ال إيه بي آي العادي."
+  },
+  {
+   "id": "l3",
+   "say": "طبقة ال projection الأخيرة لموديلين صغيرين طلعت بأقل من عشرين دولار.",
+   "en": "The final projection layer of two small models, Ada and Babbage, came out for under twenty dollars."
+  },
+  {
+   "id": "l4",
+   "say": "دي مش نسخة من الموديل كله. بس بتكشف أبعاده، ودي معلومة الشركة كانت مخبياها.",
+   "en": "That is not a copy of the whole model. But it reveals its dimensions, which the company had kept private."
+  },
+  {
+   "id": "l5",
+   "say": "وبعد نشر البحث، الشركات بتغير ال API عشان تقفل الثغرة.",
+   "en": "After such work, providers change their APIs to close the route.",
+   "speak": "وبعد نشر البحث، الشركات بتغير ال إيه بي آي عشان تقفل الثغرة."
+  },
+  {
+   "id": "s1",
+   "say": "ليه حد يسرق موديل أصلًا؟ أولًا عشان يوفر تكلفة التدريب ويبيع الخدمة.",
+   "en": "Why steal a model at all? First, to save the training cost and sell the service."
+  },
+  {
+   "id": "s2",
+   "say": "تانيًا عشان ينسخ منتج منافس.",
+   "en": "Second, to copy a competitor’s product."
+  },
+  {
+   "id": "s3",
+   "say": "تالتًا، ودي الأخطر أمنيًا: النسخة تبقى معمل تدريب للهجوم.",
+   "en": "Third, and worst for security: the copy becomes a training ground for attacks."
+  },
+  {
+   "id": "s4",
+   "say": "لأنه يقدر يحسب على النسخة adversarial examples، وكتير منها بينقل للأصلي.",
+   "en": "Adversarial examples can be computed on the copy, and many of them transfer to the original."
+  },
+  {
+   "id": "d1",
+   "say": "الدفاع. أول حاجة: قلل اللي بتقوله. رجع الإجابة بس، أو نسبة ثقة مقربة.",
+   "en": "Defence. First, say less. Return only the answer, or a rounded score."
+  },
+  {
+   "id": "d2",
+   "say": "تاني حاجة: authentication وحدود على عدد الأسئلة لكل حساب.",
+   "en": "Second: authentication and limits on the number of questions per account."
+  },
+  {
+   "id": "d3",
+   "say": "بس المهاجم يقدر يوزع الأسئلة على حسابات كتير، فالحد لوحده بيبطئ مش بيمنع.",
+   "en": "But an attacker can spread the questions over many accounts, so a limit slows but does not stop."
+  },
+  {
+   "id": "d4",
+   "say": "تالت حاجة: راقب الأنماط. عميل بيسأل أسئلة منهجية وبتغطي كل حاجة مش شبه المستخدم العادي.",
+   "en": "Third: watch patterns. A client asking systematic questions that cover everything does not look like a normal user."
+  },
+  {
+   "id": "d5",
+   "say": "رابع حاجة: watermark أو fingerprint، عشان تعرف بعدين إن نسخة جاية منك.",
+   "en": "Fourth: a watermark or fingerprint, so that you can later show a copy came from yours."
+  },
+  {
+   "id": "d6",
+   "say": "ده بيساعد في الإثبات، مش في المنع. ومعاه شروط استخدام وقانون.",
+   "en": "It helps to prove, not to prevent. It goes with terms of use and the law."
+  },
+  {
+   "id": "d7",
+   "say": "وافتكر: كل ما تقلل المعلومة، العميل الشريف كمان بيخسر. دي مقايضة.",
+   "en": "And remember: the less you reveal, the less the honest customer gets too. It is a trade-off."
+  },
+  {
+   "id": "c1",
+   "say": "مثال: شركة بتبيع API بيحدد عيوب الرقايق من صورة.",
+   "en": "An example: a company sells an API that finds wafer defects from a picture.",
+   "speak": "مثال: شركة بتبيع إيه بي آي بيحدد عيوب الرقايق من صورة."
+  },
+  {
+   "id": "c2",
+   "say": "عميل واحد بعت ملايين الصور في أسبوع، ومعظمها صور شكلها مولد.",
+   "en": "One client sent millions of pictures in a week, most of them looking machine made."
+  },
+  {
+   "id": "c3",
+   "say": "تعمل إيه؟ ترجع التصنيف من غير الأرقام، تحط حد، وتراجع العقد، وتسجل كل حاجة.",
+   "en": "What now? Return the class without scores, set a limit, review the contract and log everything."
+  },
+  {
+   "id": "c4",
+   "say": "ومش لازم تتهم حد من أول يوم. ممكن يكون عميل بيعمل اختبار كبير فعلًا.",
+   "en": "And do not accuse anyone on day one. It may be a customer running a large legitimate test."
+  },
+  {
+   "id": "i1",
+   "say": "وإزاي تعرف إن نسخة طلعت من موديلك؟ ممكن تزرع إجابات مميزة على أسئلة سرية محدش يسألها بالصدفة.",
+   "en": "How would you know a copy came from yours? Plant distinctive answers to secret questions nobody would ask by chance."
+  },
+  {
+   "id": "i2",
+   "say": "لو موديل تاني رد بنفس الإجابات الغريبة، ده دليل. مش قاطع لوحده، بس مهم.",
+   "en": "If another model gives the same odd answers, that is evidence, not conclusive alone but important."
+  },
+  {
+   "id": "i3",
+   "say": "بس المهاجم ممكن يحاول يشيل العلامة دي بتدريب إضافي، فهي مش مضمونة.",
+   "en": "An attacker may try to remove the mark with further training, so it is not guaranteed."
+  },
+  {
+   "id": "r1",
+   "say": "يبقى: اللي بيشوف إجابات كتير يقدر يقلد السلوك من غير الملف.",
+   "en": "So: whoever sees many answers can imitate the behaviour without the file."
+  },
+  {
+   "id": "r2",
+   "say": "وكل ما الإجابة فيها تفاصيل أكتر، التقليد أرخص.",
+   "en": "And the more detail an answer carries, the cheaper the imitation."
+  },
+  {
+   "id": "r3",
+   "say": "والدفاع بيرفع التكلفة ويساعد تكتشف، مش بيقفل الباب خالص.",
+   "en": "Defences raise the cost and help you notice. They do not shut the door."
+  },
+  {
+   "id": "end",
+   "say": "دلوقتي اقرا الدرس وحل التمرين: كام سؤال يكفي لموديل خطي؟",
+   "en": "Now read the lesson and solve the exercise: how many questions are enough for a linear model?"
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "e4",
+   "q": "Why were three questions enough for the line?",
+   "options": [
+    "It has three unknown numbers",
+    "The API charges for three calls",
+    "Every model has three layers",
+    "The scores were switched off"
+   ],
+   "answer": 0,
+   "why": "Each independent query gives one equation."
+  },
+  {
+   "after": "n3",
+   "q": "How is a large network usually copied from its API?",
+   "options": [
+    "By solving it exactly by hand",
+    "By training a second model on answers",
+    "By decrypting the weight file",
+    "By guessing weights at random"
+   ],
+   "answer": 1,
+   "why": "The original acts as a teacher."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "extract-1",
+   "q": "What is the difference between weight theft and extraction?",
+   "options": [
+    "One takes the file, one copies behaviour",
+    "One is lawful and one is always a crime",
+    "One needs a GPU and one needs nothing",
+    "One hits images and one hits text only"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Extraction needs only queries."
+  },
+  {
+   "id": "extract-2",
+   "q": "What do returned confidence scores give an attacker?",
+   "options": [
+    "More information from each single query",
+    "Direct access to the server’s disk",
+    "The names of the training documents",
+    "A way to skip authentication checks"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "They show how close the decision was."
+  },
+  {
+   "id": "extract-3",
+   "q": "Why is a rate limit per account not enough?",
+   "options": [
+    "It makes the model less accurate",
+    "Queries can be spread over accounts",
+    "It only works for image models",
+    "Accounts cannot be counted by APIs"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It slows collection but does not prevent it."
+  },
+  {
+   "id": "extract-4",
+   "q": "What did Carlini and colleagues recover in 2024?",
+   "options": [
+    "The full weights of the largest model",
+    "The final projection layer of some models",
+    "The training documents of a model",
+    "The system prompt of every customer"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A part, not the whole."
+  },
+  {
+   "id": "extract-5",
+   "q": "Why does a stolen copy raise the risk to the original?",
+   "options": [
+    "The copy deletes the original’s data",
+    "Attacks built on it often transfer",
+    "The original then stops answering",
+    "The copy learns the server password"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It is a private practice target."
+  }
+ ]
+}

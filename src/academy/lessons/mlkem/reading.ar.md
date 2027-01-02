@@ -46,6 +46,30 @@ v - s·u = (As + e) r + e2 + m·q/2 - s(Ar + e1)
 
 > الـ noise هو القفل. لو قليل، الجبر بيفتحه. ولو كتير، صاحبه كمان مش هيعرف يفتحه.
 
+## الأخ اللي بيمضي: ML-DSA
+الـ ML-KEM بيدي الطرفين secret key مشترك، بس مش بيقولك *مين* اللي بعت. دي شغلة الـ **digital signature**: صاحب الـ private key بيحسب string قصير على الرسالة، وأي حد معاه الـ public key يقدر يتأكد إن الرسالة من صاحبها وماتغيرتش. جهازك بيعمل كده لما يفحص firmware update أو certificate.
+
+**ML-DSA** هو الـ post-quantum signature اللي NIST نشرته في FIPS 204 في أغسطس 2024. من نفس عيلة رياضيات ML-KEM (يعني module lattices و polynomials فيها 256 coefficient) بس بـ modulus أكبر بكتير: q = 8,380,417 بدل 3,329.
+
+الإمضاء بيتعمل في أربع خطوات:
+
+1. اختار mask عشوائي جديد y واحسب commitment من A·y.
+2. اعمل hash للرسالة مع الـ commitment. الناتج هو الـ challenge c.
+3. احسب الـ response: z = y + c·s1، و s1 جزء من الـ private key.
+4. لو z (أو قيمة مرتبطة بيه) طلع كبير، ارميه وابدأ من الأول بـ mask جديد.
+
+الخطوة الرابعة هي المميزة. من غيرها، إمضاءات كتير مع بعض هتكشف s1 بالراحة. الطريقة اسمها *Fiat-Shamir with aborts*. اللي بيتحقق بيتأكد إن z صغير وإن الـ hash طلع زي ما هو، ومش محتاج الـ secret خالص.
+
+| | ML-DSA-44 | ML-DSA-65 | ML-DSA-87 |
+| Security category (NIST) | 2 | 3 | 5 |
+| Public key, bytes | 1,312 | 1,952 | 2,592 |
+| Signature, bytes | 2,420 | 3,309 | 4,627 |
+| Expected signing attempts | 4.25 | 5.1 | 3.85 |
+
+للمقارنة، إمضاء ECDSA على curve اسمها P-256 حجمه 64 byte.
+
+**لمصمم الـ chip.** التحقق مفيهوش secret ولا retry loop، فمناسب للـ secure boot: راجع الأول إن حجم الإمضاء والـ public key يدخلوا في الـ ROM والـ buffers. الإمضاء محتاج random generator، وعدد محاولات متغير (يعني في real-time system احسب أسوأ وقت مش المتوسط بس)، وحماية s1 من power analysis والـ faults. الـ FIPS 204 بيخلي الشكل العشوائي ("hedged") هو الـ default، وبيحذر من الـ deterministic لو الـ side channels أو الـ faults واردة.
+
 ## Exercise
 استخدم مثال اللعبة بنفس الـ key (A = 35, t = 10, s = 3, q = 97).
 

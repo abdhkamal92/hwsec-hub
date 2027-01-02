@@ -141,7 +141,7 @@ export default function LessonPage() {
 
       {/* The player stays mounted, so it is still where you left it when you come back from the reading. */}
       <div className={step === 'watch' ? 'space-y-5' : 'hidden'}>
-        {!l.load ? <div className="card p-6 text-ink-300">This video is planned but not produced yet. The reading and labs cover the same topic.</div>
+        {!l.load ? <div className="card p-6 text-ink-300">This video is not recorded yet. The reading and the slides cover the topic.</div>
           : failed ? <div className="card p-6 text-ink-300">The lesson could not be loaded. Check your connection and open it again.</div>
           : content ? <Player key={l.id} id={l.id} content={content} audio={l.audio} active={step === 'watch'} onDone={() => setEnded(true)} />
           : <div className="aspect-video animate-pulse rounded-2xl bg-ink-900" />}

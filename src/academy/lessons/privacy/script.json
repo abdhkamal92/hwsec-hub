@@ -1,0 +1,404 @@
+{
+ "id": "privacy",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "مستشفى دربت موديل على ملفات المرضى، ونشرت الموديل بس. مفيش ولا ملف مريض اتنشر.",
+   "en": "A hospital trains a model on patient records and publishes only the model. Not one record is released."
+  },
+  {
+   "id": "hook2",
+   "say": "هل ده معناه إن أسرار المرضى في أمان؟",
+   "en": "Does that mean the patients’ secrets are safe?"
+  },
+  {
+   "id": "title",
+   "say": "الدرس ده عن ال memorization وتسريب داتا التدريب وهجمات الخصوصية.",
+   "en": "This lesson is about memorization, training data leakage and privacy attacks."
+  },
+  {
+   "id": "z1",
+   "say": "نبدأ من الصفر. التدريب معناه إن الموديل يشوف أمثلة، ويعدل أرقامه لحد ما غلطه يقل.",
+   "en": "Start from zero. Training means the model sees examples and adjusts its numbers until its error falls."
+  },
+  {
+   "id": "z2",
+   "say": "الهدف إنه يتعلم القاعدة العامة، مش يحفظ الأمثلة. ده اسمه generalization.",
+   "en": "The aim is to learn the general rule, not to store the examples. This is generalization."
+  },
+  {
+   "id": "z3",
+   "say": "بس عنده أرقام كتير جدًا، فبيقدر يحفظ كمان. ده اسمه memorization.",
+   "en": "But it has so many numbers that it can also store them. That is memorization."
+  },
+  {
+   "id": "z4",
+   "say": "تخيل طالب: واحد فهم المسألة، وواحد حفظ حل الامتحان القديم. التاني هيكتب الأرقام بالظبط.",
+   "en": "Picture two students: one understood the problem, one learned last year’s solution by heart. The second writes the exact numbers."
+  },
+  {
+   "id": "z5",
+   "say": "وفي الموديلات مش إما ده أو ده. نفس الموديل بيفهم حاجات ويحفظ حاجات.",
+   "en": "In a model it is not one or the other. The same model understands some things and memorizes others."
+  },
+  {
+   "id": "z6",
+   "say": "بيحفظ أكتر الحاجات المتكررة، والحاجات النادرة والغريبة اللي مفيش قاعدة تفسرها.",
+   "en": "It tends to memorize what repeats, and rare, odd items that no general rule explains."
+  },
+  {
+   "id": "z7",
+   "say": "زي رقم تليفون أو مفتاح سري ظهر في مستند واحد.",
+   "en": "Such as a phone number or a secret key that appeared in one document."
+  },
+  {
+   "id": "a1",
+   "say": "طب إزاي معلومة بتتخزن في أرقام؟ مفيش جدول جوه الموديل فيه أسماء المرضى.",
+   "en": "How can a fact be stored in numbers? There is no table of patient names inside the model."
+  },
+  {
+   "id": "a2",
+   "say": "المعلومة متوزعة على weights كتير، وبتظهر بس لما تسأل السؤال المناسب.",
+   "en": "The information is spread over many weights and shows only when the right question is asked."
+  },
+  {
+   "id": "a3",
+   "say": "زي analog memory من غير عناوين: متقدرش تشاور على الخلية، بس تقدر تقرا الأثر.",
+   "en": "Like a memory without addresses: you cannot point at the cell, but you can read the effect."
+  },
+  {
+   "id": "a4",
+   "say": "وعشان كده مينفعش تفتح الملف وتدور على الاسم وتمسحه.",
+   "en": "So you cannot open the file, search for the name and erase it."
+  },
+  {
+   "id": "a5",
+   "say": "ومحدش يقدر يضمنلك بالبص على الأرقام إيه اللي محفوظ وإيه لأ.",
+   "en": "And nobody can tell by looking at the numbers what is stored and what is not."
+  },
+  {
+   "id": "k1",
+   "say": "نقسم هجمات الخصوصية لتلاتة. الأول: membership inference.",
+   "en": "We split privacy attacks into three. The first: membership inference."
+  },
+  {
+   "id": "k2",
+   "say": "التاني: model inversion، تستنتج صفات من الداتا من إجابات الموديل.",
+   "en": "The second: model inversion, inferring features of the data from the model’s answers."
+  },
+  {
+   "id": "k3",
+   "say": "التالت: training data extraction، تخلي الموديل يطلع نص من اللي اتدرب عليه بالحرف.",
+   "en": "The third: training data extraction, making the model emit training text word for word."
+  },
+  {
+   "id": "p1",
+   "say": "وفي كل هجوم نسأل: المهاجم شايف إيه؟ لو عنده الملف كله، ده أقوى من إنه يسأل API بس.",
+   "en": "For each attack ask what the attacker sees. Holding the whole file is stronger than querying an API.",
+   "speak": "وفي كل هجوم نسأل: المهاجم شايف إيه؟ لو عنده الملف كله، ده أقوى من إنه يسأل إيه بي آي بس."
+  },
+  {
+   "id": "p2",
+   "say": "وبيعرف إيه من الأول؟ مثلًا عنده ملف المريض وعايز يعرف بس هو كان في الداتا ولا لأ.",
+   "en": "And what do they already know? They may hold a patient’s record and want only to learn whether it was used."
+  },
+  {
+   "id": "p3",
+   "say": "تحديد ده هو ال threat model، ومن غيره مفيش معنى لكلمة الموديل آمن.",
+   "en": "Stating this is the threat model. Without it the words the model is private mean nothing."
+  },
+  {
+   "id": "m1",
+   "say": "نبدأ بالأول. السؤال: هل ملف أحمد كان ضمن داتا التدريب؟",
+   "en": "Take the first. The question: was Ahmed’s record part of the training data?"
+  },
+  {
+   "id": "m2",
+   "say": "لو الموديل اتدرب على مرضى مرض معين، مجرد العضوية في الداتا تكشف المرض.",
+   "en": "If the model was trained on patients with one disease, membership alone reveals the disease."
+  },
+  {
+   "id": "m3",
+   "say": "الفكرة إن الموديل غالبًا أكثر ثقة في الأمثلة اللي شافها من اللي ماشافهاش.",
+   "en": "The idea: a model is often more confident on examples it has seen than on ones it has not."
+  },
+  {
+   "id": "m4",
+   "say": "ورقة Shokri وزمايله سنة ألفين وسبعتاشر دربت موديلات تانية تقلد الهدف، وتتعلم تفرق.",
+   "en": "Shokri and colleagues, 2017, trained shadow models that imitate the target and learned to tell the difference."
+  },
+  {
+   "id": "m5",
+   "say": "وكل ما الموديل overfit أكتر، يعني حافظ أكتر، الهجوم أسهل.",
+   "en": "The more the model overfits, meaning memorizes, the easier the attack."
+  },
+  {
+   "id": "m6",
+   "say": "بس خلي بالك من الأرقام: دقة متوسطة ممكن تخدع، والمهم كام إنسان اتحدد صح من غير إنذارات كاذبة.",
+   "en": "Read the numbers with care: average accuracy can mislead. What matters is how many people are identified with few false alarms."
+  },
+  {
+   "id": "v1",
+   "say": "التاني: model inversion. ورقة سنة ألفين وخمستاشر استخدمت نسب الثقة عشان تعيد رسم وش شخص من موديل تعرف على الوجوه.",
+   "en": "Second: model inversion. A 2015 paper used confidence scores to reconstruct a recognisable face from a face recognition model."
+  },
+  {
+   "id": "v2",
+   "say": "الصورة مش واضحة زي الأصل، بس كفاية حد يتعرف على صاحبها.",
+   "en": "The picture is not sharp like the original, but enough for someone to recognise the person."
+  },
+  {
+   "id": "x1",
+   "say": "التالت والأوضح: استخراج النص بالحرف. سنة ألفين وواحد وعشرين، Carlini وزمايله سألوا GPT-2 بطريقة معينة.",
+   "en": "Third and most direct: verbatim extraction. In 2021, Carlini and colleagues queried GPT-2 in a particular way.",
+   "speak": "التالت والأوضح: استخراج النص بالحرف. سنة ألفين وواحد وعشرين، Carlini وزمايله سألوا جي بي تي-2 بطريقة معينة."
+  },
+  {
+   "id": "x2",
+   "say": "طلعوا مئات النصوص بالحرف من داتا التدريب، فيها أسماء وتليفونات وإيميلات وكود.",
+   "en": "They recovered hundreds of verbatim texts from the training data, including names, phone numbers, emails and code."
+  },
+  {
+   "id": "x3",
+   "say": "وبعضها ظهر في مستند واحد بس. والموديلات الأكبر كانت أكتر عرضة.",
+   "en": "Some had appeared in a single document only. Larger models were more vulnerable."
+  },
+  {
+   "id": "x4",
+   "say": "سنة ألفين وتلاتة وعشرين، فريق تاني لقى طريقة تخلي ChatGPT يخرج عن أسلوب المحادثة ويطلع داتا تدريب.",
+   "en": "In 2023 another team found a way to make ChatGPT leave its chat behaviour and emit training data."
+  },
+  {
+   "id": "x5",
+   "say": "يعني إن الموديل اتعلم يرفض ويبقى مؤدب، مابيمسحش اللي حافظه.",
+   "en": "So training a model to refuse and behave politely does not erase what it memorized."
+  },
+  {
+   "id": "h1",
+   "say": "طب وإنت في الشغل؟ لو عملت fine-tuning على كود الشركة، الكود ممكن يطلع لحد تاني.",
+   "en": "And at your work? If you fine-tune on company code, that code may come out to someone else."
+  },
+  {
+   "id": "h2",
+   "say": "ومش بس كود: مفتاح API اتنسي في ملف، أو اسم عميل في إيميل.",
+   "en": "Not only code: an API key forgotten in a file, or a customer’s name in an email.",
+   "speak": "ومش بس كود: مفتاح إيه بي آي اتنسي في ملف، أو اسم عميل في إيميل."
+  },
+  {
+   "id": "h3",
+   "say": "فالقاعدة: اللي يدخل التدريب افترض إن أي حد بيسأل الموديل ممكن يوصله.",
+   "en": "The rule: assume that whatever enters training can reach anyone who queries the model."
+  },
+  {
+   "id": "d1",
+   "say": "الدفاع يبدأ قبل التدريب: نضف الداتا، شيل الأسرار، والمكرر، والبيانات الشخصية اللي مش محتاجها.",
+   "en": "Defence starts before training: clean the data, remove secrets, duplicates and personal data you do not need."
+  },
+  {
+   "id": "d2",
+   "say": "وأحسن حماية للداتا إنها ماتدخلش من الأساس.",
+   "en": "The best protection for data is that it never enters."
+  },
+  {
+   "id": "d3",
+   "say": "بعدين فيه أداة رياضية اسمها differential privacy.",
+   "en": "Then there is a mathematical tool called differential privacy."
+  },
+  {
+   "id": "d4",
+   "say": "الفكرة: نتيجة التدريب تبقى تقريبًا واحدة، سواء ملف أحمد موجود أو لأ.",
+   "en": "The idea: the result of training is almost the same whether Ahmed’s record is in or not."
+  },
+  {
+   "id": "d5",
+   "say": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي DP-SGD.",
+   "en": "It is done by clipping the influence of each example and adding calibrated noise during training: DP-SGD.",
+   "speak": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي DP-إس جي دي."
+  },
+  {
+   "id": "d6",
+   "say": "والمقياس اسمه epsilon: صغير يعني خصوصية أقوى ودقة غالبًا أقل.",
+   "en": "The measure is epsilon: small means stronger privacy and usually lower accuracy."
+  },
+  {
+   "id": "d7",
+   "say": "و NIST نشر سنة ألفين وخمسة وعشرين دليل يقيم الادعاءات دي، اسمه SP تمنمية ستة وعشرين بعد المتين.",
+   "en": "NIST published a guide in 2025 for evaluating such claims, SP 800-226.",
+   "speak": "و نيست نشر سنة ألفين وخمسة وعشرين دليل يقيم الادعاءات دي، اسمه SP تمنمية ستة وعشرين بعد المتين."
+  },
+  {
+   "id": "n1",
+   "say": "مثال صغير يوضح ال noise: عايز تنشر عدد المرضى اللي عندهم مرض معين.",
+   "en": "A small example of noise: you want to publish how many patients have a certain disease."
+  },
+  {
+   "id": "n2",
+   "say": "لو الرقم الحقيقي مية وسبعة، تضيف رقم عشوائي صغير وتنشر مثلًا مية وخمسة.",
+   "en": "If the true number is one hundred and seven, add a small random number and publish, say, one hundred and five."
+  },
+  {
+   "id": "n3",
+   "say": "الإحصائية لسه مفيدة، بس محدش يقدر يتأكد إن شخص بعينه كان ضمنهم.",
+   "en": "The statistic is still useful, but nobody can be sure a particular person was among them."
+  },
+  {
+   "id": "n4",
+   "say": "ولو سألت نفس السؤال ألف مرة وخدت المتوسط، ال noise يروح. عشان كده فيه ميزانية خصوصية بتتصرف.",
+   "en": "Ask the same question a thousand times and average, and the noise cancels. Hence a privacy budget that gets spent."
+  },
+  {
+   "id": "o1",
+   "say": "وبعد التدريب؟ ممكن تفلتر المخرجات، وتحط حدود على الأسئلة، وتتحكم في مين يوصل.",
+   "en": "After training? Filter outputs, limit queries and control who has access."
+  },
+  {
+   "id": "o2",
+   "say": "ده بيقلل، مش بيضمن، لأن الفلتر يتلف حواليه.",
+   "en": "This reduces the risk but does not guarantee, since filters can be walked around."
+  },
+  {
+   "id": "o3",
+   "say": "طب لو حد طلب يمسح بياناته؟ مسح الصف من الداتا مابيمسحهوش من الموديل.",
+   "en": "And if someone asks for their data to be deleted? Removing the row does not remove it from the model."
+  },
+  {
+   "id": "o4",
+   "say": "الضمان العملي إنك تعيد التدريب من غيره. ومحاولات ال unlearning لسه مجال بحث.",
+   "en": "The practical guarantee is to retrain without it. Machine unlearning is still a research field."
+  },
+  {
+   "id": "c1",
+   "say": "نرجع للمستشفى. قبل النشر: هل محتاجين ننشر الموديل أصلًا، ولا API بصلاحيات؟",
+   "en": "Back to the hospital. Before release: must the model be published at all, or is a controlled API enough?",
+   "speak": "نرجع للمستشفى. قبل النشر: هل محتاجين ننشر الموديل أصلًا، ولا إيه بي آي بصلاحيات؟"
+  },
+  {
+   "id": "c2",
+   "say": "شيلوا المعرفات، دربوا ب differential privacy، واختبروا membership inference على نفسكم.",
+   "en": "Remove identifiers, train with differential privacy, and run membership inference against yourselves."
+  },
+  {
+   "id": "c3",
+   "say": "واكتبوا بصراحة إيه المخاطرة اللي فاضلة. مفيش صفر.",
+   "en": "And write down honestly what risk remains. There is no zero."
+  },
+  {
+   "id": "r1",
+   "say": "يبقى: الموديل مش مجرد قاعدة عامة، ممكن يكون شايل من الداتا نفسها.",
+   "en": "So: a model is not only a general rule. It may carry pieces of the data itself."
+  },
+  {
+   "id": "r2",
+   "say": "وفيه تلات هجمات: كان موجود؟ صفاته إيه؟ ونصه إيه؟",
+   "en": "There are three attacks: was it in, what was it like, and what did it say?"
+  },
+  {
+   "id": "r3",
+   "say": "وأقوى دفاع قبل التدريب، و differential privacy بتدي ضمان محسوب بتمن.",
+   "en": "The strongest defence comes before training, and differential privacy gives a measured guarantee at a price."
+  },
+  {
+   "id": "end",
+   "say": "دلوقتي اقرا الدرس وحل التمرين على epsilon والإنذارات الكاذبة.",
+   "en": "Now read the lesson and solve the exercise on epsilon and false alarms."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "z6",
+   "q": "Which training items are most at risk of being memorized?",
+   "options": [
+    "Repeated ones and rare odd ones",
+    "Only the first items ever shown",
+    "Only items written in English",
+    "None, if the model is large"
+   ],
+   "answer": 0,
+   "why": "No general rule explains them, or they are seen often."
+  },
+  {
+   "after": "m2",
+   "q": "Why can membership alone be a secret?",
+   "options": [
+    "The dataset itself says something",
+    "It reveals the model’s weights",
+    "It changes the patient’s record",
+    "It disables the access control"
+   ],
+   "answer": 0,
+   "why": "A set of patients with one disease reveals the disease."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "privacy-1",
+   "q": "What is memorization in a model?",
+   "options": [
+    "It stores particular training items",
+    "It keeps a log of every user query",
+    "It saves its weights to a backup",
+    "It refuses to answer new questions"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "As opposed to learning a general rule."
+  },
+  {
+   "id": "privacy-2",
+   "q": "What does a membership inference attack ask?",
+   "options": [
+    "Who trained this model and when",
+    "Whether a record was in training",
+    "How many layers the model has",
+    "Which GPU the server is using"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Membership itself may be sensitive."
+  },
+  {
+   "id": "privacy-3",
+   "q": "What did the 2021 GPT-2 study recover?",
+   "options": [
+    "The full training set in order",
+    "Hundreds of verbatim sequences",
+    "Only the list of source websites",
+    "Nothing beyond common phrases"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Including personal details."
+  },
+  {
+   "id": "privacy-4",
+   "q": "What does a smaller epsilon mean in differential privacy?",
+   "options": [
+    "Weaker privacy and faster training",
+    "Stronger privacy, often less accuracy",
+    "A larger model with more layers",
+    "A guarantee that filters work"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It bounds the effect of one record more tightly."
+  },
+  {
+   "id": "privacy-5",
+   "q": "A user asks to delete their data. What is certain to work?",
+   "options": [
+    "Removing the row from the dataset",
+    "Retraining the model without it",
+    "Telling the model to forget them",
+    "Filtering their name from output"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The trained weights still carry the influence otherwise."
+  }
+ ]
+}

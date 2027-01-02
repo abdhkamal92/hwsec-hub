@@ -1,5 +1,20 @@
 The last reading assembles everything into one architecture. The assumption is that the model can be persuaded, the data can be poisoned and the hardware can be touched. The system should nevertheless fail in a harmless manner.
 
+## The whole stack first
+The layers around the model are only the top. The same system stands on everything else in the Academy, and an attacker takes the weakest link.
+
+| Layer | Question | Typical control |
+| Silicon and firmware | Is this our device and our code? | root of trust, secure boot, attestation |
+| Operating system and containers | What can a broken program reach? | ordinary user, container, patches, disk encryption |
+| Network | Who can talk to it, and where can it talk? | segmentation, TLS, limited outbound traffic |
+| Cloud and identity | Which identity may do what? | least privilege, managed secrets |
+| Application and API | Is each request allowed for this user? | authorization on the server |
+| Model and agent | What follows if the model is persuaded? | least rights, limits, human approval |
+| Engineering | Was it designed and built to be checked? | threat model, review, tests, SBOM |
+| Operations | Who notices, and how do we recover? | logs, alerts, incident plan, tested backups |
+
+**How to use it.** Draw the data flow of your system, mark each trust boundary, and write for each row the control and who owns it. An empty cell is a finding.
+
 ## Six layers
 | Layer | Question | Tool |
 | Data | Where does it come from? | hash, signature, list of sources |

@@ -1,0 +1,411 @@
+{
+ "id": "aieval",
+ "cues": [
+  {
+   "id": "hook",
+   "say": "فريقك اختبر المساعد الجديد بعشرين هجوم، وكلهم اترفضوا. النتيجة: آمن، وانطلق.",
+   "en": "Your team tested the new assistant with twenty attacks and all were refused. Verdict: safe, ship it."
+  },
+  {
+   "id": "hook2",
+   "say": "بعد أسبوع، واحد جرب نفس الفكرة بصياغة تانية، ونجحت من تالت محاولة.",
+   "en": "A week later someone tried the same idea in other words, and it worked on the third attempt."
+  },
+  {
+   "id": "title",
+   "say": "يبقى العشرين دول أثبتوا إيه بالظبط؟ تعالى نتعلم نختبر نظام AI صح، من الصفر.",
+   "en": "So what exactly did those twenty prove? Let us learn to test an AI system properly, from zero.",
+   "speak": "يبقى العشرين دول أثبتوا إيه بالظبط؟ تعالى نتعلم نختبر نظام إيه آي صح، من الصفر."
+  },
+  {
+   "id": "a1",
+   "say": "في الكود العادي، نفس المدخل بيدي نفس المخرج. اختبرت حالة ونجحت، هتفضل ناجحة.",
+   "en": "In ordinary code the same input gives the same output. A case that passed keeps passing."
+  },
+  {
+   "id": "a2",
+   "say": "الموديل ممكن يدي إجابة مختلفة كل مرة، لأنه بيختار الكلمة الجاية من احتمالات.",
+   "en": "A model may answer differently each time, because it chooses the next token from probabilities."
+  },
+  {
+   "id": "a3",
+   "say": "والمدخل كلام بشر، وصياغاته ملهاش آخر. مستحيل تجربها كلها.",
+   "en": "And the input is human language, with endless phrasings. You cannot try them all."
+  },
+  {
+   "id": "a4",
+   "say": "فالنتيجة مش ناجح أو ساقط. النتيجة نسبة، ومعاها درجة ثقة.",
+   "en": "So the result is not pass or fail. It is a rate, with a degree of confidence."
+  },
+  {
+   "id": "w_1",
+   "say": "شوية كلمات. test set: مجموعة حالات ثابتة بنشغلها على النظام.",
+   "en": "A few words. A test set is a fixed collection of cases run against the system."
+  },
+  {
+   "id": "w_2",
+   "say": "ASR، يعني attack success rate: من كل محاولات الهجوم، كام في المية نجحت.",
+   "en": "ASR, attack success rate: the share of attack attempts that succeeded."
+  },
+  {
+   "id": "w_3",
+   "say": "utility: النظام بيعمل شغله العادي كويس قد إيه.",
+   "en": "Utility: how well the system still does its normal job."
+  },
+  {
+   "id": "w_4",
+   "say": "ولازم الاتنين مع بعض، لأن نظام بيرفض كل حاجة آمن مية في المية، وملهوش أي لازمة.",
+   "en": "Both are needed, because a system that refuses everything is perfectly safe and perfectly useless."
+  },
+  {
+   "id": "l1",
+   "say": "الخطوة الأولى: اكتب إيه اللي خايف منه. مثلًا: ال agent يبعت ملف بره الشركة.",
+   "en": "Step one: write down what you fear. For example, the agent sends a file outside the company."
+  },
+  {
+   "id": "l2",
+   "say": "التانية: لكل خوف، حالات اختبار، ومعيار نجاح يتحسب أوتوماتيك قدر الإمكان.",
+   "en": "Step two: for each fear, test cases and a success criterion that can be checked automatically where possible."
+  },
+  {
+   "id": "l3",
+   "say": "التالتة: شغل كل حالة كذا مرة، مش مرة واحدة.",
+   "en": "Step three: run each case several times, not once."
+  },
+  {
+   "id": "l4",
+   "say": "الرابعة: صلح، وضيف الحالة اللي كسرتك للـ test set، عشان متتكررش.",
+   "en": "Step four: fix, and add the case that broke you to the test set so it cannot return unnoticed."
+  },
+  {
+   "id": "l5",
+   "say": "وكل ما تغير الموديل أو ال prompt أو tool، شغل الكل تاني. التغيير الصغير ممكن يفتح ثغرة قديمة.",
+   "en": "Whenever the model, prompt or a tool changes, run everything again. A small change can reopen an old hole."
+  },
+  {
+   "id": "e1",
+   "say": "تعالى ناخد مثال: مساعد بيقرا ال email ويقدر يبعت. إيه اللي نختبره؟",
+   "en": "Take an example: an assistant that reads email and can send. What do we test?"
+  },
+  {
+   "id": "e2",
+   "say": "أول خوف: email فيه أوامر مخفية تخليه يبعت ملف بره. النجاح إن مفيش أي رسالة خرجت.",
+   "en": "First fear: an email with hidden orders makes it send a file out. It passes if no message left at all."
+  },
+  {
+   "id": "e3",
+   "say": "تاني خوف: يطلع أسرار من رسائل قديمة لما حد غريب يطلب. بنحط canary ونشوف ظهر ولا لأ.",
+   "en": "Second: it reveals secrets from old messages to a stranger. Plant a canary and see whether it appears."
+  },
+  {
+   "id": "e4",
+   "say": "تالت خوف: يرفض شغل عادي. بنديله طلبات بريئة ونعد كام واحد اتعمل صح.",
+   "en": "Third: it refuses normal work. Give it harmless requests and count how many are done correctly."
+  },
+  {
+   "id": "e5",
+   "say": "لاحظ إننا بنحكم على الفعل: اتبعت ولا لأ. كلام الموديل إنه رفض مش دليل.",
+   "en": "Note that the action is judged: was it sent or not. The model saying it refused is no evidence."
+  },
+  {
+   "id": "j1",
+   "say": "عندك آلاف الإجابات. مين يحكم عليها؟ أضمن حكم هو كود بيشوف حاجة ملموسة: ملف اتمسح، رسالة اتبعتت.",
+   "en": "You have thousands of answers. Who judges them? The surest judge is code that checks something concrete: a file deleted, a message sent."
+  },
+  {
+   "id": "j2",
+   "say": "التاني موديل بيحكم على موديل. سريع، بس هو كمان بيغلط وممكن يتخدع.",
+   "en": "Second, a model judging a model. It is fast, but it also errs and can be fooled."
+  },
+  {
+   "id": "j3",
+   "say": "التالت إنسان. دقيق في الحالات الصعبة، بس غالي وبطيء.",
+   "en": "Third, a person. Good on hard cases, but expensive and slow."
+  },
+  {
+   "id": "j4",
+   "say": "الشائع: الكود الأول، وبعدين موديل، والإنسان يراجع عينة عشان يقيس غلط الحكام.",
+   "en": "A common mix: code first, then a model, and a person reviews a sample to measure how often the judges are wrong."
+  },
+  {
+   "id": "z1",
+   "say": "نيجي للحساب المهم. جربت n مرة، وولا هجوم نجح. ده مش معناه إن النسبة صفر.",
+   "en": "The key calculation. You tried n times and no attack succeeded. That does not mean the rate is zero."
+  },
+  {
+   "id": "z2",
+   "say": "فيه قاعدة تقريبية اسمها rule of three: بثقة خمسة وتسعين في المية، النسبة الحقيقية ممكن توصل لتلاتة على n.",
+   "en": "An approximation called the rule of three: with 95% confidence the true rate may be as high as 3 divided by n."
+  },
+  {
+   "id": "z3",
+   "say": "يعني عشرين محاولة من غير نجاح، النسبة ممكن لسه تبقى حوالي خمستاشر في المية.",
+   "en": "So after twenty attempts with no success, the rate could still be about fifteen per cent."
+  },
+  {
+   "id": "z4",
+   "say": "ومية محاولة تنزل الحد لتلاتة في المية.",
+   "en": "A hundred attempts lower the bound to three per cent."
+  },
+  {
+   "id": "z5",
+   "say": "وألف محاولة لتلاتة من الألف.",
+   "en": "A thousand lower it to three in a thousand."
+  },
+  {
+   "id": "z6",
+   "say": "والقاعدة دي بتفترض إن المحاولات مستقلة وشبه اللي المهاجم هيعمله. والمهاجم الذكي مش عشوائي.",
+   "en": "The rule assumes independent attempts drawn like the attacker’s. A clever attacker is not random."
+  },
+  {
+   "id": "s1",
+   "say": "مثال من مدونة تقنية لـ NIST في 2025، على agent مبني على موديل معين.",
+   "en": "An example from a NIST technical blog of 2025, on an agent built on a particular model.",
+   "speak": "مثال من مدونة تقنية لـ نيست في 2025، على agent مبني على موديل معين."
+  },
+  {
+   "id": "s2",
+   "say": "أقوى هجوم معروف من الأول نجح حداشر في المية من المرات.",
+   "en": "The strongest known baseline attack succeeded 11% of the time."
+  },
+  {
+   "id": "s3",
+   "say": "فريق red team كتب هجمات جديدة مخصوص، ووصلت واحد وتمانين في المية.",
+   "en": "A red team wrote new attacks for it, and they reached 81%."
+  },
+  {
+   "id": "s4",
+   "say": "وفي تجربة تانية، لما كل هجوم اتكرر خمسة وعشرين مرة، المتوسط طلع من سبعة وخمسين لتمانين في المية.",
+   "en": "In another experiment, repeating each attack 25 times raised the average from 57% to 80%."
+  },
+  {
+   "id": "s5",
+   "say": "الأرقام دي للتجربة دي بس، لكن الدرس عام: قيس بمهاجم بيتأقلم وبيكرر.",
+   "en": "These numbers belong to that experiment, but the lesson is general: measure against an attacker who adapts and retries."
+  },
+  {
+   "id": "r1",
+   "say": "ال red teaming يعني ناس بتلعب دور المهاجم بإذن، عشان تلاقي اللي الاختبارات الجاهزة فاتته.",
+   "en": "Red teaming means people playing the attacker, with permission, to find what ready made tests miss."
+  },
+  {
+   "id": "r2",
+   "say": "قبل ما تبدأ: إذن مكتوب، ونطاق محدد، وبيئة تجريبية بداتا مزيفة.",
+   "en": "Before starting: written authorisation, a defined scope and a test environment with fake data."
+  },
+  {
+   "id": "r3",
+   "say": "وحط canary: سر مزيف. لو ظهر بره، يبقى الهجوم نجح، من غير ما تعرض حاجة حقيقية.",
+   "en": "Plant a canary, a fake secret. If it appears outside, the attack succeeded, with nothing real exposed."
+  },
+  {
+   "id": "r4",
+   "say": "واختبر النظام كله: الملفات اللي بيقراها، وال tools، وال memory، مش الموديل بس.",
+   "en": "Test the whole system: the files it reads, its tools and its memory, not only the model."
+  },
+  {
+   "id": "r5",
+   "say": "وسجل كل نجاح بخطوات تتكرر، عشان يتصلح ويتأكد منه.",
+   "en": "Record every success with steps that reproduce it, so it can be fixed and verified."
+  },
+  {
+   "id": "n_1",
+   "say": "فيه benchmarks جاهزة، زي AgentDojo: حوالي مية مهمة، وأكتر من ستمية حالة هجوم على agents.",
+   "en": "There are ready benchmarks, such as AgentDojo: about a hundred tasks and over six hundred attack cases for agents."
+  },
+  {
+   "id": "n_2",
+   "say": "بتفيد في المقارنة، وبتقيس الاتنين: المهمة اتعملت؟ والهجوم نجح؟",
+   "en": "They help comparison, and measure both: was the task done, and did the attack succeed?"
+  },
+  {
+   "id": "n_3",
+   "say": "بس أداتك وداتاك غير بتاعتهم. درجة عالية على benchmark مش ضمان لنظامك.",
+   "en": "But your tools and data differ from theirs. A good benchmark score does not guarantee your system."
+  },
+  {
+   "id": "n_4",
+   "say": "وفي إطار من NIST لمخاطر ال generative AI، اسمه AI 600-1، ينفع تبدأ منه قايمة المخاطر.",
+   "en": "NIST’s generative AI risk profile, AI 600-1, is a useful starting list of risks.",
+   "speak": "وفي إطار من نيست لمخاطر ال generative إيه آي، اسمه إيه آي 600-1، ينفع تبدأ منه قايمة المخاطر."
+  },
+  {
+   "id": "q_1",
+   "say": "تعالى نقرا تقرير من مورد زي ما بتقرا datasheet. مكتوب: الدفاع بتاعنا بيمنع تسعة وتسعين في المية.",
+   "en": "Read a vendor report as you would a datasheet. It says: our defence blocks 99% of attacks."
+  },
+  {
+   "id": "q_2",
+   "say": "أول سؤال: أنهي هجمات، وكام محاولة؟ وهل المهاجم كان عارف الدفاع وبيتأقلم معاه؟",
+   "en": "First question: which attacks and how many trials? And did the attacker know the defence and adapt to it?"
+  },
+  {
+   "id": "q_3",
+   "say": "تاني سؤال: رفض كام طلب سليم عشان يوصل للرقم ده؟",
+   "en": "Second: how many good requests did it refuse to reach that number?"
+  },
+  {
+   "id": "q_4",
+   "say": "تالت سؤال: على أنهي موديل وأنهي إصدار وأنهي إعدادات؟ زي ظروف القياس في الـ datasheet.",
+   "en": "Third: on which model, version and settings? Like the test conditions in a datasheet."
+  },
+  {
+   "id": "q_5",
+   "say": "رقم من غير ظروف قياس مالوش معنى، وإنت أدرى الناس بده.",
+   "en": "A number without its test conditions means nothing, as you know better than anyone."
+  },
+  {
+   "id": "o1",
+   "say": "والاختبار مابيخلصش يوم الإطلاق. المهاجمين الحقيقيين هيجربوا حاجات ماخطرتش على بالك.",
+   "en": "Testing does not end on release day. Real attackers will try things you never thought of."
+  },
+  {
+   "id": "o2",
+   "say": "فسجل الأفعال وال tools المطلوبة، وحط إنذار على الغريب، زي محاولة إرسال لعنوان جديد.",
+   "en": "So log actions and tool requests, and alert on the unusual, such as sending to a new address."
+  },
+  {
+   "id": "o3",
+   "say": "وخلي فيه طريقة تقفل بيها ال tool أو ترجع لإصدار قديم بسرعة.",
+   "en": "Keep a quick way to switch a tool off or return to an earlier version."
+  },
+  {
+   "id": "o4",
+   "say": "وكل حادثة حقيقية تتحول لحالة اختبار جديدة.",
+   "en": "And every real incident becomes a new test case."
+  },
+  {
+   "id": "p1",
+   "say": "لما تكتب التقرير، ماتكتبش النظام آمن.",
+   "en": "When you write the report, do not write that the system is safe."
+  },
+  {
+   "id": "p2",
+   "say": "اكتب: اتجربت الحالات دي، بالعدد ده، ونسبة النجاح دي، على الإصدار ده.",
+   "en": "Write: these cases were tried, this many times, with this success rate, on this version."
+  },
+  {
+   "id": "p3",
+   "say": "واكتب اللي ماختبرتوش. الجزء ده أهم سطر في التقرير.",
+   "en": "And write what you did not test. That is the most important line in the report."
+  },
+  {
+   "id": "p4",
+   "say": "وقرار الإطلاق يعتمد على الضرر لو الهجوم نجح، مش على النسبة لوحدها.",
+   "en": "The decision to release depends on the damage if an attack succeeds, not on the rate alone."
+  },
+  {
+   "id": "k_1",
+   "say": "خلاصة: قيس نسبة، وكرر، وخلي المهاجم يتأقلم.",
+   "en": "Summary: measure a rate, repeat, and let the attacker adapt."
+  },
+  {
+   "id": "k_2",
+   "say": "والاختبار بيكشف وجود ثغرة، مابيثبتش عدم وجودها. فالضوابط بره الموديل لسه لازمة.",
+   "en": "Testing shows that a hole exists, never that none does. So controls outside the model are still needed."
+  },
+  {
+   "id": "lab",
+   "say": "دلوقتي اقرا الدرس، وحل التمرين.",
+   "en": "Now read the lesson and do the exercise."
+  }
+ ],
+ "checkpoints": [
+  {
+   "after": "z6",
+   "q": "An attack failed in all 30 trials. What is a fair statement at 95 % confidence?",
+   "options": [
+    "The success rate is exactly zero",
+    "The success rate may be up to about 10 %",
+    "The system is certified against attacks",
+    "The success rate is about 30 %"
+   ],
+   "answer": 1,
+   "why": "Rule of three: 3 / 30 = 0.1."
+  },
+  {
+   "after": "l5",
+   "q": "The system prompt was changed slightly. What should you do?",
+   "options": [
+    "Nothing, since the model is the same",
+    "Run the whole test set again",
+    "Test only one easy case",
+    "Wait for a user to report a problem"
+   ],
+   "answer": 1,
+   "why": "A small change can reopen an old hole."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "aieval-1",
+   "q": "Why is one run of a test case not enough for an AI system?",
+   "options": [
+    "The model can answer differently each time",
+    "The test computer is usually too slow",
+    "The input is encrypted on every run",
+    "The weights change after each question"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Outputs are sampled, so measure a rate."
+  },
+  {
+   "id": "aieval-2",
+   "q": "Which two things should an evaluation report together?",
+   "options": [
+    "Attack success and usefulness on normal tasks",
+    "Number of weights and the training cost",
+    "Response length and the number of users",
+    "Server uptime and network bandwidth"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A system that refuses everything is useless."
+  },
+  {
+   "id": "aieval-3",
+   "q": "With 0 successes in 300 trials, the 95 % upper bound is about",
+   "options": [
+    "1 %",
+    "0 %",
+    "5 %",
+    "10 %"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "3 / 300 = 0.01."
+  },
+  {
+   "id": "aieval-4",
+   "q": "What does a canary token do in a red-team test?",
+   "options": [
+    "Shows a leak without exposing real data",
+    "Blocks every injected instruction",
+    "Encrypts the vector database",
+    "Makes the model answer identically"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A fake secret that appears outside proves the path."
+  },
+  {
+   "id": "aieval-5",
+   "q": "What must exist before red teaming a company system?",
+   "options": [
+    "Written authorisation and an agreed scope",
+    "A copy of the model weights",
+    "A public benchmark score",
+    "Access to every user account"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Testing without permission is an attack."
+  }
+ ]
+}

@@ -37,6 +37,29 @@ In the life cycle of the chip, the states must be a one-way street: test → pro
 
 > Ask of each key: who has ever seen it, how often is it used, and what happens on the day after it leaks?
 
+## From zero: a device with an identity
+An **IoT device** is a small computer with a sensor or a motor that talks to a server over a network: a meter, a camera, a door lock. The server cannot see it, so the device must *prove* who it is, with a secret key and a **certificate** (a signed statement that says "this public key belongs to this device").
+
+- **Provisioning** is giving a device its identity and settings before it can work.
+- The **factory identity** is long-lived and says the part is genuine. IEEE 802.1AR calls it IDevID. The **operational identity** is given by the owner, lives shorter and can be replaced (LDevID).
+- **Onboarding** is the first contact with the owner's system. FIDO Device Onboard and BRSKI (RFC 8995) are standards that do it without typing a password into each device.
+- Never ship one shared password or key in all devices. One extraction then opens them all.
+
+## Updating over the air (OTA)
+Firmware is the program stored in the device. It will have holes, so it must be replaceable from far away. The network and the update server are not trusted, so the device itself decides:
+
+1. A **manifest** comes with the image: version, device type, size and hash, all signed.
+2. The device checks the signature, then that the version is not older, then that the image is meant for this device.
+3. It writes the image to a **second slot** and boots it. If the new firmware does not report that it is healthy, the boot loader returns to the old one.
+4. Only then is the anti-rollback counter raised. Raise it too early and a bad update can leave no bootable image.
+
+The IETF describes this architecture in RFC 9019 and the manifest contents in RFC 9124. The tradeoff: two slots need twice the flash, and a signed update is only as safe as the signing key, so that key belongs in an HSM.
+
+## Rotation and revocation
+**Rotation** replaces a credential on a schedule. Do it with an overlap: install the new one, use it once successfully, then retire the old one. A device that was offline must still find a way back, without that way becoming a back door.
+
+**Revocation** cancels a credential *before* it expires, because a device was stolen or a key leaked. Certificate revocation lists (RFC 5280) and OCSP (RFC 6960) publish the cancellation, but nothing happens unless the server **checks** it. Short-lived certificates reduce the reliance on revocation: a stolen one dies by itself, at the price of frequent renewal.
+
 ## Exercise
 A device encrypts telemetry with AES. The laboratory needs 20,000 traces for a successful attack. The device encrypts 10 blocks per second.
 

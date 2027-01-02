@@ -182,14 +182,47 @@ const Quiz = () => <Cases cases={[
   { q: 'Hardware allows V ≥ 0.7 V and f ≤ 2.0 GHz, checked separately. Problem?', options: ['The pair 0.7 V, 2.0 GHz passes and violates timing', 'No problem'], answer: 0, why: 'The check has to be on the pair.' },
   { q: 'A device is returned for analysis. When may debug open?', options: ['Only after the user’s keys are destroyed', 'As soon as the serial number matches'], answer: 0, why: 'Life cycle states are one way.' },
 ]} />
+const Identity = () => <Table size={20} pad={13} cols="24% 40% 36%" head={['Step', 'What the device gets', 'What goes wrong']} rows={[
+  ['Factory identity', 'a key born inside and a long-lived certificate', 'one shared key in every unit'],
+  ['Onboarding', 'its first contact with the owner’s system', 'trusting whoever answers first'],
+  ['Operational identity', 'a shorter-lived certificate from the owner', 'never renewed, never replaced'],
+  ['Retirement', 'credentials revoked, keys erased', 'the server still accepts it'],
+]} />
+function Ota() {
+  const [i, set] = useState(0)
+  return (
+    <Side left={<>
+      <Lanes actors={[['Update server', 'blue'], ['Device', 'gold'], ['Second slot', 'green']]} w={760} upto={i + 1} msgs={[[0, 1, 'image and signed manifest', 'blue'], [1, 1, 'check signature, version, device type', 'gold'], [1, 2, 'write the new image', 'gold'], [2, 1, 'boot it and report healthy, else fall back', 'green']]} />
+      <div className="flex gap-3"><Btn disabled={i === 0} onClick={() => set(i - 1)}>Back</Btn><Btn on disabled={i === 3} onClick={() => set(i + 1)}>Next step</Btn></div></>}>
+      <Key>The network and the server are not trusted. The device decides.</Key>
+      <Box t="gold">Raise the anti-rollback counter only after the new image runs, or a bad update can leave nothing to boot.</Box>
+    </Side>
+  )
+}
+const Rotate = () => <Table size={20} pad={14} cols="22% 39% 39%" head={['', 'Rotation', 'Revocation']} rows={[
+  ['When', 'on a schedule', 'on theft or leak'],
+  ['How', 'add the new, test it, retire the old', 'publish it; CRL, OCSP or a server deny list'],
+  ['Fails if', 'an offline device cannot find its way back', 'the server does not check'],
+]} />
 const Sum = () => <Summary points={[
   <><b>Ask of each key</b>: who saw it, how often used, what if it leaks.</>, <><b>Deny by default</b> on the bus.</>, <><b>Encryption hides, a MAC detects, a counter orders.</b></>, <><b>Software may wish, hardware decides</b> the operating point.</>,
 ]} formulas={[['Derive', <>K<sub>i</sub> = KDF(K, label)</>], ['Tweakable', <>C = E(P ⊕ T) ⊕ T</>], ['Double cipher', <>2<sup>n+1</sup>, not 2<sup>2n</sup></>], ['Safe pair', <>V ≥ V<sub>min</sub>(f)</>]]} />
+
+const DataStates = () => <Table size={20} pad={14} cols="20% 28% 26% 26%" head={['State of the data', 'Where', 'Protect with', 'Does not stop']} rows={[
+  ['At rest', 'Disk, flash, backup', 'Storage encryption', 'A program allowed to read it'], ['In transit', 'Network, bus, link', 'TLS, link encryption', 'A dishonest end point'], ['In use', 'RAM, caches', 'Isolation, memory encryption', 'A bug inside the same domain'],
+]} />
+const Envelope = () => <Steps steps={[['Data key', 'Each file or disk gets its own data encryption key, the DEK.'], ['Key-encryption key', 'A second key, the KEK, encrypts the DEKs and stays in a secure element, TPM or key service.'], ['Rotate', 'A new KEK means re-encrypting only the small DEKs, not the data.'], ['Crypto-erase', 'Destroy every copy of the key and the data cannot be read, even if copies of the data remain.']]} view={(i) => <Stack center gap={14}>{[['KEK in protected storage', 'red'], ['wraps the DEK', 'gold'], ['DEK encrypts the file', 'blue']].map(([s, c], j) => <Box key={s} t={c as Tone} size={22}>{i === 3 && j === 0 ? 'KEK destroyed' : s}</Box>)}<Key>{['A key stored beside the data protects nothing.', 'The KEK never leaves its protected place.', 'Rotation is cheap because the DEKs are small.', 'Works only if no other copy of the key exists.'][i]}</Key></Stack>} />
+const Apart = () => <Side left={<Table size={19} pad={12} cols="40% 60%" head={['Invented case', 'What is still open']} rows={[
+  ['Full-disk encryption only', 'Project A can read project B while the machine runs'], ['Separate users and permissions', 'An administrator or a kernel bug reads both'], ['Separate keys per project', 'Whoever may use both keys reads both'], ['Backups left unencrypted', 'Everything, from the copy'],
+]} />}><Box t="green">Check ownership on every read.</Box><Box t="blue">Give each owner its own key.</Box><Box t="gold">Treat backups, logs and caches as data.</Box></Side>
 
 const refs: Deck['refs'] = {
   otlc: { short: 'OpenTitan life cycle', text: 'OpenTitan: device life cycle specification.', url: 'https://opentitan.org/book/doc/security/specs/device_life_cycle/' },
   sp108: { short: 'SP 800-108', text: 'NIST SP 800-108 Rev. 1: Recommendation for Key Derivation Using Pseudorandom Functions.', url: 'https://csrc.nist.gov/pubs/sp/800/108/r1/upd1/final' },
   sp57: { short: 'SP 800-57', text: 'NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management.', url: 'https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final' },
+  ar8021: { short: 'IEEE 802.1AR', text: 'IEEE 802.1AR: Secure Device Identity.', url: 'https://1.ieee802.org/security/802-1ar/' },
+  suit: { short: 'RFC 9019', text: 'B. Moran et al. RFC 9019: A Firmware Update Architecture for Internet of Things, 2021.', url: 'https://www.rfc-editor.org/rfc/rfc9019' },
+  crl: { short: 'RFC 5280', text: 'D. Cooper et al. RFC 5280: X.509 Public Key Infrastructure Certificate and CRL Profile, 2008.', url: 'https://www.rfc-editor.org/rfc/rfc5280' },
   arm: { short: 'Arm A-profile', text: 'Arm: Learn the architecture (A-profile).', url: 'https://www.arm.com/architecture/learn-the-architecture/a-profile' },
   clkscrew: { short: 'CLKSCREW 2017', text: 'A. Tang et al. CLKSCREW: Exposing the Perils of Security-Oblivious Energy Management. USENIX Security 2017.', url: 'https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/tang' },
   plunder: { short: 'Plundervolt 2020', text: 'Plundervolt: software-based fault injection attacks against Intel SGX. IEEE S&P 2020.', url: 'https://plundervolt.com' },
@@ -206,6 +239,9 @@ const slides: Slide[] = [
   s('12.1', 'store', 'Every storage technology has its own weakness', 'A common structure keeps a root in fuses or a PUF and stores other keys wrapped in flash.', Store, 'otlc'),
   s('12.1', 'derive', 'One root derives a separate key for each purpose', 'Change the chip id. Learning one derived key says nothing about the others. The label and the chip id must be unique for each purpose.', Derive, 'sp108'),
   s('12.1', 'rekey', 'Using each key rarely can defeat power analysis by arithmetic', 'Move the slider. Watch how the pressure moves to the derivation from the root. That derivation runs often, so it needs the masking.', Rekey),
+  s('12.1', 'identity', 'A connected device needs an identity at every stage', 'Provisioning gives the device its identity before use. The factory identity says the part is genuine; the owner adds a second one that can be replaced.', Identity, 'ar8021'),
+  s('12.1', 'ota', 'An update is accepted by the device, not by the network', 'Step through it. Signature proves who made the image, the version counter blocks rollback, and the second slot saves a device whose update fails.', Ota, 'suit'),
+  s('12.1', 'rotate', 'Rotation is planned change, revocation is an emergency stop', 'Ask which of the two a lost device needs, and who has to check the revocation for it to have any effect.', Rotate, 'crl'),
   s('12.1', 'death', 'Delete the key, not the data', 'Flash does not overwrite in place, so erasing data is unreliable. Without the key the remaining ciphertext is useless.', Death),
   s('12.1', 'states', 'Life cycle states only move forward', 'A returned chip opens its debug port only after user secrets are gone. No command may move it back, not even one from the maker.', States, 'otlc'),
   s('12.2', 'levels', 'Isolation means a fault in one part does not reach another', 'Each boundary has something that enforces it and a typical way it fails. For each boundary, name what happens when it fails.', Levels, 'arm'),
@@ -215,6 +251,9 @@ const slides: Slide[] = [
   s('12.2', 'replay', 'Only a freshness check stops an old block from returning', 'Try the three designs against the same replay. Encryption and a MAC both accept the old block, because it was valid once.', Replay),
   s('12.2', 'meet', 'Two keys do not give twice the strength', 'This is why a home-made combination of ciphers needs analysis. The attack trades memory for time, and one extra key adds only one bit of work.', Meet),
   s('12.2', 'time', 'Users who share a unit must find nothing left behind', 'Isolation is also in time, not only in address space. Clear registers, caches and buffers before the next user starts.', Time),
+  s('12.2', 'datastates', 'Data has three states, and each needs its own protection', 'Ask where a given secret is at this moment. Encryption of stored data says nothing about the moment a program is working on it.', DataStates, 'sp57'),
+  s('12.2', 'envelope', 'Keys that encrypt keys make rotation and erasure cheap', 'Step through. The weak point is always where the top key lives and who may ask it to unwrap.', Envelope, 'sp57'),
+  s('12.2', 'apart', 'Isolation of owners is a check, a key and care for copies', 'Cover the right column and say what remains open in each row. The case is invented.', Apart),
   s('12.3', 'dv-what', 'Power management lets software choose voltage and frequency', 'First how it works: the governor writes registers and the hardware obeys. Nothing in that path asks whether the pair of values is safe.', What),
   s('12.3', 'curve', 'Two separate limits allow a pair that breaks timing', 'Start at 0.7 volts and 2 gigahertz: each value is allowed and the pair is not. So the check must look at both values together.', Curve),
   s('12.3', 'order', 'The order of the steps matters as much as the values', 'A hardware sequencer removes the race between two software threads. Going up, raise the voltage first. Going down, lower the frequency first.', Order),

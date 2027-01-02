@@ -1,5 +1,20 @@
 القراية الأخيرة بتجمع كل حاجة في architecture واحد. الافتراض إن الـ model ممكن يقتنع، والـ data ممكن تتسمم، والـ hardware ممكن يتلمس. ومع كده النظام المفروض يقع بطريقة مالهاش ضرر.
 
+## السيستم كله الأول
+الطبقات اللي حوالين الموديل هي القمة بس. نفس السيستم واقف على كل حاجة تانية في الـ Academy، والمهاجم بياخد أضعف حلقة.
+
+| الطبقة | السؤال | التحكم المعتاد |
+| Silicon و firmware | ده جهازنا وكودنا؟ | root of trust، secure boot، attestation |
+| Operating system و containers | برنامج مكسور يوصل لإيه؟ | مستخدم عادي، container، patches، disk encryption |
+| Network | مين يكلمه، وهو يكلم مين؟ | segmentation، TLS، خروج محدود |
+| Cloud و identity | أنهي هوية تعمل إيه؟ | least privilege، managed secrets |
+| Application و API | كل طلب مسموح للمستخدم ده؟ | authorization على السيرفر |
+| Model و agent | إيه اللي يحصل لو الموديل اتقنع؟ | أقل صلاحيات، حدود، موافقة إنسان |
+| Engineering | اتصمم واتبنى بحيث يتراجع؟ | threat model، review، tests، SBOM |
+| Operations | مين ياخد باله، وهنرجع إزاي؟ | logs، alerts، incident plan، backups متجربة |
+
+**تستخدمها إزاي.** ارسم الـ data flow بتاع السيستم، علّم كل trust boundary، واكتب قدام كل صف الـ control ومين مسؤول عنه. أي خانة فاضية دي finding.
+
 ## ست طبقات
 | الطبقة | السؤال | الأداة |
 | Data | جاية منين؟ | hash, signature, قايمة sources |
