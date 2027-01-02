@@ -65,6 +65,21 @@ ipcMain.handle('secret', (event, op, key, value) => {
   return null
 })
 
+// Google sign-in happens in the browser, which returns to this address (src/lib/googleSignIn.ts). Kept until the page asks.
+const RETURN = 'io.github.abdhkamal92.hwsechub'
+let authUrl = null
+ipcMain.handle('auth-url', (event) => { if (!fromApp(event)) throw new Error('Refused'); const url = authUrl; authUrl = null; return url })
+app.on('open-url', (event, url) => {
+  event.preventDefault()
+  if (!url.startsWith(`${RETURN}://auth`)) return
+  authUrl = url
+  if (!app.isReady()) return
+  const w = BrowserWindow.getAllWindows()[0]
+  if (!w) return createWindow()
+  w.show(); w.focus()
+  w.webContents.send('auth-url')
+})
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1280, height: 860, minWidth: 380, minHeight: 560, backgroundColor: '#181516', show: false,
@@ -89,6 +104,7 @@ function installMenu() {
 if (!app.requestSingleInstanceLock()) app.quit()
 else app.whenReady().then(() => {
   protocol.handle('app', serve)
+  if (app.isPackaged && process.platform === 'darwin') app.setAsDefaultProtocolClient(RETURN)
   const allowed = new Set(['fullscreen', 'clipboard-sanitized-write'])
   session.defaultSession.setPermissionRequestHandler((_contents, permission, done) => done(allowed.has(permission)))
   installMenu()

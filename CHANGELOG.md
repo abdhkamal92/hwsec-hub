@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0 — sign in with Google
+- "Continue with Google" in Settings, on the website, the phone and the Mac. It opens the account you already have, and no other Google account can get in. The password still works.
+- You stay signed in on each device until you sign out there.
+
 ## 0.18.0 — every Academy lesson has its video
 - Eleven new videos. Secure engineering: security by design, DevSecOps, the software supply chain, penetration testing, monitoring and incident response. AI: backdoors, model extraction, what a model remembers, RAG, agents and MCP, testing AI systems.
 - Six older videos are longer. Key life: device identity, updates over the air and certificate rotation. ML-KEM: its sister for signatures, ML-DSA. Isolation: data at rest and key hierarchies. The AI lessons start from zero.

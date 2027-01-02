@@ -1,15 +1,16 @@
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+export const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
+export const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
 let client: SupabaseClient | null = null
-export const supabaseConfigured = Boolean(url && anon)
+export const supabaseConfigured = Boolean(supabaseUrl && supabaseKey)
 
 export function getSupabase(): SupabaseClient | null {
   if (!supabaseConfigured) return null
-  if (!client) client = createClient(url!, anon!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
+  // The address is read in googleSignIn.ts: the router owns the part after #.
+  if (!client) client = createClient(supabaseUrl!, supabaseKey!, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce', detectSessionInUrl: false } })
   return client
 }
 

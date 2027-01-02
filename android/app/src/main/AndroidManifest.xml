@@ -40,6 +40,14 @@
                 <data android:mimeType="application/pdf" />
             </intent-filter>
 
+            <!-- Back from Google sign-in in the browser (src/lib/googleSignIn.ts) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="io.github.abdhkamal92.hwsechub" android:host="auth" />
+            </intent-filter>
+
         </activity>
 
         <receiver
