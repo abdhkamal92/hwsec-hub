@@ -213,7 +213,7 @@
    "id": "d5",
    "say": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي DP-SGD.",
    "en": "It is done by clipping the influence of each example and adding calibrated noise during training: DP-SGD.",
-   "speak": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي DP-إس جي دي."
+   "speak": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي دي بي إس جي دي."
   },
   {
    "id": "d6",

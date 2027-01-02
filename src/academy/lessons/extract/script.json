@@ -99,7 +99,7 @@
   },
   {
    "id": "e4",
-   "say": "تلات أسئلة، والموديل بقى عندك بالظبط. ده حل معادلات، زي أولى هندسة.",
+   "say": "تلات أسئلة، والموديل بقى عندك بالظبط. ده حل معادلات، زي اللي في سنة أولى هندسة.",
    "en": "Three questions and you own the model exactly. It is solving equations, first-year engineering."
   },
   {
@@ -134,7 +134,7 @@
   },
   {
    "id": "n5",
-   "say": "النسخة مش لازم تبقى مطابقة. كفاية إنها تأدي نفس الشغل تقريبًا.",
+   "say": "النسخة مش لازم تبقى مطابقة. كفاية إنها تعمل نفس الشغل تقريبًا.",
    "en": "The copy need not be identical. It is enough that it does roughly the same job."
   },
   {
@@ -176,7 +176,8 @@
   {
    "id": "l1",
    "say": "وفي ال LLMs؟ نسخ الموديل كله من الإجابات صعب جدًا، بس ممكن تتسرب أجزاء.",
-   "en": "In language models, copying the whole model from its answers is very hard, but parts can leak."
+   "en": "In language models, copying the whole model from its answers is very hard, but parts can leak.",
+   "speak": "وفي ال إل إل إمز؟ نسخ الموديل كله من الإجابات صعب جدًا، بس ممكن تتسرب أجزاء."
   },
   {
    "id": "l2",
