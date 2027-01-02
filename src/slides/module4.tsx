@@ -170,14 +170,15 @@ function Canary() {
 const Skip = () => (
   <Split cols="540px minmax(0, 1fr)" gap={30}>
     <Stack center><Code size={17}>{`status = FAIL;        // 0x3CA5965A
-if (verify() == OK) { // 0xC35A69A5
+status = verify();    // 0xC35A69A5
+if (status == OK) {
   wait_random();
   if (verify() == OK)
-    status = OK;
+    start(); // the only way
 }
-if (status != OK) lock();
-start();`}</Code></Stack>
-    <Stack center><Points size={20} gap={16} items={[<><b>Default is refusal.</b> A skipped assignment leaves FAIL.</>, <><b>The two constants differ in all 32 bits.</b> A cleared or stuck register matches neither.</>, <><b>Random delay.</b> A second pulse at a fixed distance usually misses.</>, <><b>State machines:</b> Hamming distance of at least three between states, unused codes go to alarm. Tell synthesis to keep them.</>, <><b>Check the compiled code.</b> A compiler may merge the two calls.</>]} /></Stack>
+lock();
+for (;;) ;  // lock() skipped?`}</Code></Stack>
+    <Stack center><Points size={20} gap={16} items={[<><b>Default is refusal.</b> A skipped assignment leaves FAIL, and only two passed checks reach start().</>, <><b>The two constants differ in all 32 bits.</b> A cleared or stuck register matches neither.</>, <><b>Random delay.</b> A second pulse at a fixed distance usually misses.</>, <><b>State machines:</b> Hamming distance of at least three between states, unused codes go to alarm. Tell synthesis to keep them.</>, <><b>Check the compiled code.</b> A compiler may merge the two calls.</>]} /></Stack>
   </Split>
 )
 function FaultCalc() {
@@ -394,7 +395,7 @@ const slides: Slide[] = [
   { id: 'coupling', lesson: '4.1', title: 'Two neighbouring share wires compute the secret for the attacker', notes: 'The number of pairs grows with the square of the wire count, so the rule must be structural: place the domains apart instead of checking pairs by hand.', Body: Coupling },
   { id: 'layers', lesson: '4.2', title: 'Fault defence is four layers, and none is enough', notes: 'Click each layer and ask which fault goes around it. An attacker works just below every threshold.', refs: ['barenghi'], Body: Layers4 },
   { id: 'canary', lesson: '4.2', title: 'A canary path fails before the real one does', notes: 'Raise the delay slowly. The canary fails at 1.11, the real path at 1.25. A false alarm in the field is a product return, so the margin has to survive ageing and the slow corner.', Body: Canary },
-  { id: 'skip', lesson: '4.2', title: 'Write the check so that one skipped instruction refuses', notes: 'Cover each protection in turn and ask what a single skipped instruction does then. Read the compiled assembly: the compiler does not know that the second call is deliberate.', Body: Skip },
+  { id: 'skip', lesson: '4.2', title: 'Write the check so that one skipped instruction refuses', notes: 'Cover each protection in turn and ask what a single skipped instruction does then. Compare with a last line “if (status != OK) lock(); start();”: one skipped branch starts the chip. Read the compiled assembly: the compiler does not know that the second call is deliberate.', Body: Skip },
   { id: 'faultcalc', lesson: '4.2', title: 'Independent checks multiply small probabilities', notes: 'Set two checks and a low probability to see years; then set one check to see seconds. Independence is the assumption that does the work.', refs: ['barenghi'], Body: FaultCalc },
   { id: 'counter', lesson: '4.2', title: 'A persistent counter turns attempts into a budget', notes: 'With a limit of 20 the chance against a single check is about one percent. Without a limit the same attacker needs only patience.', Body: Counter },
   { id: 'faulttable', lesson: '4.2', title: 'No sensor covers all ways of injecting a fault', notes: 'Click the cells. The bottom two rows are yellow everywhere: code and counters help against all four, but stop none completely.', refs: ['barenghi'], Body: FaultTable },

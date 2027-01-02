@@ -26,7 +26,7 @@ Why not simply AES for each block (ECB)? Equal content gives equal ciphertext, a
 For a memory of 1 GB with 64-byte lines there are 2^{24} lines. With a tree of arity 8 there are 8 levels. A cache for the upper levels reduces the average cost considerably, but the worst case remains, and matters for real-time systems.
 
 ## A trap with key lengths
-Two independent encryptions with 64-bit keys do not give 128 bits. With one known pair of plaintext and ciphertext, compute all 2^{64} encryptions from the front, all 2^{64} decryptions from the back, and look for a match. The effort is 2 × 2^{64} = 2^{65} operations, plus a huge table. This *meet in the middle* is why double DES was never used, and why a home-made combination of ciphers needs an analysis.
+Two independent encryptions with 64-bit keys do not give 128 bits. With two or three known pairs of plaintext and ciphertext, compute all 2^{64} encryptions from the front, all 2^{64} decryptions from the back, and look for a match. The effort is 2 × 2^{64} = 2^{65} operations, plus a huge table. This *meet in the middle* is why double DES was never used, and why a home-made combination of ciphers needs an analysis.
 
 The same applies if the halves of a key can be *checked separately*: the sum of the efforts counts, not the product.
 

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { UpdateBanner } from './components/UpdatePanel'
-import { BookOpen, Bot, Clapperboard, FlaskConical, GraduationCap, Home, Library, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
+import { BookOpen, Bot, Clapperboard, FlaskConical, GraduationCap, Home, Library, LogIn, Menu, Moon, Newspaper, Search, Settings, Sun, Target, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useCloudSync, useSyncStatus } from './lib/cloud'
@@ -81,10 +81,21 @@ function Brand() {
   )
 }
 
+/** Sync state; signed out, it is the way to the sign-in form, which is the first box in Settings. */
+function SyncLink() {
+  const { state } = useSyncStatus()
+  const off = state === 'off'
+  return (
+    <Link to="/settings" className={off ? 'btn-primary w-full justify-start' : 'flex items-center gap-2 px-1 hover:text-ink-200'}>
+      {off ? <LogIn size={15} /> : <span className={`h-2 w-2 rounded-full ${state === 'offline' ? 'bg-amber-400' : state === 'error' ? 'bg-rose-400' : 'bg-emerald-400'}`} />}
+      {{ off: 'Sign in to sync', offline: 'Offline, will sync later', error: 'Sync problem, see Settings', syncing: 'Syncing…', ok: 'Synced' }[state]}
+    </Link>
+  )
+}
+
 function Shell() {
   useCloudSync()
   useWidgetSync()
-  const sync = useSyncStatus()
   const [theme, setTheme] = useTheme()
   const [drawer, setDrawer] = useState(false)
   const [search, setSearch] = useState(false)
@@ -113,7 +124,7 @@ function Shell() {
         <nav className="mt-4 flex-1 space-y-1">{NAV.map(link)}</nav>
         <div className="space-y-2 border-t border-white/[.06] pt-3 text-xs text-ink-400">
           <button className="btn-ghost w-full justify-start" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />} {theme === 'dark' ? 'Light' : 'Dark'} theme</button>
-          <div className="flex items-center gap-2 px-1"><span className={`h-2 w-2 rounded-full ${sync.state === 'off' || sync.state === 'offline' ? 'bg-amber-400' : sync.state === 'error' ? 'bg-rose-400' : 'bg-emerald-400'}`} />{{ off: 'Only on this device', offline: 'Offline, will sync later', error: 'Sync problem, see Settings', syncing: 'Syncing…', ok: 'Synced' }[sync.state]}</div>
+          <SyncLink />
         </div>
       </aside>
 
@@ -132,6 +143,7 @@ function Shell() {
               <div className="flex justify-end"><button className="btn-ghost px-2" onClick={() => setDrawer(false)} aria-label="Close menu"><X size={18} /></button></div>
               <nav className="mt-2 space-y-1">{NAV.map(link)}</nav>
               <button className="btn-ghost mt-4 w-full" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />} Theme</button>
+              <div className="mt-3 text-xs text-ink-400"><SyncLink /></div>
             </motion.div>
           </motion.div>
         )}

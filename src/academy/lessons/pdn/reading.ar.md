@@ -20,7 +20,7 @@
 الـ LDO غالبًا واخد أكبر من حقه. في الـ linear regulator، تيار الدخول بيساوي تيار الخروج زائد ثابت. اللي بيعمله filter هو الجزء السريع.
 
 ## الـ Substrate والحرارة والأسلاك
-العزل في deep n-well و guard rings بيقطع سكة الـ substrate. وتوصيلهم مهم: guard ring متوصل بالـ noisy ground بيحقن بدل ما يحمي. والأسلاك الطويلة المتوازية بيحصل بينها coupling مباشر. اعمل shield للـ secret buses بـ quiet ground، أو حط جنبها redundancy، مش الـ pads.
+العزل في deep n-well و guard rings بيقطع سكة الـ substrate. وتوصيلهم مهم: guard ring متوصل بالـ noisy ground بيحقن بدل ما يحمي. والأسلاك الطويلة المتوازية بيحصل بينها coupling مباشر. اعمل shield للـ secret buses بـ quiet ground، وابعدها عن الـ pads.
 
 ## الـ Twin rails
 الـ Dual-rail logic مع precharge بيقلّب سلك واحد بالظبط من اتنين كل cycle، مهما كانت الـ data. التيار ثابت لو السلكين ليهم نفس الـ capacitance. mismatch يساوي 5 % بينهم بيسيب 5 % من الإشارة الأصلية، يعني 400 ضعف traces، مش ما لا نهاية. الـ routing لازم يبقى matched زي الـ differential pair، لآلاف الـ nets. والـ area بتتضاعف تقريبًا أو أكتر. عشان كده الـ masking منتشر أكتر في الـ digital logic.

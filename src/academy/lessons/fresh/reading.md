@@ -37,7 +37,7 @@ Three fixes: a hardware source that is ready before any key generation, a genera
 | Replay window | none | none | the tolerance |
 | Typical failure | predictable or reused nonce | counter goes back after a reset | clock changed by the attacker |
 
-**Counters in practice.** Flash wears out, so reserve in blocks. At boot, write `limit = stored + 1000`, then use numbers below the limit from RAM. After a power loss you skip up to 1,000 numbers and never repeat one. With a 32-bit counter and one message a second, even with a reset every hour you have more than 30 years.
+**Counters in practice.** Flash wears out, so reserve in blocks. At boot, write `limit = stored + 1000`, then use numbers below the limit from RAM. After a power loss you skip up to 1,000 numbers and never repeat one. With a 32-bit counter and one message a second, even with a reset every hour the counter lasts about 100 years.
 
 **Nonces in practice.** 128 random bits. Store each issued nonce with its expiry time, delete it at first use *whatever the result*, and never let the device choose both sides of the freshness.
 

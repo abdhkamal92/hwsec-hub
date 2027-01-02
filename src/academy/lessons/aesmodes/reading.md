@@ -8,13 +8,13 @@ AES with a fixed key maps 128-bit blocks to 128-bit blocks, one to one. That is 
 | CBC | yes | no | decryption only | the IV is predictable, or padding errors are visible |
 | CTR | yes | no | yes | a counter block repeats |
 | GCM | yes | yes | yes | a nonce repeats, or tags are cut short |
-| XTS | per sector | no | yes | you need integrity |
+| XTS | yes, except over time at the same place | no | yes | you need integrity |
 | GCM-SIV | yes | yes | yes, in two passes | only reveals equal messages when a nonce repeats |
 
 ## Inside one round
 SubBytes is the only non-linear step: an inversion in GF(2^{8}) followed by an affine map. ShiftRows and MixColumns spread changes, and after two rounds every output byte depends on every input byte. AddRoundKey brings in the key. AES-128 has 10 rounds, AES-256 has 14.
 
-For a designer the S-box is the main decision. A look-up table is fast and big. A tower-field implementation (Canright's is the classic) needs roughly 115 to 250 gate equivalents per S-box depending on how you count and optimise, and it is the natural starting point for masking.
+For a designer the S-box is the main decision. A look-up table is fast and big. A tower-field implementation (Canright's is the classic) needs roughly 200 to 250 gate equivalents per S-box (the smallest known circuits use about 115 logic gates, and an XOR counts for more than one gate equivalent), and it is the natural starting point for masking.
 
 | Architecture | S-boxes | Cycles per block | Typical use |
 | Byte-serial | 1 | about 160 to 230 | RFID, tiny sensors |

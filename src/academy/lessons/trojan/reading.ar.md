@@ -14,8 +14,8 @@
 الـ Trojan ليه trigger و payload. الـ trigger بيتختار بحيث الاختبارات ما توصلوش. خد comparator على 64 bits من الـ data. الـ random test vector بيصيبه باحتمال 2^{−64}. بسرعة 10^{9} vectors في الثانية:
 
 ```
-2^64 / 10^9 = 1.84 x 10^10 s  =  585 years on average to try them all
-half of that for an even chance:  about 290 years, and 63 % after 585
+2^64 / 10^9 = 1.84 x 10^10 s  =  585 years for 2^64 vectors
+even chance of a hit after about 405 years, and 63 % after 585
 ```
 
 الـ trigger بيكلف حوالي 64 XNOR gates و AND tree، يعني يمكن مية gate في تصميم فيه مية مليون. والـ sequential trigger، اللي محتاج كذا حدث بالترتيب، أندر كمان.

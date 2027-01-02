@@ -116,7 +116,7 @@ function Sign() {
       <Range label="Attacker controls the server for (hours)" value={hrs} min={1} max={12} onChange={setH} />
       <Range label="Daily limit (signatures)" value={per} min={300} max={2000} step={100} onChange={setPer} />
       <Btn on={lim} onClick={() => set(!lim)}>{lim ? 'Rate limit: on' : 'Rate limit: off'}</Btn></>}>
-      <Num label="Worst-case signatures" value={(lim ? capped : free).toLocaleString('en')} t={lim ? 'gold' : 'red'} sub={lim ? 'at most two daily allowances around midnight' : `${hrs} h × 3,600 × 1,000 per second`} />
+      <Num label="Worst-case signatures" value={(lim ? capped : free).toLocaleString('en')} t={lim ? 'gold' : 'red'} sub={lim ? (hrs > 2 ? 'at most two daily allowances around midnight' : 'one daily allowance') : `${hrs} h × 3,600 × 1,000 per second`} />
       <Key>An HSM stops copying a key, not using it. Invented exercise numbers: normal load 300 a day, peak 450.</Key>
     </Side>
   )
@@ -266,6 +266,7 @@ const refs: Deck['refs'] = {
   tpm: { short: 'TCG TPM 2.0', text: 'Trusted Computing Group: TPM 2.0 Library specification.', url: 'https://trustedcomputinggroup.org/resource/tpm-library-specification/' },
   faultpm: { short: 'faulTPM 2023', text: 'faulTPM: Exposing AMD fTPMs’ deepest secrets. arXiv 2304.14717.', url: 'https://arxiv.org/abs/2304.14717' },
   cmvp: { short: 'FIPS 140-3', text: 'NIST Cryptographic Module Validation Program (FIPS 140-3).', url: 'https://csrc.nist.gov/projects/cryptographic-module-validation-program' },
+  cc: { short: 'Common Criteria', text: 'Common Criteria for Information Technology Security Evaluation, CC:2022.', url: 'https://www.commoncriteriaportal.org/cc/index.cfm' },
   shamir: { short: 'Shamir 1979', text: 'A. Shamir. How to Share a Secret. Communications of the ACM.', url: 'https://dl.acm.org/doi/10.1145/359168.359176' },
   eucleak: { short: 'EUCLEAK 2024', text: 'EUCLEAK: side-channel attack on the YubiKey 5 series. IACR ePrint 2024/1380.', url: 'https://eprint.iacr.org/2024/1380' },
   keystore: { short: 'Android Keystore', text: 'Android: hardware-backed Keystore.', url: 'https://source.android.com/docs/security/features/keystore' },
@@ -283,30 +284,30 @@ const slides: Slide[] = [
   s('11.1', 'tpm-seal', 'Sealing releases a secret only in the expected state', 'Step through. Sealing couples a secret to the registers, which is what disk encryption tools use.', Seal, 'tpm'),
   s('11.1', 'tpm-forms', 'Four forms of TPM, four different weak spots', 'The same command set can sit on separate silicon or be only software. Ask which one your product has.', Forms, 'tpm', 'faultpm'),
   s('11.1', 'tpm-bus', 'Without a PIN the disk key crosses the board in the clear', 'Toggle the PIN. The chip behaved correctly in both cases, the policy was the weak part.', Bus, 'faultpm'),
-  s('11.1', 'tpm-update', 'Firmware updates break seals, so the policy is a trade-off', 'Compare the two sealing choices. Convenience buys a coarser promise. Take a moment to say which case applies to a product you know, and why.', Update, 'tpm'),
+  s('11.1', 'tpm-update', 'Firmware updates break seals, so the policy is a trade-off', 'Compare the two sealing choices. Convenience buys a coarser promise. Decide before the first update how a broken seal is recovered.', Update, 'tpm'),
   s('11.2', 'hsm-what', 'An HSM serves an organisation and reacts when attacked', 'Both guard keys, but the scale, the speed and the administration are very different.', HsmWhat, 'cmvp'),
-  s('11.2', 'hsm-levels', 'A security level describes the module, not how you use it', 'Click the levels. A level four box with a careless policy is still careless. Take a moment to say which case applies to a product you know, and why.', Levels, 'cmvp'),
+  s('11.2', 'hsm-levels', 'A security level describes the module, not how you use it', 'Click the levels. A level four box with a careless policy is still careless. Ask who may use the key, and how often.', Levels, 'cmvp'),
   s('11.2', 'hsm-wrap', 'Two permitted commands can extract a key', 'This is an interface attack: the cryptography is fine and the rules about what a key may do are not.', Wrap),
   s('11.2', 'hsm-quorum', 'M of N splits the power to use the root key', 'Move both sliders. Secret sharing gives exactly this property: fewer than M shares reveal nothing.', Quorum, 'shamir'),
   s('11.2', 'hsm-sign', 'The common incident is a misused key, not a stolen one', 'Turn the limit off and look at the number. The exercise figures are invented to show the scale.', Sign),
   s('11.2', 'hsm-controls', 'Controls around the box decide what an incident costs', 'The log is the control that matters afterwards, because it says what has to be revoked.', Controls),
   s('11.3', 'se-what', 'A secure element is a computer built to be held by its attacker', 'Click through the parts. The narrow interface is protection too, because few commands can be reviewed well.', SeWhat),
-  s('11.3', 'se-cert', 'A certificate is a precise and limited statement', 'Read the three rows. It names a version, a configuration and the guidance you must follow.', Cert, 'cmvp'),
+  s('11.3', 'se-cert', 'A certificate is a precise and limited statement', 'Read the three rows. It names a version, a configuration and the guidance you must follow.', Cert, 'cc'),
   s('11.3', 'se-eucleak', 'A certified library still leaked a key', 'Step through. The attack needed physical access and skill, so the bar was high, but it was not infinite.', Eucleak, 'eucleak'),
   s('11.3', 'se-fleet', 'The key plan decides what one opened chip is worth', 'Change the plan with the same attacker budget. The exercise numbers are invented.', Fleet),
   s('11.3', 'se-answer', 'Never let the element answer with a plain yes', 'An element on an open bus can be replaced by a wire that always agrees. Return something the system needs.', Answer),
-  s('11.3', 'se-pay', 'In a phone the confirmation must reach the element by a trusted path', 'Malware with full rights still gets no key, but it can try to trigger a payment. Take a moment to say which case applies to a product you know, and why.', Pay, 'keystore'),
+  s('11.3', 'se-pay', 'In a phone the confirmation must reach the element by a trusted path', 'Malware with full rights still gets no key, but it can try to trigger a payment. So the user must see the amount on a screen that malware cannot draw on.', Pay, 'keystore'),
   s('11.4', 'tee-what', 'A TEE removes the operating system from what you must trust', 'Toggle it. The idea is simple: the processor itself refuses the access, whoever asks.', TeeWhat, 'cca'),
-  s('11.4', 'tee-three', 'The designs trend from small enclaves to whole virtual machines', 'A small unit means less trusted code but more work splitting programs. Take a moment to say which case applies to a product you know, and why.', Three, 'cca'),
+  s('11.4', 'tee-three', 'The designs trend from small enclaves to whole virtual machines', 'A small unit means less trusted code but more work splitting programs. With a whole virtual machine, its operating system becomes trusted code.', Three, 'cca'),
   s('11.4', 'tee-ns', 'TrustZone isolation is only as good as every block that checks one bit', 'This is the slide an RTL team should remember: one forgotten check in one peripheral is enough.', Ns, 'cca'),
-  s('11.4', 'tee-os', 'The operating system is still a very strong attacker', 'It cannot read the memory, but it decides when and how the protected code runs. Take a moment to say which case applies to a product you know, and why.', OsAttack),
+  s('11.4', 'tee-os', 'The operating system is still a very strong attacker', 'It cannot read the memory, but it decides when and how the protected code runs. Page faults and scheduling can therefore leak what the code does.', OsAttack),
   s('11.4', 'tee-pages', 'Page faults reveal what a secret-dependent search touched', 'Move the slider and watch the page. Then switch to the oblivious version and see the price.', Pages),
-  s('11.4', 'tee-promise', 'Read each TEE as a contract with limits', 'Click the rows. Anything not promised is yours to solve or to accept. Take a moment to say which case applies to a product you know, and why.', Promise_, 'teefail'),
+  s('11.4', 'tee-promise', 'Read each TEE as a contract with limits', 'Click the rows. Anything not promised is yours to solve or to accept. Physical attacks on the memory bus are often outside the contract.', Promise_, 'teefail'),
   s('11.5', 'att-what', 'Attestation tells a distant server what a device is running', 'Start with the need: identity alone does not tell you whether the software has been changed.', AttWhat, 'rats'),
-  s('11.5', 'att-roles', 'Evidence, endorsements and reference values meet at the verifier', 'Step through the four messages. The relying party sees only the short result. Take a moment to say which case applies to a product you know, and why.', Roles, 'rats'),
+  s('11.5', 'att-roles', 'Evidence, endorsements and reference values meet at the verifier', 'Step through the four messages. The relying party sees only the short result. So the policy lives in one place and can change without touching the device.', Roles, 'rats'),
   s('11.5', 'att-models', 'Passport or background check decides who carries the result', 'A passport needs an expiry date and must be bound to the holder, or it can be lent.', Models, 'rats'),
   s('11.5', 'att-fresh', 'Each freshness method has its own weakness', 'Choose according to what the device has: a trusted clock, or a connection for a round trip.', Fresh, 'rats'),
-  s('11.5', 'att-relay', 'Valid evidence can be relayed unless the session is inside it', 'Toggle the binding. This is the most frequent practical mistake in deployments. Take a moment to say which case applies to a product you know, and why.', Relay, 'rats'),
+  s('11.5', 'att-relay', 'Valid evidence can be relayed unless the session is inside it', 'Toggle the binding. This is the most frequent practical mistake in deployments. Put the public key of the session into the evidence.', Relay, 'rats'),
   s('11.5', 'att-policy', 'Decisions should be staged, not yes or no', 'Click each class. A thousand devices after an update will not all be in one state.', Policy, 'rats'),
   s('11.5', 'att-validity', 'Validity time trades abuse window against verifier load', 'Move the slider between ten minutes and a day. The figures are an invented exercise.', Validity, 'rats'),
   { id: 'cases', title: 'Decide: five design situations', notes: 'Answer first, then read the reason. If you miss one, go back to its lesson through the contents list.', Body: Quiz },

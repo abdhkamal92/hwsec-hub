@@ -8,13 +8,13 @@
 | CBC | آه | لأ | في فك التشفير بس | الـ IV ممكن يتوقع، أو أخطاء الـ padding باينة |
 | CTR | آه | لأ | آه | counter block يتكرر |
 | GCM | آه | آه | آه | nonce يتكرر، أو الـ tags متقصرة |
-| XTS | لكل sector | لأ | آه | تبقى محتاج integrity |
+| XTS | آه، إلا مع الوقت في نفس المكان | لأ | آه | تبقى محتاج integrity |
 | GCM-SIV | آه | آه | آه، على مرتين | لو nonce اتكرر بيكشف بس الرسايل المتساوية |
 
 ## جوه round واحدة
 الـ SubBytes هي الخطوة الوحيدة الـ non-linear: inversion في GF(2^{8}) وبعدها affine map. الـ ShiftRows والـ MixColumns بينشروا التغيير، وبعد round-ين كل output byte معتمد على كل input byte. والـ AddRoundKey بتدخّل الـ key. الـ AES-128 فيه 10 rounds، والـ AES-256 فيه 14.
 
-بالنسبة للمصمم، الـ S-box هي القرار الأساسي. الـ look-up table سريعة وكبيرة. والـ tower-field implementation (بتاعت Canright هي الكلاسيكية) محتاجة تقريبًا من 115 لـ 250 gate equivalents لكل S-box حسب طريقة العد والتحسين، وهي نقطة البداية الطبيعية للـ masking.
+بالنسبة للمصمم، الـ S-box هي القرار الأساسي. الـ look-up table سريعة وكبيرة. والـ tower-field implementation (بتاعت Canright هي الكلاسيكية) محتاجة تقريبًا من 200 لـ 250 gate equivalents لكل S-box (أصغر circuits معروفة فيها حوالي 115 logic gate، والـ XOR بيتحسب أكتر من gate equivalent واحد)، وهي نقطة البداية الطبيعية للـ masking.
 
 | Architecture | عدد الـ S-boxes | Cycles لكل block | الاستخدام المعتاد |
 | Byte-serial | 1 | حوالي 160 لـ 230 | RFID، و sensors صغيرة جدًا |

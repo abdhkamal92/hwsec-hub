@@ -20,7 +20,7 @@ Eve must solve 5^{x} ≡ 8 (mod 23). With 22 candidates that is trivial. Real gr
 | 128 bits | 3072 | 256 |
 | 192 bits | 7680 | 384 |
 
-All three columns fall to a large quantum computer, which is the subject of module 10.
+Both columns fall to a large quantum computer, which is the subject of module 10.
 
 ## RSA, worked
 p = 61, q = 53, n = 3233, λ(n) = lcm(60, 52) = 780. Choose e = 17. Then d = 413, since 17 × 413 = 7021 = 9 × 780 + 1.

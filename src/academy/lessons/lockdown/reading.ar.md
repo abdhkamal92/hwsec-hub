@@ -22,15 +22,16 @@
 ## كود بيعيش بعد skip واحد
 ```
 status = FAIL;                      // 0x3CA5965A
-if (verify() == OK) {               // OK = 0xC35A69A5
+status = verify();                  // OK = 0xC35A69A5
+if (status == OK) {
     wait_random();
-    if (verify() == OK) status = OK;
+    if (verify() == OK) start();    // the only way to start
 }
-if (status != OK) lock();
-start();
+lock();
+for (;;) ;                          // if lock() itself is skipped
 ```
 
-- الوضع الافتراضي هو الرفض. أي error أو assignment متفوّت بيسيب FAIL.
+- الوضع الافتراضي هو الرفض. assignment متفوّت بيسيب FAIL، وأي سكة ما عدّتش من المراجعتين بتنتهي عند `lock()`. أوعى تكتب `if (status != OK) lock(); start();`: لو الـ branch ده لوحده اتفوّت، الـ chip هيشتغل.
 - الـ constants الاتنين مختلفين في الـ 32 bits كلهم. register عالق أو متصفّر مش بيطابق ولا واحد.
 - المراجعة التانية بتيجي بعد random delay، فـ pulse تانية على مسافة ثابتة غالبًا مش هتصيب.
 

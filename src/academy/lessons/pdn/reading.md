@@ -20,7 +20,7 @@ The third deserves a note. A flying capacitor is charged from the pin, disconnec
 An LDO is often overrated. In a linear regulator, the input current equals the output current plus a constant. What it filters is the fast part.
 
 ## Substrate, temperature and wires
-Isolation in a deep n-well and guard rings break the substrate path. Their connection matters: a guard ring tied to the noisy ground injects instead of protecting. Long parallel wires couple directly. Shield secret buses with quiet ground, or place redundancy next to them, not the pads.
+Isolation in a deep n-well and guard rings break the substrate path. Their connection matters: a guard ring tied to the noisy ground injects instead of protecting. Long parallel wires couple directly. Shield secret buses with quiet ground, and keep them away from the pads.
 
 ## Twin rails
 Dual-rail logic with precharge switches exactly one of two wires per cycle, whatever the data are. The current is constant if both wires have the same capacitance. A mismatch of 5 % between them leaves 5 % of the original signal, hence 400 times more traces, not infinity. The routing must be matched like a differential pair, for thousands of nets. The area roughly doubles or more. This is why masking is more popular for digital logic.
