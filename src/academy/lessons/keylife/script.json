@@ -65,6 +65,32 @@
    "en": "The HSM also counts. We agreed on a million chips, so a million certificates. An extra chip has no identity."
   },
   {
+   "id": "iot1",
+   "say": "وجهاز IoT محتاج حاجة كمان: يعرف يثبت هو مين للسيرفر على الإنترنت.",
+   "en": "An IoT device needs one more thing: to prove to a server on the internet who it is.",
+   "speak": "وجهاز آي أو تي محتاج حاجة كمان: يعرف يثبت هو مين للسيرفر على الإنترنت."
+  },
+  {
+   "id": "iot2",
+   "say": "الخطوة دي اسمها provisioning: ندي الجهاز هويته وإعداداته قبل ما يشتغل.",
+   "en": "This step is called provisioning: giving the device its identity and settings before it works."
+  },
+  {
+   "id": "iot3",
+   "say": "شهادة المصنع هوية طويلة العمر، بتقول إن القطعة أصلية. زي شهادة الميلاد.",
+   "en": "The factory certificate is a long-lived identity saying the part is genuine, like a birth certificate."
+  },
+  {
+   "id": "iot4",
+   "say": "وأول ما يتركب، ياخد من صاحبه شهادة تشغيل، عمرها أقصر ونقدر نغيرها.",
+   "en": "When it is installed, its owner gives it an operational certificate, shorter-lived and replaceable."
+  },
+  {
+   "id": "iot5",
+   "say": "والغلطة المشهورة: كلمة سر واحدة في كل الأجهزة. واحد يعرفها، يدخل عليهم كلهم.",
+   "en": "The famous mistake: one password in every device. Whoever learns it gets into all of them."
+  },
+  {
    "id": "lad1",
    "say": "المفتاح دخل. دلوقتي قاعدة: متستخدمش المفتاح الأصلي في أي حاجة.",
    "en": "The key is in. Now a rule: never use the original key for anything directly."
@@ -165,6 +191,51 @@
    "en": "The same goes for the version: a counter made of fuses stops a return to an old firmware with a hole."
   },
   {
+   "id": "ota1",
+   "say": "طب نغير الـ firmware ازاي والجهاز متعلق على عمود؟ ده اسمه over the air update، أو OTA.",
+   "en": "How do we change the firmware of a device on a pole? This is an over-the-air update, or OTA.",
+   "speak": "طب نغير الفيرموير ازاي والجهاز متعلق على عمود؟ ده اسمه أوفر ذي إير أبديت، أو أو تي إيه."
+  },
+  {
+   "id": "ota2",
+   "say": "مع الملف بيتبعت manifest: ورقة فيها الإصدار، ونوع الجهاز، والـ hash، وعليها توقيع.",
+   "en": "With the file comes a manifest: a signed note with the version, the device type and the hash.",
+   "speak": "مع الملف بيتبعت مانيفست: ورقة فيها الإصدار، ونوع الجهاز، والهاش، وعليها توقيع."
+  },
+  {
+   "id": "ota3",
+   "say": "الجهاز يتأكد من التوقيع الأول، وبعدين إن الإصدار أجدد، وإنه معمول ليه هو.",
+   "en": "The device checks the signature first, then that the version is newer and meant for it."
+  },
+  {
+   "id": "ota4",
+   "say": "وبيكتب الجديد في slot تاني. لو مقامش، أو الكهربا قطعت، يرجع للقديم اللي شغال.",
+   "en": "It writes the new image to a second slot. If it fails to boot or power drops, it returns to the working one.",
+   "speak": "وبيكتب الجديد في سلوت تاني. لو مقامش، أو الكهربا قطعت، يرجع للقديم اللي شغال."
+  },
+  {
+   "id": "rot1",
+   "say": "وكمان الشهادات ومفاتيح الاتصال ليها عمر. وتغييرها بشكل دوري اسمه rotation.",
+   "en": "Certificates and connection keys also have a lifetime. Changing them regularly is called rotation.",
+   "speak": "وكمان الشهادات ومفاتيح الاتصال ليها عمر. وتغييرها بشكل دوري اسمه روتيشن."
+  },
+  {
+   "id": "rot2",
+   "say": "نعملها على خطوتين: الجديد يتركب ويتجرب، والقديم لسه شغال، وبعدين بس نقفل القديم.",
+   "en": "Do it with an overlap: install and test the new one while the old still works, and only then close the old."
+  },
+  {
+   "id": "rot3",
+   "say": "أما لو الجهاز اتسرق، منستناش. بنلغي شهادته، وده اسمه revocation.",
+   "en": "If a device is stolen we do not wait. We cancel its certificate, which is revocation.",
+   "speak": "أما لو الجهاز اتسرق، منستناش. بنلغي شهادته، وده اسمه ريفوكيشن."
+  },
+  {
+   "id": "rot4",
+   "say": "بس الإلغاء مش سحر: السيرفر لازم يراجع القايمة فعلًا، وإلا الشهادة الملغية تفضل تشتغل.",
+   "en": "But revocation is not magic: the server must really check the list, or the cancelled certificate still works."
+  },
+  {
    "id": "own1",
    "say": "طب لو الجهاز اتباع لحد تاني؟ أسرار صاحبه الأول لازم تختفي، وهوية المصنع تفضل.",
    "en": "And if the device is sold? The first owner's secrets must vanish, and the factory identity must stay."
@@ -256,7 +327,12 @@
   {
    "after": "lad4",
    "q": "The network key leaks from a key ladder. Which other keys fall?",
-   "options": ["All the other keys of the chip", "The root key at the top only", "None of its neighbours", "The storage key next to it"],
+   "options": [
+    "All the other keys of the chip",
+    "The root key at the top only",
+    "None of its neighbours",
+    "The storage key next to it"
+   ],
    "answer": 2,
    "why": "Each rung is derived one way with its own label, so you cannot climb or cross."
   }
@@ -265,7 +341,12 @@
   {
    "id": "a121-1",
    "q": "Why should a chip generate its own key?",
-   "options": ["The key can then be shorter without losing any strength", "Then nobody in the factory ever sees the secret", "The factory can then keep a copy for later repairs", "All the chips of one wafer then share the same key"],
+   "options": [
+    "The key can then be shorter without losing any strength",
+    "Then nobody in the factory ever sees the secret",
+    "The factory can then keep a copy for later repairs",
+    "All the chips of one wafer then share the same key"
+   ],
    "answer": [
     1
    ],
@@ -274,7 +355,12 @@
   {
    "id": "a121-2",
    "q": "The lifecycle state is stored as one bit. What is the risk?",
-   "options": ["The bit uses more power in one state than in the other", "One glitch can move the chip back to an open stage", "The software cannot read a single bit from the fuses", "The stage can no longer be moved forward by the factory"],
+   "options": [
+    "The bit uses more power in one state than in the other",
+    "One glitch can move the chip back to an open stage",
+    "The software cannot read a single bit from the fuses",
+    "The stage can no longer be moved forward by the factory"
+   ],
    "answer": [
     1
    ],
@@ -283,7 +369,12 @@
   {
    "id": "a121-3",
    "q": "A boot-signing key leaks after a million devices were sold. What must the design already have?",
-   "options": ["A second slot and a fuse to cancel the first key", "A server that can block the million devices one by one", "A debug port through which the new key can be written", "A longer key, so that the leaked one is of no use"],
+   "options": [
+    "A second slot and a fuse to cancel the first key",
+    "A server that can block the million devices one by one",
+    "A debug port through which the new key can be written",
+    "A longer key, so that the leaked one is of no use"
+   ],
    "answer": [
     0
    ],
@@ -292,7 +383,12 @@
   {
    "id": "a121-4",
    "q": "What is crypto erase?",
-   "options": ["Overwriting the whole disk several times", "Erasing only the key that encrypts everything", "Destroying the chip with a high voltage", "Formatting the disk and starting again"],
+   "options": [
+    "Overwriting the whole disk several times",
+    "Erasing only the key that encrypts everything",
+    "Destroying the chip with a high voltage",
+    "Formatting the disk and starting again"
+   ],
    "answer": [
     1
    ],
@@ -301,11 +397,44 @@
   {
    "id": "a121-5",
    "q": "How does an HSM at the factory limit overproduction?",
-   "options": ["It records every chip that leaves the building", "It issues only the agreed number of certificates", "It slows the production line at the right time", "It tests the chips and rejects the extra ones"],
+   "options": [
+    "It records every chip that leaves the building",
+    "It issues only the agreed number of certificates",
+    "It slows the production line at the right time",
+    "It tests the chips and rejects the extra ones"
+   ],
    "answer": [
     1
    ],
    "why": "Extra chips have no valid identity."
+  },
+  {
+   "id": "a121-iot1",
+   "q": "An update is correctly signed but older than the installed firmware. What should the device do?",
+   "options": [
+    "Install it, because the signature proves who made it",
+    "Refuse it, because an old version may have a known hole",
+    "Install it into the second slot and run both versions",
+    "Ask the server to sign the same file a second time"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A signature proves origin, not freshness. The version counter blocks rollback."
+  },
+  {
+   "id": "a121-iot2",
+   "q": "Why rotate a device certificate with an overlap?",
+   "options": [
+    "So a failed new certificate does not lock the device out",
+    "So that the server can skip checking the old certificate",
+    "So that both certificates can share one private key",
+    "So a revoked certificate stays usable for longer"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Install and test the new one first, then retire the old one."
   }
  ]
 }

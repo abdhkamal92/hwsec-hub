@@ -228,6 +228,43 @@
    "en": "So when you review a table, do not only ask who reads the secret. Ask who can write to the code that reads it."
   },
   {
+   "id": "ds1",
+   "say": "ونفس السؤال ينفع للداتا كلها، مش بس جوه الشريحة. الداتا ليها تلات حالات: متخزنة، ومسافرة، وبتُستخدم.",
+   "en": "The same question applies to all data, not only inside the chip. Data has three states: stored, travelling, and in use."
+  },
+  {
+   "id": "ds2",
+   "say": "encryption at rest يعني اللي متخزن على الديسك أو ال flash متشفر. لو الجهاز اتسرق، الحرامي ياخد كلام ملخبط.",
+   "en": "Encryption at rest means what sits on disk or flash is encrypted. If the device is stolen, the thief gets noise."
+  },
+  {
+   "id": "ds3",
+   "say": "بس البرنامج المسموح له بيقرا الداتا عادي. فلو البرنامج نفسه اتخترق، التشفير ده مش هيمنعه.",
+   "en": "But the permitted program reads the data normally. If that program is broken into, this encryption does not stop it."
+  },
+  {
+   "id": "ds4",
+   "say": "والمفتاح فين؟ كل ملف بمفتاح داتا اسمه DEK، والـ DEK نفسه متشفر بمفتاح أكبر اسمه KEK.",
+   "en": "And where is the key? Each file has a data key, the DEK, and the DEK itself is encrypted by a bigger key, the KEK.",
+   "speak": "والمفتاح فين؟ كل ملف بمفتاح داتا اسمه دي إي كيه، والـ دي إي كيه نفسه متشفر بمفتاح أكبر اسمه كيه إي كيه."
+  },
+  {
+   "id": "ds5",
+   "say": "ال KEK قاعد في حتة محمية: secure element أو خدمة مفاتيح. ولو مسحته، كل اللي تحته بقى مستحيل يتقري.",
+   "en": "The KEK lives somewhere protected: a secure element or a key service. Destroy it and everything under it becomes unreadable.",
+   "speak": "ال كيه إي كيه قاعد في حتة محمية: secure element أو خدمة مفاتيح. ولو مسحته، كل اللي تحته بقى مستحيل يتقري."
+  },
+  {
+   "id": "ds6",
+   "say": "والعزل: مشروعين على نفس الجهاز، كل واحد بمفتاحه، ومع كل قراية نسأل: إنت صاحب الداتا دي؟",
+   "en": "And isolation: two projects on one machine, each with its own key, and every read asks: are you the owner of this data?"
+  },
+  {
+   "id": "ds7",
+   "say": "وافتكر إن ال backup وال log نسخة من الداتا. لو مش محميين، العزل كله ملوش لازمة.",
+   "en": "And remember that backups and logs are copies of the data. Unprotected, they undo all the isolation."
+  },
+  {
    "id": "recap1",
    "say": "نلخص. حماية ال processor لوحدها مش كفاية. كل ساكن على ال bus محتاج بطاقة، وحارس.",
    "en": "To sum up: protecting the processor alone is not enough. Every resident on the bus needs a badge and a guard."
@@ -260,7 +297,12 @@
   {
    "after": "dep3",
    "q": "Ordinary code programs a DMA channel. Which badge should the channel's requests carry?",
-   "options": ["The badge of the manager of the bus", "The badge of the code that programmed it", "The badge of the device it writes to", "No badge at all, since it is hardware"],
+   "options": [
+    "The badge of the manager of the bus",
+    "The badge of the code that programmed it",
+    "The badge of the device it writes to",
+    "No badge at all, since it is hardware"
+   ],
    "answer": 1,
    "why": "Otherwise the DMA uses its own power for somebody else's request."
   }
@@ -269,7 +311,12 @@
   {
    "id": "a122-1",
    "q": "What is aliasing in a memory map?",
-   "options": ["Two chips on the board that have received the same name by mistake", "One memory reachable at two addresses, with a guard on only one", "One guard that protects two memories with the same set of rules", "A copy of the memory that is kept in case the original one fails"],
+   "options": [
+    "Two chips on the board that have received the same name by mistake",
+    "One memory reachable at two addresses, with a guard on only one",
+    "One guard that protects two memories with the same set of rules",
+    "A copy of the memory that is kept in case the original one fails"
+   ],
    "answer": [
     1
    ],
@@ -278,7 +325,12 @@
   {
    "id": "a122-2",
    "q": "Why does a firewall need a lock bit?",
-   "options": ["So that the rules survive a loss of power", "So later software cannot change the rules", "So that two firewalls cannot be active at once", "So that the bus does not wait for the rules"],
+   "options": [
+    "So that the rules survive a loss of power",
+    "So later software cannot change the rules",
+    "So that two firewalls cannot be active at once",
+    "So that the bus does not wait for the rules"
+   ],
    "answer": [
     1
    ],
@@ -287,7 +339,12 @@
   {
    "id": "a122-3",
    "q": "A key register can be overwritten one byte at a time. Why is that bad?",
-   "options": ["The processor needs four accesses for one word", "The remaining bytes can be guessed one by one", "The register wears out after too many writes", "The other bytes are erased at the same time"],
+   "options": [
+    "The processor needs four accesses for one word",
+    "The remaining bytes can be guessed one by one",
+    "The register wears out after too many writes",
+    "The other bytes are erased at the same time"
+   ],
    "answer": [
     1
    ],
@@ -310,7 +367,12 @@
   {
    "id": "a122-5",
    "q": "What does an IOMMU do?",
-   "options": ["Encrypts the data on its way to the disk", "Limits which memory each device can see", "Assigns an internet address to each device", "Stores the keys that the devices share"],
+   "options": [
+    "Encrypts the data on its way to the disk",
+    "Limits which memory each device can see",
+    "Assigns an internet address to each device",
+    "Stores the keys that the devices share"
+   ],
    "answer": [
     1
    ],

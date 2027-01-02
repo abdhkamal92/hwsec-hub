@@ -78,7 +78,7 @@
   },
   {
    "id": "k1",
-   "say": "نقسم هجمات الخصوصية لتلاتة. الأول: membership inference.",
+   "say": "هجمات الخصوصية تلات أنواع. أول نوع اسمه membership inference.",
    "en": "We split privacy attacks into three. The first: membership inference."
   },
   {
@@ -213,7 +213,7 @@
    "id": "d5",
    "say": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي DP-SGD.",
    "en": "It is done by clipping the influence of each example and adding calibrated noise during training: DP-SGD.",
-   "speak": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي DP-إس جي دي."
+   "speak": "بتتعمل عن طريق قص تأثير كل مثال، وإضافة noise محسوب أثناء التدريب. دي دي بي إس جي دي."
   },
   {
    "id": "d6",

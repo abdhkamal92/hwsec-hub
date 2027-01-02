@@ -1,5 +1,5 @@
 import { C, clamp, type Frame, type Scene, W } from '../../engine'
-import { card, cells, during, flow, gauss, icon, linear, mark, on, plot, recap, rnd, S, says, title, wave } from '../../kit'
+import { stage, card, cells, during, flow, gauss, icon, linear, mark, on, plot, recap, rnd, S, says, title, wave, T, list, table } from '../../kit'
 
 const Q = 3329
 /** The clock of numbers mod q: 0 at the top, q/2 at the bottom. */
@@ -45,4 +45,7 @@ const poly: Scene = S('poly1', 'poly6', 'From LWE to ML', (f) => {
 }, C.blue)
 const end = recap('recap1', 'lab', [['recap1@0.15', 'The secret hides behind small errors', 'everyone else drowns in them', C.red], ['recap2@0.1', 'The bit sits on a clock', 'at one of the two farthest points', C.gold], ['recap2@0.6', 'Reading it is a threshold', 'as in any receiver', C.green]], 'Raise the noise slowly', ['LWE by hand'])
 
-export const scenes: Scene[] = [hook, intro, clk, lwe, grow, hard, key, enc, dec, bud, poly, end]
+const dsaWhat = T('md1', 'md3', 'ML-DSA: signing, not sharing', [['md1@0.5', 'ML-KEM shares a key, ML-DSA signs', C.gold], ['md2@0.5', 'private key signs, public key checks', C.green], ['md3@0.3', 'one changed byte: rejected', C.red]], (f) => flow(f, [['md1@0.3', 'maker signs', 220, 300, 300, 110, C.gold], ['md2@0.3', 'firmware + signature', 640, 300, 360, 110, C.blue], ['md2@0.6', 'device checks', 1060, 300, 300, 110, C.green]], [['md2@0.3', 0, 1], ['md2@0.6', 1, 2]]))
+const dsaHow = T('md4', 'md6', 'Sign, check the size, maybe retry', [['md4@0.6', 'q = 8,380,417', C.blue], ['md5@0.6', 'the mask covers the secret', C.gold], ['md6@0.4', 'too large? throw it away', C.red]], (f) => stage(f, [['md4', () => table(f, 240, 220, [280, 260, 260], 95, [['md4@0.1', ['', 'ML-KEM', 'ML-DSA']], ['md4@0.3', ['per polynomial', '256', '256']], ['md4@0.6', ['q', '3,329', '8,380,417'], C.gold]])], ['md5', () => list(f, 240, 150, 800, [['md5@0.1', 'Random mask', 'new on every try', C.blue], ['md5@0.4', 'Hash the message with it', 'the challenge', C.gold], ['md5@0.7', 'Response = mask + challenge × secret', 'what gets sent', C.green], ['md6@0.3', 'Too large? Start again', 'so the secret does not show', C.red]], { h: 95, gap: 14, num: true })]]))
+const dsaCost = T('md7', 'md8', 'The price, in bytes', [['md7@0.6', 'far larger than ECDSA', C.red], ['md8@0.5', 'checking: no secret, no retry', C.green]], (f) => table(f, 240, 170, [350, 220, 230], 82, [['md7@0.1', ['signature scheme', 'public key', 'signature']], ['md7@0.2', ['ECDSA P-256', '64', '64']], ['md7@0.3', ['ML-DSA-44', '1,312', '2,420'], C.gold], ['md7@0.4', ['ML-DSA-65', '1,952', '3,309']], ['md7@0.5', ['ML-DSA-87', '2,592', '4,627']]]))
+export const scenes: Scene[] = [hook, intro, clk, lwe, grow, hard, key, enc, dec, bud, poly, dsaWhat, dsaHow, dsaCost, end]

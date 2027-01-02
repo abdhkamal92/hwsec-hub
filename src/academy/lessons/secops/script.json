@@ -110,9 +110,8 @@
   },
   {
    "id": "f2",
-   "say": "ال RAM فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول.",
-   "en": "RAM holds processes, keys and connections and is lost at power off, so it is captured first.",
-   "speak": "ال رام فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول."
+   "say": "ذاكرة الجهاز وهو شغال فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول.",
+   "en": "RAM holds processes, keys and connections and is lost at power off, so it is captured first."
   },
   {
    "id": "f3",
@@ -131,7 +130,7 @@
   },
   {
    "id": "t2",
-   "say": "وفيه قوانين بتلزم بالإبلاغ خلال مدة. القانوني لازم يبقى معاك من الأول.",
+   "say": "وساعات القانون بيجبرك تبلغ خلال مدة محددة. فالمحامي لازم يبقى معاك من الأول.",
    "en": "Some laws require notification within a set time, so legal advice is needed from the start."
   },
   {
@@ -191,8 +190,9 @@
   },
   {
    "id": "r2",
-   "say": "التاني: ينفع أقف قد إيه؟ اسمه RTO.",
-   "en": "Second, how long may we be down? This is the RTO."
+   "say": "التاني: مسموح للخدمة تقف قد إيه؟ اسمه RTO.",
+   "en": "Second, how long may we be down? This is the RTO.",
+   "speak": "التاني: مسموح للخدمة تقف قد إيه؟ اسمه آر تي أو."
   },
   {
    "id": "r3",

@@ -18,6 +18,42 @@
    "en": "This is prompt injection, the best known hole in the world of AI, and to this day without a complete cure."
   },
   {
+   "id": "z_llm",
+   "say": "نبدأ من الصفر. ال LLM هو model اتعلم من نصوص كتير حاجة واحدة: يخمن الكلمة اللي جاية.",
+   "en": "Start from zero. An LLM is a model that learned one thing from a lot of text: guess the next word.",
+   "speak": "نبدأ من الصفر. ال إل إل إم هو model اتعلم من نصوص كتير حاجة واحدة: يخمن الكلمة اللي جاية."
+  },
+  {
+   "id": "z_tok",
+   "say": "هو مش بيشوف كلمات بالظبط. النص بيتقطع لحتت صغيرة اسمها tokens، وكل حتة ليها رقم.",
+   "en": "It does not quite see words. Text is cut into small pieces called tokens, each with a number."
+  },
+  {
+   "id": "z_loop",
+   "say": "يخمن token، يضيفه على النص، ويخمن اللي بعده. وكده تتكتب الإجابة حتة حتة.",
+   "en": "It guesses a token, appends it, and guesses the next. That is how an answer is written, piece by piece."
+  },
+  {
+   "id": "z_ctx",
+   "say": "وكل اللي يقدر يبص عليه وهو بيكتب اسمه context window. زي ورقة قدامه بحجم محدود.",
+   "en": "Everything it can look at while writing is called the context window: like one sheet of limited size."
+  },
+  {
+   "id": "z_app",
+   "say": "طب التطبيق فين؟ البرنامج العادي بيجمع الورقة: تعليمات الشركة، وسؤالك، وأي ملفات.",
+   "en": "Where is the application? Ordinary code assembles that sheet: company instructions, your question and any files."
+  },
+  {
+   "id": "z_sys",
+   "say": "تعليمات الشركة اسمها system prompt، ودي نص برضه، مش قفل في الهاردوير.",
+   "en": "The company instructions are the system prompt. It is also just text, not a lock in hardware."
+  },
+  {
+   "id": "z_tool",
+   "say": "ولو التطبيق ادى للموديل tools، الموديل بيكتب طلب، والكود هو اللي بينفذه فعلًا.",
+   "en": "If the application gives the model tools, the model writes a request and the code actually carries it out."
+  },
+  {
    "id": "how1",
    "say": "تعالى نشوف الموديل بيشوف إيه. انت فاكر إن فيه أوامر، وفيه داتا.",
    "en": "Let us see what the model sees. You think there are orders, and there is data."
@@ -62,6 +98,21 @@
    "id": "dir4",
    "say": "والسطر ممكن يبقى أبيض على أبيض. انت مش شايفه، والموديل بيقراه.",
    "en": "And the line may be white on white. You do not see it, and the model reads it."
+  },
+  {
+   "id": "z_jb1",
+   "say": "خلينا نفرق: ال jailbreak هدفه قواعد الأمان بتاعة الموديل نفسه، يخليه يقول اللي المفروض يرفضه.",
+   "en": "Keep them apart: a jailbreak targets the safety rules of the model, to make it say what it should refuse."
+  },
+  {
+   "id": "z_jb2",
+   "say": "وال prompt injection هدفه التطبيق: يخلي الموديل يعمل حاجة غير اللي صاحب التطبيق عايزه.",
+   "en": "Prompt injection targets the application: the model does something other than what its owner wanted."
+  },
+  {
+   "id": "z_jb3",
+   "say": "وتدريب الموديل على الرفض بيقلل النسبة، بس مش ضمان. فالحدود الحقيقية في الصلاحيات.",
+   "en": "Training the model to refuse lowers the rate but is no guarantee. The real limits are the permissions."
   },
   {
    "id": "echo1",
@@ -256,7 +307,12 @@
   {
    "after": "how5",
    "q": "SQL injection has a clean cure. Why does prompt injection not have the same one?",
-   "options": ["Models are too slow to check every word of their input", "Instructions and data reach the model as one stream of text", "Models are newer than databases, so the cure is not yet known to all", "Models store no data, so there is nothing that could be protected"],
+   "options": [
+    "Models are too slow to check every word of their input",
+    "Instructions and data reach the model as one stream of text",
+    "Models are newer than databases, so the cure is not yet known to all",
+    "Models store no data, so there is nothing that could be protected"
+   ],
    "answer": 1,
    "why": "There is no separate channel that the model is guaranteed to respect."
   },
@@ -277,7 +333,12 @@
   {
    "id": "a153-1",
    "q": "What is indirect prompt injection?",
-   "options": ["The user types a forbidden question in another language", "The attack hides in content that the model reads for an innocent user", "Somebody steals the weights and trains a harmful copy of them", "The provider changes the model without telling its customers"],
+   "options": [
+    "The user types a forbidden question in another language",
+    "The attack hides in content that the model reads for an innocent user",
+    "Somebody steals the weights and trains a harmful copy of them",
+    "The provider changes the model without telling its customers"
+   ],
    "answer": [
     1
    ],
@@ -286,7 +347,12 @@
   {
    "id": "a153-2",
    "q": "A filter stops 99 % of injected text. Why is it not enough by itself?",
-   "options": ["The filter makes every answer slower for the users", "An attacker can try again and again at no cost", "The remaining 1 % is made of harmless text only", "The filter has to be trained again for each user"],
+   "options": [
+    "The filter makes every answer slower for the users",
+    "An attacker can try again and again at no cost",
+    "The remaining 1 % is made of harmless text only",
+    "The filter has to be trained again for each user"
+   ],
    "answer": [
     1
    ],
@@ -295,7 +361,12 @@
   {
    "id": "a153-3",
    "q": "Who should decide whether a payment is allowed?",
-   "options": ["The model, after it has been told to be careful", "Ordinary code with fixed rules, outside the model", "The sender of the email that asks for the payment", "A second model that reads the first one's answer"],
+   "options": [
+    "The model, after it has been told to be careful",
+    "Ordinary code with fixed rules, outside the model",
+    "The sender of the email that asks for the payment",
+    "A second model that reads the first one's answer"
+   ],
    "answer": [
     1
    ],
@@ -304,7 +375,12 @@
   {
    "id": "a153-4",
    "q": "Why limit human approvals to a few important steps?",
-   "options": ["People take too long, so the model forgets its task", "Too many requests are approved without reading", "Every approval has to be stored in a log for years", "The model learns from approvals and stops asking"],
+   "options": [
+    "People take too long, so the model forgets its task",
+    "Too many requests are approved without reading",
+    "Every approval has to be stored in a log for years",
+    "The model learns from approvals and stops asking"
+   ],
    "answer": [
     1
    ],

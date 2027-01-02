@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 — every Academy lesson has its video
+- Eleven new videos. Secure engineering: security by design, DevSecOps, the software supply chain, penetration testing, monitoring and incident response. AI: backdoors, model extraction, what a model remembers, RAG, agents and MCP, testing AI systems.
+- Six older videos are longer. Key life: device identity, updates over the air and certificate rotation. ML-KEM: its sister for signatures, ML-DSA. Isolation: data at rest and key hierarchies. The AI lessons start from zero.
+- Three videos corrected: the newest estimate for breaking RSA-2048 (quantum threat), the number of traces an attack needs (leakage before silicon), and which certificates are logged in public (HTTPS).
+
 ## 0.17.0 — magazine articles to read, and course tracking up front
 - Each course and book on the Academy page now shows how many are finished, the time left, the day you last finished one, and the next three with a checkbox, so you can track without opening it.
 - A new list in the Academy with hardware security articles from your IEEE magazines: magazine, issue, page and why to read it, with a checkbox for each. It starts with five articles; three more arrive every two weeks, on the website and in the app, without an update. Home shows the next three. Sign in under Settings to receive them. The PDFs stay on your laptop.

@@ -1,5 +1,5 @@
 import { C, lerp, type Scene } from '../../engine'
-import { bubble, cells, during, worked, icon, type Icon, list, net, on, past, recap, rnd, stage, stopSign, T, title } from '../../kit'
+import { bubble, cells, during, worked, icon, type Icon, list, net, on, past, recap, rnd, stage, stopSign, T, title, flow, table } from '../../kit'
 
 const hook = T('hook', 'hook2', 'What the car saw', [['hook@0.3', 'you see a stop sign', C.green], ['hook@0.6', 'the car saw: speed limit 80', C.red], ['hook2@0.4', 'nobody hacked it. a few stickers', C.gold]], (f) => { stopSign(f, 330, 320, 150, { stickers: past(f, 'hook2') ? 4 : 0 }); icon(f, 'car', 930, 390, 240, C.blue); if (past(f, 'hook@0.55')) { bubble(f, 760, 160, 360, 120, 'speed limit 80', C.red, 'hook@0.55', 'left', 44) } })
 const intro = title('title', 'AI attacks', 'what they are, and where they come from', (f, k) => net(f, 480, 105, 320, 130, [3, 5, 5, 2], C.gold, { r: 11, k }), 112)
@@ -25,4 +25,9 @@ const example = worked([
   ['ex10', 'clock', 'ten minutes on paper', '', 'gold'],
   ['ex11', 'doc', 'pen and paper first', 'then the tools', 'gold'],
 ])
-export const scenes: Scene[] = [hook, intro, two, ml, life, steal, map, diff, plan, example, end]
+const zRules = T('z_prog', 'z_cat', 'Start from zero: rules or examples', [['z_prog@0.4', 'a program: rules somebody wrote'], ['z_cat@0.4', 'no one can write the rule for "cat"', C.gold]], (f) => flow(f, [['z_prog', 'input', 250, 300, 240, 110, C.blue], ['z_prog@0.3', 'written rules', 640, 300, 300, 110, C.green], ['z_prog@0.6', 'output', 1030, 300, 240, 110, C.gold]], [['z_prog@0.4', 0, 1], ['z_prog@0.7', 1, 2]]))
+const zModel = T('z_model', 'z_out', 'A model is a function of numbers', [['z_model@0.4', 'numbers in, numbers out'], ['z_layer@0.4', 'layers of multiply and add', C.gold], ['z_out@0.4', 'the answer is a probability', C.green]], (f) => flow(f, [['z_model@0.2', 'numbers in', 190, 300, 230, 110, C.blue], ['z_layer@0.1', 'layer 1', 450, 300, 190, 110, C.gold], ['z_layer@0.3', 'layer 2', 680, 300, 190, 110, C.gold], ['z_layer@0.5', 'layer 3', 910, 300, 190, 110, C.gold], ['z_out@0.1', 'cat 90 %', 1140, 300, 180, 110, C.green]], [['z_layer@0.1', 0, 1], ['z_layer@0.3', 1, 2], ['z_layer@0.5', 2, 3], ['z_out@0.2', 3, 4]]))
+const zPhase = T('z_train', 'z_infer', 'Training and inference', [['z_train@0.5', 'training changes the numbers'], ['z_infer@0.5', 'inference only reads them', C.gold]], (f) => table(f, 190, 210, [260, 320, 320], 110, [['z_train', ['', 'training', 'inference']], ['z_train@0.4', ['goes in', 'examples + answers', 'one new input']], ['z_infer@0.4', ['the numbers', 'adjusted', 'fixed']]]))
+const zSystem = T('z_parts', 'z_why', 'The system around the model', [['z_parts@0.5', 'data, file, server, app'], ['z_why@0.4', 'each one can be attacked', C.red]], (f) => list(f, 240, 150, 800, [['z_parts@0.2', 'Training data', 'what it learned from', C.blue], ['z_parts@0.4', 'Weights file', 'the model itself', C.gold], ['z_parts@0.6', 'Server with a GPU', 'where it runs', C.pink], ['z_parts@0.8', 'Application', 'what you talk to', C.green]], { h: 95, gap: 16 }))
+
+export const scenes: Scene[] = [hook, intro, zRules, zModel, zPhase, zSystem, two, ml, life, steal, map, diff, plan, example, end]

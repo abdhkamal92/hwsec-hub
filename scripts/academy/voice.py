@@ -12,6 +12,9 @@ Every line is cached by its text, voice and seed, so editing one line re-records
 up to three takes and the best one is kept; the ones still below par are listed at the end. To force another take, use
 --take <lesson>:<cue>=<seed>; takes are remembered in takes.json. Seeds from 100 up record each sentence on its own and
 join them with a pause: use them for a line whose sentences run together in every ordinary take.
+
+To change a few lines of a published lesson, add --splice <git ref>: lines whose text is the same there are cut out of
+that version's mp3, so they keep their checked recording, and only new or changed lines are recorded.
 """
 import argparse, hashlib, json, pathlib, subprocess, sys, time
 
@@ -138,6 +141,16 @@ class Studio:
         return best[1:]
 
 
+def published(ref, lesson):
+    """{spoken text: audio} of every line of the lesson as it was at a git ref."""
+    show = lambda path: subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True, check=True).stdout  # noqa: E731
+    folder = f"src/academy/lessons/{lesson}"
+    timing = json.loads(show(f"{folder}/timing.json"))["cues"]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=show(f"public/academy/{lesson}.mp3"), capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, "<f4")
+    return {c.get("speak", c["say"]): audio[int(timing[c["id"]][0] * SR) : int(timing[c["id"]][1] * SR)] for c in json.loads(show(f"{folder}/script.json"))["cues"]}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lessons", nargs="+")
@@ -146,6 +159,7 @@ def main():
     ap.add_argument("--cache", type=pathlib.Path, default=pathlib.Path.home() / ".cache/hwsec-voice")
     ap.add_argument("--take", action="append", default=[], help="lesson:cue=seed")
     ap.add_argument("--keep", action="store_true", help="use the takes in takes.json as they are, without trying others")
+    ap.add_argument("--splice", metavar="REF", help="take unchanged lines from the mp3 at this git ref")
     a = ap.parse_args()
     a.cache.mkdir(parents=True, exist_ok=True)
     takes_file = ROOT / "scripts/academy/takes.json"
@@ -161,7 +175,11 @@ def main():
         folder = ROOT / "src/academy/lessons" / lesson
         cues = json.loads((folder / "script.json").read_text())["cues"]
         lines, began, poor = [], time.time(), []
+        old = published(a.splice, lesson) if a.splice else {}
         for c in cues:
+            if c.get("speak", c["say"]) in old:
+                lines.append(old[c.get("speak", c["say"])])
+                continue
             x, score, ran, said, seed = studio.line(lesson, c)
             if score < GOOD or ran:
                 poor.append(f"  {c['id']} seed {seed}: heard {score:.2f}, {ran} run-on\n    {c['say']}\n    {said}")

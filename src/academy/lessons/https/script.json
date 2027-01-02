@@ -226,8 +226,8 @@
   },
   {
    "id": "fail2",
-   "say": "عشان كده فيه Certificate Transparency: كل شهادة لازم تتسجل في log علني، وصاحب الدومين يراقبه.",
-   "en": "So there is Certificate Transparency: every certificate is recorded in a public log, which the domain owner can watch."
+   "say": "عشان كده فيه Certificate Transparency: المتصفحات الكبيرة بتطلب إن الشهادات العامة تتسجل في log علني، وصاحب الدومين يراقبه.",
+   "en": "So there is Certificate Transparency: major browsers require publicly trusted certificates to be recorded in a public log, which the domain owner can watch."
   },
   {
    "id": "fail3",
