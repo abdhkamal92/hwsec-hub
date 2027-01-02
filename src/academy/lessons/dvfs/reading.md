@@ -5,10 +5,10 @@ Each voltage has a maximum frequency. With the model f_{max} ∝ (V − V_{th})^
 
 | Voltage | f_max |
 | 0.9 V | 2.0 GHz |
-| 0.8 V | 1.70 GHz |
-| 0.7 V | 1.35 GHz |
+| 0.8 V | 1.73 GHz |
+| 0.7 V | 1.43 GHz |
 
-A pair (V, f) is safe only if it lies below the curve. Two *separate* limits, V ≥ 0.7 V and f ≤ 2.0 GHz, also permit the pair (0.7 V, 2.0 GHz). Each value is allowed, the combination violates timing by almost 50 %. The check must concern the *pair*, and it must be in hardware.
+A pair (V, f) is safe only if it lies below the curve. Two *separate* limits, V ≥ 0.7 V and f ≤ 2.0 GHz, also permit the pair (0.7 V, 2.0 GHz). Each value is allowed, the combination violates timing by about 40 %. The check must concern the *pair*, and it must be in hardware.
 
 The order in a transition matters as well. Going faster: raise the voltage first, then the frequency. Slower: first the frequency. If two software threads interleave these steps, a dangerous moment can arise in between. A hardware sequencer with one request, "go to operating point 3", excludes it.
 
@@ -41,5 +41,5 @@ Use the table above.
 
 ## Solution
 1. (0.7, 1.6), (0.7, 2.0) and (0.8, 2.0).
-2. The limits become 1.22, 1.53 and 1.80 GHz. Additional: (0.8, 1.6) and (0.9, 2.0). The pair (0.7, 1.2) has only 2 % margin left. A margin for ageing belongs in the table.
+2. The limits become 1.29, 1.56 and 1.80 GHz. Additional: (0.8, 1.6) and (0.9, 2.0). The pair (0.7, 1.2) has only about 7 % margin left. A margin for ageing belongs in the table.
 3. Store the lowest permitted voltage for each frequency, and allow a request only if V ≥ V_{min}(f). Compare with the *measured* voltage and not with the requested one, because the regulator needs time.
