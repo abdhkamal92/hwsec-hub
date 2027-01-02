@@ -24,7 +24,7 @@ multiplier واحد، و reduction واحدة، و adder واحد، و subtracto
 ## الـ Reduction من غير divider
 الـ **Barrett** بيبدل القسمة على q بضرب: الحسبة q^{−1} × 2^{24} ≈ 5,039.6، بنقربها لتحت لـ 5,039. وبعدها quotient = (x × 5,039) >> 24، و r = x − quotient × q، ووراها طرح مشروط مرة واحدة بالكتير.
 
-مثال x = 10,000,000: الحسبة 10^{7} × 5,039 / 2^{24} = 3,003.4، يعني الـ quotient هو 3,003. و r = 10,000,000 − 3,003 × 3,329 = 3,013. أقل من q، وصح.
+مثال x = 10,000,000: الحسبة 10^{7} × 5,039 / 2^{24} = 3,003.5، يعني الـ quotient هو 3,003. و r = 10,000,000 − 3,003 × 3,329 = 3,013. أقل من q، وصح.
 
 الـ **Montgomery** بيقسم على power of two بدل كده، ومحتاج الأرقام في شكل خاص. مناسب لـ hardware فيه عمليات ضرب ورا بعض.
 
@@ -51,10 +51,10 @@ multiplier واحد، و reduction واحدة، و adder واحد، و subtracto
 accelerator على 200 MHz فيه butterfly واحدة كل cycle.
 
 1. الـ NTT الواحد ياخد قد إيه؟
-2. الـ ML-KEM-768 decapsulation محتاج حوالي 20 transform (الـ forward والـ inverse، ومعاهم الـ re-encryption). ده وقت قد إيه؟
+2. الـ ML-KEM-768 decapsulation محتاج 11 transform: 3 forward و 1 inverse لفك التشفير، وبعدهم 6 forward و 1 inverse للـ re-encryption. افترض إن الـ public key متخزن في الـ transformed form. ده وقت قد إيه؟
 3. الـ SHA-3 محتاج 24 cycles لكل permutation، ومطلوب حوالي 40 permutation. أنهي جزء يتحسن الأول؟
 
 ## Solution
 1. الحسبة 896/200 MHz = 4.5 µs.
-2. حوالي 90 µs، يعني 17,900 cycles.
+2. الحسبة 11 × 896 = 9,856 cycles، يعني حوالي 49 µs.
 3. الـ SHA-3: الحسبة 40 × 24 = 960 cycles، يعني 4.8 µs. في التصميم *ده* الـ NTT هو الغالب مش الـ hash، فزوّد butterfly units. لو الـ SHA-3 كان بالـ software بحوالي 10,000 cycles لكل permutation، كان هياخد 2 ms والإجابة كانت هتتعكس. دايمًا احسب الميزان بتاع تصميمك إنت الأول.

@@ -74,7 +74,7 @@ function Diffusion() {
   )
 }
 const RoundSteps = () => <Table size={21} pad={14} cols="19% 29% 26% 26%" head={['Step', 'What it does', 'Without it', 'In hardware']} rows={[
-  ['SubBytes', <>Inverse in GF({pow2(8)}), then an affine map. The only non-linear step</>, 'All of AES is one system of linear equations', 'The large part: about 115 to 250 gates for each S-box'],
+  ['SubBytes', <>Inverse in GF({pow2(8)}), then an affine map. The only non-linear step</>, 'All of AES is one system of linear equations', 'The large part: about 115 logic gates, 200 to 250 GE, for each S-box'],
   ['ShiftRows', 'Moves rows sideways', 'Four separate ciphers, one for each column', 'Only wires'],
   ['MixColumns', 'Mixes the 4 bytes of a column', 'Each byte stays alone', 'XOR gates'],
   ['AddRoundKey', 'XOR with the round key', 'Everybody can compute it', '128 XOR gates'],
@@ -332,7 +332,7 @@ function CounterFlash() {
         </svg>
         <div className="grid grid-cols-2 gap-6"><Range label="Reserve in steps of" value={k} min={0} max={4} step={0.5} onChange={set} show={step.toLocaleString('en')} /><Range label="One message each" value={rate} min={0} max={3} onChange={setR} show={`${(10 ** rate).toLocaleString('en')} s`} /></div>
       </Stack>
-      <Stack center gap={20}><div className="grid grid-cols-2 gap-4"><Num label="Flash lives for" value={life > 3.2e9 ? '> 100 years' : humanTime(life)} t={life < 3e8 ? 'red' : 'green'} sub="at 100,000 writes" /><Num label="Skipped at most" value={(step - 1).toLocaleString('en')} t="gold" sub="for each power cut" /></div><Points size={18} items={['Write the new limit first, read it back, then use a number.', 'Keep two places with a checksum. Overwrite the older one.', 'If neither is valid: stop. Never start again at zero.']} /><Key>Write after each message, and the flash dies in a day. Write rarely without a reserve, and a nonce repeats.</Key></Stack>
+      <Stack center gap={20}><div className="grid grid-cols-2 gap-4"><Num label="Flash lives for" value={life > 3.2e9 ? '> 100 years' : humanTime(life)} t={life < 3e8 ? 'red' : 'green'} sub="at 100,000 writes" /><Num label="Skipped at most" value={step.toLocaleString('en')} t="gold" sub="for each power cut" /></div><Points size={18} items={['Write the new limit first, read it back, then use a number.', 'Keep two places with a checksum. Overwrite the older one.', 'If neither is valid: stop. Never start again at zero.']} /><Key>Write after each message, and the flash dies in a day. Write rarely without a reserve, and a nonce repeats.</Key></Stack>
     </Split>
   )
 }
@@ -394,7 +394,7 @@ const slides: Slide[] = [
   { id: 'sources', lesson: '2.4', title: 'A number can look perfect and hold almost no surprise', notes: 'Cover the third column and guess. The last row is the most important one: it passes each statistical test. A test can prove that a source is bad. It can never prove that it is good. That needs a model of the physics, which is module 7.', refs: ['sp90b'], Body: Sources },
   { id: 'sharedprime', lesson: '2.4', title: 'Two devices without randomness give away both keys', notes: 'Try all three pairs. The first two devices share the prime 61, and one line of Euclid finds it. The public keys were enough. In 2012, two groups collected keys from the internet and found many real devices with this fault, mostly routers and other small devices.', refs: ['lenstra'], Body: SharedPrime },
   { id: 'fresh', lesson: '2.4', title: 'Three ways to prove that a message is new, each with its price', notes: 'Choose by what the device lacks. No clock and no memory: challenge. Mostly sends: counter. A large system with a time service: timestamp. Then protect exactly this part, because now it is a target.', Body: Fresh },
-  { id: 'counterflash', lesson: '2.4', title: 'A counter must survive the power cut without killing the flash', notes: 'Set the step to 1 and one message a second: the flash is dead after about a day. With steps of 1,000 it lives for years, and a power cut costs at most 999 numbers. 100,000 writes is a typical value for flash. Check your data sheet, small nodes often promise less.', Body: CounterFlash },
+  { id: 'counterflash', lesson: '2.4', title: 'A counter must survive the power cut without killing the flash', notes: 'Set the step to 1 and one message a second: the flash is dead after about a day. With steps of 1,000 it lives for years, and a power cut costs at most 1,000 numbers. 100,000 writes is a typical value for flash. Check your data sheet, small nodes often promise less.', Body: CounterFlash },
   { id: 'cases', title: 'Decide: five situations from designs', notes: 'Answer first, then read the reason. If you miss one, go back to its lesson through the contents list.', Body: Quiz2 },
   { id: 'summary', title: 'What to take from this module', notes: 'Six sentences and six formulas. The next module changes the side: the mathematics stays correct, and the chip that computes it gives the key away.', Body: Sum2 },
   { id: 'refs', title: 'References', notes: 'Each entry opens the source. Simulated and illustrative parts are named as such on their slide or in its notes.', Body: () => <RefList refs={refs} /> },

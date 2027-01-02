@@ -387,7 +387,7 @@ const refs: Deck['refs'] = {
   risk: { short: 'NIST SP 800-30', text: 'NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments', url: 'https://csrc.nist.gov/pubs/sp/800/30/r1/final' },
   eng: { short: 'NIST SP 800-160', text: 'NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems', url: 'https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final' },
   ssdf: { short: 'NIST SP 800-218', text: 'NIST SP 800-218: Secure Software Development Framework (SSDF)', url: 'https://csrc.nist.gov/pubs/sp/800/218/final' },
-  top10: { short: 'OWASP Top 10:2025', text: 'OWASP Top 10:2025', url: 'https://top10.owasp.org/2025/0x00_2025-Introduction/' },
+  top10: { short: 'OWASP Top 10:2025', text: 'OWASP Top 10:2025', url: 'https://owasp.org/Top10/2025/0x00_2025-Introduction/' },
   git: { short: 'GitHub Docs', text: 'GitHub Docs: Removing sensitive data from a repository', url: 'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository' },
   slsa: { short: 'SLSA v1.2', text: 'SLSA v1.2: Build track basics', url: 'https://slsa.dev/spec/v1.2/build-track-basics' },
   sbom: { short: 'NTIA SBOM elements', text: 'NTIA: The Minimum Elements For a Software Bill of Materials', url: 'https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf' },

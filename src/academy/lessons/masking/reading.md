@@ -27,7 +27,7 @@ The price of one AND is four ANDs, four XORs, two registers, one random bit per 
 | 3 | 4 | 16 | 6 |
 
 ## Why the register is not optional
-Remove the registers and the logic is still correct. It also leaks. Suppose a0b1 ⊕ r arrives late, after a0b1 and a0b0 have already met at the final gate. For some picoseconds that gate computes a0b0 ⊕ a0b1 = a0(b0 ⊕ b1) = a0·b. The output toggles depending on the unmasked b. The glitch is enough. The register makes sure that no combined value exists before the random bit is in it.
+Remove the registers and the logic is still correct. It also leaks. Suppose the random bit r arrives late, so that a0b1 and a0b0 meet first at the final gate. For some picoseconds that gate computes a0b0 ⊕ a0b1 = a0(b0 ⊕ b1) = a0·b. The output toggles depending on the unmasked b. The glitch is enough. The register makes sure that no combined value exists before the random bit is in it.
 
 Synthesis is the second danger. A tool that optimises area sees that r cancels in z0 ⊕ z1 and may restructure the logic. Masked blocks need a preserved hierarchy and "don't touch" attributes, and a check of the *final* netlist.
 

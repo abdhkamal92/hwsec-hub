@@ -44,7 +44,7 @@ And none of them reaches chips in the field for certain. This is the argument fo
 - 2014: Kim and colleagues publish Rowhammer.
 - 2018: Spectre and Meltdown turn a performance feature into a leak.
 
-Look at what these have in common. In every case the specification was met. The chip did what the datasheet promised, and the attack used something the datasheet did not mention.
+Look at what these have in common. In every case the attack used something the datasheet did not mention: time, power, a neighbouring row, a fault. In most of them the chip did exactly what its specification promised, and the secret was lost anyway.
 
 > Verification asks: does the chip do what the specification says? Security asks: what *else* does it do?
 

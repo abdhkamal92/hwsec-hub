@@ -67,7 +67,7 @@ K_debug  = KDF(K_root, "debug",   chip id)`}</Code>
       <Table test={false} size={18} pad={8} cols="30% 70%" head={['Label', 'Derived key (demo with SHA-256)']} rows={[['boot v1', k('boot1')], ['storage', k('storage0')], [`debug, chip ${chip}`, k(`debug${chip}`)]]} />
     </>}>
       <Key>The root key never leaves the hardware and only derives. One key, one purpose.</Key>
-      <Dim>The demo hashes a label string to show the separation; a real design uses a standard KDF (NIST SP 800-57 covers key management).</Dim>
+      <Dim>The demo hashes a label string to show the separation; a real design uses a standard KDF from NIST SP 800-108.</Dim>
     </Side>
   )
 }
@@ -134,7 +134,7 @@ function Meet() {
   const [n, set] = useState(64)
   return (
     <Side left={<>
-      <P size={21}>Two independent encryptions with n-bit keys. With one known pair, compute all encryptions from the front and all decryptions from the back, then match.</P>
+      <P size={21}>Two independent encryptions with n-bit keys. With two or three known pairs, compute all encryptions from the front and all decryptions from the back, then match.</P>
       <Range label="Bits in each key" value={n} min={40} max={128} step={8} onChange={set} /></>}>
       <Num label="What you hoped for" value={<>2<sup>{2 * n}</sup></>} t="mut" /><Num label="What meet in the middle needs" value={<>2<sup>{n + 1}</sup></>} t="red" sub="plus a very large table" />
       <Key>Also when key halves can be checked separately: efforts add, they do not multiply.</Key>
@@ -188,6 +188,7 @@ const Sum = () => <Summary points={[
 
 const refs: Deck['refs'] = {
   otlc: { short: 'OpenTitan life cycle', text: 'OpenTitan: device life cycle specification.', url: 'https://opentitan.org/book/doc/security/specs/device_life_cycle/' },
+  sp108: { short: 'SP 800-108', text: 'NIST SP 800-108 Rev. 1: Recommendation for Key Derivation Using Pseudorandom Functions.', url: 'https://csrc.nist.gov/pubs/sp/800/108/r1/upd1/final' },
   sp57: { short: 'SP 800-57', text: 'NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management.', url: 'https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final' },
   arm: { short: 'Arm A-profile', text: 'Arm: Learn the architecture (A-profile).', url: 'https://www.arm.com/architecture/learn-the-architecture/a-profile' },
   clkscrew: { short: 'CLKSCREW 2017', text: 'A. Tang et al. CLKSCREW: Exposing the Perils of Security-Oblivious Energy Management. USENIX Security 2017.', url: 'https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/tang' },
@@ -198,28 +199,28 @@ const s = (lesson: string, id: string, title: string, notes: string, Body: Slide
 const slides: Slide[] = [
   { id: 'cover', kind: 'cover', title: 'Secure SoC', notes: 'A system on chip has to keep its promise over years and between blocks that do not trust each other. Arrow keys turn the pages.', Body: () => <Cover num={14} title="Secure SoC" line="The life of a key, isolation between blocks, and who controls voltage and frequency." able={['follow a key from factory to scrap', 'choose a memory protection mode', 'find the unchecked bus master', 'judge an operating point rule']} topics={[['12.1', 'The life of a key', 'Birth, use, change, death'], ['12.2', 'Isolation in the SoC', 'Bus masters and memory'], ['12.3', 'Voltage and frequency', 'Faults and timing from software']]} /> },
   { id: 'map', title: 'Three places where the promise can break', notes: 'Time, the space between blocks, and the operating point. Click each leaf for the question to ask.', Body: Map },
-  { id: 'terms', title: 'Six pairs of terms that are easy to confuse', notes: 'Cover the answers and test yourself before going on. Take a moment to say which case applies to a product you know, and why.', Body: Terms },
-  s('12.1', 'life', 'A key has a life, and the attacker picks its weakest moment', 'Often the first day in the factory. Click through the five stages. Take a moment to say which case applies to a product you know, and why.', Life, 'sp57'),
+  { id: 'terms', title: 'Six pairs of terms that are easy to confuse', notes: 'Cover the answers and test yourself before going on. Each pair is used in the lessons of this module, so come back to it later.', Body: Terms },
+  s('12.1', 'life', 'A key has a life, and the attacker picks its weakest moment', 'Often the first day in the factory. Click through the five stages. A key that leaks there is lost for the whole life of the product.', Life, 'sp57'),
   s('12.1', 'birth', 'The best key is one that nobody outside the chip ever saw', 'Compare the three rows. Only the last keeps the private key from people and files.', Birth),
   s('12.1', 'factory', 'Provisioning moves only public keys and certificates', 'Step through the messages. The certificate station needs an HSM and a counter that matches the order.', Factory),
   s('12.1', 'store', 'Every storage technology has its own weakness', 'A common structure keeps a root in fuses or a PUF and stores other keys wrapped in flash.', Store, 'otlc'),
-  s('12.1', 'derive', 'One root derives a separate key for each purpose', 'Change the chip id. Learning one derived key says nothing about the others. Take a moment to say which case applies to a product you know, and why.', Derive, 'sp57'),
-  s('12.1', 'rekey', 'Using each key rarely can defeat power analysis by arithmetic', 'Move the slider. Watch how the pressure moves to the derivation from the root. Take a moment to say which case applies to a product you know, and why.', Rekey),
-  s('12.1', 'death', 'Delete the key, not the data', 'Flash does not overwrite in place, so erasing data is unreliable. Take a moment to say which case applies to a product you know, and why.', Death),
-  s('12.1', 'states', 'Life cycle states only move forward', 'A returned chip opens its debug port only after user secrets are gone. Take a moment to say which case applies to a product you know, and why.', States, 'otlc'),
-  s('12.2', 'levels', 'Isolation means a fault in one part does not reach another', 'Each boundary has something that enforces it and a typical way it fails. Take a moment to say which case applies to a product you know, and why.', Levels, 'arm'),
-  s('12.2', 'dma', 'A DMA master walks past the processor’s memory protection', 'Toggle the firewall. This is the classic confused deputy on a bus. Take a moment to say which case applies to a product you know, and why.', Dma, 'arm'),
-  s('12.2', 'ecb', 'The same cipher on every block leaves the picture visible', 'Toggle the address tweak. The grid is a teaching toy, not a real cipher. Take a moment to say which case applies to a product you know, and why.', Ecb),
+  s('12.1', 'derive', 'One root derives a separate key for each purpose', 'Change the chip id. Learning one derived key says nothing about the others. The label and the chip id must be unique for each purpose.', Derive, 'sp108'),
+  s('12.1', 'rekey', 'Using each key rarely can defeat power analysis by arithmetic', 'Move the slider. Watch how the pressure moves to the derivation from the root. That derivation runs often, so it needs the masking.', Rekey),
+  s('12.1', 'death', 'Delete the key, not the data', 'Flash does not overwrite in place, so erasing data is unreliable. Without the key the remaining ciphertext is useless.', Death),
+  s('12.1', 'states', 'Life cycle states only move forward', 'A returned chip opens its debug port only after user secrets are gone. No command may move it back, not even one from the maker.', States, 'otlc'),
+  s('12.2', 'levels', 'Isolation means a fault in one part does not reach another', 'Each boundary has something that enforces it and a typical way it fails. For each boundary, name what happens when it fails.', Levels, 'arm'),
+  s('12.2', 'dma', 'A DMA master walks past the processor’s memory protection', 'Toggle the firewall. If software without rights can program this block, the block reads for it: a confused deputy on the bus. Filter every master on the bus, not only the processor.', Dma, 'arm'),
+  s('12.2', 'ecb', 'The same cipher on every block leaves the picture visible', 'Toggle the address tweak. The grid is a teaching toy, not a real cipher. Equal blocks at different addresses must give different ciphertext.', Ecb),
   s('12.2', 'modes', 'Three protections cost more at each step', 'Choose the column that matches your threat. Each extra property is paid in memory and time.', Modes),
-  s('12.2', 'replay', 'Only a freshness check stops an old block from returning', 'Try the three designs against the same replay. Take a moment to say which case applies to a product you know, and why.', Replay),
-  s('12.2', 'meet', 'Two keys do not give twice the strength', 'This is why a home-made combination of ciphers needs analysis. Take a moment to say which case applies to a product you know, and why.', Meet),
-  s('12.2', 'time', 'Users who share a unit must find nothing left behind', 'Isolation is also in time, not only in address space. Take a moment to say which case applies to a product you know, and why.', Time),
-  s('12.3', 'dv-what', 'Power management lets software choose voltage and frequency', 'First how it works: the governor writes registers and the hardware obeys. Take a moment to say which case applies to a product you know, and why.', What),
-  s('12.3', 'curve', 'Two separate limits allow a pair that breaks timing', 'Start at 0.7 volts and 2 gigahertz: each value is allowed and the pair is not. Take a moment to say which case applies to a product you know, and why.', Curve),
-  s('12.3', 'order', 'The order of the steps matters as much as the values', 'A hardware sequencer removes the race between two software threads. Take a moment to say which case applies to a product you know, and why.', Order),
-  s('12.3', 'attacks', 'The power registers have been used as an attack tool', 'No probe and no laser: software alone. The dates are those given in the lesson. Take a moment to say which case applies to a product you know, and why.', Attacks, 'clkscrew', 'plunder', 'hertz'),
+  s('12.2', 'replay', 'Only a freshness check stops an old block from returning', 'Try the three designs against the same replay. Encryption and a MAC both accept the old block, because it was valid once.', Replay),
+  s('12.2', 'meet', 'Two keys do not give twice the strength', 'This is why a home-made combination of ciphers needs analysis. The attack trades memory for time, and one extra key adds only one bit of work.', Meet),
+  s('12.2', 'time', 'Users who share a unit must find nothing left behind', 'Isolation is also in time, not only in address space. Clear registers, caches and buffers before the next user starts.', Time),
+  s('12.3', 'dv-what', 'Power management lets software choose voltage and frequency', 'First how it works: the governor writes registers and the hardware obeys. Nothing in that path asks whether the pair of values is safe.', What),
+  s('12.3', 'curve', 'Two separate limits allow a pair that breaks timing', 'Start at 0.7 volts and 2 gigahertz: each value is allowed and the pair is not. So the check must look at both values together.', Curve),
+  s('12.3', 'order', 'The order of the steps matters as much as the values', 'A hardware sequencer removes the race between two software threads. Going up, raise the voltage first. Going down, lower the frequency first.', Order),
+  s('12.3', 'attacks', 'The power registers have been used as an attack tool', 'No probe and no laser: software alone. The dates are those given in the lesson. Two of them cause faults, and one reads time.', Attacks, 'clkscrew', 'plunder', 'hertz'),
   s('12.3', 'hertz', 'A power control loop turns power into time', 'Any loop that reacts to power does this: frequency scaling, throttling, clock stretching.', Hertz, 'hertz'),
-  s('12.3', 'defend', 'Hardware must decide whether an operating point exists', 'Match each measure to the threat, because several stop only one of the two. Take a moment to say which case applies to a product you know, and why.', Defend),
+  s('12.3', 'defend', 'Hardware must decide whether an operating point exists', 'Match each measure to the threat, because several stop only one of the two. A check in software can be changed by the attacker who already has the rights.', Defend),
   { id: 'cases', title: 'Decide: five design situations', notes: 'Answer first, then read the reason. If you miss one, go back to its lesson through the contents list.', Body: Quiz },
   { id: 'summary', title: 'What to take from this module', notes: 'If one sentence stays: ask who can reach it, when, and under which operating conditions.', Body: Sum },
   { id: 'refs', title: 'References', notes: 'Each entry opens the source. Exercise figures are invented and named on their slides; they are not measurements.', Body: () => <RefList refs={refs} /> },

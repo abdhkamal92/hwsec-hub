@@ -22,7 +22,7 @@ hypothesis = HW( S9[j] xor C[j] )      256 guesses for k
 الأماكن i و j مختلفين بسبب الـ ShiftRows. ونسيان ده هو أشهر سبب إن أول محاولة ما تلاقيش حاجة. مع 2,000 تشفير في الـ simulation، التخمين الصح بيبان لكل byte، والـ main key بيطلع من الـ last round key لما تشغّل الـ key schedule بالعكس.
 
 ## كام trace
-من درس 5.2: الحسبة N ≈ 28/ρ^{2}. لـ correlation يساوي 0.2 ده بيدي 700، والمعادلة الأدق حوالي 650. في parallel core الـ 15 byte التانيين هم noise. لو كل الـ bytes بتساهم بالتساوي، يبقى byte واحد ليه ρ = √(1/16) = 0.25 حتى في simulation من غير noise، لأن الـ variance بتاعه واحد على ستاشر من المجموع.
+من درس 5.2: الحسبة N ≈ 28/ρ^{2}. لـ correlation يساوي 0.2 ده بيدي 700، والمعادلة الأدق حوالي 680. في parallel core الـ 15 byte التانيين هم noise. لو كل الـ bytes بتساهم بالتساوي، يبقى byte واحد ليه ρ = √(1/16) = 0.25 حتى في simulation من غير noise، لأن الـ variance بتاعه واحد على ستاشر من المجموع.
 
 وده مفيد: الـ simulation مفيش فيها measurement noise، فهي *أحسن حالة للمهاجم*. لو الـ simulation محتاجة 1,000,000 traces، المعمل محتاج أكتر.
 

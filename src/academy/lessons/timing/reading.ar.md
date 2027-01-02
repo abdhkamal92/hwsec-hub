@@ -46,7 +46,7 @@ bit-serial multiplier بيقف عند أعلى bit بواحد، و divider بي�
 
 ## أخطاء منتشرة
 - الـ comparison نفسه constant-time، بس الـ function بترجع بدري لما *الطول* يختلف، والطول كان سر.
-- رسالة error بتاعت bad padding بتوصل أسرع من بتاعت bad MAC. الفرق ده كان كفاية لهجوم Lucky Thirteen على TLS سنة 2013.
+- وقت مراجعة الـ MAC بيعتمد على كمية الـ padding اللي اتشالت قبله. الفرق الصغير ده كان كفاية لهجوم Lucky Thirteen على TLS سنة 2013، مع إن رسايل الـ error كانت بقت متطابقة.
 - الكود كان صح، و processor feature جديدة كسرته. العقد بين الـ software والـ hardware لازم يتكتب.
 
 ## Exercise

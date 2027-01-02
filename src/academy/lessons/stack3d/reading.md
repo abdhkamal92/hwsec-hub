@@ -3,7 +3,7 @@ Backside power, chiplets and stacked dies change what an attacker can reach. Thi
 ## Power from behind
 In a classical chip, signals and supply share the metal above the transistors, and the back is bare silicon. Failure analysis uses that: thin the silicon, and look at the transistors with infrared light at 1.1 to 1.3 µm.
 
-With backside power delivery, the supply metal covers the back. Intel's 18A with PowerVia has entered production, and TSMC has announced its version for the A16 process.
+With backside power delivery, the supply metal covers the back. Intel's 18A with PowerVia has entered production, and TSMC has announced its version for the A16 process, with volume production expected in 2027.
 
 | Attack | Effect |
 | Optical probing and laser faults from the back | harder, metal is in the way |
