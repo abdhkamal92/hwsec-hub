@@ -11,8 +11,9 @@ Resource estimates matter more than the number of qubits in the news. *Logical* 
 | Estimate for RSA-2048 | Physical qubits | Time |
 | Gidney and Ekerå, 2019 | 20 million | 8 hours |
 | Gidney, 2025 | under 1 million | under a week |
+| Pinnacle architecture, 2026 (preprint) | under 100,000 | about a month |
 
-Machines today have hundreds to a few thousand physical qubits with errors. So nobody can break RSA now. But the requirement fell twentyfold in six years by better algorithms alone. Predictions of a year are opinions, and should be treated as such.
+Machines today have hundreds to a few thousand physical qubits with errors. So nobody can break RSA now. But the estimate fell from 20 million to under 100,000 in seven years, by better algorithms and better error-correcting codes. The assumptions differ: the newest figure needs longer connections between qubits and much more time. Elliptic curves are the nearer target: Google estimated in 2026 that a 256-bit curve needs fewer than 500,000 physical qubits and some minutes. Predictions of a year are opinions, and should be treated as such.
 
 ## Mosca's inequality
 Let x be the time during which the data must remain secret, y the time for the migration, and z the time until a relevant machine exists. If

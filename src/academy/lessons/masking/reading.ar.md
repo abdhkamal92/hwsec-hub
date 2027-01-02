@@ -27,7 +27,7 @@ z1 = a1 b1  xor  Reg( a1 b0 xor r )
 | 3 | 4 | 16 | 6 |
 
 ## ليه الـ register مش اختياري
-شيل الـ registers والـ logic لسه صح. بس بيسرّب. افترض إن a0b1 ⊕ r وصلت متأخرة، بعد ما a0b1 و a0b0 اتقابلوا فعلًا عند آخر gate. لكام picosecond الـ gate دي بتحسب a0b0 ⊕ a0b1 = a0(b0 ⊕ b1) = a0·b. يعني الـ output بيقلب حسب الـ b من غير mask. الـ glitch كفاية. الـ register بيضمن إن مفيش قيمة متجمعة قبل ما الـ random bit يبقى جواها.
+شيل الـ registers والـ logic لسه صح. بس بيسرّب. افترض إن الـ random bit r وصل متأخر، فـ a0b1 و a0b0 اتقابلوا الأول عند آخر gate. لكام picosecond الـ gate دي بتحسب a0b0 ⊕ a0b1 = a0(b0 ⊕ b1) = a0·b. يعني الـ output بيقلب حسب الـ b من غير mask. الـ glitch كفاية. الـ register بيضمن إن مفيش قيمة متجمعة قبل ما الـ random bit يبقى جواها.
 
 الـ synthesis هو الخطر التاني. أداة بتحسّن الـ area بتشوف إن r بتروح في z0 ⊕ z1، وممكن تعيد ترتيب الـ logic. الـ masked blocks محتاجة preserved hierarchy و "don't touch" attributes، ومراجعة على الـ netlist *النهائية*.
 

@@ -1,4 +1,4 @@
-The last lesson of the main course looks at accelerators for AI, at regulation, and at open research questions. This reading separates the results that have been shown from the problems that are still open, some of which could be your own topic.
+The last lesson of this module looks at accelerators for AI, at regulation, and at open research questions. This reading separates the results that have been shown from the problems that are still open, some of which could be your own topic.
 
 ## Accelerators as targets
 A trained model is a file of numbers that cost much money. Three attacks were demonstrated on real hardware:

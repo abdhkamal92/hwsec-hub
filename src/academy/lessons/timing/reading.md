@@ -46,7 +46,7 @@ A bit-serial multiplier that stops at the highest set bit, an early-terminating 
 
 ## Common failures
 - The comparison is constant-time, but the function returns early when the *length* differs, and the length was secret.
-- An error message for bad padding arrives sooner than one for a bad MAC. That difference was enough for the Lucky Thirteen attack on TLS in 2013.
+- The time to check a MAC depends on how much padding was removed first. That small difference was enough for the Lucky Thirteen attack on TLS in 2013, although the error messages were already identical.
 - The code was correct, and a new processor feature broke it. The contract between software and hardware must be written down.
 
 ## Exercise

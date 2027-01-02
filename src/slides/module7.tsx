@@ -94,7 +94,7 @@ const Synth = () => <Table size={20} pad={14} cols="34% 33% 33%" head={['Synthes
   ['Merges duplicate registers', 'They always hold the same value', 'Keep attribute, check the instance count'],
   ['Removes “useless” writes', 'Nobody reads the erased key', 'Constrain and check the netlist'],
   ['Restructures masked logic', 'Masks cancel logically', 'Preserve hierarchy, “don’t touch”'],
-  ['Drops unreachable states', 'No path reaches them in simulation', 'Tell it to keep the safe default'],
+  ['Drops unreachable states', 'No path reaches them in normal operation', 'Tell it to keep the safe default'],
 ]} />
 const Habits = () => <Chain items={[
   { name: 'List assets', note: 'where each lives', t: 'blue', facts: [['Output', 'A table of assets, places and rules']] },
@@ -152,7 +152,7 @@ const Blind = () => <Matrix corner="Does the model see it?" first={280} rows={['
 /* ---------------------------------------------------------------- 7.3 */
 function Space() {
   const [bits, set] = useState(40), s = 2 ** bits / 1e6
-  const t = s < 60 ? `${s.toPrecision(2)} s` : s < 86400 ? `${(s / 3600).toFixed(1)} h` : s < 3e7 * 3 ? `${(s / 86400).toFixed(1)} days` : <>10<sup>{Math.floor(Math.log10(s / 3.156e7))}</sup> years</>
+  const t = s < 60 ? `${s.toPrecision(2)} s` : s < 3600 ? `${(s / 60).toFixed(1)} min` : s < 86400 ? `${(s / 3600).toFixed(1)} h` : s < 3e7 * 3 ? `${(s / 86400).toFixed(1)} days` : <>10<sup>{Math.floor(Math.log10(s / 3.156e7))}</sup> years</>
   return (
     <Split cols="minmax(0, 1fr) 420px" gap={36}>
       <Stack center gap={24}><Range label="Input bits" value={bits} min={16} max={128} onChange={set} /><Num label="To test one clock cycle completely, at 10⁶ tests a second" value={t} t={s < 86400 ? 'green' : 'red'} /></Stack>
@@ -223,10 +223,10 @@ const refs: Deck['refs'] = {
   cwe: { short: 'MITRE CWE, hardware design', text: 'MITRE. CWE View 1194: Hardware Design.', url: 'https://cwe.mitre.org/data/definitions/1194.html' },
   brier: { short: 'Brier et al. 2004', text: 'E. Brier, C. Clavier, F. Olivier. Correlation Power Analysis with a Leakage Model. CHES 2004.', url: 'https://doi.org/10.1007/978-3-540-28632-5_2' },
   goodwill: { short: 'Goodwill et al. 2011', text: 'G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi. A Testing Methodology for Side-Channel Resistance Validation. NIST Non-Invasive Attack Testing Workshop 2011.', url: 'https://www.rambus.com/wp-content/uploads/2015/08/a-testing-methodology-for-side-channel-resistance-validation.pdf' },
-  fabris: { short: 'Faust et al. 2018', text: 'S. Faust et al. Composable Masking Schemes in the Presence of Physical Defaults and the Robust Probing Model. IACR TCHES 2018.', url: 'https://doi.org/10.13154/tches.v2018.i3.89-120' },
+  fabris: { short: 'Faust et al. 2018', text: 'S. Faust et al. Composable Masking Schemes in the Presence of Physical Defaults and the Robust Probing Model. IACR TCHES 2018.', url: 'https://doi.org/10.46586/tches.v2018.i3.89-120' },
   biere: { short: 'Biere et al. 1999', text: 'A. Biere, A. Cimatti, E. Clarke, Y. Zhu. Symbolic Model Checking without BDDs. TACAS 1999.', url: 'https://doi.org/10.1007/3-540-49059-0_14' },
   sheeran: { short: 'Sheeran et al. 2000', text: 'M. Sheeran, S. Singh, G. Stålmarck. Checking Safety Properties Using Induction and a SAT-Solver. FMCAD 2000.', url: 'https://doi.org/10.1007/3-540-40922-X_8' },
-  barthe: { short: 'Barthe et al. 2004', text: 'G. Barthe, P. D’Argenio, T. Rezk. Secure Information Flow by Self-Composition. IEEE CSFW 2004.', url: 'https://doi.org/10.1109/CSFW.2004.17' },
+  barthe: { short: 'Barthe et al. 2004', text: 'G. Barthe, P. D’Argenio, T. Rezk. Secure Information Flow by Self-Composition. IEEE CSFW 2004.', url: 'https://doi.org/10.1109/CSFW.2004.1310735' },
 }
 const slides: Slide[] = [
   { id: 'cover', kind: 'cover', title: 'Secure RTL and verification', notes: 'Functional verification asks whether the design does what it should. This module asks whether it does anything else. Arrow keys turn the pages, F is full screen, N shows or hides these notes.', Body: () => <Cover num={9} title="Secure RTL and verification" line="Find the flaw before the tape-out: by review, by simulating leakage, and by proof." able={['recognise the common RTL security bugs', 'estimate leakage in simulation', 'write a security property and prove it', 'say what a green result does not show']} topics={[['7.1', 'RTL bugs', 'Debug, reset, decode, FSMs'], ['7.2', 'Pre-silicon leakage', 'Toggles, traces, limits'], ['7.3', 'Formal methods', 'Proof, induction, two copies']]} /> },

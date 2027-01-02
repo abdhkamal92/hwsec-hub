@@ -22,15 +22,16 @@ A regulator with a bandwidth of 1 MHz does not see a 10 ns pulse. The detector h
 ## Code that survives one skip
 ```
 status = FAIL;                      // 0x3CA5965A
-if (verify() == OK) {               // OK = 0xC35A69A5
+status = verify();                  // OK = 0xC35A69A5
+if (status == OK) {
     wait_random();
-    if (verify() == OK) status = OK;
+    if (verify() == OK) start();    // the only way to start
 }
-if (status != OK) lock();
-start();
+lock();
+for (;;) ;                          // if lock() itself is skipped
 ```
 
-- The default is refusal. An error or a skipped assignment leaves FAIL.
+- The default is refusal. A skipped assignment leaves FAIL, and every path that does not pass both checks ends in `lock()`. Never write `if (status != OK) lock(); start();`: skipping that one branch starts the chip.
 - The two constants differ in all 32 bits. A stuck or cleared register matches neither.
 - The second check comes after a random delay, so a second pulse at a fixed distance usually misses.
 

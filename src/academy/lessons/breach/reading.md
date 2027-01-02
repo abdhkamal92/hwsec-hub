@@ -17,7 +17,7 @@ A TLS 1.3 handshake does three things. An ephemeral Diffie–Hellman exchange cr
 
 It does *not* prove that the site is honest, that the server is uncompromised, or that the user meant that name. It also hides the attacker's traffic as well as yours. Some information stays visible: addresses, sizes, timing, and usually the server name. Defenders use exactly that metadata to spot a machine that calls the same new domain every 60 seconds.
 
-Trust hangs on certificate authorities. Certificate Transparency publishes all issued certificates in append-only logs, built on the Merkle tree of lesson 8.3, so that a domain owner can notice a certificate nobody asked for.
+Trust hangs on certificate authorities. Certificate Transparency publishes the certificates of publicly trusted authorities in append-only logs, built on the Merkle tree of lesson 8.3, so that a domain owner can notice a certificate nobody asked for.
 
 ## Alarms and base rates
 Suppose a detector finds 99 % of attacks and raises a false alarm on 0.1 % of normal events. There are a million events a day, and 10 are real.

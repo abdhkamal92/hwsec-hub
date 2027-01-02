@@ -44,7 +44,7 @@
 - 2014: Kim وزمايله بينشروا Rowhammer.
 - 2018: Spectre و Meltdown بيحولوا performance feature لتسريب.
 
-شوف المشترك بينهم. في كل حالة الـ specification كانت متحققة. الـ chip عمل اللي الـ datasheet وعدت بيه، والهجوم استخدم حاجة الـ datasheet ما ذكرتهاش.
+شوف المشترك بينهم. في كل حالة الهجوم استخدم حاجة الـ datasheet ما ذكرتهاش: وقت، أو power، أو row جنبها، أو fault. وفي معظمهم الـ chip عمل بالظبط اللي الـ specification وعدت بيه، والسر ضاع برضه.
 
 > الـ verification بتسأل: هل الـ chip بيعمل اللي الـ specification بتقوله؟ والـ security بتسأل: وبيعمل إيه *كمان*؟
 

@@ -20,7 +20,7 @@ An error becomes an exploit through *primitives*. The attacker first wins a smal
 
 Each row removes a technique, not the bug. The numbers matter when you judge them. A 4-bit memory tag stops an attempt with probability 15/16. That is excellent for *detecting* a campaign against a million phones, and weak against one attacker who may try repeatedly on a service that restarts.
 
-ASLR deserves the same arithmetic. With 28 bits of randomness a blind guess is hopeless on a process that crashes and alerts. If the service forks and every child has the *same* layout, the attacker can find an 8-byte canary byte by byte, in at most 8 × 256 = 2048 tries instead of 2^{64}.
+ASLR deserves the same arithmetic. With 28 bits of randomness a blind guess is hopeless on a process that crashes and alerts. If the service forks and every child has the *same* layout and the *same* canary, the attacker can find an 8-byte canary byte by byte, in at most 8 × 256 = 2048 tries instead of 2^{64}.
 
 ## Why the root cure works
 Rust checks bounds at run time and lifetimes at compile time, through ownership: each value has one owner, and references cannot outlive it. Code marked `unsafe` is where a person takes over the proof, so review can concentrate there.

@@ -14,8 +14,8 @@ You must decide which of these you trust. A comparison with a golden model needs
 A Trojan has a trigger and a payload. The trigger is chosen so that tests do not reach it. Take a comparator on 64 bits of data. A random test vector hits it with probability 2^{−64}. At 10^{9} vectors per second:
 
 ```
-2^64 / 10^9 = 1.84 x 10^10 s  =  585 years on average to try them all
-half of that for an even chance:  about 290 years, and 63 % after 585
+2^64 / 10^9 = 1.84 x 10^10 s  =  585 years for 2^64 vectors
+even chance of a hit after about 405 years, and 63 % after 585
 ```
 
 The trigger costs some 64 XNOR gates and an AND tree, perhaps a hundred gates in a design of a hundred million. A sequential trigger, which needs several events in order, is even rarer.

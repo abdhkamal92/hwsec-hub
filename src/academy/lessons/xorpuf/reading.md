@@ -16,14 +16,14 @@ At 13 % errors a server needs many more bits to separate the right device from a
 ## Attack the noise
 In 2015, Becker showed that reliability is a side channel. Ask the same challenge several times. If the answer flips, one of the k chains has a small |D|. This is information about *one* chain, not about the XOR. An evolutionary algorithm looks for weights that explain when the answers are unstable, and it finds the chains one after the other.
 
-The effort then grows about *linearly* in k and not exponentially. Large XOR PUFs that had been considered safe fell. The defence that suggests itself, to permit each challenge only once, must be enforced by hardware, since a protocol rule does not bind an attacker who holds the chip.
+The effort then grows about *linearly* in k and not exponentially. Large XOR PUFs that had been considered safe fell. The defence that suggests itself, to permit each challenge only once, must be enforced by hardware, since a protocol rule does not bind an attacker who holds the chip. It is also not enough on its own: a 2023 attack chooses related, never repeated challenges and models XOR arbiter PUFs even when their answers are perfectly reliable.
 
 ## The other proposals
 | Design | Idea | State |
 | Feed-forward | an internal arbiter sets a later stage | modelled with evolutionary or neural methods |
-| Lightweight secure | each chain gets a transformed challenge | falls to the same reliability attack |
+| Lightweight secure | each chain gets a transformed challenge | modelled by machine learning in 2010 |
 | Interpose (iPUF, 2019) | one chain's output is inserted into the challenge of the next layer | resisted at first, then split and learned layer by layer |
-| Controlled PUF | a hash on challenge and response | no known modelling attack, but needs error correction |
+| Controlled PUF | a hash on challenge and response | hides raw answers, but the helper data of its error correction can reveal reliability, and Becker's attack then applies |
 
 The last line is different in kind. With a hash behind the PUF, the attacker sees no raw response bits. The hash requires exact bits, so error correction and helper data come in. And if you have a hash, error correction and a protected area, you can store a key. What is left of the advantage has to be argued case by case.
 
@@ -47,5 +47,5 @@ A chain has an error rate of 2 %.
 
 ## Solution
 1. (1 − 0.96^{4})/2 = (1 − 0.849)/2 = 7.5 %. (1 − 0.96^{8})/2 = (1 − 0.721)/2 = 13.9 %.
-2. A guess is wrong in 50 % of the bits. With 128 bits, the expected number is 64 with a standard deviation of 5.7. The limit of 32 is 5.6 standard deviations away.
+2. A guess is wrong in 50 % of the bits. With 128 bits, the expected number is 64 with a standard deviation of 5.7. The limit of 32 is 5.7 standard deviations away.
 3. Each chain is wrong in 3 %, so (1 − 0.94^{8})/2 = (1 − 0.610)/2 = 19.5 % errors. It passes, with 80.5 % accuracy. The threshold that tolerates the noise of the genuine chip also tolerates an imperfect model.

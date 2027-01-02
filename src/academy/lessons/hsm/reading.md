@@ -51,5 +51,5 @@ A signing server normally makes 300 signatures per day, with a peak of 450.
 
 ## Solution
 1. For example 600 per day, about a third above the peak, and 100 per hour. An alarm already goes out at 80 % of it. A limit that is too tight will be switched off by the operators, which is worse than a generous one.
-2. Without: 8 h × 3,600 × 1,000 = 28.8 million. With: at most 600, or 800 if midnight falls within the period and the hourly limit binds.
+2. Without: 8 h × 3,600 × 1,000 = 28.8 million. With: at most 800. The period contains midnight, so if the daily limit resets then, two hours before it allow 200 and the hours after it allow 600. With a rolling 24-hour window instead, it is 600.
 3. A log with the hash and the type of each document, written to a separate system that the server cannot change.

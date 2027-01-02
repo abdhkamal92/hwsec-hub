@@ -47,4 +47,4 @@ A device encrypts telemetry with AES. The laboratory needs 20,000 traces for a s
 ## Solution
 1. 20,000/10 = 2,000 s, 33 minutes.
 2. 20,000/50 = 400 blocks, so a new key every 40 seconds.
-3. 31.5 million seconds per year / 40 = 789,000 uses. This *is* a problem: now the root key can be attacked with 20,000 of them, after 9 days. Use a tree or a chain, K_{i+1} = KDF(K_{i}), so that no single key is used often, and mask the derivation.
+3. 31.5 million seconds per year / 40 = 788,000 uses. This *is* a problem: now the root key can be attacked with 20,000 of them, after 9 days. Use a tree or a chain, K_{i+1} = KDF(K_{i}), so that no single key is used often, and mask the derivation.
