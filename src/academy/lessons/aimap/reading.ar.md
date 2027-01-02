@@ -29,11 +29,11 @@
 
 ## الخريطة
 | الجزء | الهجوم | التأثير | الدرس |
-| Training data | poisoning, back door | سلوك غلط مع trigger | 18.2 |
+| Training data | poisoning, back door | سلوك غلط مع trigger | 18.2, 18.3 |
 | Input | adversarial example | قرار غلط لـ input واحد | 18.2 |
 | الـ Context بتاع language model | prompt injection | الـ model بيسمع كلام المهاجم | 19.1 |
-| Interface | extraction by queries | نسخة من الـ model | هنا |
-| Outputs | reconstruction of training data | data خاصة | هنا |
+| Interface | extraction by queries | نسخة من الـ model | هنا، 18.4 |
+| Outputs | reconstruction of training data | data خاصة | هنا، 18.5 |
 | Chip and memory | EM, Rowhammer, leftover data | الـ weights بتتسرق أو تتدمر | 18.6 |
 
 واسأل عن كل واحد الأسئلة الكلاسيكية: confidentiality, integrity, availability.
