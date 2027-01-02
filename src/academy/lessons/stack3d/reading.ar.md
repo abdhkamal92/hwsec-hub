@@ -3,7 +3,7 @@
 ## الكهربا من ورا
 في الـ chip التقليدي، الإشارات والـ supply بيشتركوا في الـ metal اللي فوق الـ transistors، والضهر silicon مكشوف. الـ failure analysis بيستغل ده: نحّف الـ silicon، وبص على الـ transistors بـ infrared عند 1.1 لـ 1.3 µm.
 
-مع الـ backside power delivery، الـ supply metal بيغطي الضهر. الـ 18A بتاع Intel مع PowerVia دخل الإنتاج، و TSMC أعلنت نسختها لعملية A16.
+مع الـ backside power delivery، الـ supply metal بيغطي الضهر. الـ 18A بتاع Intel مع PowerVia دخل الإنتاج، و TSMC أعلنت نسختها لعملية A16، والـ volume production متوقع في 2027.
 
 | الهجوم | التأثير |
 | Optical probing و laser faults من الضهر | أصعب، الـ metal في السكة |

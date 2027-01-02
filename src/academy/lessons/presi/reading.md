@@ -22,7 +22,7 @@ hypothesis = HW( S9[j] xor C[j] )      256 guesses for k
 Positions i and j differ because of ShiftRows. Forgetting that is the most common reason why a first attempt finds nothing. With 2,000 simulated encryptions, the right guess stands out for each byte, and the main key follows from the last round key by running the key schedule backwards.
 
 ## How many traces
-From lesson 5.2: N ≈ 28/ρ^{2}. For a correlation of 0.2, this gives 700, and the more exact formula about 650. In a parallel core the other 15 bytes are noise. If all bytes contribute equally, then one byte has ρ = √(1/16) = 0.25 even in a noiseless simulation, because its variance is one sixteenth of the total.
+From lesson 5.2: N ≈ 28/ρ^{2}. For a correlation of 0.2, this gives 700, and the more exact formula about 680. In a parallel core the other 15 bytes are noise. If all bytes contribute equally, then one byte has ρ = √(1/16) = 0.25 even in a noiseless simulation, because its variance is one sixteenth of the total.
 
 That is useful: simulation has no measurement noise, so it is the *best case for the attacker*. If simulation needs 1,000,000 traces, a laboratory needs more.
 

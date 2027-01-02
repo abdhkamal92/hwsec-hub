@@ -17,7 +17,7 @@
 
 لكنه *ما بيثبتش* إن الموقع أمين، ولا إن الـ server مش مخترق، ولا إن المستخدم كان يقصد الاسم ده. وبيخبي traffic المهاجم زي ما بيخبي بتاعك. وفيه معلومات فاضلة ظاهرة: العناوين، والأحجام، والتوقيت، وغالبًا اسم الـ server. المدافعين بيستخدموا الـ metadata دي بالظبط عشان يلقطوا جهاز بيكلم نفس الـ domain الجديد كل 60 ثانية.
 
-الثقة متعلقة على الـ certificate authorities. الـ Certificate Transparency بتنشر كل الـ certificates اللي طلعت في append-only logs، مبنية على الـ Merkle tree بتاعت درس 8.3، فصاحب الـ domain يقدر ياخد باله من certificate ما حدش طلبه.
+الثقة متعلقة على الـ certificate authorities. الـ Certificate Transparency بتنشر الـ certificates بتاعت الـ publicly trusted authorities في append-only logs، مبنية على الـ Merkle tree بتاعت درس 8.3، فصاحب الـ domain يقدر ياخد باله من certificate ما حدش طلبه.
 
 ## الإنذارات والـ base rates
 افترض detector بيلاقي 99 % من الهجمات، وبيطلّع false alarm على 0.1 % من الأحداث العادية. فيه مليون حدث في اليوم، و 10 منهم حقيقيين.

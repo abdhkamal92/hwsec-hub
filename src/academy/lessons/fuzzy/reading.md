@@ -22,9 +22,9 @@ remaining  ≥  H_min(w) − (n − k)
 If w has full entropy, k bits remain, as expected. If w is biased, the loss is painful. With a min-entropy rate of 0.77 and a repetition code [5, 1]: 5 × 0.77 = 3.85, minus 4, gives less than zero. The bound guarantees nothing. This is the *repetition code pitfall*, and it was found in published designs. Remedies are a debiasing step before the code, or codes with a higher rate.
 
 ## A worked design
-Take a BCH-like code of length 64 with 7 data bits. It corrects at least t = 13 errors. How many blocks for a key of 128 bits, from a perfectly random PUF? 128/7 = 18.3, so 19 blocks, and 19 × 64 = 1,216 PUF bits.
+Take a BCH-like code of length 64 with 7 data bits. It corrects t = 15 errors. How many blocks for a key of 128 bits, from a perfectly random PUF? 128/7 = 18.3, so 19 blocks, and 19 × 64 = 1,216 PUF bits.
 
-Now the failure rate. For a bit error rate of 6 %, the number of errors in 64 bits has a mean of 3.8. More than 13 occur with a probability of about 2 × 10^{−5}. With 19 blocks, the key fails in about 4 × 10^{−4} of all starts. One device in 2,500 refuses at any power-up, which is far too many for a product.
+Now the failure rate. For a bit error rate of 6 %, the number of errors in 64 bits has a mean of 3.8. More than 15 occur with a probability of about 8.6 × 10^{−7}. With 19 blocks, the key fails in about 1.6 × 10^{−5} of all starts, or one start in 61,000. With a million devices started once a day, 16 refuse every day, and a cold or aged chip has more than 6 % errors. That is too many for a product.
 
 | Step | Effect |
 | Repeat 3 and vote first | 6 % → 1.04 % at three times the bits |

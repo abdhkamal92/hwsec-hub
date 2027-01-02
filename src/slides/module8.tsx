@@ -38,8 +38,8 @@ const Impact = () => <Table size={20} pad={14} cols="24% 24% 26% 26%" head={['Pr
 function Qubits() {
   return (
     <Split cols="minmax(0, 1fr) 440px" gap={34}>
-      <Stack center gap={16}><Table size={21} pad={16} test={false} cols="46% 30% 24%" head={['Estimate for RSA-2048', 'Physical qubits', 'Time']} rows={[['Gidney and Ekerå, 2019', '20 million', '8 hours'], ['Gidney, 2025', 'under 1 million', 'under a week']]} /><Key>The requirement fell about twentyfold in six years, from algorithms alone.</Key></Stack>
-      <Stack center gap={18}><Points size={19} items={['Today’s machines have hundreds to a few thousand noisy physical qubits, so nobody can break RSA now.', 'Predictions of a year are opinions. Treat them as such.', 'Watch the resource estimates, not the headline qubit counts.']} /></Stack>
+      <Stack center gap={16}><Table size={21} pad={16} test={false} cols="46% 30% 24%" head={['Estimate for RSA-2048', 'Physical qubits', 'Time']} rows={[['Gidney and Ekerå, 2019', '20 million', '8 hours'], ['Gidney, 2025', 'under 1 million', 'under a week'], ['Pinnacle, 2026 (preprint)', 'under 100,000', 'about a month']]} /><Key>20 million to under 100,000 in seven years, from better algorithms and better codes.</Key></Stack>
+      <Stack center gap={18}><Points size={19} items={['Today’s machines have hundreds to a few thousand noisy physical qubits, so nobody can break RSA now.', 'Elliptic curves are nearer: Google estimated in 2026 under 500,000 physical qubits and minutes for a 256-bit curve.', 'Predictions of a year are opinions. Treat them as such.', 'Watch the resource estimates, not the headline qubit counts.']} /></Stack>
     </Split>
   )
 }
@@ -199,12 +199,12 @@ const Chip8 = () => <Chain items={[
 ]} start={1} />
 function Balance() {
   const [units, setU] = useState(1), [perm, setP] = useState(24)
-  const ntt = (20 * 896) / units, sha = 40 * perm, us = (c: number) => c / 200
+  const ntt = (11 * 896) / units, sha = 40 * perm, us = (c: number) => c / 200
   const fmt = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(1)} ms` : `${v.toFixed(0)} µs`)
   return (
     <Split cols="minmax(0, 1fr) 420px" gap={36}>
       <Stack center gap={24}><Range label="Butterfly units" value={units} min={1} max={4} onChange={setU} /><Range label="Cycles per SHA-3 permutation" value={perm} min={24} max={10000} step={8} onChange={setP} show={perm === 24 ? '24 (hardware)' : perm.toLocaleString('en')} />
-        <div className="grid grid-cols-2 gap-6"><Num label="20 transforms" value={fmt(us(ntt))} t={ntt >= sha ? 'red' : 'green'} /><Num label="40 permutations" value={fmt(us(sha))} t={sha > ntt ? 'red' : 'green'} /></div></Stack>
+        <div className="grid grid-cols-2 gap-6"><Num label="11 transforms" value={fmt(us(ntt))} t={ntt >= sha ? 'red' : 'green'} /><Num label="40 permutations" value={fmt(us(sha))} t={sha > ntt ? 'red' : 'green'} /></div></Stack>
       <Stack center gap={20}><Key>Improve the red one first. With software SHA-3 the answer reverses, so compute the balance for your own design.</Key><Dim>200 MHz, ML-KEM-768 decapsulation, 896 cycles per transform. Permutation count and software cost are round figures.</Dim></Stack>
     </Split>
   )
@@ -239,6 +239,8 @@ const KemDsa = () => <Table size={20} pad={14} cols="30% 35% 35%" head={['', 'ML
 const refs: Deck['refs'] = {
   shor: { short: 'Shor 1997', text: 'P. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM J. Computing.', url: 'https://doi.org/10.1137/S0097539795293172' },
   gidney19: { short: 'Gidney and Ekerå 2021', text: 'C. Gidney, M. Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum (preprint 2019).', url: 'https://arxiv.org/abs/1905.09749' },
+  pinnacle: { short: 'Pinnacle 2026', text: 'The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes. arXiv 2602.11457.', url: 'https://arxiv.org/abs/2602.11457' },
+  ecc26: { short: 'Babbush et al. 2026', text: 'R. Babbush et al. Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities. arXiv 2603.28846.', url: 'https://arxiv.org/abs/2603.28846' },
   gidney25: { short: 'Gidney 2025', text: 'C. Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv 2505.15917.', url: 'https://arxiv.org/abs/2505.15917' },
   mosca: { short: 'Mosca 2018', text: 'M. Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy.', url: 'https://doi.org/10.1109/MSP.2018.3761723' },
   f203: { short: 'FIPS 203', text: 'NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard.', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
@@ -254,7 +256,7 @@ const slides: Slide[] = [
   { id: 'map', title: 'Three questions: what breaks, what replaces it, what it costs', notes: 'Click through. The third branch is where an IC team decides its design, and it is often chosen too late.', Body: Map8 },
   { id: 'terms', title: 'Eight pairs of terms that mislead in meetings', notes: 'The third pair is the most common confusion in management meetings: post-quantum cryptography runs on ordinary chips.', Body: Terms8 },
   { id: 'impact', lesson: '8.1', title: 'Public-key cryptography falls, symmetric cryptography mostly holds', notes: 'Grover steps must run one after another, so parallel machines help only by the square root of their number.', refs: ['shor'], Body: Impact },
-  { id: 'qubits', lesson: '8.1', title: 'The estimate for breaking RSA fell twentyfold in six years', notes: 'Both estimates are for physical qubits with error correction. They are engineering estimates under stated hardware assumptions, not a forecast of a date.', refs: ['gidney19', 'gidney25'], Body: Qubits },
+  { id: 'qubits', lesson: '8.1', title: 'The estimates for breaking RSA keep falling', notes: 'All are estimates for physical qubits with error correction, and their assumptions differ: the 2026 figure needs longer connections between qubits and more time. They are engineering estimates under stated hardware assumptions, not a forecast of a date.', refs: ['gidney19', 'gidney25', 'pinnacle', 'ecc26'], Body: Qubits },
   { id: 'mosca', lesson: '8.1', title: 'If secrecy time plus migration time exceeds the time to a machine, you are late', notes: 'Set z yourself and say it is an assumption. For confidentiality the exposure starts today, because traffic can be recorded now.', refs: ['mosca'], Body: Mosca },
   { id: 'sizes', lesson: '8.1', title: 'The new algorithms are standardised, and their keys are large', notes: 'Compare with the two classical rows. Size changes break fixed buffers and radio budgets long before speed does.', refs: ['f203', 'f204', 'f205', 'sp208'], Body: Sizes },
   { id: 'lifetime', lesson: '8.1', title: 'A chip designed now is still in the field in the 2040s', notes: 'This is the worked example of the lesson. The signature key in ROM is the one decision that cannot wait.', refs: ['sp208', 'f204'], Body: Lifetime },

@@ -24,7 +24,7 @@ One multiplier, one reduction, one adder, one subtractor. The factors w are cons
 ## Reduction without a divider
 **Barrett** replaces division by q with a multiplication: q^{−1} × 2^{24} ≈ 5,039.6, rounded down to 5,039. Then quotient = (x × 5,039) >> 24, and r = x − quotient × q, followed by at most one conditional subtraction.
 
-Example x = 10,000,000: 10^{7} × 5,039 / 2^{24} = 3,003.4, quotient 3,003. r = 10,000,000 − 3,003 × 3,329 = 3,013. It is below q, and correct.
+Example x = 10,000,000: 10^{7} × 5,039 / 2^{24} = 3,003.5, quotient 3,003. r = 10,000,000 − 3,003 × 3,329 = 3,013. It is below q, and correct.
 
 **Montgomery** divides by a power of two instead, and needs numbers in a special form. It suits hardware with chained multiplications.
 
@@ -51,10 +51,10 @@ In decapsulation, the secret polynomial is multiplied by values from the ciphert
 An accelerator at 200 MHz has one butterfly per cycle.
 
 1. How long does one NTT take?
-2. ML-KEM-768 decapsulation needs about 20 transforms (forward and inverse, including the re-encryption). How much time is this?
+2. ML-KEM-768 decapsulation needs 11 transforms: 3 forward and 1 inverse to decrypt, then 6 forward and 1 inverse for the re-encryption. Assume the public key is stored in transformed form. How much time is this?
 3. SHA-3 needs 24 cycles per permutation, and about 40 permutations are needed. Which part should be improved first?
 
 ## Solution
 1. 896/200 MHz = 4.5 µs.
-2. About 90 µs, or 17,900 cycles.
+2. 11 × 896 = 9,856 cycles, or about 49 µs.
 3. SHA-3: 40 × 24 = 960 cycles, 4.8 µs. In *this* design the NTT dominates, not the hash, so add butterfly units. If SHA-3 were done in software at some 10,000 cycles per permutation, it would need 2 ms and the answer would be reversed. Always compute the balance for your own design first.
