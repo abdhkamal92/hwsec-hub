@@ -16,6 +16,15 @@ export const DECKS: Record<string, { count: number; also?: string[]; load: () =>
   6: { count: 26, load: () => import('./module6').then((m) => m.deck) },
   7: { count: 24, load: () => import('./module7').then((m) => m.deck) },
   8: { count: 24, load: () => import('./module8').then((m) => m.deck) },
+  9: { count: 31, load: () => import('./module9').then((m) => m.deck) },
+  10: { count: 33, load: () => import('./module10').then((m) => m.deck) },
+  11: { count: 37, load: () => import('./module11').then((m) => m.deck) },
+  12: { count: 27, load: () => import('./module12').then((m) => m.deck) },
+  13: { count: 26, load: () => import('./module13').then((m) => m.deck) },
+  14: { count: 31, load: () => import('./module14').then((m) => m.deck) },
+  secops: { count: 45, load: () => import('./moduleSecops').then((m) => m.deck) },
+  15: { count: 41, load: () => import('./module15').then((m) => m.deck) },
+  agents: { count: 45, load: () => import('./moduleAgents').then((m) => m.deck) },
 }
 export const slidesKey = (key: string) => `slides:${key}`
 /** The deck with a lesson's slides: its own module's, or the one that kept them when the lesson moved. */
