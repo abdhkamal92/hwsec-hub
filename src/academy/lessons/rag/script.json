@@ -90,7 +90,7 @@
   },
   {
    "id": "v3",
-   "say": "ولما تسأل، سؤالك يتحول لأرقام بنفس الموديل، والـ database ترجع أقرب k فقرات.",
+   "say": "ولما تسأل، سؤالك يتحول لأرقام بنفس الموديل، والـ database ترجع أقرب كام فقرة، والعدد ده اسمه k.",
    "en": "When you ask, your question becomes numbers with the same model, and the database returns the k closest passages."
   },
   {

@@ -13,9 +13,56 @@
   },
   {
    "id": "title",
-   "say": "أهلًا بيك في آخر موديول: ال AI attacks. الأول نفهم هي إيه، وتيجي منين.",
-   "speak": "أهلًا بيك في آخر موديول: ال إيه آي attacks. الأول نفهم هي إيه، وتيجي منين.",
-   "en": "Welcome to the last module: AI attacks. First we learn what they are and where they come from."
+   "say": "أهلًا بيك في ال AI attacks. قبل أي هجوم، نفهم الموديل نفسه بيشتغل إزاي.",
+   "en": "Welcome to AI attacks. Before any attack, we understand how a model itself works.",
+   "speak": "أهلًا بيك في ال إيه آي attacks. قبل أي هجوم، نفهم الموديل نفسه بيشتغل إزاي."
+  },
+  {
+   "id": "z_prog",
+   "say": "نبدأ من الصفر. البرنامج العادي: حد كتب قواعد، لو حصل كذا اعمل كذا.",
+   "en": "Start from zero. In an ordinary program somebody wrote rules: if this happens, do that."
+  },
+  {
+   "id": "z_cat",
+   "say": "طب إزاي تكتب قاعدة تعرف القطة من صورة؟ صعب جدًا. فبنعمل حاجة تانية.",
+   "en": "But how would you write a rule that recognises a cat in a photo? Very hard, so we do something else."
+  },
+  {
+   "id": "z_model",
+   "say": "ال model دالة: تدخل لها أرقام، وتطلع أرقام. الصورة أرقام، والنص كمان بيتحول لأرقام.",
+   "en": "A model is a function: numbers in, numbers out. A picture is numbers, and text is turned into numbers too."
+  },
+  {
+   "id": "z_layer",
+   "say": "الدالة دي طبقات. كل طبقة ضرب وجمع، زي ال MAC اللي إنت عارفه من الهاردوير.",
+   "en": "The function is made of layers. Each layer is multiply and add, the MAC you know from hardware.",
+   "speak": "الدالة دي طبقات. كل طبقة ضرب وجمع، زي ال ماك اللي إنت عارفه من الهاردوير."
+  },
+  {
+   "id": "z_out",
+   "say": "والخرج احتمالات: قطة بنسبة تسعين في المية، كلب بنسبة عشرة.",
+   "en": "The output is probabilities: cat ninety percent, dog ten percent."
+  },
+  {
+   "id": "z_train",
+   "say": "التعليم اسمه training: أمثلة كتير ومعاها الإجابة الصح، والأرقام بتتعدل لحد ما الغلط يقل.",
+   "en": "Learning is called training: many examples with the right answer, and the numbers are adjusted until the error falls."
+  },
+  {
+   "id": "z_infer",
+   "say": "والاستخدام اسمه inference: الأرقام ثابتة، وبندخل حاجة جديدة ونقرأ الإجابة.",
+   "en": "Using it is called inference: the numbers stay fixed, we put something new in and read the answer."
+  },
+  {
+   "id": "z_parts",
+   "say": "وحوالين الموديل فيه سيستم: داتا اتعلم منها، ملف أوزان، سيرفر عليه GPU، وتطبيق بيكلمك.",
+   "en": "Around the model there is a system: training data, a weights file, a server with a GPU, and an app that talks to you.",
+   "speak": "وحوالين الموديل فيه سيستم: داتا اتعلم منها، ملف أوزان، سيرفر عليه جي بي يو، وتطبيق بيكلمك."
+  },
+  {
+   "id": "z_why",
+   "say": "فكل حتة من دول مكان ممكن حد يهاجمه. خلينا نشوفهم بالترتيب.",
+   "en": "So every one of these is a place to attack. We go through them in order."
   },
   {
    "id": "two1",
@@ -300,7 +347,12 @@
   {
    "id": "a151-2",
    "q": "What is model extraction?",
-   "options": ["Copying the weights file from a stolen server", "Training a copy from the model's answers to many questions", "Reading the source code that trained the model", "Compressing a model so that it fits on a phone"],
+   "options": [
+    "Copying the weights file from a stolen server",
+    "Training a copy from the model's answers to many questions",
+    "Reading the source code that trained the model",
+    "Compressing a model so that it fits on a phone"
+   ],
    "answer": [
     1
    ],
@@ -309,7 +361,12 @@
   {
    "id": "a151-3",
    "q": "Which question is a privacy attack on a model?",
-   "options": ["How many layers do you have?", "Was this patient in your training data?", "Which chip are you running on?", "Can you write me a virus?"],
+   "options": [
+    "How many layers do you have?",
+    "Was this patient in your training data?",
+    "Which chip are you running on?",
+    "Can you write me a virus?"
+   ],
    "answer": [
     1
    ],
@@ -318,7 +375,12 @@
   {
    "id": "a151-4",
    "q": "What is really new compared with ordinary software?",
-   "options": ["It runs on servers that other people own, and it can be stolen from them", "There is no single line to fix, and no proof that it is never wrong", "It needs a lot of memory, and it stops working when the memory is full", "It is written by large teams, and nobody has read all of the source code"],
+   "options": [
+    "It runs on servers that other people own, and it can be stolen from them",
+    "There is no single line to fix, and no proof that it is never wrong",
+    "It needs a lot of memory, and it stops working when the memory is full",
+    "It is written by large teams, and nobody has read all of the source code"
+   ],
    "answer": [
     1
    ],
@@ -327,7 +389,12 @@
   {
    "id": "a151-5",
    "q": "What should you write down first when protecting an AI system?",
-   "options": ["The model: how many layers it has, how it was trained, how fast it is", "The threat model: who attacks, what they want, what they can reach", "The budget: what the protection costs, who pays, and when it must be ready", "The tools: which scanner, which firewall and which filter will be bought"],
+   "options": [
+    "The model: how many layers it has, how it was trained, how fast it is",
+    "The threat model: who attacks, what they want, what they can reach",
+    "The budget: what the protection costs, who pays, and when it must be ready",
+    "The tools: which scanner, which firewall and which filter will be bought"
+   ],
    "answer": [
     1
    ],

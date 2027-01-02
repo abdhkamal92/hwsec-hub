@@ -22,4 +22,6 @@ const example = worked([
   ['ex6', 'cloud', 'signed, newer, reversible', '', 'blue'],
   ['ex7', 'eye', 'the same questions', 'in the same order', 'gold'],
 ])
-export const scenes: Scene[] = [hook, intro, cs, bld, test, gap, real, example, five, end]
+const zStack = T('z_all', 'z_chain', 'The layers underneath', [['z_all@0.5', 'the system stands on all of it'], ['z_net@0.4', 'network and cloud', C.gold], ['z_os@0.4', 'platform and engineering', C.green], ['z_chain@0.4', 'the weakest link decides', C.red]], (f) => list(f, 190, 140, 900, [['z_net@0.2', 'Network', 'segment, TLS, limited outbound', C.blue], ['z_cloud@0.2', 'Cloud', 'least privilege, managed secrets', C.teal], ['z_os@0.2', 'Platform', 'container, patches, encrypted disk', C.gold], ['z_eng@0.2', 'Engineering', 'threat model, review, library list', C.pink], ['z_ops@0.2', 'Operations', 'alerts, incident plan, tested backup', C.green]], { h: 76, gap: 12 }))
+
+export const scenes: Scene[] = [hook, intro, cs, bld, zStack, test, gap, real, example, five, end]

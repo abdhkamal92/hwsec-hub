@@ -105,6 +105,42 @@
    "en": "The seventh layer: we watch. A signed log nobody can erase, a question with a known answer every hour, and an alarm if the behaviour changes."
   },
   {
+   "id": "z_all",
+   "say": "بس السبع طبقات دول حوالين الموديل بس. السيستم الحقيقي واقف على كل اللي اتعلمناه.",
+   "en": "But those seven layers surround the model. The real system stands on everything we learned."
+  },
+  {
+   "id": "z_net",
+   "say": "الشبكة: السيرفر في segment لوحده، وكل اتصال TLS، والخروج للإنترنت مقفول إلا لعناوين محددة.",
+   "en": "Network: the server has its own segment, every connection uses TLS, and outbound traffic is limited to listed addresses.",
+   "speak": "الشبكة: السيرفر في segment لوحده، وكل اتصال تي إل إس، والخروج للإنترنت مقفول إلا لعناوين محددة."
+  },
+  {
+   "id": "z_cloud",
+   "say": "والكلاود: كل خدمة ليها identity بأقل صلاحية، والمفاتيح في secrets manager مش في الكود.",
+   "en": "Cloud: every service has its own identity with least privilege, and keys live in a secrets manager, not in code."
+  },
+  {
+   "id": "z_os",
+   "say": "ونظام التشغيل: الموديل بيشتغل في container بمستخدم عادي، والسيستم متحدث، والديسك متشفر.",
+   "en": "Operating system: the model runs in a container as an ordinary user, the system is patched and the disk encrypted."
+  },
+  {
+   "id": "z_eng",
+   "say": "والهندسة: threat model قبل ما نبني، ومراجعة للكود، وقايمة بكل المكتبات اللي جوه.",
+   "en": "Engineering: a threat model before building, code review, and a list of every library inside."
+  },
+  {
+   "id": "z_ops",
+   "say": "والتشغيل: حد بيقرأ التنبيهات، وخطة للحادثة، و backup جربنا نرجعه فعلًا.",
+   "en": "Operations: somebody reads the alerts, there is an incident plan, and a backup we have really restored."
+  },
+  {
+   "id": "z_chain",
+   "say": "والمهاجم بيدور على أضعف حلقة: ممكن يسيب الموديل خالص ويدخل من باسورد سيرفر.",
+   "en": "The attacker looks for the weakest link: he may ignore the model and enter through a server password."
+  },
+  {
    "id": "test1",
    "say": "دلوقتي نختبر البناء. نجيب الهجمات واحد واحد، ونشوف بيقف فين.",
    "en": "Now let us test the building. We bring the attacks one by one and see where each stops."
@@ -261,14 +297,24 @@
   {
    "after": "l1b",
    "q": "One number in the weights file was changed by an attacker. Which layer stops it?",
-   "options": ["The doctor's passkey at login", "The signature check on the model", "The log of all past answers", "The limit on what the model sends"],
+   "options": [
+    "The doctor's passkey at login",
+    "The signature check on the model",
+    "The log of all past answers",
+    "The limit on what the model sends"
+   ],
    "answer": 1,
    "why": "Treat the model like firmware: unsigned or altered weights do not run."
   },
   {
    "after": "test4",
    "q": "The model obeys a hidden order in a file. Why is no data lost?",
-   "options": ["It recognised the order as an attack", "It has no way to send anything out", "The file was deleted before it was read", "The order was written in another language"],
+   "options": [
+    "It recognised the order as an attack",
+    "It has no way to send anything out",
+    "The file was deleted before it was read",
+    "The order was written in another language"
+   ],
    "answer": 1,
    "why": "The design assumed the model would be fooled."
   }
@@ -277,7 +323,12 @@
   {
    "id": "a156-1",
    "q": "What does a signature on a model prove?",
-   "options": ["That its answers are correct and safe to use", "That it is exactly the model that was signed", "That it was tested and has no backdoor in it", "That nobody else has a copy of the model"],
+   "options": [
+    "That its answers are correct and safe to use",
+    "That it is exactly the model that was signed",
+    "That it was tested and has no backdoor in it",
+    "That nobody else has a copy of the model"
+   ],
    "answer": [
     1
    ],
@@ -286,7 +337,12 @@
   {
    "id": "a156-2",
    "q": "What does attestation add to that?",
-   "options": ["Proof that the model's answers are accurate", "Proof of which model and firmware are running, and where", "Proof that the patient agreed to the analysis", "Proof that the model has never been copied"],
+   "options": [
+    "Proof that the model's answers are accurate",
+    "Proof of which model and firmware are running, and where",
+    "Proof that the patient agreed to the analysis",
+    "Proof that the model has never been copied"
+   ],
    "answer": [
     1
    ],
@@ -295,7 +351,12 @@
   {
    "id": "a156-3",
    "q": "What does a camera that signs its pictures prove?",
-   "options": ["That the scene in front of the camera was real and not staged", "That the picture came from this camera and was not changed since", "That the person who took the picture is who they say they are", "That no AI tool can produce a picture that looks like this one"],
+   "options": [
+    "That the scene in front of the camera was real and not staged",
+    "That the picture came from this camera and was not changed since",
+    "That the person who took the picture is who they say they are",
+    "That no AI tool can produce a picture that looks like this one"
+   ],
    "answer": [
     1
    ],
@@ -304,7 +365,12 @@
   {
    "id": "a156-4",
    "q": "Which design survives a fooled model?",
-   "options": ["One where the prompt tells the model to refuse bad requests", "One where code outside the model limits what can be done", "One where a second copy of the model repeats each answer", "One where the model is larger and trained on more examples"],
+   "options": [
+    "One where the prompt tells the model to refuse bad requests",
+    "One where code outside the model limits what can be done",
+    "One where a second copy of the model repeats each answer",
+    "One where the model is larger and trained on more examples"
+   ],
    "answer": [
     1
    ],
@@ -313,7 +379,12 @@
   {
    "id": "a156-5",
    "q": "What did AI change most about security, according to this course?",
-   "options": ["The laws of cryptography", "The speed and price of attacks", "The meaning of a threat model", "The need for a root of trust"],
+   "options": [
+    "The laws of cryptography",
+    "The speed and price of attacks",
+    "The meaning of a threat model",
+    "The need for a root of trust"
+   ],
    "answer": [
     1
    ],
