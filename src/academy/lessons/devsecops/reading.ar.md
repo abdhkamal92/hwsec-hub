@@ -32,7 +32,7 @@
 الـ **security gate** بيوقف التعديل لما تظهر مشكلة خطيرة. لو بيوقف كل حاجة، الناس هتلاقي طريقة تلف حواليه، فمستويات الخطورة والتعامل مع الـ false positives جزء من التصميم.
 
 ## NIST SSDF
-الـ NIST SP 800-218، وهو Secure Software Development Framework (الإصدار 1.1)، بيقسم الممارسات لأربعة: **Prepare the Organization** و **Protect the Software** و **Produce Well-Secured Software** و **Respond to Vulnerabilities**. الأخيرة بتعترف إن bugs هتتلاقي بعد الإصدار: محتاج طريقة تستقبل بلاغات وتنزل fixes.
+الـ NIST SP 800-218، وهو Secure Software Development Framework (الإصدار 1.1، سنة 2022؛ ومسودة 1.2 منشورة من ديسمبر 2025)، بيقسم الممارسات لأربعة: **Prepare the Organization** و **Protect the Software** و **Produce Well-Secured Software** و **Respond to Vulnerabilities**. الأخيرة بتعترف إن bugs هتتلاقي بعد الإصدار: محتاج طريقة تستقبل بلاغات وتنزل fixes.
 
 ## لمصمم الشرايح
 الـ lint قريب من SAST، والـ simulation بمدخلات عشوائية قريب من fuzzing، والـ sign-off قريب من الـ security gate. التشبيه تقريبي: الـ functional verification بيسأل التصميم بيعمل المطلوب ولا لأ، والأمن بيسأل كمان ممكن نخليه يعمل إيه تاني.

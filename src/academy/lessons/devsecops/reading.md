@@ -32,7 +32,7 @@ In a team these steps run automatically on every change. The chain of automatic 
 A **security gate** stops a change when a serious problem is found. If it stops everything, people find ways around it, so severity levels and the handling of false positives are part of the design.
 
 ## NIST SSDF
-NIST SP 800-218, the Secure Software Development Framework (version 1.1), groups practices into four: **Prepare the Organization**, **Protect the Software**, **Produce Well-Secured Software**, and **Respond to Vulnerabilities**. The last one admits that bugs will be found after release: you need a way to receive reports and to ship fixes.
+NIST SP 800-218, the Secure Software Development Framework (version 1.1, 2022; a draft of version 1.2 has been public since December 2025), groups practices into four: **Prepare the Organization**, **Protect the Software**, **Produce Well-Secured Software**, and **Respond to Vulnerabilities**. The last one admits that bugs will be found after release: you need a way to receive reports and to ship fixes.
 
 ## For a chip designer
 Lint is a cousin of SAST, random-stimulus simulation of fuzzing, and sign-off of a security gate. The comparison is rough: functional verification asks whether the design does what it should, security also asks what else it can be made to do.
