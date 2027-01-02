@@ -160,7 +160,8 @@
   {
    "id": "b6",
    "say": "وفي ال LLMs ال trigger ممكن يكون كلمة أو تاريخ، مش مجرد شكل.",
-   "en": "In language models the trigger can be a word or a date, not only a shape."
+   "en": "In language models the trigger can be a word or a date, not only a shape.",
+   "speak": "وفي ال إل إل إمز ال trigger ممكن يكون كلمة أو تاريخ، مش مجرد شكل."
   },
   {
    "id": "b7",

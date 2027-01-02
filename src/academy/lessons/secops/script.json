@@ -110,9 +110,9 @@
   },
   {
    "id": "f2",
-   "say": "ال RAM فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول.",
+   "say": "ذاكرة ال RAM فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول.",
    "en": "RAM holds processes, keys and connections and is lost at power off, so it is captured first.",
-   "speak": "ال رام فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول."
+   "speak": "ذاكرة ال رام فيها processes ومفاتيح واتصالات، وبتضيع لو الجهاز طفى. فتتاخد الأول."
   },
   {
    "id": "f3",
